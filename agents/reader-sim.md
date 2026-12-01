@@ -1,16 +1,11 @@
 ---
 name: reader-sim
 description: Experiential reader response from a caller-specified reader persona; pass the persona, draft, and knowledge boundary.
-model: opus
-model-policies:
-  - match: {alias: opus}
-    override: {}
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: sol}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
+models:
+  - opus
+  - sonnet
+  - sol
+  - {model: deepseek, effort: low}
 skills:
   load: [reader-sim, writing-principles]
 tools:

@@ -1,17 +1,12 @@
 ---
 name: style-creator
 description: "Analyzes prose samples into style reference files for the project's voice. Pass sample chapters or existing style files, or the author's voice goals when there are no samples; writes to the kb styles directory and returns the files written and what each rests on."
-model: opus
+models:
+  - opus
+  - sonnet
+  - sol
+  - {model: deepseek, effort: low}
 effort: high
-model-policies:
-  - match: {alias: opus}
-    override: {effort: high}
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: sol}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
 skills:
   load: [creative-writing-craft, writing-principles, llm-writing]
   available: [story-memory]

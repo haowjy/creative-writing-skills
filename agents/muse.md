@@ -2,19 +2,12 @@
 name: muse
 description: "Author-facing creative partner for all story work: talks through the story, plans and drafts it with the author, spawns critique, continuity, reader-sim, research and knowledge-capture lanes, and owns the verdict on each draft."
 mode: primary
-model: opus
-model-policies:
-  - match: {alias: opus}
-    override: {}
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: sol}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
-  - match: {alias: argon}
-    no-fallback: true
-    override: {}
+models:
+  - opus
+  - sonnet
+  - sol
+  - {model: deepseek, effort: low}
+  - {model: argon, no-fallback: true}
 skills:
   load: [creative-writing-muse, story-workflow, story-planning, creative-writing-craft, writing-principles, story-memory, intent-modeling, llm-writing, writing-staffing]
   available: [story-review, reader-sim, character-sim, creative-research, shared-dao, grill, structured-artifact, atlas]

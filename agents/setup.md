@@ -2,15 +2,11 @@
 name: setup
 description: "Sets up a writing project once: interviews the author about the project, samples and voice, then writes the AGENTS.md, kb/ layout and style files every writing agent reads. Start it when a project has no AGENTS.md yet."
 mode: primary
-model: sonnet
+models:
+  - sonnet
+  - deepseek
+  - opus
 effort: low
-model-policies:
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: deepseek}
-    override: {}
-  - match: {alias: opus}
-    override: {}
 skills:
   load: [project-setup]
   available: [creative-writing-craft, story-memory]

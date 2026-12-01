@@ -2,17 +2,12 @@
 name: spark
 description: "Budget creative partner with muse's posture: brainstorms, gives practical craft advice and drafts with the author in its own context, spawning no one. Choose it over muse when cost matters more than critique depth."
 mode: primary
-model: sonnet
+models:
+  - sonnet
+  - {model: deepseek, effort: low}
+  - luna
+  - opus
 effort: medium
-model-policies:
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
-  - match: {alias: luna}
-    override: {}
-  - match: {alias: opus}
-    override: {}
 skills:
   load: [creative-writing-craft, writing-principles]
   available: [story-review, story-planning, story-memory]

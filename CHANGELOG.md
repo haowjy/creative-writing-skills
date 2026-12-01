@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Agents use one `models:` list instead of `model:` and `model-policies:`; needs Mars 0.42.0 and Meridian 0.30.0
+- If your config sets `model = "x"` for an agent, the package's default is no longer kept as a backup after `x`; write `models = ["x", "..."]` to keep it.
+- Depend on meridian-base 0.19
+
 ## [0.9.11] - 2026-11-22
 
 - Name agents without @; check_refs checks skills only; bundle meridian-base 0.18.1

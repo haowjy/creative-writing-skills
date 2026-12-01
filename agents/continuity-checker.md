@@ -1,17 +1,12 @@
 ---
 name: continuity-checker
 description: "Cross-references a draft against canon, timeline, character state, recorded decisions and story vocabulary for factual contradictions, reading across the project rather than one focus. Pass the draft and the canon files it touches; returns each contradiction with its evidence and severity."
-model: sonnet
+models:
+  - sonnet
+  - opus
+  - terra
+  - {model: deepseek, effort: low}
 effort: high
-model-policies:
-  - match: {alias: sonnet}
-    override: {effort: high}
-  - match: {alias: opus}
-    override: {}
-  - match: {alias: terra}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
 skills: [story-review, shared-dao, story-memory]
 tools:
   bash: allow

@@ -1,16 +1,11 @@
 ---
 name: outliner
 description: "Turns confirmed direction into saga, arc, chapter, scene, or beat outlines a writer can draft from. Pass the confirmed direction, existing outlines, character state, timeline and prior chapters; writes outlines to the work directory and returns their paths and the open structural questions."
-model: sonnet
-model-policies:
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: opus}
-    override: {}
-  - match: {alias: terra}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
+models:
+  - sonnet
+  - opus
+  - terra
+  - {model: deepseek, effort: low}
 skills:
   load: [story-planning, story-memory]
   available: [md-validation]

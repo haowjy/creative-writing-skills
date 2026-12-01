@@ -1,17 +1,12 @@
 ---
 name: critic
 description: "Diagnoses a draft in one review lane: a focus area (structure, character, voice, prose, continuity) for adversarial depth, or an edit level (editorial review for a holistic priority order across concerns, developmental, line edit, copyedit, proofreading). Pass the draft, the lane, and the context files that lane judges against; returns findings anchored to quoted passages, or the edit level's memo."
-model: opus
+models:
+  - opus
+  - sonnet
+  - sol
+  - {model: deepseek, effort: low}
 effort: high
-model-policies:
-  - match: {alias: opus}
-    override: {effort: high}
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: sol}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
 skills:
   load: [story-review, writing-principles, story-memory]
   available: [creative-writing-craft, shared-dao]

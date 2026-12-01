@@ -1,16 +1,11 @@
 ---
 name: brainstormer
 description: "Generates distinct options on one scoped question or angle for the author to choose from; run several on different angles. Pass the question, the constraints and established context, and what has been rejected; writes a tagged brainstorm file and returns the need it read, the options with tradeoffs, and open questions."
-model: opus
-model-policies:
-  - match: {alias: opus}
-    override: {}
-  - match: {alias: sonnet}
-    override: {}
-  - match: {alias: sol}
-    override: {}
-  - match: {alias: deepseek}
-    override: {effort: low}
+models:
+  - opus
+  - sonnet
+  - sol
+  - {model: deepseek, effort: low}
 skills: [story-planning, story-memory, intent-modeling, llm-writing]
 tools:
   bash: allow
