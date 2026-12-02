@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Spark reads as a lighter creative partner instead of a budget one, and gives craft feedback itself
+- Remove the `setup` agent: run the `project-setup` skill directly; Meridian Flow will ship its own onboarding agent
+- Rebuild plugin with Mars 0.44.0
+
 ## [0.10.0] - 2026-12-01
 
 - Agents use one `models:` list instead of `model:` and `model-policies:`; needs Mars 0.42.0 and Meridian 0.30.0
