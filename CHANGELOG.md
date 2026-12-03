@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-03
+
 - The read-only agents `critic`, `reader-sim`, `continuity-checker`, and `character-sim` now explicitly set `write: deny` and `edit: deny`.
 
 ## [0.11.0] - 2026-12-02
