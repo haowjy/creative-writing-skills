@@ -214,6 +214,11 @@ const DATA = {
           "effect": "deny"
         },
         {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
           "action": "question",
           "resource": "*",
           "effect": "deny"
@@ -297,6 +302,11 @@ const DATA = {
           "effect": "deny"
         },
         {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
           "action": "question",
           "resource": "*",
           "effect": "deny"
@@ -352,6 +362,11 @@ const DATA = {
         {
           "action": "shell",
           "resource": "git clean *",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
           "effect": "deny"
         },
         {
@@ -645,6 +660,11 @@ const DATA = {
         {
           "action": "shell",
           "resource": "git clean *",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
           "effect": "deny"
         },
         {

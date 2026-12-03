@@ -7,6 +7,8 @@ skills:
 - creative-writing-skills:writing-principles
 - creative-writing-skills:story-memory
 disallowedTools:
+- Write
+- Edit
 - NotebookEdit
 - AskUserQuestion
 effort: high

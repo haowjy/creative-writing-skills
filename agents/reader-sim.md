@@ -11,6 +11,8 @@ skills:
 tools:
   bash: allow
   read: allow
+  write: deny
+  edit: deny
   notebook: deny
   ask_user: deny
   'bash(git revert:*)': deny

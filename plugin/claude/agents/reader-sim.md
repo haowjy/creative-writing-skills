@@ -6,6 +6,8 @@ skills:
 - creative-writing-skills:reader-sim
 - creative-writing-skills:writing-principles
 disallowedTools:
+- Write
+- Edit
 - NotebookEdit
 - AskUserQuestion
 effort: high

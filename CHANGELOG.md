@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The read-only agents `critic`, `reader-sim`, `continuity-checker`, and `character-sim` now explicitly set `write: deny` and `edit: deny`.
+
 ## [0.11.0] - 2026-12-02
 
 - Spark reads as a lighter creative partner instead of a budget one, and gives craft feedback itself
