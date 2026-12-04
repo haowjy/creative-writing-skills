@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-04
+
 - Depend on `meridian-base` `>=0.25.0, <0.26.0` (upgraded `/atlas` walkthrough compiler & media scripts; removes superseded `/structured-artifact`).
 - `muse`: drop removed `structured-artifact` from `skills.available` (`atlas` covers it).
 
