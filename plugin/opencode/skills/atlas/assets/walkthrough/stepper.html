@@ -1,0 +1,17 @@
+<div class="stepper" id="stepper" data-mode="step" aria-roledescription="step sequence">
+  <div class="step-head">
+    <div class="step-head-row">
+      <div class="step-modes" role="group" aria-label="Show steps">
+        <button type="button" class="mode-btn" data-mode="step" aria-pressed="true">Step by step</button>
+        <button type="button" class="mode-btn" data-mode="all" aria-pressed="false">All steps</button>
+      </div>
+      <span class="step-count" id="stepCount" aria-live="polite"></span>
+      <div class="step-nav">
+        <button type="button" class="step-btn" id="stepPrev" aria-keyshortcuts="ArrowLeft">Previous</button>
+        <button type="button" class="step-btn" id="stepNext" aria-keyshortcuts="ArrowRight">Next</button>
+      </div>
+    </div>
+    <div class="step-dots" id="stepDots" role="group" aria-label="Steps"></div>
+  </div>
+  <div class="step-body" id="stepBody"></div>
+</div>

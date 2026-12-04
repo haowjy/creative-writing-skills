@@ -14,7 +14,7 @@ if (!configFile) {
 const handle = await createAtlasServer(configFile);
 // A page on another origin can point its own name at 127.0.0.1 and read what this serves, so only our own host names get an answer.
 const hosts = new Set([`localhost:${port}`, `127.0.0.1:${port}`]);
-createServer((req, res) => {
+const server = createServer((req, res) => {
   if (!hosts.has(req.headers.host)) {
     res.statusCode = 403;
     res.end("Unknown host");
@@ -27,4 +27,15 @@ createServer((req, res) => {
     res.statusCode = 404;
     res.end("Not found");
   }
-}).listen(Number(port), "127.0.0.1", () => console.log(`http://localhost:${port}${ENTRY}`));
+});
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(
+      `Port ${port} is already in use (another atlas server or process is listening on 127.0.0.1:${port}).\nPass another port (e.g. ${Number(port) + 1}) or stop the process using port ${port}.`,
+    );
+  } else {
+    console.error(err.message);
+  }
+  process.exit(1);
+});
+server.listen(Number(port), "127.0.0.1", () => console.log(`http://localhost:${port}${ENTRY}`));

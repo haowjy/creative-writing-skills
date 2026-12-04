@@ -1,0 +1,265 @@
+  <!-- ==================== OVERVIEW ==================== -->
+  <section id="view-overview" class="view active">
+    <div class="view-header">
+      <h1>Topic Title: Main Point in One Line</h1>
+      <p class="lead">
+        State what this process or system does, or what changed, in plain words, so the reader gets the main point without a click.
+      </p>
+    </div>
+
+    <div class="atlas-stage">
+      <div class="diagram-card">
+        <div class="diagram-caption">
+          <strong>Top-Down Map</strong>
+          <span>4 parts &middot; 2 boundaries</span>
+        </div>
+        <svg class="atlas-svg" viewBox="0 0 700 260" role="img" aria-label="Top-down map of the process">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+            </marker>
+            <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+            </marker>
+          </defs>
+
+          <rect class="frame-rect" x="14" y="14" width="430" height="232" />
+          <text class="frame-label" x="28" y="34">Working Area</text>
+
+          <rect class="frame-rect" x="466" y="14" width="220" height="232" />
+          <text class="frame-label" x="480" y="34">Hand-off</text>
+
+          <path class="edge accent" d="M 196 102 L 254 102" marker-end="url(#arr-accent)" />
+          <text class="edge-label" x="202" y="94">checks</text>
+
+          <path class="edge" d="M 426 102 L 486 102" marker-end="url(#arr)" />
+          <text class="edge-label" x="434" y="94">delivers</text>
+
+          <path class="edge dashed" d="M 340 134 L 340 170" marker-end="url(#arr)" />
+          <text class="edge-label" x="348" y="156">files</text>
+
+          <g class="node-g kind-accent selected" data-inspector="ov" data-node="entry" role="button" tabindex="0" aria-pressed="true">
+            <rect class="box" x="28" y="68" width="168" height="66" />
+            <text class="node-title" x="40" y="92">Intake</text>
+            <text class="node-sub" x="40" y="110">Receives new items</text>
+          </g>
+
+          <g class="node-g kind-blue" data-inspector="ov" data-node="core" role="button" tabindex="0" aria-pressed="false">
+            <rect class="box" x="254" y="68" width="172" height="66" />
+            <text class="node-title" x="266" y="92">Core Step</text>
+            <text class="node-sub" x="266" y="110">Applies the checklist</text>
+          </g>
+
+          <g class="node-g" data-inspector="ov" data-node="store" role="button" tabindex="0" aria-pressed="false">
+            <rect class="box" x="254" y="170" width="172" height="60" />
+            <text class="node-title" x="266" y="194">Archive</text>
+            <text class="node-sub" x="266" y="212">Every version kept</text>
+          </g>
+
+          <g class="node-g kind-violet" data-inspector="ov" data-node="output" role="button" tabindex="0" aria-pressed="false">
+            <rect class="box" x="486" y="68" width="184" height="66" />
+            <text class="node-title" x="498" y="92">Delivered Result</text>
+            <text class="node-sub" x="498" y="110">Fixed once sent</text>
+          </g>
+        </svg>
+      </div>
+
+      <aside class="inspector" id="inspector-ov" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ==================== WALKTHROUGH (STEP SEQUENCE) ==================== -->
+  <section id="view-steps" class="view">
+    <div class="view-header">
+      <h1>One Item, Start to Finish</h1>
+      <p class="lead">
+        Follow a single item through the process in the order it happens.
+      </p>
+    </div>
+
+    <div class="stepper" id="stepper" data-mode="step" aria-roledescription="step sequence">
+      <div class="step-head">
+        <div class="step-head-row">
+          <div class="step-modes" role="group" aria-label="Show steps">
+            <button type="button" class="mode-btn" data-mode="step" aria-pressed="true">Step by step</button>
+            <button type="button" class="mode-btn" data-mode="all" aria-pressed="false">All steps</button>
+          </div>
+          <span class="step-count" id="stepCount" aria-live="polite"></span>
+          <div class="step-nav">
+            <button type="button" class="step-btn" id="stepPrev" aria-keyshortcuts="ArrowLeft" title="Previous step (Left arrow)">Previous</button>
+            <button type="button" class="step-btn" id="stepNext" aria-keyshortcuts="ArrowRight" title="Next step (Right arrow)">Next</button>
+          </div>
+        </div>
+        <div class="step-dots" id="stepDots" role="group" aria-label="Steps"></div>
+      </div>
+      <div class="step-body" id="stepBody"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PHASES ==================== -->
+  <section id="view-machines" class="view">
+    <div class="view-header">
+      <h1>Phases</h1>
+      <p class="lead">
+        Each lifecycle as it behaves now, with its checks and exits.
+      </p>
+    </div>
+
+    <div class="sm-tabs" role="tablist" aria-label="Phases">
+      <button type="button" class="sm-tab" role="tab" id="tab-sm1" aria-controls="sm-primary" data-sm="primary" aria-selected="true">1. Item Lifecycle</button>
+      <button type="button" class="sm-tab" role="tab" id="tab-sm2" aria-controls="sm-release" data-sm="release" aria-selected="false">2. Edition Lifecycle</button>
+    </div>
+
+    <div class="sm-pane" id="sm-primary" role="tabpanel" aria-labelledby="tab-sm1">
+      <div class="atlas-stage">
+        <div class="diagram-card">
+          <div class="diagram-caption">
+            <strong>Item Lifecycle</strong>
+            <span>4 states</span>
+          </div>
+          <svg class="atlas-svg" viewBox="0 0 700 220" role="img" aria-label="Item lifecycle">
+            <defs>
+              <marker id="arr-sm1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+              </marker>
+            </defs>
+            <path class="edge" d="M 184 72 L 254 72" marker-end="url(#arr-sm1)" />
+            <text class="edge-label" x="192" y="64">submit</text>
+            <path class="edge accent" d="M 424 72 L 494 72" marker-end="url(#arr-sm1)" />
+            <text class="edge-label" x="434" y="64">accept</text>
+            <path class="edge dashed" d="M 339 106 L 339 144" marker-end="url(#arr-sm1)" />
+            <text class="edge-label" x="348" y="130">return</text>
+
+            <g class="node-g selected" data-inspector="sm1" data-node="draft" role="button" tabindex="0" aria-pressed="true">
+              <rect class="box" x="18" y="40" width="166" height="64" />
+              <text class="node-title" x="30" y="64">Draft</text>
+              <text class="node-sub" x="30" y="82">Still being shaped</text>
+            </g>
+            <g class="node-g kind-amber" data-inspector="sm1" data-node="pending" role="button" tabindex="0" aria-pressed="false">
+              <rect class="box" x="254" y="40" width="170" height="64" />
+              <text class="node-title" x="266" y="64">In Review</text>
+              <text class="node-sub" x="266" y="82">Checked by a reviewer</text>
+            </g>
+            <g class="node-g kind-accent" data-inspector="sm1" data-node="active" role="button" tabindex="0" aria-pressed="false">
+              <rect class="box" x="494" y="40" width="180" height="64" />
+              <text class="node-title" x="506" y="64">Accepted</text>
+              <text class="node-sub" x="506" y="82">Ready to hand off</text>
+            </g>
+            <g class="node-g kind-rose" data-inspector="sm1" data-node="failed" role="button" tabindex="0" aria-pressed="false">
+              <rect class="box" x="254" y="144" width="170" height="60" />
+              <text class="node-title" x="266" y="168">Returned</text>
+              <text class="node-sub" x="266" y="186">Comes back with notes</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="inspector" id="inspector-sm1" aria-live="polite"></aside>
+      </div>
+    </div>
+
+    <div class="sm-pane" id="sm-release" role="tabpanel" aria-labelledby="tab-sm2" hidden>
+      <div class="atlas-stage">
+        <div class="diagram-card">
+          <div class="diagram-caption">
+            <strong>Edition Lifecycle</strong>
+            <span>3 states</span>
+          </div>
+          <svg class="atlas-svg" viewBox="0 0 700 180" role="img" aria-label="Edition lifecycle">
+            <defs>
+              <marker id="arr-sm2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--violet)" />
+              </marker>
+            </defs>
+            <path class="edge violet" d="M 192 86 L 260 86" marker-end="url(#arr-sm2)" />
+            <text class="edge-label" x="200" y="78">fix edition 1</text>
+            <path class="edge violet" d="M 436 86 L 504 86" marker-end="url(#arr-sm2)" />
+            <text class="edge-label" x="444" y="78">reissue</text>
+
+            <g class="node-g kind-accent selected" data-inspector="sm2" data-node="source" role="button" tabindex="0" aria-pressed="true">
+              <rect class="box" x="18" y="54" width="174" height="64" />
+              <text class="node-title" x="30" y="78">Working Copy</text>
+              <text class="node-sub" x="30" y="96">Open to changes</text>
+            </g>
+            <g class="node-g kind-violet" data-inspector="sm2" data-node="v1" role="button" tabindex="0" aria-pressed="false">
+              <rect class="box" x="260" y="54" width="176" height="64" />
+              <text class="node-title" x="272" y="78">Edition 1</text>
+              <text class="node-sub" x="272" y="96">Fixed copy</text>
+            </g>
+            <g class="node-g kind-violet" data-inspector="sm2" data-node="v2" role="button" tabindex="0" aria-pressed="false">
+              <rect class="box" x="504" y="54" width="176" height="64" />
+              <text class="node-title" x="516" y="78">Edition 2</text>
+              <text class="node-sub" x="516" y="96">Edition 1 stays intact</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="inspector" id="inspector-sm2" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OPEN DECISIONS ==================== -->
+  <section id="view-decisions" class="view">
+    <div class="view-header">
+      <h1>Current vs. Proposed &amp; Open Calls</h1>
+      <p class="lead">
+        How it works today beside the open tradeoffs that need a call.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel highlight">
+        <h2>Today</h2>
+        <p><span class="pill accent">In place</span></p>
+        <ul>
+          <li>Describe how it currently works and what limits it holds to.</li>
+          <li>Name the concrete limit that motivates the next change.</li>
+        </ul>
+        <button type="button" class="jump" data-open-evidence="full-pass">Watch a full pass →</button>
+      </div>
+      <div class="panel decision">
+        <h2>Proposed</h2>
+        <p><span class="pill amber">Open</span></p>
+        <ul>
+          <li>Describe the proposed change and what it makes possible.</li>
+          <li>Call out what moving over costs, how to go back, and what stays incompatible.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Decisions to Settle</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Decision</th>
+            <th>Recommendation</th>
+            <th>Alternative / Tradeoff</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Example structural call</strong><br/><span class="pill amber">Needs call</span></td>
+            <td>State the recommended option and why it wins on the project's constraints.</td>
+            <td>State the main alternative and the concrete cost or benefit it trades off.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Example sequencing call</strong><br/><span class="pill accent">Ready</span></td>
+            <td>Do the self-contained part first, then layer the follow-up on top.</td>
+            <td>Hold everything for one combined change: fewer hand-offs, more to undo if it goes wrong.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== EVIDENCE ==================== -->
+  <section id="view-evidence" class="view">
+    <div class="view-header">
+      <h1>Captures &amp; Verification</h1>
+      <p class="lead">
+        Images, annotated captures and recordings of the real thing, grouped by area.
+      </p>
+    </div>
+
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter evidence"></div>
+    <div class="shot-grid" id="galleryGrid"></div>
+  </section>

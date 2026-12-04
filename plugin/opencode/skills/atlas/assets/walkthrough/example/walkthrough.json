@@ -1,0 +1,354 @@
+{
+  "title": "Topic Name: Interactive Walkthrough",
+  "brand": "Topic Name",
+  "stamp": "Scope · Date",
+  "screens": "screens.json",
+  "nav": [
+    {
+      "view": "overview",
+      "label": "Overview"
+    },
+    {
+      "view": "steps",
+      "label": "Walkthrough",
+      "countKey": "steps"
+    },
+    {
+      "view": "machines",
+      "label": "Phases",
+      "count": 2
+    },
+    {
+      "view": "decisions",
+      "label": "Open decisions",
+      "count": 2
+    },
+    {
+      "view": "evidence",
+      "label": "Evidence",
+      "countKey": "evidence"
+    }
+  ],
+  "inspectors": {
+    "ov": {
+      "entry": {
+        "kicker": "Boundary · Input",
+        "pill": [
+          "accent",
+          "Current"
+        ],
+        "title": "Intake",
+        "body": "Receives each new item and records who sent it and when, before anything else touches it.",
+        "bullets": [
+          "Turns away incomplete items at the door, with the reason.",
+          "Passes the item on with its context, such as <owner> and <deadline>."
+        ],
+        "refs": [
+          "Intake guidelines, section 2"
+        ]
+      },
+      "core": {
+        "kicker": "Main Work",
+        "pill": [
+          "blue",
+          "Checklist"
+        ],
+        "title": "Core Step",
+        "body": "Applies the checklist to every item the same way, whoever does the work.",
+        "bullets": [
+          "Same input, same outcome, regardless of who reviews it.",
+          "Hands the item off only after its record is filed."
+        ],
+        "refs": [
+          "Review checklist"
+        ]
+      },
+      "store": {
+        "kicker": "Records",
+        "pill": [
+          "",
+          "Kept"
+        ],
+        "title": "Archive",
+        "body": "Keeps every version of every item, so any earlier state can be looked up.",
+        "bullets": [
+          "Filing the same item twice keeps one record.",
+          "Working copies and delivered editions are kept apart."
+        ],
+        "refs": [
+          "Records policy"
+        ]
+      },
+      "output": {
+        "kicker": "Hand-off",
+        "pill": [
+          "violet",
+          "Fixed"
+        ],
+        "title": "Delivered Result",
+        "body": "A fixed copy of the item as it was handed off; later edits never change it.",
+        "bullets": [
+          "Recipients always get the copy that was sent.",
+          "Sending again makes a new edition instead of overwriting the old one."
+        ],
+        "refs": [
+          "Delivery checklist"
+        ]
+      }
+    },
+    "sm1": {
+      "draft": {
+        "kicker": "Starting State",
+        "pill": [
+          "",
+          "Open"
+        ],
+        "title": "Draft",
+        "body": "The item is still being shaped; nobody downstream sees it yet.",
+        "bullets": [
+          "Moves to In Review on submit."
+        ],
+        "refs": [
+          "Item lifecycle"
+        ]
+      },
+      "pending": {
+        "kicker": "Under Review",
+        "pill": [
+          "amber",
+          "Checked"
+        ],
+        "title": "In Review",
+        "body": "A reviewer runs the checklist before the item moves on.",
+        "bullets": [
+          "Ends Accepted, or Returned with specific notes."
+        ],
+        "refs": [
+          "Item lifecycle"
+        ]
+      },
+      "active": {
+        "kicker": "Done",
+        "pill": [
+          "accent",
+          "Accepted"
+        ],
+        "title": "Accepted",
+        "body": "Passed review and ready for hand-off.",
+        "bullets": [
+          "The review notes stay attached for later reference."
+        ],
+        "refs": [
+          "Item lifecycle"
+        ]
+      },
+      "failed": {
+        "kicker": "Exit",
+        "pill": [
+          "rose",
+          "Returned"
+        ],
+        "title": "Returned",
+        "body": "Sent back with the failing checks named, nothing half-applied.",
+        "bullets": [
+          "The author revises the Draft and submits again."
+        ],
+        "refs": [
+          "Item lifecycle"
+        ]
+      }
+    },
+    "sm2": {
+      "source": {
+        "kicker": "Working",
+        "pill": [
+          "accent",
+          "Open"
+        ],
+        "title": "Working Copy",
+        "body": "The copy people edit; changes here never reach an edition already sent.",
+        "bullets": [
+          "Becomes Edition 1 when fixed."
+        ],
+        "refs": [
+          "Edition policy"
+        ]
+      },
+      "v1": {
+        "kicker": "Fixed",
+        "pill": [
+          "violet",
+          "Fixed"
+        ],
+        "title": "Edition 1",
+        "body": "The first fixed copy.",
+        "bullets": [
+          "Anyone holding Edition 1 keeps it after Edition 2 is issued."
+        ],
+        "refs": [
+          "Edition policy"
+        ]
+      },
+      "v2": {
+        "kicker": "Latest",
+        "pill": [
+          "violet",
+          "Fixed"
+        ],
+        "title": "Edition 2",
+        "body": "The newest copy; new requests get this one while Edition 1 stays untouched.",
+        "bullets": [
+          "Going back means pointing new requests at Edition 1 again."
+        ],
+        "refs": [
+          "Edition policy"
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "title": "Pick up the next item",
+      "caption": "Reviewers always take the oldest item, so nothing waits longer than it has to.",
+      "type": "callout",
+      "shot": "queue",
+      "diagramLink": "ov/entry"
+    },
+    {
+      "title": "Run the checklist",
+      "caption": "Every item gets the same checks, whoever reviews it.",
+      "media": [
+        {
+          "type": "callout",
+          "shot": "check",
+          "label": "The checklist"
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAARDbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAALuAAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAA210cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAALuAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAKAAAABkAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAC7gAABAAAABAAAAAALlbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAADAABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAACkG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAlBzdGJsAAAAxHN0c2QAAAAAAAAAAQAAALRhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAKAAZABIAAAASAAAAAAAAAABFUxhdmM2My4yNC4xMDAgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAOmF2Y0MBZAAM/+EAG2dkAAysdhEKP+fARAAAAwAEAAADABA8UKYRgAEACGjoQ4E0TITA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAM+AAAAAAAAABhzdHRzAAAAAAAAAAEAAAAYAAAgAAAAAChzdHNzAAAAAAAAAAYAAAABAAAABQAAAAkAAAANAAAAEQAAABUAAACgY3R0cwAAAAAAAAASAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAYAAAAAQAAAHRzdHN6AAAAAAAAAAAAAAAYAAAC4wAAAA8AAAAOAAAADgAAADEAAAAPAAAADgAAAA4AAAAyAAAADwAAAA4AAAAOAAAAMgAAAA8AAAAOAAAADgAAADIAAAAPAAAADgAAAA4AAAAyAAAADwAAAA4AAAAOAAAAFHN0Y28AAAAAAAAAAQAABHMAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYzLjE2LjEwMAAAAAhmcmVlAAAE5m1kYXQAAAKuBgX//6rcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY1IHIzMjIyIGIzNTYwNWEgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDI1IC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MTYgZGVibG9jaz0xOi0zOi0zIGFuYWx5c2U9MHgzOjB4MTMzIG1lPXVtaCBzdWJtZT0xMCBwc3k9MSBwc3lfcmQ9Mi4wMDowLjcwIG1peGVkX3JlZj0xIG1lX3JhbmdlPTI0IGNocm9tYV9tZT0xIHRyZWxsaXM9MiA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tNCB0aHJlYWRzPTMgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MiBiX2JpYXM9MCBkaXJlY3Q9MyB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTIga2V5aW50PTQga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NCByYz1jcmYgbWJ0cmVlPTEgY3JmPTQ1LjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjIwAIAAAAAtZYiBAAYzn/5tC8yxs7kn1EKJZCNOpCEAj6Ikr/ECTgrW9e8TADXAA6wllvSBAAAAC0GaCNsQVzn/AAOiAAAACkGeEE4grnP/CokAAAAKAZ4YmpBXOf8KiAAAAC1liICAAazn/p674FMBtap4BMy2QknitgLG6Ik+pzca997rEV4fAGxABkw7ZNsAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqJAAAALmWIgQAG85/+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6IAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqIAAAALmWIgIABvOf+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqJAAAALmWIgQAG85/+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6IAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqIAAAALmWIgIABvOf+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiC2c/8HzAAAAAoBnhiakFc5/wqJ",
+            "poster": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22%23eff6ff%22%2F%3E%3Crect%20width%3D%22800%22%20height%3D%2256%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2218%22%20width%3D%22120%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22640%22%20y%3D%2214%22%20width%3D%22136%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%230f766e%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2280%22%20width%3D%22220%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22100%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22156%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22212%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22268%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22324%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%22268%22%20y%3D%2280%22%20width%3D%22508%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Ctext%20x%3D%22522%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%2318181b%22%3EMarking%20a%20check%3C%2Ftext%3E%3Ctext%20x%3D%22522%22%20y%3D%22280%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%2352525b%22%3EPlaceholder%3A%20replace%20with%20a%20real%20capture%3C%2Ftext%3E%3C%2Fsvg%3E",
+            "alt": "A check being marked as passed",
+            "micro": true
+          },
+          "label": "Marking a check"
+        }
+      ],
+      "diagramLink": "ov/core"
+    },
+    {
+      "title": "Watch one full pass",
+      "caption": "Twelve seconds from claiming an item to handing it off.",
+      "type": "video",
+      "video": {
+        "src": "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAARDbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAALuAAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAA210cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAALuAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAKAAAABkAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAC7gAABAAAABAAAAAALlbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAADAABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAACkG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAlBzdGJsAAAAxHN0c2QAAAAAAAAAAQAAALRhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAKAAZABIAAAASAAAAAAAAAABFUxhdmM2My4yNC4xMDAgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAOmF2Y0MBZAAM/+EAG2dkAAysdhEKP+fARAAAAwAEAAADABA8UKYRgAEACGjoQ4E0TITA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAM+AAAAAAAAABhzdHRzAAAAAAAAAAEAAAAYAAAgAAAAAChzdHNzAAAAAAAAAAYAAAABAAAABQAAAAkAAAANAAAAEQAAABUAAACgY3R0cwAAAAAAAAASAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAYAAAAAQAAAHRzdHN6AAAAAAAAAAAAAAAYAAAC4wAAAA8AAAAOAAAADgAAADEAAAAPAAAADgAAAA4AAAAyAAAADwAAAA4AAAAOAAAAMgAAAA8AAAAOAAAADgAAADIAAAAPAAAADgAAAA4AAAAyAAAADwAAAA4AAAAOAAAAFHN0Y28AAAAAAAAAAQAABHMAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYzLjE2LjEwMAAAAAhmcmVlAAAE5m1kYXQAAAKuBgX//6rcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY1IHIzMjIyIGIzNTYwNWEgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDI1IC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MTYgZGVibG9jaz0xOi0zOi0zIGFuYWx5c2U9MHgzOjB4MTMzIG1lPXVtaCBzdWJtZT0xMCBwc3k9MSBwc3lfcmQ9Mi4wMDowLjcwIG1peGVkX3JlZj0xIG1lX3JhbmdlPTI0IGNocm9tYV9tZT0xIHRyZWxsaXM9MiA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tNCB0aHJlYWRzPTMgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MiBiX2JpYXM9MCBkaXJlY3Q9MyB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTIga2V5aW50PTQga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NCByYz1jcmYgbWJ0cmVlPTEgY3JmPTQ1LjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjIwAIAAAAAtZYiBAAYzn/5tC8yxs7kn1EKJZCNOpCEAj6Ikr/ECTgrW9e8TADXAA6wllvSBAAAAC0GaCNsQVzn/AAOiAAAACkGeEE4grnP/CokAAAAKAZ4YmpBXOf8KiAAAAC1liICAAazn/p674FMBtap4BMy2QknitgLG6Ik+pzca997rEV4fAGxABkw7ZNsAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqJAAAALmWIgQAG85/+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6IAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqIAAAALmWIgIABvOf+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqJAAAALmWIgQAG85/+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6IAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqIAAAALmWIgIABvOf+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiC2c/8HzAAAAAoBnhiakFc5/wqJ",
+        "poster": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22%23f0fdfa%22%2F%3E%3Crect%20width%3D%22800%22%20height%3D%2256%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2218%22%20width%3D%22120%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22640%22%20y%3D%2214%22%20width%3D%22136%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%230f766e%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2280%22%20width%3D%22220%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22100%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22156%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22212%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22268%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22324%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%22268%22%20y%3D%2280%22%20width%3D%22508%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Ctext%20x%3D%22522%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%2318181b%22%3ERecording%20of%20a%20full%20pass%3C%2Ftext%3E%3Ctext%20x%3D%22522%22%20y%3D%22280%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%2352525b%22%3EPlaceholder%3A%20replace%20with%20a%20real%20capture%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "alt": "Recording of one item going through review",
+        "chapters": [
+          {
+            "time": 0,
+            "label": "Pick up"
+          },
+          {
+            "time": 4,
+            "label": "Check"
+          },
+          {
+            "time": 8,
+            "label": "Hand off"
+          }
+        ],
+        "captions": [
+          {
+            "start": 0,
+            "end": 3.8,
+            "text": "The reviewer claims the oldest item in the queue."
+          },
+          {
+            "start": 4,
+            "end": 7.8,
+            "text": "Each check is marked; one needs a note before it passes."
+          },
+          {
+            "start": 8,
+            "end": 12,
+            "text": "Accepted, the item is fixed as Edition 1 and sent."
+          }
+        ]
+      },
+      "diagramLink": "sm1/pending"
+    },
+    {
+      "title": "Hand off the result",
+      "caption": "Sending fixes a copy; later edits make a new edition instead of changing this one.",
+      "type": "callout",
+      "shot": "handoff",
+      "diagramLink": "ov/output"
+    }
+  ],
+  "evidence": [
+    {
+      "cat": "core",
+      "tag": "Core",
+      "pill": "accent",
+      "type": "image",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22%23f0fdfa%22%2F%3E%3Crect%20width%3D%22800%22%20height%3D%2256%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2218%22%20width%3D%22120%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22640%22%20y%3D%2214%22%20width%3D%22136%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%230f766e%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2280%22%20width%3D%22220%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22100%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22156%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22212%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22268%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22324%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%22268%22%20y%3D%2280%22%20width%3D%22508%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Ctext%20x%3D%22522%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%2318181b%22%3EPrimary%20capture%3C%2Ftext%3E%3Ctext%20x%3D%22522%22%20y%3D%22280%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%2352525b%22%3EPlaceholder%3A%20replace%20with%20a%20real%20capture%3C%2Ftext%3E%3C%2Fsvg%3E",
+      "title": "Primary Capture",
+      "desc": "Say what this capture proves; text such as <draft v2> or a & b shows literally."
+    },
+    {
+      "cat": "core",
+      "tag": "Core",
+      "pill": "accent",
+      "type": "callout",
+      "shot": "check",
+      "title": "Checklist, Annotated",
+      "desc": "The same capture with its parts numbered and explained."
+    },
+    {
+      "id": "full-pass",
+      "cat": "handoff",
+      "tag": "Hand-off",
+      "pill": "violet",
+      "type": "video",
+      "video": {
+        "src": "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAARDbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAALuAAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAA210cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAALuAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAKAAAABkAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAC7gAABAAAABAAAAAALlbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAADAABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAACkG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAlBzdGJsAAAAxHN0c2QAAAAAAAAAAQAAALRhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAKAAZABIAAAASAAAAAAAAAABFUxhdmM2My4yNC4xMDAgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAOmF2Y0MBZAAM/+EAG2dkAAysdhEKP+fARAAAAwAEAAADABA8UKYRgAEACGjoQ4E0TITA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAM+AAAAAAAAABhzdHRzAAAAAAAAAAEAAAAYAAAgAAAAAChzdHNzAAAAAAAAAAYAAAABAAAABQAAAAkAAAANAAAAEQAAABUAAACgY3R0cwAAAAAAAAASAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAYAAAAAQAAAHRzdHN6AAAAAAAAAAAAAAAYAAAC4wAAAA8AAAAOAAAADgAAADEAAAAPAAAADgAAAA4AAAAyAAAADwAAAA4AAAAOAAAAMgAAAA8AAAAOAAAADgAAADIAAAAPAAAADgAAAA4AAAAyAAAADwAAAA4AAAAOAAAAFHN0Y28AAAAAAAAAAQAABHMAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYzLjE2LjEwMAAAAAhmcmVlAAAE5m1kYXQAAAKuBgX//6rcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY1IHIzMjIyIGIzNTYwNWEgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDI1IC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MTYgZGVibG9jaz0xOi0zOi0zIGFuYWx5c2U9MHgzOjB4MTMzIG1lPXVtaCBzdWJtZT0xMCBwc3k9MSBwc3lfcmQ9Mi4wMDowLjcwIG1peGVkX3JlZj0xIG1lX3JhbmdlPTI0IGNocm9tYV9tZT0xIHRyZWxsaXM9MiA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tNCB0aHJlYWRzPTMgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MiBiX2JpYXM9MCBkaXJlY3Q9MyB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTIga2V5aW50PTQga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NCByYz1jcmYgbWJ0cmVlPTEgY3JmPTQ1LjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjIwAIAAAAAtZYiBAAYzn/5tC8yxs7kn1EKJZCNOpCEAj6Ikr/ECTgrW9e8TADXAA6wllvSBAAAAC0GaCNsQVzn/AAOiAAAACkGeEE4grnP/CokAAAAKAZ4YmpBXOf8KiAAAAC1liICAAazn/p674FMBtap4BMy2QknitgLG6Ik+pzca997rEV4fAGxABkw7ZNsAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqJAAAALmWIgQAG85/+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6IAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqIAAAALmWIgIABvOf+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqJAAAALmWIgQAG85/+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6IAAAAKQZ4QTiCuc/8KiQAAAAoBnhiakFc5/wqIAAAALmWIgIABvOf+py/gUw7CgfgQV4pCSeK2AsboiVs8E5UQn3WJAw+ANiADJh2ybYAAAAALQZoI2xBXOf8AA6MAAAAKQZ4QTiC2c/8HzAAAAAoBnhiakFc5/wqJ",
+        "poster": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22%23f0fdfa%22%2F%3E%3Crect%20width%3D%22800%22%20height%3D%2256%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2218%22%20width%3D%22120%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22%23e4e4e7%22%2F%3E%3Crect%20x%3D%22640%22%20y%3D%2214%22%20width%3D%22136%22%20height%3D%2228%22%20rx%3D%226%22%20fill%3D%22%230f766e%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2280%22%20width%3D%22220%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22100%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22156%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22212%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22268%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22324%22%20width%3D%22188%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f4f4f5%22%2F%3E%3Crect%20x%3D%22268%22%20y%3D%2280%22%20width%3D%22508%22%20height%3D%22396%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d4d4d8%22%2F%3E%3Ctext%20x%3D%22522%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%20fill%3D%22%2318181b%22%3ERecording%20of%20a%20full%20pass%3C%2Ftext%3E%3Ctext%20x%3D%22522%22%20y%3D%22280%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2214%22%20fill%3D%22%2352525b%22%3EPlaceholder%3A%20replace%20with%20a%20real%20capture%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "alt": "Recording of one item going through review",
+        "chapters": [
+          {
+            "time": 0,
+            "label": "Pick up"
+          },
+          {
+            "time": 4,
+            "label": "Check"
+          },
+          {
+            "time": 8,
+            "label": "Hand off"
+          }
+        ],
+        "captions": [
+          {
+            "start": 0,
+            "end": 3.8,
+            "text": "The reviewer claims the oldest item in the queue."
+          },
+          {
+            "start": 4,
+            "end": 7.8,
+            "text": "Each check is marked; one needs a note before it passes."
+          },
+          {
+            "start": 8,
+            "end": 12,
+            "text": "Accepted, the item is fixed as Edition 1 and sent."
+          }
+        ]
+      },
+      "title": "Full Pass Recording",
+      "desc": "One item from queue to hand-off, with chapters and captions."
+    }
+  ]
+}

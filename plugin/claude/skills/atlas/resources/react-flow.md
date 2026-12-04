@@ -1,8 +1,5 @@
 # React Flow
 
-Load when using React Flow for connected custom components or an explorable
-node graph.
-
 Use `nodeTypes` for custom React nodes and handles for their connection points.
 Nodes can contain text, images, mockups, or code excerpts. Choose each node's
 contents and shape for the information it represents.
@@ -19,4 +16,5 @@ keyboard focus, pan, and zoom where they help readers explore.
 
 Use the current `@xyflow/react` [custom-node documentation](https://reactflow.dev/learn/customization/custom-nodes)
 and [layout guidance](https://reactflow.dev/learn/layouting/layouting). Deliver
-static output as `/creative-writing-skills:structured-artifact` `resources/delivery.md` describes.
+ready-to-open static output with no network dependencies unless disclosed, and
+verify over `file://` as `resources/walkthrough.md` describes.

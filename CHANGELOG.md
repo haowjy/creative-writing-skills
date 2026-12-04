@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Depend on `meridian-base` `>=0.25.0, <0.26.0` (upgraded `/atlas` walkthrough compiler & media scripts; removes superseded `/structured-artifact`).
+- `muse`: drop removed `structured-artifact` from `skills.available` (`atlas` covers it).
+
 ## [0.11.1] - 2026-12-03
 
 - The read-only agents `critic`, `reader-sim`, `continuity-checker`, and `character-sim` now explicitly set `write: deny` and `edit: deny`.
