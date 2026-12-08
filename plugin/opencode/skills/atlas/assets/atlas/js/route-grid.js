@@ -21,7 +21,7 @@ const CROSS = 14;
 const CROSS_STEP = 34;
 const CROSS_FRAME = 40;
 const ADJACENT = 5;
-const OFF_CENTRE = 0.3;
+const OFF_CENTER = 0.3;
 const LANES_BEYOND = 14;
 const MAX_NODES = 150000;
 
@@ -44,10 +44,10 @@ const inflate = (r, c) => ({ x: r.x - c, y: r.y - c, w: r.w + 2 * c, h: r.h + 2 
  */
 export function createGrid({ boxes, titles, outlines, frames }) {
   const rects = [...boxes, ...titles, ...outlines];
-  let x0 = Math.min(...rects.map((r) => r.x));
-  let y0 = Math.min(...rects.map((r) => r.y));
-  let x1 = Math.max(...rects.map((r) => r.x + r.w));
-  let y1 = Math.max(...rects.map((r) => r.y + r.h));
+  const x0 = Math.min(...rects.map((r) => r.x));
+  const y0 = Math.min(...rects.map((r) => r.y));
+  const x1 = Math.max(...rects.map((r) => r.x + r.w));
+  const y1 = Math.max(...rects.map((r) => r.y + r.h));
   let pitch = 8;
   const size = () => {
     const m = LANES_BEYOND * pitch;
@@ -83,7 +83,10 @@ export function createGrid({ boxes, titles, outlines, frames }) {
     const span = (lo, hi, origin, n) => {
       const a = (lo - origin) / pitch;
       const b = (hi - origin) / pitch;
-      return [Math.max(0, strict ? Math.floor(a) + 1 : Math.ceil(a)), Math.min(n - 1, strict ? Math.ceil(b) - 1 : Math.floor(b))];
+      return [
+        Math.max(0, strict ? Math.floor(a) + 1 : Math.ceil(a)),
+        Math.min(n - 1, strict ? Math.ceil(b) - 1 : Math.floor(b)),
+      ];
     };
     const [i0, i1] = span(r.x, r.x + r.w, ox, nx);
     const [j0, j1] = span(r.y, r.y + r.h, oy, ny);
@@ -102,12 +105,30 @@ export function createGrid({ boxes, titles, outlines, frames }) {
   }
   for (const title of titles) each(inflate(title, FRAME_CLEAR), true, (_i, _j, n) => cover[n]++);
   for (const o of outlines) {
-    each({ x: o.x, y: o.y - FRAME_CLEAR, w: o.w, h: 2 * FRAME_CLEAR }, true, (_i, _j, n) => (band[n] |= 1));
-    each({ x: o.x, y: o.y + o.h - FRAME_CLEAR, w: o.w, h: 2 * FRAME_CLEAR }, true, (_i, _j, n) => (band[n] |= 1));
-    each({ x: o.x - FRAME_CLEAR, y: o.y, w: 2 * FRAME_CLEAR, h: o.h }, true, (_i, _j, n) => (band[n] |= 2));
-    each({ x: o.x + o.w - FRAME_CLEAR, y: o.y, w: 2 * FRAME_CLEAR, h: o.h }, true, (_i, _j, n) => (band[n] |= 2));
+    each(
+      { x: o.x, y: o.y - FRAME_CLEAR, w: o.w, h: 2 * FRAME_CLEAR },
+      true,
+      (_i, _j, n) => (band[n] |= 1),
+    );
+    each(
+      { x: o.x, y: o.y + o.h - FRAME_CLEAR, w: o.w, h: 2 * FRAME_CLEAR },
+      true,
+      (_i, _j, n) => (band[n] |= 1),
+    );
+    each(
+      { x: o.x - FRAME_CLEAR, y: o.y, w: 2 * FRAME_CLEAR, h: o.h },
+      true,
+      (_i, _j, n) => (band[n] |= 2),
+    );
+    each(
+      { x: o.x + o.w - FRAME_CLEAR, y: o.y, w: 2 * FRAME_CLEAR, h: o.h },
+      true,
+      (_i, _j, n) => (band[n] |= 2),
+    );
   }
-  frames.forEach((f, k) => each(f, false, (_i, _j, n) => (frameAt[n] = k + 1)));
+  frames.forEach((f, k) => {
+    each(f, false, (_i, _j, n) => (frameAt[n] = k + 1));
+  });
 
   const passable = (n, axis) =>
     cover[n] <= exSub[n] &&
@@ -159,16 +180,19 @@ export function createGrid({ boxes, titles, outlines, frames }) {
       const across = side === 0 || side === 2;
       const lo = across ? box.x : box.y;
       const hi = across ? box.x + box.w : box.y + box.h;
-      const centre = (lo + hi) / 2;
+      const center = (lo + hi) / 2;
       const edge = [box.y, box.x + box.w, box.y + box.h, box.x][side];
-      const first = across
-        ? Math.ceil(ci(lo + PORT_MARGIN))
-        : Math.ceil(cj(lo + PORT_MARGIN));
+      const first = across ? Math.ceil(ci(lo + PORT_MARGIN)) : Math.ceil(cj(lo + PORT_MARGIN));
       const last = across ? Math.floor(ci(hi - PORT_MARGIN)) : Math.floor(cj(hi - PORT_MARGIN));
       for (let k = first; k <= last; k++) {
         const along = across ? px(k) : py(k);
         const point = across ? { x: along, y: edge } : { x: edge, y: along };
-        if (zones.some((z) => point.x > z.x && point.x < z.x + z.w && point.y > z.y && point.y < z.y + z.h)) continue;
+        if (
+          zones.some(
+            (z) => point.x > z.x && point.x < z.x + z.w && point.y > z.y && point.y < z.y + z.h,
+          )
+        )
+          continue;
         // The first node out: the nearest line beyond the side.
         let i;
         let j;
@@ -182,7 +206,7 @@ export function createGrid({ boxes, titles, outlines, frames }) {
         const stub = Math.abs(px(i) - point.x) + Math.abs(py(j) - point.y);
         out.push({
           state: n * 4 + dir,
-          g: stub + Math.abs(along - centre) * OFF_CENTRE,
+          g: stub + Math.abs(along - center) * OFF_CENTER,
           x: point.x,
           y: point.y,
           side,
@@ -300,7 +324,12 @@ export function createGrid({ boxes, titles, outlines, frames }) {
         if (passable(n2, axis)) {
           let cost = pitch + prox[n2];
           if (occ[n2] & (3 - axis)) cost += mainOcc[n2] ? CROSS_STEP : CROSS;
-          if (axis === 1 ? (j > 0 && occ[n2 - nx] & 1) || (j < ny - 1 && occ[n2 + nx] & 1) : (i > 0 && occ[n2 - 1] & 2) || (i < nx - 1 && occ[n2 + 1] & 2)) cost += ADJACENT;
+          if (
+            axis === 1
+              ? (j > 0 && occ[n2 - nx] & 1) || (j < ny - 1 && occ[n2 + nx] & 1)
+              : (i > 0 && occ[n2 - 1] & 2) || (i < nx - 1 && occ[n2 + 1] & 2)
+          )
+            cost += ADJACENT;
           if (frameAt[n2] !== frameAt[n]) cost += CROSS_FRAME;
           relax(n2 * 4 + d, g + cost, state);
         }

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFC-042: Idempotent Job Settlement</title>
+  <link rel="stylesheet" href="assets/xyflow-base.css" />
+  <link rel="stylesheet" href="assets/atlas-map.css" />
+  <link rel="stylesheet" href="assets/explainer-base.css" />
+  <link rel="stylesheet" href="assets/explainer-docs.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+          <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+          <path d="M10 9H8" />
+          <path d="M16 13H8" />
+          <path d="M16 17H8" />
+        </svg>
+        <span class="topbar-title" id="topbarTitle">RFC-042: Idempotent Job Settlement</span>
+        <span class="topbar-meta">Draft · Updated 2026-04-12</span>
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        id="themeBtn"
+        aria-label="Switch to dark theme"
+        title="Switch to dark theme"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <div class="doc-shell">
+    <main class="doc-layout">
+      <article class="prose" id="docContent" aria-label="Document content"></article>
+
+      <aside class="toc-rail" id="tocRail" aria-label="On this page">
+        <div class="toc-sticky">
+          <div class="toc-heading">On this page</div>
+          <nav class="toc-nav" id="tocNav"></nav>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       Document Markdown (edit directly and reload — zero build step)
+       ===================================================================== -->
+  <script type="text/markdown" id="doc-source">
+# RFC-042: Idempotent Job Settlement
+
+Background jobs currently write intermediate rows directly to the primary store. When a worker times out mid-flight, retries leave partial mutations behind and force manual cleanup. This RFC introduces single-owner leases and atomic settlement receipts.
+
+## Problem
+
+Under load, two failure modes compound:
+
+- **Duplicate execution:** A slow worker exceeds its visibility timeout while still writing, allowing a second worker to pick up the same `job_id`.
+- **Partial commits:** Multi-step mutations succeed halfway, so a retry either fails a uniqueness check or doubles a balance adjustment.
+
+> **Invariant:** Re-running any settled or interrupted `job_id` must converge to the exact same database state and emit one durable receipt.
+
+## Architecture
+
+Every write passes through an explicit lease claim before entering the worker and settles in a single transaction against the primary store. Click the stacked **Worker** box below to drill into its internal stages.
+
+<div class="map-frame" data-map="system"></div>
+
+## Lease & Receipt Contract
+
+Each worker claims a short-lived `lease_token` before running side effects, then passes that token into `settleJob`. If another worker took over the lease, the settlement transaction is a safe no-op.
+
+```ts
+export interface SettlementInput {
+  jobId: string;
+  leaseToken: string;
+  payloadHash: string;
+}
+
+export async function settleJob(db: Database, input: SettlementInput) {
+  return db.transaction(async (tx) => {
+    const receipt = await tx.receipts.findByJobId(input.jobId);
+    if (receipt) return receipt;
+
+    await tx.leases.assertOwner(input.jobId, input.leaseToken);
+    const committed = await tx.receipts.insert({
+      jobId: input.jobId,
+      payloadHash: input.payloadHash,
+      settledAt: new Date().toISOString(),
+    });
+    await tx.leases.release(input.jobId, input.leaseToken);
+    return committed;
+  });
+}
+```
+
+### Retry Guarantees
+
+Callers that receive a network timeout after `settleJob` commits can safely replay the request with the same `jobId`. The initial `findByJobId` check returns the original receipt without re-applying mutations.
+
+## Tradeoffs
+
+| Dimension | Previous inline writes | Lease + receipt settlement |
+| --- | --- | --- |
+| Concurrency | Last writer wins; partial rows possible | Single active owner per `job_id` |
+| Retry safety | Requires per-handler deduplication | Uniform idempotency via `receipts` table |
+| Latency overhead | 0 extra round-trips | +1 lightweight lease claim (~2 ms) |
+| Rollback surface | Manual SQL repair on crash | Uncommitted lease expires automatically |
+  </script>
+
+  <!-- =====================================================================
+       Optional embedded React Flow maps (referenced by data-map="...")
+       ===================================================================== -->
+  <script
+    type="text/atlas-map"
+    data-id="system"
+    data-title="Settlement request path"
+    data-caption="Click Worker to drill into its lease, execution, and settlement stages."
+  >
+```mermaid
+flowchart LR
+  client["Client<br/><small>API or queue</small>"]:::person
+  api["API gateway<br/><small>auth + dispatch</small>"]:::service
+  worker["Worker<br/><small>lease + settle</small>"]:::module
+  store["Primary store<br/><small>receipts + state</small>"]:::store
+
+  client -->|"1. submits job"| api
+  api -->|"2. enqueues"| worker
+  worker -->|"3. commits receipt"| store
+```
+
+## client
+Submits a job with a deterministic `job_id` and retries safely on timeout.
+- Paths: `src/client/jobs.ts`
+
+## api
+Authenticates the caller, validates the payload, and enqueues the work item.
+- Paths: `src/server/routes/jobs.ts`
+
+## worker
+Claims a single-owner lease, executes the job, and settles atomically.
+- Paths: `src/worker/settle.ts`
+- Opens: worker-detail
+
+## store
+Holds durable domain rows, active leases, and immutable settlement receipts.
+- Paths: `src/db/schema/receipts.ts`
+  </script>
+
+  <script
+    type="text/atlas-map"
+    data-id="worker-detail"
+    data-title="Worker execution stages"
+    data-caption="Each stage verifies lease ownership before mutating durable state."
+  >
+```mermaid
+flowchart LR
+  claim["Claim lease<br/><small>single owner</small>"]:::module
+  run["Run handler<br/><small>isolated work</small>"]:::feature
+  settle["Settle receipt<br/><small>atomic commit</small>"]:::service
+
+  claim -->|"lease acquired"| run
+  run -->|"result ready"| settle
+```
+
+## claim
+Acquires a bounded lease row keyed by `job_id` so concurrent workers back off.
+- Paths: `src/worker/lease.ts`
+
+## run
+Executes the job logic against a pinned input snapshot.
+- Paths: `src/worker/run.ts`
+
+## settle
+Verifies the `lease_token`, writes the receipt, and releases the lease in one transaction.
+- Paths: `src/worker/settle.ts`
+  </script>
+
+  <script src="assets/react.min.js"></script>
+  <script src="assets/react-dom.min.js"></script>
+  <script src="assets/jsx-runtime.js"></script>
+  <script src="assets/xyflow.min.js"></script>
+  <script src="assets/elk.bundled.js"></script>
+  <script src="assets/atlas-map.js"></script>
+  <script src="assets/marked.min.js"></script>
+  <script src="assets/explainer-base.js"></script>
+  <script src="assets/explainer-docs.js"></script>
+  <script src="assets/doc.js"></script>
+</body>
+</html>

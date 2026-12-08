@@ -1,0 +1,275 @@
+/* Shared docs styles: Markdown prose, code blocks with copy button, tables, and On-this-page ToC.
+ * Requires explainer-base.css. Loaded before each starter's style.css. */
+
+/* ---- Right Table of Contents (On this page) ---- */
+
+.toc-rail {
+  min-width: 0;
+}
+
+.toc-rail[hidden] {
+  display: none;
+}
+
+.toc-sticky {
+  position: sticky;
+  top: var(--toc-top, calc(var(--topbar-h) + 28px));
+  max-height: calc(100dvh - var(--topbar-h) - 56px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.toc-heading {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.toc-nav {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+
+.toc-link {
+  display: block;
+  padding: 4px 0 4px 12px;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition:
+    color 110ms ease,
+    border-color 110ms ease;
+}
+
+.toc-link.toc-level-3 {
+  padding-left: 22px;
+  font-size: 12px;
+}
+
+.toc-link:hover {
+  color: var(--ink);
+}
+
+.toc-link.is-active {
+  color: var(--ink);
+  font-weight: 500;
+  border-left-color: var(--ink);
+}
+
+/* ---- Prose typography ---- */
+
+.prose {
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.prose > h1:first-child {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.prose h2:not(.map-frame *) {
+  position: relative;
+  margin: 36px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
+  scroll-margin-top: var(--heading-scroll-margin, calc(var(--topbar-h) + 20px));
+}
+
+.prose h3:not(.map-frame *) {
+  position: relative;
+  margin: 24px 0 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: var(--heading-scroll-margin, calc(var(--topbar-h) + 20px));
+}
+
+.heading-anchor {
+  margin-left: 8px;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition:
+    opacity 110ms ease,
+    color 110ms ease;
+}
+
+.heading-anchor:hover {
+  color: var(--ink);
+}
+
+.heading-anchor:focus-visible,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor {
+  opacity: 1;
+}
+
+.prose p:not(.map-frame *) {
+  margin: 0 0 15px;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose ul:not(.map-frame *),
+.prose ol:not(.map-frame *) {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.prose li:not(.map-frame *) {
+  margin: 6px 0;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* Soft-tinted borderless inline code */
+.prose code:not(.map-frame *) {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 1.5px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+/* Code blocks with icon-only Copy button */
+.code-block {
+  position: relative;
+  margin: 18px 0 22px;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 14px 44px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.prose .code-block pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  color: var(--ink);
+  overflow-wrap: normal;
+}
+
+.copy-btn {
+  appearance: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 110ms ease,
+    color 110ms ease,
+    border-color 110ms ease;
+}
+
+.copy-btn:hover,
+.copy-btn.is-copied {
+  background: var(--surface-muted);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.copy-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Blockquotes */
+.prose blockquote {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tables */
+.table-wrap {
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  background: var(--surface);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.prose th {
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.prose td {
+  padding: 9px 14px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.prose tr:last-child td {
+  border-bottom: 0;
+}

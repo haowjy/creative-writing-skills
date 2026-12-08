@@ -1,29 +1,29 @@
-/* The viewer's colours when a project's config names no token files of its own. */
+/* The viewer's colors when a project's config names no token files of its own (shadcn zinc). */
 :root {
   --background: #ffffff;
-  --foreground: #1f1f1f;
+  --foreground: #09090b;
   --card: #fafafa;
-  --quiet: #5c5c5c;
-  --border: #8c8c8c;
-  --border-subtle: #dcdcdc;
-  --focus: #2457c5;
-  --link: #2457c5;
-  --danger: #b42318;
-  --danger-tint: #fdecea;
-  --warning: #9a6700;
-  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --quiet: #71717a;
+  --border: #a1a1aa;
+  --border-subtle: #e4e4e7;
+  --focus: #2563eb;
+  --link: #2563eb;
+  --danger: #dc2626;
+  --danger-tint: #fef2f2;
+  --warning: #b45309;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 [data-theme="dark"] {
-  --background: #161616;
-  --foreground: #ececec;
-  --card: #1f1f1f;
-  --quiet: #a3a3a3;
-  --border: #6b6b6b;
-  --border-subtle: #333333;
-  --focus: #8ab4f8;
-  --link: #8ab4f8;
-  --danger: #f28b82;
-  --danger-tint: #3b1d1b;
-  --warning: #e3b341;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --quiet: #a1a1aa;
+  --border: #52525b;
+  --border-subtle: #27272a;
+  --focus: #60a5fa;
+  --link: #60a5fa;
+  --danger: #f87171;
+  --danger-tint: #450a0a;
+  --warning: #f59e0b;
 }

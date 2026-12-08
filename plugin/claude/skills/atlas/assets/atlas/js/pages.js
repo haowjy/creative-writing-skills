@@ -1,7 +1,8 @@
-/*
- * Reads a map page (see README.md for the format). No DOM and no Node APIs, so the viewers and
- * check.mjs parse pages with the same code and cannot disagree about what a page says.
- */
+export function boxLabelParts(label) {
+  const [name, ...role] = label.split(/<br\s*\/?>/);
+  const text = (html) => html.replace(/<[^>]+>/g, "");
+  return { name: text(name), role: text(role.join(" ")) };
+}
 
 export const NODE_KINDS = [
   "person",
@@ -38,7 +39,7 @@ const ID = "[A-Za-z][A-Za-z0-9_-]*";
 // A hyphen joins two parts of an id; one before an arrow's dashes ("a-->>b") is the arrow's.
 const SEQ_ID = "[A-Za-z][A-Za-z0-9_]*(?:-[A-Za-z0-9_]+)*";
 const LINE = {
-  header: /^flowchart (?:LR|RL|TB|TD|BT)$/,
+  header: /^flowchart (LR|RL|TB|TD|BT)$/,
   subgraph: new RegExp(`^subgraph (${ID})\\["([^"]+)"\\]$`),
   end: /^end$/,
   node: new RegExp(`^(${ID})\\["([^"]*)"\\]:::(\\w+)$`),
@@ -59,7 +60,7 @@ const LABEL_TAGS = /<br\/>|<\/?small>/g;
  * @returns {{
  *   title: string, view: string | null, intro: string,
  *   mermaid: null | {
- *     type: "flowchart" | "sequence" | null, source: string, line: number,
+ *     type: "flowchart" | "sequence" | null, direction: "LR" | "RL" | "TB" | "TD" | "BT" | null, source: string, line: number, endLine: number | null,
  *     nodes: {id, label, kind, line, frame: string | null}[], frames: {id, label, line, nodes: string[]}[],
  *     edges: {from, to, both, handedIn, label, step, line}[],
  *     noteLinks: {from, to, line}[],
@@ -92,8 +93,10 @@ export function parsePage(text) {
     const line = raw.trim();
     const marker = /^(`{3,})\s*(\S*)\s*$/.exec(line);
     if (fence) {
-      if (marker && marker[1].length >= fence.length && !marker[2]) fence = null;
-      else if (fence.kind === "mermaid") {
+      if (marker && marker[1].length >= fence.length && !marker[2]) {
+        if (fence.kind === "mermaid") page.mermaid.endLine = n;
+        fence = null;
+      } else if (fence.kind === "mermaid") {
         parseMermaidLine(page.mermaid, line, n, fail);
         page.mermaid.source += `${line}\n`;
       }
@@ -107,8 +110,10 @@ export function parsePage(text) {
         else
           page.mermaid = {
             type: null,
+            direction: null,
             source: "",
             line: n,
+            endLine: null,
             nodes: [],
             frames: [],
             edges: [],
@@ -174,9 +179,36 @@ export function parsePage(text) {
  */
 export function positionLines(positions) {
   const at = [...positions];
+  if (!at.length) return "";
   const x0 = Math.min(...at.map(([, p]) => p.x));
   const y0 = Math.min(...at.map(([, p]) => p.y));
-  return at.map(([id, p]) => `%% at ${id} ${Math.round(p.x - x0)} ${Math.round(p.y - y0)}`).join("\n");
+  return at
+    .map(([id, p]) => `%% at ${id} ${Math.round(p.x - x0)} ${Math.round(p.y - y0)}`)
+    .join("\n");
+}
+
+/**
+ * Replaces every `%% at` line inside the page's mermaid fenced block (as located by `parsePage`)
+ * with `lines` (a newline-joined string from `positionLines`), leaving the rest of the file
+ * untouched. Returns null if `text` has no closed mermaid block.
+ */
+export function replacePositionLines(text, lines, mermaid = parsePage(text).mermaid) {
+  if (!mermaid?.line || !mermaid.endLine) return null;
+  const src = text.split("\n");
+  const open = mermaid.line - 1;
+  const close = mermaid.endLine - 1;
+  const body = src.slice(open + 1, close);
+  const posLine = body.find((l) => /^%% at(\s|$)/.test(l.trim()));
+  const indentedLine = body.find((l) => /^\s+\S/.test(l));
+  const indent = (posLine ?? indentedLine)?.match(/^(\s*)/)?.[1] ?? "  ";
+  const kept = body.filter((l) => !/^%% at(\s|$)/.test(l.trim()));
+  const next = lines
+    ? lines
+        .split("\n")
+        .filter(Boolean)
+        .map((l) => `${indent}${l}`)
+    : [];
+  return [...src.slice(0, open + 1), ...kept, ...next, ...src.slice(close)].join("\n");
 }
 
 function parseMermaidLine(mermaid, line, n, fail) {
@@ -185,14 +217,18 @@ function parseMermaidLine(mermaid, line, n, fail) {
     if (mermaid.type === "flowchart" && /^%% at(\s|$)/.test(line)) {
       const m = new RegExp(`^%% at (${ID}) (-?\\d+) (-?\\d+)$`).exec(line);
       if (!m) fail(n, "A position line is `%% at <box id> <x> <y>` with whole numbers.");
-      else if (mermaid.positions.some((p) => p.id === m[1])) fail(n, `Box ${m[1]} has two positions.`);
+      else if (mermaid.positions.some((p) => p.id === m[1]))
+        fail(n, `Box ${m[1]} has two positions.`);
       else mermaid.positions.push({ id: m[1], x: Number(m[2]), y: Number(m[3]), line: n });
     }
     return;
   }
   if (!mermaid.type) {
-    if (LINE.header.test(line)) mermaid.type = "flowchart";
-    else if (LINE.sequenceHeader.test(line)) mermaid.type = "sequence";
+    const header = LINE.header.exec(line);
+    if (header) {
+      mermaid.type = "flowchart";
+      mermaid.direction = header[1];
+    } else if (LINE.sequenceHeader.test(line)) mermaid.type = "sequence";
     else
       fail(
         n,
@@ -203,7 +239,10 @@ function parseMermaidLine(mermaid, line, n, fail) {
   if (mermaid.type === "sequence") return parseSequenceLine(mermaid, line, n, fail);
   const frame = LINE.subgraph.exec(line);
   if (frame) {
-    if (mermaid.frames.some((candidate) => candidate.id === frame[1]) || mermaid.nodes.some((node) => node.id === frame[1])) {
+    if (
+      mermaid.frames.some((candidate) => candidate.id === frame[1]) ||
+      mermaid.nodes.some((node) => node.id === frame[1])
+    ) {
       fail(n, `frame ${frame[1]} is declared more than once or conflicts with a box.`);
       return;
     }
@@ -267,7 +306,8 @@ function parseMermaidLine(mermaid, line, n, fail) {
     return;
   }
   const tailOpen = mermaid.frames.find((candidate) => candidate.open);
-  if (tailOpen) fail(n, `A mermaid line the format doesn't allow inside frame ${tailOpen.id}: ${line}`);
+  if (tailOpen)
+    fail(n, `A mermaid line the format doesn't allow inside frame ${tailOpen.id}: ${line}`);
   else fail(n, `A mermaid line the format doesn't allow: ${line}`);
 }
 

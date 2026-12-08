@@ -55,8 +55,8 @@ directory, not the root.
   words ("shipped", "deferred"), history, decision IDs, implementation terms
   with no framing.
 - **Overviews:** architecture, file layout, tables of modules or fields,
-  full vocabularies. The agent reads the repo itself; depth it has to look
-  up goes in `.context/` or the code's own docs.
+  full vocabularies. The agent reads the files itself; depth it has to
+  look up goes in `.context/` or the project's own docs.
 - **Procedures some runs need:** releasing, migrations, a review checklist.
   They go in a doc or skill the file links to.
 - **Rules that can't have exceptions:** make them a hook, deny rule or CI

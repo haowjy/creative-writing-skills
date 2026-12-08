@@ -99,7 +99,11 @@ export async function createJourneys(host, { nav, screens }) {
         "data-step": `${journey.id}/${i + 1}`,
       },
       el("div", { class: "step-no" }, `${i + 1}`),
-      el("h3", null, el("button", { type: "button", class: "step-title", onclick: open }, section.id)),
+      el(
+        "h3",
+        null,
+        el("button", { type: "button", class: "step-title", onclick: open }, section.id),
+      ),
       item(section, "Shot") && shotCrop(screens, item(section, "Shot").value, 400),
       el("h4", null, "Does"),
       paragraph(field(section, "Does"), journey.path),

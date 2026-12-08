@@ -23,7 +23,8 @@ export function scaleRegionsToImage(measured, viewport, image) {
   const warnings = [];
   const pixel = (value, scale, max) => Math.min(max, Math.max(0, Math.round(value * scale)));
   for (const { selector, rect, error, ...region } of measured) {
-    const warn = (reason) => warnings.push(`region ${JSON.stringify(region.id)} (${selector}): ${reason}`);
+    const warn = (reason) =>
+      warnings.push(`region ${JSON.stringify(region.id)} (${selector}): ${reason}`);
     if (error) {
       warn(error);
       continue;
@@ -68,11 +69,16 @@ function readManifest(file) {
 function readSpecs(flags) {
   const file = flags["regions-file"];
   const specs = file ? JSON.parse(readFileSync(file, "utf8")) : [];
-  if (!Array.isArray(specs)) throw new Error("--regions-file must contain a JSON array of region specs.");
+  if (!Array.isArray(specs))
+    throw new Error("--regions-file must contain a JSON array of region specs.");
   const combined = [...specs, ...(flags.region ?? []).map(parseRegionFlag)];
   const ids = new Set();
   for (const [i, spec] of combined.entries()) {
-    if (![spec?.id, spec?.selector, spec?.label].every((field) => typeof field === "string" && field.trim())) {
+    if (
+      ![spec?.id, spec?.selector, spec?.label].every(
+        (field) => typeof field === "string" && field.trim(),
+      )
+    ) {
       throw new Error(`Region spec #${i + 1} needs non-empty id, selector and label strings.`);
     }
     if (ids.has(spec.id)) throw new Error(`Duplicate region id ${JSON.stringify(spec.id)}.`);
@@ -82,7 +88,9 @@ function readSpecs(flags) {
 }
 
 function measure(browser, specs) {
-  return browser("eval", `(() => ({
+  return browser(
+    "eval",
+    `(() => ({
     viewport: { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio },
     measurements: ${JSON.stringify(specs.map(({ selector }) => selector))}.map(selector => {
       try {
@@ -91,7 +99,8 @@ function measure(browser, specs) {
         return { error: 'invalid selector: ' + error.message };
       }
     }),
-  }))()`).result;
+  }))()`,
+  ).result;
 }
 
 const help = `Capture a viewport screenshot and measure regions into a screens manifest.
@@ -112,15 +121,30 @@ const help = `Capture a viewport screenshot and measure regions into a screens m
 function main() {
   const { values: flags } = parseArgs({
     options: {
-      out: { type: "string" }, shot: { type: "string" }, image: { type: "string" },
-      title: { type: "string" }, url: { type: "string" }, session: { type: "string" },
-      viewport: { type: "string", default: "1280x800" }, region: { type: "string", multiple: true },
-      "regions-file": { type: "string" }, strict: { type: "boolean" }, help: { type: "boolean", short: "h" },
+      out: { type: "string" },
+      shot: { type: "string" },
+      image: { type: "string" },
+      title: { type: "string" },
+      url: { type: "string" },
+      session: { type: "string" },
+      viewport: { type: "string", default: "1280x800" },
+      region: { type: "string", multiple: true },
+      "regions-file": { type: "string" },
+      strict: { type: "boolean" },
+      help: { type: "boolean", short: "h" },
     },
   });
   if (flags.help) return console.log(help.trimEnd());
-  if (!flags.out || !flags.shot?.trim() || !flags.image || !flags.title?.trim() || (!flags.url && !flags.session)) {
-    throw new Error("Supply --out, --shot, --image, --title and either --url or --session. See --help.");
+  if (
+    !flags.out ||
+    !flags.shot?.trim() ||
+    !flags.image ||
+    !flags.title?.trim() ||
+    (!flags.url && !flags.session)
+  ) {
+    throw new Error(
+      "Supply --out, --shot, --image, --title and either --url or --session. See --help.",
+    );
   }
   if (isAbsolute(flags.image) || extname(flags.image).toLowerCase() !== ".png") {
     throw new Error("--image must be a relative path ending in .png.");
@@ -150,12 +174,15 @@ function main() {
       const { width, height } = parseImageSize(readFileSync(screenshot));
       const { regions, warnings } = scaleRegionsToImage(measured, viewport, { width, height });
       for (const warning of warnings) console.error(`Warning: ${warning}`);
-      if (flags.strict && warnings.length) throw new Error("Capture failed: --strict requires every region to be visible.");
+      if (flags.strict && warnings.length)
+        throw new Error("Capture failed: --strict requires every region to be visible.");
       const shot = { image: flags.image, width, height, title: flags.title, regions };
       const updated = mergeManifest(manifest, flags.shot, shot);
       renameSync(screenshot, image);
       writeFileSync(out, `${JSON.stringify(updated, null, 2)}\n`);
-      console.log(`Captured ${width}x${height} to ${flags.image} (${regions.length} region(s)); updated ${flags.out}.`);
+      console.log(
+        `Captured ${width}x${height} to ${flags.image} (${regions.length} region(s)); updated ${flags.out}.`,
+      );
     } finally {
       rmSync(temp, { recursive: true, force: true });
     }

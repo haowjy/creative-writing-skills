@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainer Title</title>
+  <link rel="stylesheet" href="assets/xyflow-base.css" />
+  <link rel="stylesheet" href="assets/atlas-map.css" />
+  <link rel="stylesheet" href="assets/explainer-base.css" />
+  <link rel="stylesheet" href="assets/explainer-media.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">Project / Topic</span>
+      <span class="brand-meta">commit · date</span>
+    </div>
+    <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="main">
+  <header class="page-header">
+    <h1>One clear sentence stating what this system does</h1>
+    <p class="lead">
+      Replace this lead with the problem, the boundary that changed, and what stays true for the reader.
+    </p>
+  </header>
+
+  <div class="card-grid">
+    <div class="info-card">
+      <div class="info-card-head">
+        <h3>What changed</h3>
+        <span class="badge">Shipped</span>
+      </div>
+      <p>Summarize the user-visible or architectural change in two sentences.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-head">
+        <h3>What stays unchanged</h3>
+        <span class="badge">Invariant</span>
+      </div>
+      <p>Name the contract, data model, or recovery path that this change preserves.</p>
+    </div>
+  </div>
+
+  <h2>1. System overview</h2>
+  <p class="prose">
+    Walk through the request path before pointing the reader at the interactive map below. Click the stacked <strong>Worker</strong> card to drill into its internal steps.
+  </p>
+
+  <div class="map-frame" data-map="system">
+    <div class="map-workspace"></div>
+  </div>
+
+  <!-- Map definitions (Mermaid + inspector notes; edit directly and reload) -->
+  <script type="text/atlas-map" data-id="system" data-title="Request path" data-caption="Click Worker to drill into its execution stages.">
+```mermaid
+flowchart LR
+  client["Client<br/><small>browser or CLI</small>"]:::person
+  api["API gateway<br/><small>auth + routing</small>"]:::service
+  worker["Worker<br/><small>runs the job</small>"]:::module
+  store["Primary store<br/><small>durable state</small>"]:::store
+
+  client -->|"1. sends request"| api
+  api -->|"2. enqueues job"| worker
+  worker -->|"3. commits result"| store
+```
+
+## client
+Initiates the action and renders optimistic state while the job settles.
+- Paths: `src/client/request.ts`
+
+## api
+Authenticates the caller, validates the boundary payload, and dispatches work.
+- Paths: `src/server/routes.ts`
+
+## worker
+Executes the job steps in order and emits structured receipts.
+- Paths: `src/worker/run.ts`
+- Opens: worker-detail
+
+## store
+Holds the durable state and audit receipts.
+- Paths: `src/db/schema.ts`
+  </script>
+
+  <script type="text/atlas-map" data-id="worker-detail" data-title="Worker execution stages" data-caption="Each stage commits or rolls back cleanly before the next starts.">
+```mermaid
+flowchart LR
+  claim["Claim lease<br/><small>one active owner</small>"]:::module
+  run["Run task<br/><small>isolated context</small>"]:::feature
+  settle["Settle & persist<br/><small>atomic receipt</small>"]:::service
+
+  claim -->|"lease acquired"| run
+  run -->|"completed"| settle
+```
+
+## claim
+Acquires a short-lived lease so two workers never process the same item concurrently.
+- Paths: `src/worker/lease.ts`
+
+## run
+Executes the task against a pinned snapshot.
+- Paths: `src/worker/run.ts`
+
+## settle
+Writes the final state and releases the lease.
+- Paths: `src/worker/settle.ts`
+  </script>
+
+  <h2>2. Before vs. after</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Before</th>
+          <th>After</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Boundary</td>
+          <td>Inline handler with shared mutable state</td>
+          <td>Explicit lease + isolated worker stages</td>
+        </tr>
+        <tr>
+          <td>Failure recovery</td>
+          <td>Partial write left behind on retry</td>
+          <td>Idempotent settle writes one durable receipt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Optional walkthrough stepper: uncomment this block and the sample data in data.js
+  <h2>3. Step-by-step walkthrough</h2>
+  <div class="stepper" id="stepper" data-mode="step">
+    <div class="stepper-bar">
+      <span class="step-count" id="stepCount" aria-live="polite">Step 1 of 2</span>
+      <nav class="step-dots" id="stepDots" aria-label="Jump to step"></nav>
+      <div class="stepper-actions">
+        <div class="segmented" role="group" aria-label="Display mode">
+          <button type="button" class="icon-btn mode-btn" data-mode="step" aria-pressed="true" aria-label="One step at a time" title="One step at a time">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+          </button>
+          <button type="button" class="icon-btn mode-btn" data-mode="all" aria-pressed="false" aria-label="Show all steps" title="Show all steps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="stepper-nav">
+          <button type="button" class="icon-btn" id="stepPrev" aria-label="Previous step" title="Previous step (←)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="stepNext" aria-label="Next step" title="Next step (→)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="step-body" id="stepBody" aria-live="polite"></div>
+  </div>
+  -->
+
+  <p class="source-note">
+    <strong>Source:</strong> <code>repo#pr</code> · <strong>Updated:</strong> <code>YYYY-MM-DD</code>
+  </p>
+</main>
+
+<script src="assets/react.min.js"></script>
+<script src="assets/react-dom.min.js"></script>
+<script src="assets/jsx-runtime.js"></script>
+<script src="assets/xyflow.min.js"></script>
+<script src="assets/elk.bundled.js"></script>
+<script src="assets/atlas-map.js"></script>
+<script src="assets/explainer-base.js"></script>
+<script src="assets/explainer-media.js"></script>
+<script src="data.js"></script>
+<script src="assets/walkthrough.js"></script>
+</body>
+</html>

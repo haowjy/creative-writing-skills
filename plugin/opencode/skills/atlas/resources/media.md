@@ -77,7 +77,7 @@ embedding it in the SVG.
 
 ## Preparing Video Clips (`scripts/prep-video.mjs`)
 
-Keep clips short and purposeful — one behavior per clip (5–20 seconds). Target
+Keep each clip to one behavior (5–20 seconds). Target
 **2 MB or less per clip**; `prep-video.mjs` warns if an output exceeds 2 MB.
 
 ```sh

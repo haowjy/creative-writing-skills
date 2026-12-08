@@ -2,13 +2,24 @@ import { execFileSync } from "node:child_process";
 import { existsSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-})[char]);
+export const escapeHtml = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[char],
+  );
 
 export function runCli(meta, main) {
   const entry = process.argv[1];
-  const isMain = meta.main ?? (entry && existsSync(entry) && pathToFileURL(realpathSync(entry)).href === meta.url);
+  const isMain =
+    meta.main ??
+    (entry && existsSync(entry) && pathToFileURL(realpathSync(entry)).href === meta.url);
   if (!isMain) return;
   try {
     main();
@@ -29,23 +40,24 @@ export function run(tool, args) {
 
 export function withBrowser(session, temporary, capture) {
   const browser = (...args) => {
-    const { success, data, error } = JSON.parse(run("agent-browser", ["--session", session, "--json", ...args]));
+    const { success, data, error } = JSON.parse(
+      run("agent-browser", ["--session", session, "--json", ...args]),
+    );
     if (!success) throw new Error(error || `agent-browser ${args[0]} failed.`);
     return data;
   };
-  let failed = false;
+  let result;
   try {
-    return capture(browser);
+    result = capture(browser);
   } catch (error) {
-    failed = true;
-    throw error;
-  } finally {
+    // The capture's error is the one worth reporting; a failed close would hide it.
     if (temporary) {
       try {
         browser("close");
-      } catch (error) {
-        if (!failed) throw error;
-      }
+      } catch {}
     }
+    throw error;
   }
+  if (temporary) browser("close");
+  return result;
 }

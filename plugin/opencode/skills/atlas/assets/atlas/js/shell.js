@@ -1,26 +1,16 @@
-/* What both viewers share: DOM helper, theme, page fetching, and the top bar. */
 import { DARK, storageKey } from "./config.js";
+import { adjustablePanel as createAdjustablePanel, el } from "./dom.js";
 import { parsePage } from "./pages.js";
+
+export { el };
 
 /** Where the dev server serves the repo's files, relative to index.html. */
 const REPO_ROOT = "repo/";
 
-/** el("a", { href, class }, child, ...): children are nodes or strings; false/null are skipped. */
-export function el(tag, attrs, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs ?? {})) {
-    if (value == null || value === false) continue;
-    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
-    else node.setAttribute(key, value === true ? "" : value);
-  }
-  node.append(...children.flat().filter((c) => c != null && c !== false));
-  return node;
-}
-
 // ---- The side panel: the reader sets its width and hides it; both are kept in this browser ----
 
 const PANEL_KEY = storageKey("panel");
-const PANEL_WIDTH = 360;
+const PANEL_WIDTH = 340;
 const panelState = { width: PANEL_WIDTH, hidden: false };
 try {
   const saved = JSON.parse(localStorage.getItem(PANEL_KEY)) ?? {};
@@ -43,17 +33,28 @@ function setPanel(change) {
   layPanel?.();
 }
 
-/** The top bar's button that hides and shows the panel. The app hides it on a view without one. */
+const PANEL_ICON_SVG =
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>';
+
+/** Hides and shows the panel; the map draws it in its toolbar, which stays on screen in full screen. */
+export const panelToggle = {
+  get open() {
+    return !panelState.hidden;
+  },
+  toggle: () => setPanel({ hidden: !panelState.hidden }),
+};
+
+/** The top bar's panel button, for the journeys view, which has no map toolbar. */
 export const panelButton = el("button", {
   type: "button",
   class: "icon-button panel-button",
   "aria-label": "Hide details",
   title: "Hide details",
-  onclick: () => setPanel({ hidden: !panelState.hidden }),
+  onclick: panelToggle.toggle,
 });
+panelButton.innerHTML = PANEL_ICON_SVG;
 function syncPanelButton() {
   const hidden = panelState.hidden;
-  panelButton.textContent = "◧";
   panelButton.setAttribute("aria-label", hidden ? "Show details" : "Hide details");
   panelButton.title = hidden ? "Show details" : "Hide details";
   panelButton.setAttribute("aria-expanded", String(!hidden));
@@ -71,63 +72,21 @@ export function showPanel() {
  * the panel sits under the diagram and none of this applies.
  */
 export function adjustablePanel(host, panel) {
-  const wide = matchMedia("(min-width: 720px)");
-  const grip = el("div", {
-    class: "panel-grip",
-    role: "separator",
-    tabindex: "0",
-    "aria-orientation": "vertical",
-    "aria-label": "Resize the details panel",
-    title: "Drag to resize; double-click to reset",
+  return createAdjustablePanel(host, panel, {
+    defaultWidth: PANEL_WIDTH,
+    maxWidth: 900,
+    getState: () => panelState,
+    onWidth: (width) => {
+      panelState.width = width;
+    },
+    onCommit: (width) => setPanel({ width }),
+    onRegister: (follow) => {
+      layPanel = follow;
+      return () => {
+        if (layPanel === follow) layPanel = null;
+      };
+    },
   });
-  host.append(grip);
-
-  // The panel keeps a readable width, and the diagram keeps room beside it.
-  const fit = (w) => Math.round(Math.max(240, Math.min(w, 900, host.clientWidth - 320)));
-  function lay() {
-    const on = wide.matches;
-    const shown = panelState.hidden ? 0 : fit(panelState.width);
-    host.style.gridTemplateColumns = on ? `minmax(0, 1fr) ${shown}px` : "";
-    panel.hidden = on && panelState.hidden;
-    grip.hidden = !on || panelState.hidden;
-    grip.style.right = `${shown - 4}px`;
-    grip.setAttribute("aria-valuenow", String(shown));
-  }
-
-  grip.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    grip.setPointerCapture(event.pointerId);
-    host.classList.add("resizing");
-  });
-  grip.addEventListener("pointermove", (event) => {
-    if (!grip.hasPointerCapture(event.pointerId)) return;
-    // Laid out, not saved, on each move: the drop saves.
-    panelState.width = fit(host.getBoundingClientRect().right - event.clientX);
-    lay();
-  });
-  const drop = () => {
-    host.classList.remove("resizing");
-    setPanel({});
-  };
-  grip.addEventListener("pointerup", drop);
-  grip.addEventListener("pointercancel", drop);
-  grip.addEventListener("dblclick", () => setPanel({ width: PANEL_WIDTH }));
-  grip.addEventListener("keydown", (event) => {
-    const step = { ArrowLeft: 16, ArrowRight: -16 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    setPanel({ width: fit(fit(panelState.width) + step) });
-  });
-  const follow = () => lay();
-  wide.addEventListener("change", follow);
-  addEventListener("resize", follow);
-  layPanel = follow;
-  lay();
-  return () => {
-    wide.removeEventListener("change", follow);
-    removeEventListener("resize", follow);
-    if (layPanel === follow) layPanel = null;
-  };
 }
 
 /**

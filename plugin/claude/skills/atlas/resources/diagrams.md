@@ -5,7 +5,7 @@ text. Label connections whose meanings differ, and show direction only when
 the relationship has one.
 
 Keep a connection's label to a few words. A label that needs a sentence collides with its
-neighbours: put a short name on the connection and the sentence in a table under the diagram
+neighbors: put a short name on the connection and the sentence in a table under the diagram
 (connection, when it happens). This matters most in state diagrams, where labels crowd around
 each state.
 
@@ -25,6 +25,5 @@ provide a textual account of the essential relationships.
 
 Validate the Mermaid source as Markdown or `.mmd` (`/creative-writing-skills:md-validation`); passing
 the containing HTML file to that checker can skip its diagrams. Then inspect
-labels, connection endpoints,
-clipping, and readability at the delivered size. Syntax validation cannot
-catch an incorrect or misleading relationship.
+labels, connection endpoints, clipping, and readability at the delivered size.
+Syntax validation can't catch a wrong or misleading relationship.

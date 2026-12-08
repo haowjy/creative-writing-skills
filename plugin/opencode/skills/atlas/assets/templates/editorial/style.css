@@ -1,0 +1,321 @@
+/* Editorial Walkthrough — starter layout, cards, and overrides.
+ * Shared styles loaded before this file (override any token or rule here):
+ *   assets/atlas-map.css       — React Flow map canvas, nodes, edges, and details panel
+ *   assets/explainer-base.css  — light/dark palette tokens, reset, topbar, icon buttons, map frames
+ *   assets/explainer-media.css — callouts, chaptered video player, walkthrough stepper, map-jump buttons */
+
+:root {
+  --topbar-h: 52px;
+  --co-dim: rgba(9, 9, 11, 0.46);
+  --scrim: rgba(9, 9, 11, 0.72);
+  --map-background: var(--bg);
+}
+
+[data-theme="dark"] {
+  --surface: #111113;
+  --co-dim: rgba(0, 0, 0, 0.62);
+}
+
+/* ---- Top bar ---- */
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-meta {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.theme-btn {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.theme-btn:hover {
+  border-color: var(--border-strong);
+}
+
+/* ---- Page layout & typography ---- */
+
+.main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 28px 88px;
+}
+
+.page-header {
+  max-width: 72ch;
+  margin-bottom: 28px;
+}
+
+.main h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.main .lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.main > h2,
+.section > h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 48px 0 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.main > h3,
+.section > h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 28px 0 10px;
+  color: var(--ink);
+}
+
+.prose {
+  max-width: 72ch;
+  color: var(--ink-2);
+  margin: 0 0 16px;
+}
+
+.prose-list {
+  max-width: 72ch;
+  color: var(--ink-2);
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+
+.prose-list li {
+  margin: 6px 0;
+}
+
+td strong,
+.prose-list strong,
+.prose strong,
+.info-card strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--surface-muted);
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.footnote,
+.source-note {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---- Quiet cards ---- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 20px 0 28px;
+}
+
+.card-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.info-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.info-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---- Tables ---- */
+
+.table-wrap {
+  margin: 20px 0 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+th {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: 10px 14px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface-muted) 45%, transparent);
+}
+
+/* ---- Editorial map & stepper sizing overrides ---- */
+
+.map-frame {
+  margin: 20px 0 28px;
+  background: var(--bg);
+}
+
+.map-frame .map-workspace {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  height: clamp(440px, 60vh, 620px);
+}
+
+.stepper {
+  margin: 20px 0 28px;
+}
+
+.stepper-bar {
+  background: var(--surface-muted);
+}
+
+.step-num {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 820px) {
+  .topbar-inner {
+    padding: 0 16px;
+  }
+
+  .main {
+    padding: 24px 16px 64px;
+  }
+
+  .card-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .map-frame .map-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(340px, 50vh) auto;
+    height: auto;
+  }
+
+  .map-frame.is-fullscreen .map-workspace {
+    grid-template-rows: minmax(0, 1fr) 38vh;
+  }
+
+  .map-frame .panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    max-height: 320px;
+  }
+
+  .map-frame.is-fullscreen .panel {
+    max-height: none;
+  }
+}

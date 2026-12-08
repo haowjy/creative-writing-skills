@@ -6,8 +6,8 @@ contents and shape for the information it represents.
 
 Coordinate selection with surrounding explanatory text through shared state.
 Give the canvas an explicit size, import the library stylesheet, and fit the
-initial view to the relevant content. Automatic graph layout requires a
-separate layout choice.
+initial view to the relevant content. React Flow doesn't place nodes: give
+positions, or run a layout library (the atlas engine uses ELK).
 
 React Flow enables node dragging, connecting, and Backspace deletion by
 default. Unless readers need to edit, set `nodesDraggable={false}`,

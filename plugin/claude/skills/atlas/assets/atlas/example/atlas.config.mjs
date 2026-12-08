@@ -13,7 +13,7 @@ export default {
   tokens: {
     files: [{ file: "tokens.css", blocks: [":root", '[data-theme="dark"]'] }],
     dark: { attribute: "data-theme", value: "dark" },
-    // Each colour role the viewer paints with, mapped to a token the files above define.
+    // Each color role the viewer paints with, mapped to a token the files above define.
     roles: {
       background: "--color-background",
       foreground: "--color-foreground",

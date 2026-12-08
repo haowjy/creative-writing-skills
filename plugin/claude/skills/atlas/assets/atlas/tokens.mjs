@@ -1,5 +1,5 @@
 /**
- * The viewer's colours, read from the project's design token files (the config's `tokens.files`)
+ * The viewer's colors, read from the project's design token files (the config's `tokens.files`)
  * each time they are asked for: the custom property declarations of the blocks the config names,
  * as one stylesheet, then `--map-<role>: var(<token>)` for each of the config's `tokens.roles`
  * (the names `styles/page.css` paints with). A Tailwind `@theme` block, which a browser ignores,
@@ -11,10 +11,23 @@ import { fileURLToPath } from "node:url";
 import { DEFAULT_DARK } from "./js/pages.js";
 
 const ENGINE = dirname(fileURLToPath(import.meta.url));
-const ROLES = ["background", "foreground", "card", "quiet", "border", "border-subtle", "focus", "link", "danger", "danger-tint", "warning", "sans"];
+const ROLES = [
+  "background",
+  "foreground",
+  "card",
+  "quiet",
+  "border",
+  "border-subtle",
+  "focus",
+  "link",
+  "danger",
+  "danger-tint",
+  "warning",
+  "sans",
+];
 
 /**
- * The token files a config's colours come from, and the directory they are relative to: the
+ * The token files a config's colors come from, and the directory they are relative to: the
  * project's `tokens`, or the engine's neutral `default-tokens.css` when the config names none.
  */
 export function tokenSource(config, repo) {
@@ -22,7 +35,12 @@ export function tokenSource(config, repo) {
   return {
     root: ENGINE,
     tokens: {
-      files: [{ file: "default-tokens.css", blocks: [":root", `[${DEFAULT_DARK.attribute}="${DEFAULT_DARK.value}"]`] }],
+      files: [
+        {
+          file: "default-tokens.css",
+          blocks: [":root", `[${DEFAULT_DARK.attribute}="${DEFAULT_DARK.value}"]`],
+        },
+      ],
       dark: DEFAULT_DARK,
       roles: Object.fromEntries(ROLES.map((role) => [role, `--${role}`])),
     },
@@ -55,7 +73,7 @@ function topLevelBlocks(css) {
 
 /**
  * The token stylesheet for `tokens` ({ files: [{ file, blocks }], roles: { role: "--token" } }), read from the repo at `root`.
- * A block is taken when one of the selectors in its list is in `blocks` (`@theme` names the Tailwind block).
+ * A block is taken when one of the selectors in its list is in `blocks` (`@theme` or `@theme static` names the Tailwind block).
  * Returns { css, names: the property names without `--`, missing: "file: selector" for each listed block that isn't there,
  * blocks: [{ selector, declarations: [[name, value]] }] the blocks taken, in file order }.
  */
@@ -73,7 +91,7 @@ export function readTokens(root, tokens) {
         ...body.replace(/\{[^{}]*\}/g, "").matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g),
       ];
       for (const [, name] of declarations) names.add(name.slice(2));
-      const taking = hit === "@theme" ? ":root" : selector;
+      const taking = hit.startsWith("@theme") ? ":root" : selector;
       taken.push({
         selector: taking,
         declarations: declarations.map(([, name, value]) => [

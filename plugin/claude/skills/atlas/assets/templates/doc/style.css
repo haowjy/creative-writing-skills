@@ -1,0 +1,118 @@
+/* Single-Document Markdown Reader — starter layout & overrides.
+ * Shared styles loaded before this file (override any token or rule here):
+ *   assets/atlas-map.css       — React Flow map canvas, nodes, edges, and details panel
+ *   assets/explainer-base.css  — light/dark palette tokens, reset, topbar, icon buttons, map frames
+ *   assets/explainer-docs.css  — prose typography, code blocks, tables, and On-this-page ToC */
+
+body {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ---- Topbar inner layout & scroll-progress hairline ---- */
+
+.topbar-inner {
+  max-width: 1080px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  flex: none;
+}
+
+.topbar-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-meta {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: var(--primary);
+  pointer-events: none;
+  transition: width 60ms linear;
+}
+
+/* ---- 2-column reading layout ---- */
+
+.doc-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 74ch) 220px;
+  justify-content: center;
+  gap: 56px;
+  align-items: start;
+}
+
+.prose > h1:first-child {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+  .doc-layout {
+    grid-template-columns: minmax(0, 74ch);
+    gap: 0;
+  }
+
+  .toc-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner {
+    padding: 0 16px;
+  }
+
+  .topbar-meta {
+    display: none;
+  }
+
+  .doc-shell {
+    padding: 24px 16px 64px;
+  }
+
+  .prose > h1:first-child {
+    font-size: 24px;
+  }
+}

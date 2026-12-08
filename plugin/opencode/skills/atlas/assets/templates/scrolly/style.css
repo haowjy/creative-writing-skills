@@ -1,0 +1,593 @@
+/* Split-Stage Scrollytelling Walkthrough — starter split layout and sticky stage.
+ * Shared styles loaded before this file (override any token or rule here):
+ *   assets/atlas-map.css       — React Flow map canvas, nodes, edges, and details panel
+ *   assets/explainer-base.css  — light/dark palette tokens, reset, topbar, icon buttons, map frames
+ *   assets/explainer-media.css — annotated screenshot callouts (.co-*) */
+
+:root {
+  --shadow-drawer: -8px 0 24px rgba(9, 9, 11, 0.08);
+  --map-background: var(--surface-subtle);
+}
+
+[data-theme="dark"] {
+  --surface: #0f0f12;
+  --surface-subtle: #111114;
+  --co-dim: rgba(0, 0, 0, 0.66);
+  --shadow-drawer: -12px 0 28px rgba(0, 0, 0, 0.45);
+}
+
+html,
+body {
+  font-size: 14px;
+}
+
+body.has-fullscreen-stage {
+  overflow: hidden;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+/* ---- Compact sticky topbar (48px) ---- */
+
+.topbar-inner {
+  max-width: 1600px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.step-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.step-counter {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.4em;
+  text-align: center;
+  user-select: none;
+}
+
+.topbar-sep {
+  margin: 0 4px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--surface-muted);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.icon-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-btn .icon-collapse,
+.icon-btn .icon-zoom-out {
+  display: none;
+}
+
+.icon-btn[aria-pressed="true"] .icon-expand {
+  display: none;
+}
+
+.icon-btn[aria-pressed="true"] .icon-collapse {
+  display: block;
+}
+
+.icon-btn[aria-pressed="true"] .icon-zoom-in {
+  display: none;
+}
+
+.icon-btn[aria-pressed="true"] .icon-zoom-out {
+  display: block;
+}
+
+/* Hairline scroll progress bar along bottom edge of topbar */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---- Split-Stage Layout ---- */
+
+.split-shell {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(420px, 460px) minmax(0, 1fr);
+  grid-template-areas: "narrative stage";
+  align-items: start;
+}
+
+.narrative-column {
+  grid-area: narrative;
+  min-width: 0;
+  padding: 28px 24px 44vh;
+}
+
+.intro {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro h1 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.intro .lead {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-card {
+  position: relative;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    opacity 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.step-card:hover {
+  opacity: 0.96;
+  border-color: var(--border-strong);
+}
+
+.step-card.is-active {
+  opacity: 1;
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+
+.step-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.step-index {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.step-card.is-active .step-index {
+  color: var(--ink);
+}
+
+.step-card h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.step-card .step-detail {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.meta-chip svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.step-card.is-active .meta-focus {
+  color: var(--ink);
+}
+
+.narrative-footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.narrative-footer p {
+  margin: 0;
+}
+
+/* ---- Right Sticky Visual Stage ---- */
+
+.stage-column {
+  grid-area: stage;
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100dvh - var(--topbar-h));
+  min-width: 0;
+  padding: 16px 20px 16px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.has-fullscreen-stage .stage-column {
+  z-index: 100;
+}
+
+.stage-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.stage-frame.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 0;
+  border-radius: 0;
+  height: 100dvh;
+  background: var(--bg);
+}
+
+.stage-header {
+  flex: none;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stage-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stage-kind-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  flex: none;
+}
+
+.stage-kind-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stage-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-focus-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.stage-focus-pill:empty {
+  display: none;
+}
+
+.stage-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.stage-header-actions[hidden] {
+  display: none;
+}
+
+.stage-header-actions .icon-btn {
+  width: 26px;
+  height: 26px;
+}
+
+.stage-header-actions .icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stage-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+}
+
+.stage-layer.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ---- Atlas React Flow Map Layout Overrides inside Sticky Stage ---- */
+
+.map-workspace {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+}
+
+.canvas {
+  flex: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  width: min(320px, 86%);
+  box-shadow: var(--shadow-drawer);
+}
+
+.map-workspace:not(.is-panel-hidden) .diagram-tools,
+.map-workspace:not(.is-panel-hidden) .diagram-zoom {
+  right: min(320px, 86%);
+}
+
+.panel-grip {
+  display: none;
+}
+
+/* ---- Annotated Screenshot Stage Overrides ---- */
+
+.shot-stage-inner {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.shot-stage-inner .co-figure {
+  gap: 12px;
+  max-height: 100%;
+}
+
+.shot-stage-inner .co-frame {
+  width: min(100%, calc(56dvh * var(--co-ar, 2.02)));
+  flex-shrink: 1;
+}
+
+.stage-frame.is-fullscreen .co-frame {
+  width: min(100%, calc(72dvh * var(--co-ar, 2.02)));
+}
+
+.shot-stage-inner .co-legend {
+  margin: 0 auto;
+  width: min(100%, 820px);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+/* ---- Mobile single-column layout (< 960px) ---- */
+
+@media (max-width: 959px) {
+  .topbar-inner {
+    padding: 0 12px;
+  }
+
+  .brand-meta {
+    display: none;
+  }
+
+  .split-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "narrative";
+  }
+
+  .stage-column {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 25;
+    height: clamp(230px, 34dvh, 290px);
+    padding: 0;
+    background: var(--bg);
+  }
+
+  .stage-frame {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+
+  .stage-header {
+    height: 36px;
+    padding: 0 10px;
+  }
+
+  .stage-focus-pill {
+    display: none;
+  }
+
+  .shot-stage-inner {
+    padding: 10px 12px;
+    justify-content: flex-start;
+  }
+
+  .shot-stage-inner .co-frame {
+    width: min(100%, calc(24dvh * var(--co-ar, 2.02)));
+  }
+
+  .stage-frame:not(.is-fullscreen) .co-legend {
+    display: none;
+  }
+
+  .narrative-column {
+    padding: 18px 14px 36vh;
+  }
+
+  .intro h1 {
+    font-size: 19px;
+  }
+
+  .step-card {
+    padding: 14px 14px;
+  }
+}

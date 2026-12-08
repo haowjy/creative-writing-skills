@@ -186,12 +186,19 @@ function packageEntry({ exports, main }, sub) {
 export function readImports(repo, roots, { workspaceDirs, aliases }) {
   const files = sourceFilesUnder(repo, roots);
   const packages = packageInfo(repo, workspaceDirs);
+  // Each import tries every extension against the same few files, so remember each answer.
+  const seen = new Map();
   const isFile = (path) => {
-    try {
-      return statSync(join(repo, path)).isFile();
-    } catch {
-      return false;
+    let found = seen.get(path);
+    if (found === undefined) {
+      try {
+        found = statSync(join(repo, path)).isFile();
+      } catch {
+        found = false;
+      }
+      seen.set(path, found);
     }
+    return found;
   };
   const settle = (path) => {
     // TypeScript sources import each other as "./x.js".

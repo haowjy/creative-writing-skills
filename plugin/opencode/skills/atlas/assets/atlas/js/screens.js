@@ -213,7 +213,11 @@ export function shotView(screens, ref) {
       "h3",
       null,
       `Screen: ${shot.title}`,
-      el("button", { class: "shot-open", type: "button", onclick: () => openFull(shot) }, "Full size"),
+      el(
+        "button",
+        { class: "shot-open", type: "button", onclick: () => openFull(shot) },
+        "Full size",
+      ),
     ),
     frame,
     el("ol", { class: "shot-regions" }, lines),

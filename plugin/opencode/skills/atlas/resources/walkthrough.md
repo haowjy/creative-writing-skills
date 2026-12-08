@@ -1,131 +1,123 @@
 # Standalone HTML Walkthrough
 
-Use this mode for a single-topic, offline `file://` walkthrough, explanation, or
-briefing combining step sequences, annotated images, inline video clips,
-Flow-style Mermaid drill-down maps, tables, comparisons, and an evidence
-gallery.
+Copy a starter and make it your own. The finished explainer opens from
+`file://` without a server, build step, or network access.
 
-## Author One `walkthrough.md`, Compile One Offline File
+## Choose a Starter
 
-Never read or hand-edit `assets/walkthrough/shell.css`, `shell.js`, or the
-compiled `index.html`. Author only one clean, GitHub-readable
-**`walkthrough.md`** (Markdown + lightweight directives) beside `images/`,
-`videos/`, and `screens.json`, then compile it into a single self-contained
-offline `file://` `index.html` (`build-walkthrough.mjs` fails closed with line
-numbers on syntax or manifest errors):
+- **editorial** (default): one page for a short, image-led explanation.
+- **tabbed**: separate views for a map, walkthrough, and evidence.
+- **canvas**: a map-first guide with a **Read | Map** toggle.
+- **scrolly**: a scrolling narrative with a map beside the story.
+- **doc**: a single-document Markdown reader with sticky **On this page** ToC and optional embedded maps.
+- **multidoc**: a multi-document handbook with grouped sidebar, `⌘K` search, ToC, and optional embedded maps.
 
 ```sh
-# Scaffold a single-page walkthrough.md starter
-node <skill-dir>/scripts/build-walkthrough.mjs --init my-explainer/
-
-# Compile into one standalone offline HTML file
-node <skill-dir>/scripts/build-walkthrough.mjs --in my-explainer/walkthrough.md --out my-explainer/index.html
+node <skill-dir>/scripts/init-explainer.mjs --list
+node <skill-dir>/scripts/init-explainer.mjs --template tabbed my-explainer/
 ```
 
-*(For bespoke HTML layouts, `walkthrough.json` + `views.html` is also supported
-via `--in walkthrough.json` or `--init --json`.)*
+Edit `index.html` for the story and maps, `style.css` for presentation, and
+`data.js` for media and steps. Open `index.html` directly in a browser and reload
+after edits. Keep the whole folder when sharing it, including `assets/` and any
+images or videos. Use relative paths and classic scripts: browser modules
+and `fetch()` for local files can fail over `file://`.
 
-## `walkthrough.md` Format
+Scaffolding refuses to replace an existing `index.html`. Use `--force` only
+when you intend to replace the starter files, including edits to them.
 
-1. **Frontmatter:** `title`, `brand` (required), `stamp` (version/date),
-   optional `screens: screens.json` (`resources/media.md`), and optional
-   `extraCss`.
-2. **Flexible layout (1 view or N views):**
-   - Omit `:::view` completely for a **single scrolling page** (the top bar
-     omits the tab strip automatically).
-   - Wrap sections in `:::view id=<id> label="<Label>" [count=steps|evidence|<n>]`
-     … `:::` only when separate tabs genuinely help. Do **not** pad a subject
-     into a 4-tab template.
-3. **Supported Markdown subset:** headings `#`–`###` (`#` + following paragraph
-   becomes the view header and lead), paragraphs, flat `- ` / `1. ` lists,
-   `| Pipe | Tables |`, inline `` `code` ``, `**bold**`, `*italic*`,
-   `[links](url)`, inline images `![alt](src)`, and `[Open](evidence:<id>)`
-   lightbox triggers. (`####`, blockquotes, and nested lists are not supported.)
-4. **Interactive directives** (close every `:::` block with a bare `:::`):
-   - **`:::cards`** (or `:::compare`): `### Card title [highlight|decision] pill="Optional"`
-     blocks rendered as a responsive 2-column panel grid.
-   - **`:::map id=<slug> [page=<relative/atlas.md>] [title="..."] [caption="..."] [hidden]`**:
-     Compiles an inline ```` ```mermaid ```` flowchart or an existing Markdown
-     Atlas `.md` page (auto-populating inspectors and recursively loading
-     relative `- Opens:` child pages) using `assets/atlas/js/`'s layout and
-     collision-free orthogonal router, with auto-generated `.map-inspector`,
-     stacked-card drill-down, breadcrumbs, and zoom/fit controls.
-     - Use lowercase slug IDs (`a-z`, `0-9`, `-`).
-     - Add `hidden` on a drill-down-only child `:::map id=child hidden` so it
-       loads inside its parent's drill-down without also rendering standalone.
-     - **Required Mermaid syntax** (every box on its own line with `:::kind`,
-       every arrow with a quoted label; full box kinds & rules in
-       `assets/atlas/README.md`, "The pages"):
-       ```markdown
-       :::map id=flow title="How it moves"
-       ```mermaid
-       flowchart LR
-         intake["Intake<br/><small>receives items</small>"]:::person
-         core["Core<br/><small>applies rules</small>"]:::group
-         intake -->|"1. sends"| core
-         core -.->|"optional port"| intake
-       ```
-       opens: core=core-detail
+## Write Maps in HTML
 
-       ## core
-       One-line summary shown in the inspector.
-       - Paths: `src/core.ts`
-       :::
-       ```
-   - **`:::tabs`** with `::tab id=<id> label="<Label>"`: tabbed maps or state
-     machines (`role="tablist"`).
-   - **`:::steps`**:
-     ```markdown
-     :::steps
-     ::step title="Four places to review" shot=four-surfaces link=flow/core linkLabel="Core"
-     One concise line explaining what happens here and why.
+A `<script type="text/atlas-map" data-id="...">` block defines one React Flow
+map. Use the [Markdown Atlas format](../assets/atlas/README.md#the-pages):
+one fenced Mermaid flowchart, a `:::kind` on each box, quoted arrow labels, and
+`## <box-id>` sections for what the details panel shows. In an explainer, `- Opens:` names
+another block's `data-id`, not a Markdown file. A child map needs only its
+script block. Where a map shows depends on the starter: in **editorial**,
+**tabbed**, **doc** and **multidoc**, a `<div class="map-frame" data-map="id">`
+shows the block whose `data-id` matches; **canvas** opens the first map block on
+the page, and **scrolly** the block with `data-id="system"`, else the first.
 
-     ::step title="Micro clip" video=videos/clip.mp4 poster=videos/clip.poster.jpg micro link=flow/intake
-     Short 2–10s silent clips loop muted while visible and pause off-screen.
+````html
+<script type="text/atlas-map" data-id="overview" data-title="Request path">
+```mermaid
+flowchart LR
+  reader["Reader"]:::person
+  intake["Intake"]:::service
+  reader -->|"sends request"| intake
+```
 
-     ::step title="Multi-media step" link=flow/core
-     Combine a chaptered clip and annotated frames in one step.
-       ::media video=videos/reply.mp4 poster=videos/reply.poster.jpg
-         - 0:00 | Start | First caption shown while playing.
-         - 0:08.5 | Result | Second caption.
-       ::media shot=after-undo label="After Undo"
-     :::
-     ```
-     - `link=<map-id>/<box-id>` (optional `linkLabel="..."`) jumps to and
-       selects that box in the named map, drilling into child layers if needed.
-     - String `shot=<id>` values resolve and validate straight from `screens.json`.
-     - Write captions that say what changed or why it matters — never restate
-       the step title or narrate interface controls.
-   - **`:::gallery`** with `::item [id=<id>] cat=<cat> tag="<Tag>" [pill=<tone>] [shot=<id>|src=<path>|video=<path>] [poster=<path>] [micro] title="<Title>"` + description line(s).
+## intake
+Checks incoming requests before handing them to the worker.
+- Opens: intake-detail
+</script>
 
-## Media Behavior in the Runtime
+<script type="text/atlas-map" data-id="intake-detail" data-title="Inside intake">
+```mermaid
+flowchart LR
+  guard["Check request"]:::module
+  queue["Queue"]:::store
+  guard -->|"passes accepted request"| queue
+```
+</script>
+````
 
-- **Annotated images (`shot`):** Full stage width, SVG `evenodd` spotlight
-  cutout mask on hover/focus/click, floating **Zoom** button (after click when
-  zooming enlarges the target), and a 2-column legend grid below.
-- **Inline video (`video`):** Sized to natural aspect ratio (no black
-  pillarboxes). `micro` clips loop muted with no native controls (skipping
-  autoplay under `prefers-reduced-motion`, click toggles play/pause); longer
-  clips with `- time | Chapter | Caption` bullets get a scrubbable segmented
-  timeline and offline-safe live caption strip. Every video pauses below 40%
-  visibility, on step/view change, and on lightbox open/close.
+In **canvas**, put the reading view's Markdown in a
+`<script type="text/atlas-doc">` block. The **Read | Map** toggle switches
+between that text and the graph. In **doc**, write one
+`<script type="text/markdown" id="doc-source">` block; in **multidoc**, write
+multiple `<script type="text/atlas-doc" data-group="..." data-id="..." data-title="...">`
+blocks. Both **doc** and **multidoc** render Markdown with local
+`assets/marked.min.js` and mount any `<div class="map-frame" data-map="id"></div>`
+matching a `<script type="text/atlas-map" data-id="id">` block. An embedded map
+runs wider than the text column, up to 1280px across the page, so it stays usable
+beside its details panel; add `data-width="text"` to keep one inside the column.
+
+## Add Screenshots, Steps, and Evidence
+
+Follow the sample entries in the copied `data.js`; each starter shows the
+fields it renders. Define each shot once in `EXPLAINER_SCREENS`, then reuse its
+ID in a step or evidence entry:
+
+- **Screenshots:** Set the image path, natural dimensions, and callout regions
+  in image pixels. [Media prep](media.md) covers capture and the region format.
+- **Steps:** In `EXPLAINER_STEPS`, give each step a short title and say what
+  changed or why it matters. Pair it with a shot or a clip. In **tabbed**,
+  `diagramLink.target` takes `<map-id>/<box-id>` to jump to a box.
+- **Videos:** Use local MP4 and poster paths. Keep loops short and muted; where
+  the starter supports chapters and captions, use timestamps in seconds.
+- **Evidence gallery:** In **tabbed**, add gallery items to
+  `EXPLAINER_EVIDENCE`. Give each item a title and enough context to tell
+  what its image or video proves.
+
+## Refresh After the Skill Updates
+
+An explainer keeps the copies of the map engine and shared modules it was made
+with. To take a newer skill's fixes, refresh them:
+
+```sh
+node <skill-dir>/scripts/init-explainer.mjs --refresh-assets my-explainer/
+```
+
+It replaces the map's runtime (React, React Flow, ELK, the map bundle, and
+`atlas-map.css`, the map's styles), and the shared modules (`marked.min.js`, `explainer-base.*`, `explainer-docs.*`,
+`explainer-shell.*`, `explainer-media.*`) that the page's `index.html` uses or
+already has in `assets/`. It leaves your HTML, styles, data and media alone.
+
+If the page's `<head>` doesn't link `assets/atlas-map.css`, add
+`<link rel="stylesheet" href="assets/atlas-map.css" />` before `style.css`.
+Explainers made before the map's styles moved into that file don't link it, and
+their dotted arrows draw solid until they do.
 
 ## Verify Over `file://`
 
-Deliver ready-to-open static output with its local assets (no build step for the
-reader, no CDN scripts or remote fonts unless disclosed). Open the compiled
-`index.html` directly via `file://` in a browser (with networking disabled when
-offline use is promised):
-
-- Check that names, claims, figures, and relationships match the source, and the
-  first view makes the main point without a click.
-- Check desktop (~1280px) and mobile (`375px`) widths: zero console or page
-  errors, zero horizontal overflow, readable contrast in light and dark themes.
-  Scroll the gallery before checking `img.complete` (`loading="lazy"`).
-- Exercise every control present (including keyboard access and visible focus):
-  top-bar nav (when multi-view), map node selection, stacked-card drill-down +
-  breadcrumbs + zoom/pan/fit, stepping (buttons, progress track,
-  `ArrowLeft`/`ArrowRight`, **All steps** toggle), callout spotlights and
-  **Zoom**, `link` jumps, video playback/scrubbing, gallery filters, lightbox
-  (`Esc` returns focus), and theme toggle.
-- Report any checks you could not perform.
+- Open the shared folder's `index.html` without a server or network. Check the
+  console and network panel for errors, missing local files, or remote requests.
+- Check desktop and 375px widths, light and dark themes, and visible keyboard
+  focus. Scroll to lazy-loaded media before checking that it loaded.
+- Exercise the controls the starter uses: map selection, drill-down and back,
+  pan, zoom, fit and fullscreen (including Escape); tabs or **Read | Map**;
+  step navigation, callouts, video playback and seeking, gallery filters and
+  lightboxes. Check that links land on the right box or item.
+- Compare names, claims, and relationships to their sources. Stamp the page
+  with the version, date, or commit it describes.

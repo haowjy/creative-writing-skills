@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feature Walkthrough</title>
+  <link rel="stylesheet" href="assets/xyflow-base.css" />
+  <link rel="stylesheet" href="assets/atlas-map.css" />
+  <link rel="stylesheet" href="assets/explainer-base.css" />
+  <link rel="stylesheet" href="assets/explainer-media.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">Feature Name</span>
+      <span class="brand-meta">
+        <span>Project</span>
+        <span class="brand-commit">main @ commit</span>
+      </span>
+    </div>
+
+    <div class="view-tabs" role="tablist" aria-label="Walkthrough views">
+      <button type="button" class="view-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-view="overview">
+        <span>Overview</span>
+      </button>
+      <button type="button" class="view-tab" role="tab" id="tab-walkthrough" aria-selected="false" aria-controls="panel-walkthrough" data-view="walkthrough">
+        <span>Walkthrough</span>
+        <span class="tab-count" id="walkthroughCount">2</span>
+      </button>
+      <button type="button" class="view-tab" role="tab" id="tab-evidence" aria-selected="false" aria-controls="panel-evidence" data-view="evidence">
+        <span>Evidence</span>
+        <span class="tab-count" id="evidenceCount">1</span>
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <!-- ==================== OVERVIEW TAB ==================== -->
+  <section class="view-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <header class="page-header">
+      <h1>One clear sentence describing the feature's core model</h1>
+      <p class="lead">
+        Summarize how the user interacts with this feature and the single path that handles every action under the hood.
+      </p>
+    </header>
+
+    <div class="invariant-grid">
+      <article class="invariant-card is-accent">
+        <h2>Primary invariant</h2>
+        <p>State the rule that never breaks, even across concurrent edits or retries.</p>
+      </article>
+      <article class="invariant-card">
+        <h2>One command path</h2>
+        <p>Every UI surface sends the same command and shares one recovery path.</p>
+      </article>
+    </div>
+
+    <div class="map-section">
+      <div class="section-head">
+        <h2>System map</h2>
+        <p class="section-meta">Select a stacked card to drill in</p>
+      </div>
+      <div class="map-frame" data-map="overview">
+        <div class="map-workspace"></div>
+      </div>
+    </div>
+
+    <!-- Embedded Atlas Map Definitions (Mermaid + Inspector Notes) -->
+    <script type="text/atlas-map" data-id="overview" data-title="Feature overview" data-caption="Click Worker to drill into its internal stages.">
+```mermaid
+flowchart LR
+  user["User<br/><small>triggers action</small>"]:::person
+  ui["UI surface<br/><small>optimistic feedback</small>"]:::module
+  worker["Command handler<br/><small>validates & settles</small>"]:::group
+  store["Durable store<br/><small>state + receipt</small>"]:::store
+
+  user -->|"1. clicks action"| ui
+  ui -->|"2. sends command"| worker
+  worker -->|"3. commits"| store
+```
+
+## user
+Starts the action and sees immediate feedback.
+
+## ui
+Shows optimistic state and wires the Undo control to the returned receipt.
+- Paths: `src/ui/ActionBar.tsx`
+
+## worker
+Applies the command idempotently and records a receipt for reversal.
+- Paths: `src/server/command.ts`
+- Opens: worker-detail
+
+## store
+Holds the authoritative state and Undo receipts.
+- Paths: `src/db/schema.ts`
+    </script>
+
+    <script type="text/atlas-map" data-id="worker-detail" data-title="Command handler stages" data-caption="Validation, apply, and receipt write happen in one transaction.">
+```mermaid
+flowchart LR
+  parse["Parse command<br/><small>idempotency key</small>"]:::module
+  apply["Apply change<br/><small>merge against base</small>"]:::service
+  receipt["Write receipt<br/><small>enables Undo</small>"]:::store
+
+  parse -->|"valid"| apply
+  apply -->|"merged"| receipt
+```
+
+## parse
+Checks the idempotency key so retries return the stored result instead of duplicating work.
+
+## apply
+Merges the change against the base version.
+
+## receipt
+Records the inverse patch so Undo is exact.
+    </script>
+
+    <div class="overview-cta">
+      <div class="overview-cta-text">
+        <strong>Step through the real screens</strong>
+        <span>Follow each user action from trigger to settled state.</span>
+      </div>
+      <button type="button" class="ghost-btn" data-jump-view="walkthrough">
+        Start walkthrough →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== WALKTHROUGH TAB ==================== -->
+  <section class="view-panel" id="panel-walkthrough" role="tabpanel" aria-labelledby="tab-walkthrough" hidden>
+    <div class="stepper" id="stepper" data-mode="step">
+      <div class="stepper-bar">
+        <span class="step-count" id="stepCount" aria-live="polite">1 / 2</span>
+        <nav class="step-dots" id="stepDots" aria-label="Jump to step"></nav>
+        <div class="stepper-actions">
+          <!-- biome-ignore lint/a11y/useSemanticElements: a segmented control; fieldset sizing breaks the inline toolbar. -->
+          <div class="segmented" role="group" aria-label="Display mode">
+            <button type="button" class="icon-btn mode-btn" data-mode="step" aria-pressed="true" aria-label="One step at a time" title="One step at a time">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+            </button>
+            <button type="button" class="icon-btn mode-btn" data-mode="all" aria-pressed="false" aria-label="Show all steps" title="Show all steps">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="stepper-nav">
+            <button type="button" class="icon-btn" id="stepPrev" aria-label="Previous step" title="Previous step (←)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="stepNext" aria-label="Next step" title="Next step (→)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="step-body" id="stepBody" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ==================== EVIDENCE TAB ==================== -->
+  <section class="view-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+    <div class="evidence-head">
+      <div>
+        <h1>Evidence gallery</h1>
+        <p class="lead">Captured screenshots and clips from the running app.</p>
+      </div>
+      <!-- biome-ignore lint/a11y/useSemanticElements: a segmented control; fieldset sizing breaks the inline toolbar. -->
+      <div class="filter-pills" id="evidenceFilters" role="group" aria-label="Filter evidence"></div>
+    </div>
+    <div class="evidence-grid" id="evidenceGrid"></div>
+    <div class="empty-state" id="evidenceEmpty" hidden>
+      <p>No evidence items match this filter.</p>
+      <button type="button" class="ghost-btn" id="evidenceReset">Show all</button>
+    </div>
+  </section>
+</main>
+
+<!-- Evidence Lightbox Modal -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-backdrop" data-close></div>
+  <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-bar">
+      <div class="lightbox-heading">
+        <span class="lightbox-tag" id="lightboxTag"></span>
+        <h3 class="lightbox-title" id="lightboxTitle">Evidence</h3>
+      </div>
+      <div class="lightbox-controls">
+        <span class="lightbox-count" id="lightboxCount"></span>
+        <button type="button" class="icon-btn" id="lightboxPrev" aria-label="Previous item" title="Previous (←)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="lightboxNext" aria-label="Next item" title="Next (→)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="lightboxClose" aria-label="Close" title="Close (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-body" id="lightboxBody"></div>
+    <div class="lightbox-foot" id="lightboxSummary"></div>
+  </div>
+</div>
+
+<script src="assets/react.min.js"></script>
+<script src="assets/react-dom.min.js"></script>
+<script src="assets/jsx-runtime.js"></script>
+<script src="assets/xyflow.min.js"></script>
+<script src="assets/elk.bundled.js"></script>
+<script src="assets/atlas-map.js"></script>
+<script src="assets/explainer-base.js"></script>
+<script src="assets/explainer-media.js"></script>
+<script src="data.js"></script>
+<script src="assets/walkthrough.js"></script>
+</body>
+</html>

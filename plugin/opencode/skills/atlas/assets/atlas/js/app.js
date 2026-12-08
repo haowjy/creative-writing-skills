@@ -1,36 +1,28 @@
-/*
- * The viewer: one page, one nav (System, Code, Journeys, State machines, Dependencies). A page below
- * the top has a breadcrumb: floating over the map's corner, or the first line of the article. The route is the URL hash:
- *   #<level>[/<box>]        a level page, as a Map or as Read (Markdown); the header toggles
- *   #flows/<flow>           #machines   #dependencies   #journeys[/<journey>[/<step>]]
- *   #doc/<path>[/<fragment>] any repo path (Markdown, a file, a directory), full window over whatever was open
- * Every route is a history entry except choosing a box or step, so the browser's Back and the
- * Back button walk the same trail.
- */
+import { createChrome } from "./chrome.js";
 import {
   DEPENDENCIES_PAGE,
-  DOCUMENTS,
   MAP_DIR,
   NAV,
   STATE_MACHINES_INDEX,
   sourceUrl,
   storageKey,
-  TITLE,
 } from "./config.js";
 import { paintEntry } from "./files.js";
+import { createFullscreen } from "./fullscreen.js";
 import { createJourneys } from "./journeys.js";
 import { createMap } from "./map.js";
-import { docHash, isDocPath, loadFailure, paintMarkdown } from "./markdown.js";
+import { isDocPath, loadFailure, paintInline, paintMarkdown, pathLink, route } from "./markdown.js";
 import { item, loadLevelPages, resolveParticipant } from "./pages.js";
-import { closeFull, loadScreens, shotCrop } from "./screens.js";
+import { closeFull, loadScreens, shotCrop, shotView } from "./screens.js";
+import { createSearch } from "./search.js";
 import {
-  currentTheme,
+  adjustablePanel,
   el,
   fetchRepoEntry,
   fetchRepoFile,
   onThemeChange,
-  panelButton,
-  pinTheme,
+  panelToggle,
+  showPanel,
 } from "./shell.js";
 
 const root = document.getElementById("root");
@@ -41,9 +33,14 @@ const READ_PAGES = {
   ...(NAV.dependencies && { dependencies: DEPENDENCIES_PAGE }),
 };
 
+const CLOSE_ICON =
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
 /** Level id → { id, title, path, page, trail }: every level page (see loadLevelPages). */
 let levels = new Map();
 let navLevels = [];
+let search;
+let chrome;
 /** The screens manifest (see screens.js), null when the config names none, or the Error that stopped it loading. */
 let screens = null;
 let mode = "map";
@@ -52,6 +49,13 @@ try {
 } catch {
   // No storage: Map for this visit.
 }
+
+let activeMap = null;
+const fullscreen = createFullscreen({
+  target: root,
+  esc: false,
+  onChange: (next) => activeMap?.setFullscreen(next),
+});
 
 // ---- Routes and history ----
 
@@ -106,6 +110,8 @@ const close = () => {
   else go(home(), { replace: true });
 };
 
+const setFullscreen = (next) => fullscreen.set(next);
+
 document.addEventListener("click", (event) => {
   const link = event.target.closest?.("a[href^='#']");
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button || link.target)
@@ -113,23 +119,52 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   go(link.getAttribute("href"));
 });
+
 addEventListener("keydown", (event) => {
+  const inInput =
+    event.target instanceof HTMLElement &&
+    (event.target.tagName === "INPUT" ||
+      event.target.tagName === "TEXTAREA" ||
+      event.target.isContentEditable);
+
+  if (search?.handleShortcut(event, inInput)) return;
+
+  if (
+    event.key === "[" &&
+    !inInput &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.altKey &&
+    !search?.isOpen &&
+    !docView
+  ) {
+    event.preventDefault();
+    chrome?.toggleRail();
+    return;
+  }
+
   if (event.key !== "Escape" || event.defaultPrevented || event.target.closest?.("dialog")) return;
+  if (chrome?.closeMobileRail()) {
+    event.preventDefault();
+    return;
+  }
+  if (fullscreen.active) {
+    event.preventDefault();
+    setFullscreen(false);
+    return;
+  }
   if (docView) return close();
-  const route = parseHash();
-  const level = route.kind === "level" ? levels.get(route.id) : null;
+  const r = parseHash();
+  const level = r.kind === "level" ? levels.get(r.id) : null;
   const parent = level?.trail.at(-1);
   if (parent) go(parent.hash, { transition: { direction: "up", box: parent.box } });
 });
+
 addEventListener("popstate", () => render());
 addEventListener("hashchange", () => render());
 onThemeChange(() => {
   baseKey = docKey = null;
   render();
-});
-const narrowScreen = matchMedia("(max-width: 719px)");
-narrowScreen.addEventListener("change", () => {
-  if (chrome.links) syncChrome(parseHash());
 });
 
 // ---- The page under the nav ----
@@ -142,6 +177,7 @@ let docView = null;
 let docKey = null;
 
 async function render() {
+  if (!chrome) return;
   const mine = ++seq;
   const r = parseHash();
   const routeTransition = transition;
@@ -151,7 +187,8 @@ async function render() {
     return;
   }
   hideDoc();
-  syncChrome(r);
+  if (fullscreen.active && !(r.kind === "level" && mode === "map")) setFullscreen(false);
+  chrome.sync(r, mode);
   const key =
     r.kind === "level" ? `level:${r.id}:${mode}` : r.kind === "read" ? `read:${r.key}` : "journeys";
   if (key === baseKey) {
@@ -197,44 +234,62 @@ async function mount(r, routeTransition) {
         nav,
         screens,
         transition: routeTransition,
-        crumbs: crumbs(level.trail, level.title),
+        crumbs: null,
+        fullscreen: {
+          active: fullscreen.active,
+          toggle: () => fullscreen.toggle(),
+        },
+        env: {
+          storageKey,
+          paintInline,
+          pathLink,
+          route,
+          shotCrop,
+          shotView,
+          adjustablePanel,
+          showPanel,
+          panelToggle,
+          savePositions: async (repoPath, positions) => {
+            const response = await fetch("positions", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({
+                path: repoPath,
+                positions: Object.fromEntries(positions),
+              }),
+            });
+            if (!response.ok) {
+              throw new Error((await response.text()) || response.statusText);
+            }
+            const { lines } = await response.json();
+            const next = [];
+            for (const line of lines.split("\n").filter(Boolean)) {
+              const m = /^%% at (\S+) (-?\d+) (-?\d+)$/.exec(line);
+              if (m) next.push({ id: m[1], x: Number(m[2]), y: Number(m[3]), line: 0 });
+            }
+            level.page.mermaid.positions = next;
+          },
+          el,
+        },
       });
+      activeMap = map;
       const update = (route) => map.select(route.box);
       update(r);
-      return { update, dispose: map.dispose };
+      return {
+        update,
+        dispose() {
+          if (activeMap === map) activeMap = null;
+          map.dispose();
+        },
+      };
     }
     return mountRead(level.path, r.box, level.trail, level.title);
   }
   return mountRead(r.path, r.fragment, r.flow ? [{ title: NAV.journeys, hash: "#journeys" }] : []);
 }
 
-/** `System › Server › conversation`: the trail to a page and its own name, or null at the top. */
-function crumbs(trail, current) {
-  if (!trail.length) return null;
-  return el(
-    "nav",
-    { class: "crumbs", "aria-label": "Breadcrumb" },
-    ...trail.flatMap((t) => [
-      el(
-        "a",
-        {
-          href: t.hash,
-          onclick: (event) => {
-            event.preventDefault();
-            go(t.hash, { transition: { direction: "up", box: t.box } });
-          },
-        },
-        t.title,
-      ),
-      "›",
-    ]),
-    el("span", { "aria-current": "page" }, current),
-  );
-}
-
 /**
- * A page as Markdown, full width, diagrams inline; `target` is a heading id to scroll to. A page
- * with a `trail` starts with its breadcrumb, above the title; `current` names it (else its title).
+ * A page as Markdown, full width, diagrams inline; `target` is a heading id to scroll to.
  */
 async function mountRead(path, target, trail = [], current = null) {
   const article = el("article", { class: "md" });
@@ -250,8 +305,10 @@ async function mountRead(path, target, trail = [], current = null) {
       wireDiagram(holder, source, scrollTo),
     );
     const level = [...levels.values()].find((l) => l.path === path)?.page;
-    const line = crumbs(trail, current ?? article.querySelector("h1")?.textContent ?? path);
-    if (line) article.prepend(line);
+    const h1Text = article.querySelector("h1")?.textContent;
+    if (h1Text && trail.length && !current) {
+      chrome.renderTopbarCrumbs(trail, h1Text);
+    }
     showView(article, level);
     showShots(article, level);
   } catch (error) {
@@ -355,6 +412,14 @@ function showDoc({ path, fragment }) {
   const scroll = el("div", { class: "doc-scroll" }, article);
   const title = el("strong", null, path);
   if (!docView) {
+    const closeBtn = el("button", {
+      type: "button",
+      class: "icon-button",
+      "aria-label": "Close",
+      title: "Close (Esc)",
+      onclick: close,
+    });
+    closeBtn.innerHTML = CLOSE_ICON;
     docView = el(
       "div",
       { class: "doc-view", role: "dialog", "aria-label": "Page" },
@@ -363,17 +428,7 @@ function showDoc({ path, fragment }) {
         { class: "doc-head" },
         el("button", { type: "button", class: "text-button", onclick: back }, "← Back"),
         el("div", { class: "doc-title" }, title, pathLine(path)),
-        el(
-          "button",
-          {
-            type: "button",
-            class: "icon-button",
-            "aria-label": "Close",
-            title: "Close (Esc)",
-            onclick: close,
-          },
-          "×",
-        ),
+        closeBtn,
       ),
       scroll,
     );
@@ -400,72 +455,14 @@ function hideDoc() {
   docKey = null;
 }
 
-// ---- The chrome ----
-
-const chrome = {};
-
-function buildChrome() {
-  const links = [
-    ...navLevels.map((l) => ({ section: l.id, href: `#${l.id}`, label: l.title })),
-    ...["journeys", "machines", "dependencies"]
-      .filter((s) => NAV[s])
-      .map((s) => ({ section: s, href: `#${s}`, label: NAV[s] })),
-  ];
-  chrome.links = new Map(links.map((l) => [l.section, el("a", { href: l.href }, l.label)]));
-  chrome.docs = DOCUMENTS.length
-    ? el(
-        "details",
-        { class: "docs-menu" },
-        el("summary", { class: "bar-link" }, "Docs"),
-        el(
-          "div",
-          { class: "docs-list" },
-          DOCUMENTS.map((doc) => {
-            const link = el("a", { href: docHash(doc.path) }, doc.title);
-            link.addEventListener("click", () => chrome.docs.removeAttribute("open"));
-            return link;
-          }),
-        ),
-      )
-    : null;
-  chrome.modes = ["read", "map"].map((m) =>
-    el(
-      "button",
-      { type: "button", "data-mode": m, onclick: () => setMode(m) },
-      m === "read" ? "Read" : "Map",
-    ),
-  );
-  chrome.toggle = el(
-    "div",
-    { class: "segmented", role: "group", "aria-label": "View" },
-    chrome.modes,
-  );
-  const theme = el("button", {
-    type: "button",
-    class: "icon-button",
-    "aria-label": "Switch theme",
-    title: "Switch theme",
-  });
-  const sync = () => {
-    const dark = currentTheme() === "dark";
-    theme.textContent = dark ? "☀" : "☾";
-    theme.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    theme.title = dark ? "Switch to light theme" : "Switch to dark theme";
-    theme.setAttribute("aria-pressed", String(dark));
-  };
-  theme.addEventListener("click", () => pinTheme(currentTheme() === "dark" ? "light" : "dark"));
-  onThemeChange(sync);
-  sync();
-  const header = el(
-    "header",
-    { class: "topbar" },
-    el("nav", { class: "levels", "aria-label": "Sections" }, [...chrome.links.values()]),
-    chrome.docs,
-    chrome.toggle,
-    panelButton,
-    theme,
-  );
-  return [header];
+function selectSearchItem(levelId, boxId) {
+  if (mode === "map") showPanel();
+  const targetHash = `#${levelId}/${encodeURIComponent(boxId)}`;
+  if (location.hash === targetHash) {
+    base?.update(parseHash());
+  } else {
+    go(targetHash);
+  }
 }
 
 function setMode(next) {
@@ -475,35 +472,23 @@ function setMode(next) {
   render();
 }
 
-/** The nav's current entry, and the Read | Map toggle on level pages. */
-function syncChrome(r) {
-  const level = r.kind === "level" ? levels.get(r.id) : null;
-  // A level in the nav is its own entry (Server, even opened from System); a child is its nearest such ancestor's.
-  const section = level
-    ? [r.id, ...level.trail.map((t) => t.hash.slice(1)).reverse()].find((id) =>
-        chrome.links.has(id),
-      )
-    : r.kind === "journeys"
-      ? "journeys"
-      : r.section;
-  for (const [id, a] of chrome.links) {
-    if (id === section) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  }
-  chrome.toggle.hidden = r.kind !== "level";
-  // The map and the journeys have a details panel; a page read as text has none.
-  panelButton.hidden = matchMedia("(max-width: 719px)").matches || !(r.kind === "journeys" || (level && mode === "map"));
-  for (const b of chrome.modes) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
-  document.title = `${level?.page.title ?? "Atlas"}${level?.page.view ? ` · ${level.page.view}` : ""} · ${TITLE}`;
-}
-
 // ---- Start ----
 
 async function main() {
   ({ roots: navLevels, levels } = await loadLevelPages(fetchRepoFile, MAP_DIR));
   screens = await loadScreens();
+  search = createSearch(levels, selectSearchItem);
   if (location.hash.startsWith("#doc/") && !history.state) history.replaceState(stateNow(), "");
-  root.replaceChildren(...buildChrome(), host);
+  chrome = createChrome({
+    root,
+    host,
+    levels,
+    navLevels,
+    searchTrigger: search.trigger,
+    go,
+    setMode,
+  });
+  root.replaceChildren(...chrome.elements, search.backdrop);
   await render();
 }
 

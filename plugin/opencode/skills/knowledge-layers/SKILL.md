@@ -96,7 +96,7 @@ starting layout for a new KB.
 - **Ingest:** to capture a settled change, follow `resources/capture.md`.
 - **Maintain:** when moving or renaming a page, fix every reference to it.
 - **Sweep:** when asked, read each page in the tree against the project as
-  it is now (the code, the other pages, the docs) and delete or correct what
+  it is now (its files, the other pages, the docs) and delete or correct what
   no longer holds: stale claims, contradictions, orphan pages, rules with no
   reason. `/creative-writing-skills:md-validation` checks links and diagrams.
 

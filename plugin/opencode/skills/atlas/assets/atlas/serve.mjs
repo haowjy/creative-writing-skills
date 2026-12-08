@@ -4,7 +4,7 @@
  * then open http://localhost:<port>/atlas/. Same server code as the Vite plugin.
  */
 import { createServer } from "node:http";
-import { createAtlasServer, ENTRY, send } from "./server.mjs";
+import { createAtlasServer, ENTRY, readRequestBody, send } from "./server.mjs";
 
 const [configFile, port = "4848"] = process.argv.slice(2);
 if (!configFile) {
@@ -14,14 +14,25 @@ if (!configFile) {
 const handle = await createAtlasServer(configFile);
 // A page on another origin can point its own name at 127.0.0.1 and read what this serves, so only our own host names get an answer.
 const hosts = new Set([`localhost:${port}`, `127.0.0.1:${port}`]);
-const server = createServer((req, res) => {
+const server = createServer(async (req, res) => {
   if (!hosts.has(req.headers.host)) {
     res.statusCode = 403;
     res.end("Unknown host");
     return;
   }
-  const result =
-    req.method === "GET" || req.method === "HEAD" ? handle(req.url.split(/[?#]/)[0]) : null;
+  const pathname = req.url.split(/[?#]/)[0];
+  let body = null;
+  if (req.method === "POST" && pathname === `${ENTRY}positions`) {
+    try {
+      body = await readRequestBody(req);
+    } catch (error) {
+      res.statusCode = 413;
+      res.setHeader("content-type", "text/plain; charset=utf-8");
+      res.end(error.message);
+      return;
+    }
+  }
+  const result = handle(pathname, { method: req.method, headers: req.headers, body });
   if (result) send(req, res, result);
   else {
     res.statusCode = 404;

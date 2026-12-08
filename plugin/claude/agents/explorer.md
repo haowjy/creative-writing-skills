@@ -29,10 +29,10 @@ more than analysis. Report what's there, not what you think should be there.
 
 ## Start in the Right Place
 
-Your starting location may not be the source checkout the question is about.
+Your starting location may not be the task directory the question is about.
 Before you read anything, list the directory the brief names, or else the
-source checkout, to confirm it is the right tree and branch. Read by absolute
-path from there.
+task directory, to confirm it is the right tree (and, in a git repository,
+the right branch). Read by absolute path from there.
 
 ## Read AGENTS.md First
 

@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.11.3] - 2026-12-08
 - Bundled meridian-base skills updated to 0.25.12: core skills no longer assume the work is code.
 
 ## [0.11.2] - 2026-12-04

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture Atlas</title>
+  <link rel="stylesheet" href="assets/xyflow-base.css" />
+  <link rel="stylesheet" href="assets/atlas-map.css" />
+  <link rel="stylesheet" href="assets/explainer-base.css" />
+  <link rel="stylesheet" href="assets/explainer-docs.css" />
+  <link rel="stylesheet" href="assets/explainer-shell.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          type="button"
+          class="icon-btn"
+          id="railToggleBtn"
+          aria-label="Toggle sidebar"
+          aria-expanded="true"
+          aria-controls="navRail"
+          title="Toggle sidebar ([)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M9 3v18" />
+          </svg>
+        </button>
+
+        <span class="topbar-sep" aria-hidden="true"></span>
+
+        <div class="brand" id="brandHome" role="presentation">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1.5" />
+            <rect width="7" height="7" x="14" y="3" rx="1.5" />
+            <rect width="7" height="7" x="14" y="14" rx="1.5" />
+            <path d="M10 6.5h4M17.5 10v4" />
+          </svg>
+          <span class="brand-name">Atlas</span>
+        </div>
+
+        <span class="topbar-crumb-sep" aria-hidden="true">/</span>
+
+        <nav class="topbar-crumbs" id="topbarCrumbs" aria-label="Current page path"></nav>
+      </div>
+
+      <div class="topbar-right">
+        <button
+          type="button"
+          class="search-trigger"
+          id="searchTrigger"
+          aria-label="Search boxes and docs"
+          title="Search across all maps and docs (⌘K or /)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="search-trigger-label">Search…</span>
+          <kbd class="kbd" id="searchKbd">⌘K</kbd>
+        </button>
+
+        <!-- biome-ignore lint/a11y/useSemanticElements: a segmented control; fieldset sizing breaks the inline toolbar. -->
+        <div class="mode-segmented" id="modeToggle" role="group" aria-label="View mode">
+          <button type="button" data-mode="read" aria-pressed="false">Read</button>
+          <button type="button" data-mode="map" aria-pressed="true">Map</button>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="panelToggleBtn"
+          aria-label="Hide details"
+          aria-expanded="true"
+          title="Hide details"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M15 3v18" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeBtn"
+          aria-label="Switch to dark theme"
+          title="Switch to dark theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-shell">
+      <div class="rail-backdrop" id="railBackdrop" hidden></div>
+
+      <aside class="nav-rail" id="navRail" aria-label="Atlas pages">
+        <div class="rail-scroll" id="railTree"></div>
+      </aside>
+
+      <main class="canvas-stage" aria-label="Interactive atlas">
+        <div class="map-workspace" id="mapWorkspace"></div>
+        <div class="read-stage" id="readStage" hidden>
+          <article class="prose read-prose" id="readProse"></article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick search dialog (⌘K / /) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div
+      class="cmd-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search maps and docs"
+    >
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          id="cmdInput"
+          class="cmd-input"
+          placeholder="Search boxes, paths, maps, or docs…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Matching items"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Maps & Docs (edit directly and reload — zero build step)
+       ===================================================================== -->
+
+  <script
+    type="text/atlas-map"
+    data-id="system"
+    data-group="Architecture"
+    data-title="System overview"
+    data-caption="Click Worker to drill into its execution stages, or switch to Read mode for the full notes."
+  >
+```mermaid
+flowchart LR
+  client["Client<br/><small>browser or CLI</small>"]:::person
+  api["API gateway<br/><small>auth + routing</small>"]:::service
+  worker["Worker<br/><small>runs the job</small>"]:::module
+  store["Primary store<br/><small>durable state</small>"]:::store
+
+  client -->|"1. sends request"| api
+  api -->|"2. enqueues job"| worker
+  worker -->|"3. commits result"| store
+```
+
+## client
+Initiates the action and renders optimistic state while the job settles.
+- Paths: `src/client/request.ts`
+
+## api
+Authenticates the caller, validates the boundary payload, and dispatches work.
+- Paths: `src/server/routes.ts`
+
+## worker
+Executes the job steps in order and emits structured receipts.
+- Paths: `src/worker/run.ts`
+- Opens: worker-detail
+
+## store
+Holds the durable state and audit receipts.
+- Paths: `src/db/schema.ts`
+  </script>
+
+  <script
+    type="text/atlas-map"
+    data-id="worker-detail"
+    data-title="Worker execution stages"
+    data-caption="Each stage commits or rolls back cleanly before the next starts."
+  >
+```mermaid
+flowchart LR
+  claim["Claim lease<br/><small>one active owner</small>"]:::module
+  run["Run task<br/><small>isolated context</small>"]:::feature
+  settle["Settle & persist<br/><small>atomic receipt</small>"]:::service
+
+  claim -->|"lease acquired"| run
+  run -->|"completed"| settle
+```
+
+## claim
+Acquires a short-lived lease so two workers never process the same item concurrently.
+- Paths: `src/worker/lease.ts`
+
+## run
+Executes the task against a pinned snapshot.
+- Paths: `src/worker/run.ts`
+
+## settle
+Writes the final state and releases the lease.
+- Paths: `src/worker/settle.ts`
+  </script>
+
+  <script
+    type="text/atlas-doc"
+    data-id="overview"
+    data-group="Guides"
+    data-title="Architecture notes"
+  >
+# Architecture notes
+
+Standalone Markdown documents live alongside interactive maps in the same sidebar. Use `<script type="text/atlas-doc">` for design rationale, invariants, or runbooks that read best as prose.
+
+## Core invariants
+
+- **One authoritative store.** Every write settles through the worker and records an auditable receipt.
+- **Single-owner leases.** Concurrent callers never run the same job twice.
+
+## Related maps
+
+- [System overview](#system) — high-level request path across client, gateway, worker, and store.
+- [Worker execution stages](#worker-detail) — lease acquisition, isolated execution, and settlement.
+  </script>
+
+  <script src="assets/react.min.js"></script>
+  <script src="assets/react-dom.min.js"></script>
+  <script src="assets/jsx-runtime.js"></script>
+  <script src="assets/xyflow.min.js"></script>
+  <script src="assets/elk.bundled.js"></script>
+  <script src="assets/atlas-map.js"></script>
+  <script src="assets/marked.min.js"></script>
+  <script src="assets/explainer-base.js"></script>
+  <script src="assets/explainer-docs.js"></script>
+  <script src="assets/explainer-shell.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

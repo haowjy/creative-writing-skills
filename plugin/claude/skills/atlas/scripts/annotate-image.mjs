@@ -6,11 +6,17 @@ import { parseArgs } from "node:util";
 import { runCli, withBrowser } from "./cli.mjs";
 
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-const jpegFrames = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+const jpegFrames = new Set([
+  0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf,
+]);
 
 export function parseImageSize(bytes) {
   if (bytes.subarray(0, 8).equals(pngSignature)) {
-    if (bytes.length >= 33 && bytes.readUInt32BE(8) === 13 && bytes.toString("ascii", 12, 16) === "IHDR") {
+    if (
+      bytes.length >= 33 &&
+      bytes.readUInt32BE(8) === 13 &&
+      bytes.toString("ascii", 12, 16) === "IHDR"
+    ) {
       const width = bytes.readUInt32BE(16);
       const height = bytes.readUInt32BE(20);
       if (width && height) return { width, height, mime: "image/png" };
@@ -87,8 +93,11 @@ export function validateManifest(manifest, images) {
         continue;
       }
       const { id: regionId, label, x, y, w, h, arrow, color, map } = region;
-      const name = hasText(regionId) ? `region ${JSON.stringify(regionId)}` : `region #${index + 1}`;
-      if (!hasText(regionId) || !slugRe.test(regionId)) add(`${name} needs a lowercase slug id (a-z, 0-9, -)`);
+      const name = hasText(regionId)
+        ? `region ${JSON.stringify(regionId)}`
+        : `region #${index + 1}`;
+      if (!hasText(regionId) || !slugRe.test(regionId))
+        add(`${name} needs a lowercase slug id (a-z, 0-9, -)`);
       else if (ids.has(regionId)) add(`duplicate region id ${JSON.stringify(regionId)}`);
       ids.add(regionId);
       if (!hasText(label)) add(`${name} needs a non-empty label`);
@@ -97,7 +106,10 @@ export function validateManifest(manifest, images) {
       } else if (validSize && (x < 0 || y < 0 || x + w > width || y + h > height)) {
         add(`${name} is outside the ${width}x${height} image`);
       }
-      if (arrow !== undefined && (!Array.isArray(arrow) || arrow.length !== 2 || !arrow.every(Number.isSafeInteger))) {
+      if (
+        arrow !== undefined &&
+        (!Array.isArray(arrow) || arrow.length !== 2 || !arrow.every(Number.isSafeInteger))
+      ) {
         add(`${name} arrow must be [fromX, fromY] in integer pixels`);
       }
       if (color !== undefined && !hasText(color)) add(`${name} color must be a non-empty string`);
@@ -109,9 +121,18 @@ export function validateManifest(manifest, images) {
   return errors;
 }
 
-const escapeXml = (text) => text.replace(/[<>&"']/g, (char) => ({
-  "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;",
-})[char]);
+const escapeXml = (text) =>
+  text.replace(
+    /[<>&"']/g,
+    (char) =>
+      ({
+        "<": "&lt;",
+        ">": "&gt;",
+        "&": "&amp;",
+        '"': "&quot;",
+        "'": "&apos;",
+      })[char],
+  );
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const teal = "#0f766e";
@@ -123,9 +144,17 @@ function nearestEdge([fromX, fromY], { x, y, w, h }) {
   const toY = clamp(fromY, y, bottom);
   if (toX !== fromX || toY !== fromY) return [toX, toY];
 
-  const edges = [[x, toY], [right, toY], [toX, y], [toX, bottom]];
+  const edges = [
+    [x, toY],
+    [right, toY],
+    [toX, y],
+    [toX, bottom],
+  ];
   return edges.reduce((best, edge) =>
-    Math.hypot(edge[0] - toX, edge[1] - toY) < Math.hypot(best[0] - toX, best[1] - toY) ? edge : best);
+    Math.hypot(edge[0] - toX, edge[1] - toY) < Math.hypot(best[0] - toX, best[1] - toY)
+      ? edge
+      : best,
+  );
 }
 
 function legendRows(regions, width) {
@@ -146,7 +175,11 @@ function legendRows(regions, width) {
   });
 }
 
-export function renderAnnotatedSvg({ width, height, title, regions }, imageHref, { legend = false } = {}) {
+export function renderAnnotatedSvg(
+  { width, height, title, regions },
+  imageHref,
+  { legend = false } = {},
+) {
   const badgeRadius = Math.min(12, width / 2, height / 2);
   const rows = legend ? legendRows(regions, width) : [];
   const legendHeight = rows.length ? 16 + rows.length * 18 : 0;
@@ -172,10 +205,12 @@ export function renderAnnotatedSvg({ width, height, title, regions }, imageHref,
   <text x="${cx}" y="${cy}" dy=".35em" text-anchor="middle" font-size="${badgeRadius * Math.min(1, 2 / String(number).length)}" font-weight="700" fill="#fff">${number}</text>
 </g>`;
   });
-  const bar = rows.length ? `<rect y="${height}" width="${width}" height="${legendHeight}" fill="#f1f5f9"/>
+  const bar = rows.length
+    ? `<rect y="${height}" width="${width}" height="${legendHeight}" fill="#f1f5f9"/>
 <g font-family="monospace" font-size="12" fill="#1e293b">
 ${rows.map((row, i) => `  <text x="10" y="${height + 20 + 18 * i}">${escapeXml(row)}</text>`).join("\n")}
-</g>` : "";
+</g>`
+    : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height + legendHeight}" viewBox="0 0 ${width} ${height + legendHeight}" role="img" font-family="system-ui, sans-serif">
 <title>${escapeXml(title)}</title>
@@ -193,8 +228,10 @@ function bakePng(svg, out) {
     writeFileSync(source, svg);
     withBrowser(`atlas-annotate-${process.pid}`, true, (browser) => {
       browser("open", pathToFileURL(source).href);
-      const [width, height] = browser("eval",
-        "Array.from(['width', 'height'], attr => document.documentElement.getAttribute(attr))").result;
+      const [width, height] = browser(
+        "eval",
+        "Array.from(['width', 'height'], attr => document.documentElement.getAttribute(attr))",
+      ).result;
       browser("set", "viewport", width, height, "1");
       browser("screenshot", "--screenshot-format", "png", out);
     });
@@ -217,9 +254,14 @@ const help = `Validate screenshot manifests or draw numbered callouts on a PNG/J
 function main() {
   const { values: flags } = parseArgs({
     options: {
-      manifest: { type: "string" }, shot: { type: "string" }, out: { type: "string" },
-      check: { type: "boolean" }, "link-image": { type: "boolean" },
-      legend: { type: "boolean" }, png: { type: "boolean" }, help: { type: "boolean", short: "h" },
+      manifest: { type: "string" },
+      shot: { type: "string" },
+      out: { type: "string" },
+      check: { type: "boolean" },
+      "link-image": { type: "boolean" },
+      legend: { type: "boolean" },
+      png: { type: "boolean" },
+      help: { type: "boolean", short: "h" },
     },
   });
   if (flags.help) return console.log(help.trimEnd());
@@ -248,7 +290,8 @@ function main() {
     }
   }
   const errors = validateManifest(shots, images);
-  if (errors.length) throw new Error(`${flags.manifest}:\n${errors.map((error) => `  ${error}`).join("\n")}`);
+  if (errors.length)
+    throw new Error(`${flags.manifest}:\n${errors.map((error) => `  ${error}`).join("\n")}`);
   if (flags.check) {
     console.log(`Checked ${Object.keys(shots).length} shot(s) in ${flags.manifest}.`);
     return;
@@ -261,11 +304,13 @@ function main() {
   if (flags.png && ext === ".svg") throw new Error("--png cannot write to a .svg output path.");
   const png = flags.png || ext === ".png";
   if (!png && ext !== ".svg") throw new Error("--out must end with .svg or .png.");
-  if (out === imagePath || out === resolve(flags.manifest)) throw new Error("--out must not overwrite an input file.");
+  if (out === imagePath || out === resolve(flags.manifest))
+    throw new Error("--out must not overwrite an input file.");
 
-  const imageHref = flags["link-image"] && !png
-    ? relative(dirname(out), imagePath).split(sep).map(encodeURIComponent).join("/")
-    : `data:${images.get(shot.image).mime};base64,${sourceBytes.toString("base64")}`;
+  const imageHref =
+    flags["link-image"] && !png
+      ? relative(dirname(out), imagePath).split(sep).map(encodeURIComponent).join("/")
+      : `data:${images.get(shot.image).mime};base64,${sourceBytes.toString("base64")}`;
   const svg = renderAnnotatedSvg(shot, imageHref, flags);
   mkdirSync(dirname(out), { recursive: true });
   if (png) bakePng(svg, out);

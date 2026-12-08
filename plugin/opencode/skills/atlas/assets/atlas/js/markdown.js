@@ -7,8 +7,8 @@ import { MAP_DIR, opensLocally, STATE_MACHINES_INDEX, sourceUrl } from "./config
 import { resolveHref, slug } from "./pages.js";
 import { el } from "./shell.js";
 
-// Pinned like the other scripts: marked in the HTML, Mermaid here because it is 3.5 MB and
-// loads when the first diagram is drawn.
+// Mermaid is 3.5 MB, so it loads from jsDelivr on demand when the first Read-mode diagram is
+// drawn (React, React Flow and marked are vendored under vendor/).
 const MERMAID = {
   src: "https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js",
   integrity: "sha384-T/0lMUdJpd2S1ZHtRiofG3htU3xPCrFVeAQ1UUE2TJwlEJSV5NUwn30kP28n238E",
@@ -34,8 +34,8 @@ function loadMermaid() {
 }
 
 /**
- * A CSS colour as "rgb(r, g, b)", which Mermaid's colour maths parses (it can't read oklch or
- * color-mix), laid over `ground` so a translucent colour comes out as it shows on the page.
+ * A CSS color as "rgb(r, g, b)", which Mermaid's color maths parses (it can't read oklch or
+ * color-mix), laid over `ground` so a translucent color comes out as it shows on the page.
  */
 function toRgb(css, ground) {
   const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
@@ -116,34 +116,46 @@ const ZOOM_STEP = 1.25;
 
 /**
  * Zoom buttons for a diagram holder. Natural size is where text reads and the holder scrolls;
- * "Fit" scales it to the holder's width.
+ * Fit scales it to the holder's width.
  */
 function addZoom(holder) {
   const svg = holder.querySelector("svg");
   const natural = svg.viewBox.baseVal.width;
   if (!natural) return;
   let scale = 1;
+  const readout = el("span", { class: "md-diagram-zoom" }, "100%");
   const set = (next) => {
     scale = Math.min(Math.max(next, 0.2), 4);
     svg.style.width = `${natural * scale}px`;
     svg.style.maxWidth = "none";
     svg.style.height = "auto";
+    readout.textContent = `${Math.round(scale * 100)}%`;
   };
   const fit = () => set((holder.clientWidth - 26) / natural);
-  const button = (label, name, onclick) =>
-    el(
-      "button",
-      { type: "button", class: "text-button", "aria-label": name, title: name, onclick },
-      label,
-    );
+  const iconButton = (d, name, onclick) => {
+    const btn = el("button", {
+      type: "button",
+      class: "icon-button",
+      "aria-label": name,
+      title: name,
+      onclick,
+    });
+    btn.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    return btn;
+  };
   holder.prepend(
     el(
       "div",
       { class: "md-diagram-tools" },
-      button("−", "Zoom out", () => set(scale / ZOOM_STEP)),
-      button("100%", "Natural size", () => set(1)),
-      button("+", "Zoom in", () => set(scale * ZOOM_STEP)),
-      button("Fit", "Fit to width", fit),
+      iconButton("M5 12h14", "Zoom out", () => set(scale / ZOOM_STEP)),
+      readout,
+      iconButton("M12 5v14M5 12h14", "Zoom in", () => set(scale * ZOOM_STEP)),
+      iconButton("M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5", "Reset to 100%", () => set(1)),
+      iconButton(
+        "M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2",
+        "Fit to width",
+        fit,
+      ),
     ),
   );
   // Nothing opens wider than its holder: the scrollbar is a diagram-height away, so a reader sees a
@@ -168,7 +180,7 @@ export const repoRoute = (path, fragment) =>
     ? { href: docHash(path, fragment) }
     : { href: sourceUrl(path), external: true };
 
-/** A link to a repo path, labelled with the path. */
+/** A link to a repo path, labeled with the path. */
 export function pathLink(path) {
   const to = repoRoute(path);
   return el(

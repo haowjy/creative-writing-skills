@@ -1,5 +1,5 @@
 /*
- * The geometry of frames (labelled outlines around boxes): how far a frame stands off its members,
+ * The geometry of frames (labeled outlines around boxes): how far a frame stands off its members,
  * where its label sits, and the shape a frame has for the boxes where they are now. A frame is derived
  * from its members whenever the map is drawn, never saved. No DOM.
  */
@@ -27,7 +27,12 @@ const TITLE_CLEAR = 4;
 
 /** Where an unbroken frame's label sits (page.css: `.group-frame-label`), given its text's measured width. */
 function insideTitle(outline, textWidth) {
-  return { x: outline.x + 14, y: outline.y + 10, w: Math.min(textWidth + 10, outline.w - 28), h: TITLE_HEIGHT };
+  return {
+    x: outline.x + 14,
+    y: outline.y + 10,
+    w: Math.min(textWidth + 10, outline.w - 28),
+    h: TITLE_HEIGHT,
+  };
 }
 
 /** The spots a broken frame's label may take: round each member's outline, above it first. */
@@ -48,7 +53,12 @@ export function titleSpots(members, textWidth) {
 
 /** Whether a box lies on `spot`. */
 export const coversTitle = (box, spot) =>
-  overlaps(box, { x: spot.x - TITLE_CLEAR, y: spot.y - TITLE_CLEAR, w: spot.w + 2 * TITLE_CLEAR, h: spot.h + 2 * TITLE_CLEAR });
+  overlaps(box, {
+    x: spot.x - TITLE_CLEAR,
+    y: spot.y - TITLE_CLEAR,
+    w: spot.w + 2 * TITLE_CLEAR,
+    h: spot.h + 2 * TITLE_CLEAR,
+  });
 
 /**
  * Where a broken frame's label sits: the first of its spots no box covers, so a box dragged over
@@ -77,11 +87,23 @@ export function frameShapes(frames, rects, titleWidth, noteIds = new Set()) {
     const textWidth = titleWidth(frame.label);
     shapes.set(frame.id, {
       ...outline,
-      title: fractured ? memberTitle(members.map((m) => m.rect), rects, textWidth) : insideTitle(outline, textWidth),
+      title: fractured
+        ? memberTitle(
+            members.map((m) => m.rect),
+            rects,
+            textWidth,
+          )
+        : insideTitle(outline, textWidth),
       label: frame.label,
       nodes: frame.nodes,
       fractured,
-      members: members.map(({ id, rect }) => ({ id, x: rect.x - outline.x, y: rect.y - outline.y, w: rect.w, h: rect.h })),
+      members: members.map(({ id, rect }) => ({
+        id,
+        x: rect.x - outline.x,
+        y: rect.y - outline.y,
+        w: rect.w,
+        h: rect.h,
+      })),
     });
   }
   return shapes;
