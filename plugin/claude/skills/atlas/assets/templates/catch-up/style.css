@@ -350,7 +350,7 @@ body {
   outline-offset: 1px;
 }
 
-/* ---- What you asked for: each request, with optional before/now contrast ----
+/* ---- What we did: each entry, with optional before/now contrast ----
    When an entry has a .before, the pair sits side by side on a wide screen with a hairline
    divider and stacks on a phone with hanging labels. Without .before, the entry runs full
    width with no extra label row. */

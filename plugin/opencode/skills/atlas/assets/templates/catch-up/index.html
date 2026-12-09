@@ -7,7 +7,7 @@
        sentences naming no person or private detail; claude.ai reads it when the page is
        published as an artifact. -->
   <title>Billing export rewrite</title>
-  <meta name="claude:search" content="A catch-up page for a rewrite of a nightly billing export. It lists the questions waiting on the reader, where the work stands with a map of the export path, and where each of their requests stands." />
+  <meta name="claude:search" content="A catch-up page for a rewrite of a nightly billing export. It lists the questions waiting on the reader, where the work stands with a map of the export path, and what the agent did." />
   <link rel="stylesheet" href="assets/xyflow-base.css" />
   <link rel="stylesheet" href="assets/atlas-map.css" />
   <link rel="stylesheet" href="assets/explainer-base.css" />
@@ -57,28 +57,56 @@
   </div>
 
   <!-- =====================================================================
-       Working example of a catch-up page (Markdown rendered by catch-up.js).
-       The sections below are one layout that works; adapt or drop any of them.
+       Catch-up starter (Markdown rendered by catch-up.js). The sections below
+       are one working example; adapt or drop any of them.
 
-       Hooks that catch-up.js and style.css read (leave blank lines inside
-       each div/details so its body renders as Markdown):
+       Starting a page: copy with `node <skill-dir>/scripts/init-explainer.mjs
+       --template catch-up <dir>`, then replace `<title>`, `<meta
+       name="claude:search" content="...">` (kept right after `<title>`), and
+       the Markdown below. Blank lines inside a <div> or <details> let its body
+       render as Markdown.
+
+       Hooks catch-up.js and style.css read:
        - <div class="item" data-id="..." data-options="A | B" data-group="..."
               data-updated="2026-12-08T15:40" data-done="2026-12-08T15:40">
-         Adds clickable answer buttons (or "Done" if data-options is omitted),
-         a note box saved to answers.json (or db answers/<data-id> on claude.ai),
-         a group select when several groups have open items, and a top-bar open
-         count. Keep data-id stable once set; data-done marks an item resolved
-         and moves it into a collapsed "Answered (N)" section after the open items.
-       - <details class="fold"> right after a paragraph opens from an inline
-         toggle at the end of that paragraph.
-       - <div class="request"> styles a compact list entry. A <div class="before">
+         Adds clickable answer buttons ("Done" when data-options is omitted), a
+         note box, and Save. data-id keys saved answers (changing or reusing it
+         breaks the match with existing replies); items without data-id or with
+         data-done get no answer controls. data-group adds a group select on the
+         heading row when two or more groups have open items (filtered items use
+         hidden="until-found" so find-in-page reaches them). data-done marks an
+         item resolved; resolved items and items already saved as answered on a
+         prior load fold into a collapsed "Answered (N)" <details> after open
+         items (answering mid-visit leaves the card in place until reload). The
+         top bar's open count drops only when an answer is saved or marked
+         data-done, not on unsaved drafts.
+       - <details class="fold"> placed right after a paragraph appends its
+         toggle to the end of that paragraph instead of taking its own row.
+       - <div class="request"> styles a compact entry; a <div class="before">
          and <div class="now"> inside sit side by side on wide screens and stack
-         on a phone, for the rare entry where the before is the news.
-       - <body data-updated="..."> and data-updated on any element highlight
-         blocks newer than the reader's last visit.
-       - Inline code outside maps copies on click.
-       - In a map, every arrow needs a quoted label; the console names any
-         line a map drops.
+         on narrow ones. Headings inside .item, .fold, and .request stay out of
+         the "On this page" outline (shown only with 6+ h2 sections and no
+         .timeline).
+       - <body data-updated="..."> and data-updated="..." on any element take
+         local time (YYYY-MM-DDTHH:MM; date-only parses as local midnight).
+         Elements newer than the version this browser last saw get .is-new
+         (skipped on data-done items).
+       - Inline <code> outside <pre> and .map-frame copies on click.
+       - Embedded maps (<div class="map-frame" data-map="id"> + <script
+         type="text/atlas-map" data-id="id">) start with the details panel
+         closed; every arrow needs a quoted label, and the console logs any
+         dropped line.
+
+       Answers (read-only for the agent; mark handled items with data-done):
+       - Local file://: Chrome and Edge ask once for the page's folder and then
+         save to answers.json beside index.html (merging by latest `at`); other
+         browsers download answers.json on Save. Format:
+         { "<data-id>": { "question": "...", "option": "...|null", "note": "...", "at": "<ISO UTC>" } }.
+         A withdrawn answer stays in the file with option: null and note: "".
+       - Published on claude.ai (resources/catch-up-artifact.md): each answer
+         saves to the artifact database at answers/<data-id> with the same four
+         fields. Unsaved drafts, open folds, active group filter, and theme
+         survive a republish via window.claude.hot.
        ===================================================================== -->
   <script type="text/markdown" id="doc-source">
 # Billing export rewrite
@@ -167,29 +195,29 @@ The old export is one nightly job that builds every invoice in memory. The new o
 | [PR #321](https://github.com/acme/billing/pull/321) rounding note, `rounding-note` | Draft, CI failing: one snapshot test |
 | Release | None yet: v4.2 ships with the EU cutover |
 
-## What you asked for
+## What we did
 
 <div class="request" data-updated="2026-12-08T15:40">
 
-### Stop the export timing out on large accounts
+### Made the export stream each account
 
-Streams per account in staging and finishes in 40 seconds. In review as [PR #318](https://github.com/acme/billing/pull/318), CI passing.
+Large accounts no longer stall the nightly run: the largest finishes in 40 seconds in staging. In review as [PR #318](https://github.com/acme/billing/pull/318), CI passing.
 
 </div>
 
 <div class="request" data-updated="2026-12-08T15:10">
 
-### Prove the new export matches the old one before customers get it
+### Compared the new export with the old one
 
-Done: 41 of 9,872 staging invoices differ, all by one cent, which raised the rounding question above.
+41 of 9,872 staging invoices differ, all by one cent, which raised the rounding question above. Done.
 
 </div>
 
 <div class="request" data-updated="2026-12-08T15:40">
 
-### No night where every region gets a bad file
+### Planned a cutover that can't break every region at once
 
-Waiting on your cutover call above: if you agree, EU goes first, a day ahead of the rest.
+If you agree, EU goes first, a day ahead of the rest. Waiting on your cutover call above.
 
 </div>
 

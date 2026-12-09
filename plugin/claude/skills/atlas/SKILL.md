@@ -48,10 +48,10 @@ directly; `resources/walkthrough.md` covers writing and checking them.
   in the text: a design, an RFC, a report someone reads top to bottom.
 - **multidoc:** several documents with a sidebar and search: a handbook or a
   set of related guides the reader looks things up in.
-- **catch-up** (`resources/catch-up.md`, optional layout patterns in
-  `resources/catch-up-patterns.md`): a living page you keep current while the
-  work runs, for a reader who checks in when they choose instead of watching
-  the chat. Supports interactive questions the reader answers on the page,
+- **catch-up** (starter: `assets/templates/catch-up/index.html`, with its
+  authoring notes at the top): a living page you keep current while the work
+  runs, for a reader who checks in when they choose instead of watching the
+  chat. Supports interactive questions the reader answers on the page,
   new-since-last-visit stamps, maps, and an optional companion history page.
   To publish one as a claude.ai artifact they answer from a phone:
   `resources/catch-up-artifact.md`.
