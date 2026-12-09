@@ -347,8 +347,8 @@ export function resolveParticipant(levels, name) {
   return hits[0];
 }
 
-/** The item of a section with this key, or undefined. */
-export const item = (section, key) => section.items.find((it) => it.key === key);
+/** The item of a section with this key, or undefined; a box may have no section of its own. */
+export const item = (section, key) => section?.items.find((it) => it.key === key);
 
 /** Backtick-quoted repo paths in a list value. */
 export const pathsOf = (value) => [...value.matchAll(/`([^`]+)`/g)].map((m) => m[1]);

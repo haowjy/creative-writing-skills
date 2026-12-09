@@ -12,7 +12,7 @@ body {
 /* ---- Topbar inner layout & scroll-progress hairline ---- */
 
 .topbar-inner {
-  max-width: 1080px;
+  max-width: 1240px;
   height: 100%;
   margin: 0 auto;
   padding: 0 24px;
@@ -65,20 +65,30 @@ body {
   transition: width 60ms linear;
 }
 
-/* ---- 2-column reading layout ---- */
+/* ---- 2-column reading layout: the outline on the left, where reading starts ---- */
 
 .doc-shell {
-  max-width: 1080px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 40px 24px 96px;
 }
 
+/* An empty column mirrors the outline's, so the text sits in the middle of the page. */
 .doc-layout {
   display: grid;
-  grid-template-columns: minmax(0, 74ch) 220px;
-  justify-content: center;
-  gap: 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 74ch) minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
+}
+
+.doc-layout > .toc-rail {
+  grid-column: 1;
+  justify-self: end;
+  width: min(200px, 100%);
+}
+
+.doc-layout > .prose {
+  grid-column: 2;
 }
 
 .prose > h1:first-child {
@@ -91,7 +101,12 @@ body {
 @media (max-width: 1024px) {
   .doc-layout {
     grid-template-columns: minmax(0, 74ch);
+    justify-content: center;
     gap: 0;
+  }
+
+  .doc-layout > .prose {
+    grid-column: auto;
   }
 
   .toc-rail {

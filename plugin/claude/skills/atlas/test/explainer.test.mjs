@@ -40,7 +40,7 @@ function temporaryDirectory(t) {
 
 test("each starter copies its author files and offline runtime", (t) => {
   const root = temporaryDirectory(t);
-  const names = ["editorial", "tabbed", "canvas", "scrolly", "doc", "multidoc"];
+  const names = ["editorial", "tabbed", "canvas", "scrolly", "doc", "multidoc", "catch-up"];
   assert.deepEqual(Object.keys(TEMPLATES), names);
   const listed = spawnSync(process.execPath, [script, "--list"], { encoding: "utf8" });
   assert.equal(listed.status, 0, listed.stderr);

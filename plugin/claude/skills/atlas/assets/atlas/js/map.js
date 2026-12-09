@@ -17,6 +17,10 @@ const { createContext, Fragment, useContext, useEffect, useMemo, useRef, useStat
 const MAX_FIT_ZOOM = 1.1;
 /** Room kept round the fitted drawing and the overlays. */
 const FIT_PAD = 10;
+/** The furthest the reader can zoom out. */
+const MIN_ZOOM = 0.15;
+/** Below the width where a map's details panel sits beside it (dom.js adjustablePanel). */
+const PHONE = "(max-width: 719px)";
 /** Text width at which an arrow's label wraps. */
 const LABEL_WRAP = 124;
 
@@ -280,14 +284,16 @@ function freeArea(diagram) {
  * zoom (`readable: true`), open at READABLE_ZOOM showing the start of the level: on each axis the
  * layout is centered if it fits and otherwise starts at the free area's edge; when `focus` (the first
  * box of the numbered path) isn't then visible, it moves to bring `focus` to the leading edge, never
- * past the layout's far end. A page with no numbered path opens at its top-left.
+ * past the layout's far end. A page with no numbered path opens at its top-left. On a phone the
+ * opening view fits the whole level, below READABLE_ZOOM if it must: a readable crop of a screen
+ * that narrow shows a box or two and hides that the map goes on.
  */
 function fitLevel(flow, bounds, diagram, options = {}) {
   const free = diagram && freeArea(diagram);
   if (!bounds || !free?.width) return;
   const { readable = false, focus = null, ...viewportOptions } = options;
   const fit = fitZoom(bounds, free);
-  if (readable && fit < READABLE_ZOOM) {
+  if (readable && fit < READABLE_ZOOM && !matchMedia(PHONE).matches) {
     const zoom = READABLE_ZOOM;
     const offset = (start, end, freeStart, freeSize, focusStart, focusSize) => {
       if ((end - start) * zoom <= freeSize - 2 * FIT_PAD)
@@ -312,6 +318,29 @@ function fitLevel(flow, bounds, diagram, options = {}) {
   const x = free.x + (free.width - w) / 2;
   const y = free.y + (free.height - hgt) / 2;
   flow.setViewport({ x: x - bounds.x0 * zoom, y: y - bounds.y0 * zoom, zoom }, viewportOptions);
+}
+
+/**
+ * Publish as `--map-fit-height` on the workspace the height the map's row needs to show the level
+ * at the zoom its width allows (on a phone the width fit; elsewhere no smaller than READABLE_ZOOM,
+ * as fitLevel opens it), so a short level doesn't sit in a tall empty frame. The starter's CSS caps
+ * it; a level taller than the cap opens fitted whole on a phone and cropped elsewhere (fitLevel).
+ * Call before fitLevel: the fit reads the resized area.
+ */
+function publishFitHeight(bounds, diagram) {
+  const host = diagram.closest(".map-workspace");
+  if (!host) return;
+  if (!bounds) {
+    host.style.removeProperty("--map-fit-height");
+    return;
+  }
+  const free = freeArea(diagram);
+  const chrome = diagram.getBoundingClientRect().height - free.height;
+  const widthFit = (free.width - 2 * FIT_PAD) / Math.max(1, bounds.x1 - bounds.x0);
+  const floor = matchMedia(PHONE).matches ? MIN_ZOOM : READABLE_ZOOM;
+  const zoom = Math.max(floor, Math.min(MAX_FIT_ZOOM, widthFit));
+  const height = chrome + (bounds.y1 - bounds.y0) * zoom + 2 * FIT_PAD;
+  host.style.setProperty("--map-fit-height", `${Math.ceil(height)}px`);
 }
 
 function zoomToRect(flow, rect, area, zoom = 1.35, options = {}) {
@@ -518,6 +547,7 @@ function Flow({
     const firstStep = sourceEdges.filter((e) => e.step !== null).sort((a, b) => a.step - b.step)[0];
     const focus = firstStep ? (rectsNow.current?.get(firstStep.from) ?? null) : null;
     const frame = requestAnimationFrame(() => {
+      publishFitHeight(bounds.current, diagram);
       const area = areaNow.current;
       const transitionRect = transition?.box && rectsNow.current?.get(transition.box);
       if (
@@ -560,6 +590,23 @@ function Flow({
       if (timer) clearTimeout(timer);
     };
   }, [laidOut, placement.reset, sourceEdges, flow, diagram]);
+
+  // The fit height and opening zoom differ on a phone, so crossing that width (a rotated phone, a
+  // narrowed window) sizes and fits the level again. Other resizes keep the reader's view. A resize
+  // observer, not the media query's change event: that fires before the page has laid the frame out
+  // at the new width.
+  useEffect(() => {
+    if (!laidOut) return;
+    let phone = matchMedia(PHONE).matches;
+    const observer = new ResizeObserver(() => {
+      if (matchMedia(PHONE).matches === phone) return;
+      phone = !phone;
+      publishFitHeight(bounds.current, diagram);
+      fitLevel(flow, bounds.current, diagram, { readable: true });
+    });
+    observer.observe(diagram);
+    return () => observer.disconnect();
+  }, [laidOut, flow, diagram]);
 
   const renderedNodes = useMemo(
     () =>
@@ -670,7 +717,7 @@ function Flow({
         nodesDraggable: true,
         nodesConnectable: false,
         elementsSelectable: false,
-        minZoom: 0.15,
+        minZoom: MIN_ZOOM,
         maxZoom: 2,
         proOptions: { hideAttribution: true },
         "aria-label": `${page.title} diagram`,

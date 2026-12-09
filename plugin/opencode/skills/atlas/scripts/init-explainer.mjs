@@ -13,9 +13,10 @@ export const TEMPLATES = Object.freeze({
   scrolly: "A scrolling narrative with a map beside the story.",
   doc: "A single-document Markdown reader with ToC and embedded maps.",
   multidoc: "A multi-document handbook with sidebar, search, and ToC.",
+  "catch-up": "A living page of what's going on and what waits on the reader.",
 });
 
-const runtime = {
+export const runtime = {
   "atlas/vendor/react-18.3.1.production.min.js": "react.min.js",
   "atlas/vendor/react-dom-18.3.1.production.min.js": "react-dom.min.js",
   "atlas/js/jsx-runtime.js": "jsx-runtime.js",
@@ -26,7 +27,7 @@ const runtime = {
   "explainer/atlas-map.js": "atlas-map.js",
 };
 
-const optional = {
+export const optional = {
   "atlas/vendor/marked.min.js": "marked.min.js",
   "explainer/explainer-base.css": "explainer-base.css",
   "explainer/explainer-base.js": "explainer-base.js",
@@ -36,6 +37,20 @@ const optional = {
   "explainer/explainer-shell.js": "explainer-shell.js",
   "explainer/explainer-media.css": "explainer-media.css",
   "explainer/explainer-media.js": "explainer-media.js",
+};
+
+// Pinned public builds of the vendored libraries, byte-identical to the files in atlas/vendor/,
+// for a page published where its files must stay small (publish-artifact.mjs).
+export const cdn = {
+  "atlas/vendor/react-18.3.1.production.min.js":
+    "https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js",
+  "atlas/vendor/react-dom-18.3.1.production.min.js":
+    "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js",
+  "atlas/vendor/xyflow-react-12.12.0.umd.js":
+    "https://cdn.jsdelivr.net/npm/@xyflow/react@12.12.0/dist/umd/index.js",
+  "atlas/vendor/elk-0.10.0.bundled.js":
+    "https://cdn.jsdelivr.net/npm/elkjs@0.10.0/lib/elk.bundled.js",
+  "atlas/vendor/marked.min.js": "https://cdn.jsdelivr.net/npm/marked@18.2.0/lib/marked.umd.js",
 };
 
 function selectedOptional(html, targetDir = null) {

@@ -266,7 +266,7 @@ tbody tr:hover td {
 
 .map-frame .map-workspace {
   grid-template-columns: minmax(0, 1fr) 340px;
-  height: clamp(440px, 60vh, 620px);
+  height: clamp(320px, var(--map-fit-height, 60vh), min(60vh, 620px));
 }
 
 .stepper {
@@ -301,7 +301,7 @@ tbody tr:hover td {
 
   .map-frame .map-workspace {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(340px, 50vh) auto;
+    grid-template-rows: clamp(160px, var(--map-fit-height, 50vh), 50vh) auto;
     height: auto;
   }
 

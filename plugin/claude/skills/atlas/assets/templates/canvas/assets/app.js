@@ -1,6 +1,6 @@
 /* Canvas-First Atlas glue: multi-map sidebar tree, Read | Map toggle, and full-bleed map host.
  * Shared runtimes loaded before this file:
- *   assets/atlas-map.js       (AtlasMap)   — parsePage, mountMaps
+ *   assets/atlas-map.js       (AtlasMap)   — parseMapScript, mountMaps
  *   assets/explainer-base.js  (AtlasBase)  — readSaved, saveSetting, initTheme, setHash
  *   assets/explainer-docs.js  (AtlasDocs)  — parseMarkdown, enhanceProse
  *   assets/explainer-shell.js (AtlasShell) — createSidebar, createPalette, bindShellShortcuts */
@@ -56,13 +56,7 @@
       continue;
     }
 
-    const text = raw.startsWith("# ")
-      ? raw
-      : `# ${title}\n\n${caption ? `${caption}\n\n` : ""}${raw}`;
-    const page = globalThis.AtlasMap.parsePage(text);
-    if (page.problems.length) {
-      console.warn(`Map "${id}" parse notes:`, page.problems);
-    }
+    const { page } = globalThis.AtlasMap.parseMapScript(script);
     const nodes = page.mermaid?.nodes ?? [];
     const boxCount = nodes.filter((n) => n.kind !== "note").length;
     pages.set(id, {
@@ -266,7 +260,10 @@
   // ---- Read | Map mode & details-panel state ----
 
   let viewMode = readSaved("canvas-atlas-mode") === "read" ? "read" : "map";
-  let panelHidden = readSaved("canvas-atlas-panel") === "hidden";
+  // Until the reader chooses, a phone starts with the details folded: stacked under the map they
+  // would take half the screen.
+  const savedPanel = readSaved("canvas-atlas-panel");
+  let panelHidden = savedPanel ? savedPanel === "hidden" : matchMedia("(max-width: 719px)").matches;
   let activeTrail = [];
 
   function syncPanelButton(entry) {

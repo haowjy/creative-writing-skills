@@ -80,14 +80,15 @@ export function createMapPanel({ page, path, nav, screens, env, resolveRoute, ch
   }
 
   function boxPanel(id) {
-    const section = page.sections.find((s) => s.id === id);
     const node = page.mermaid.nodes.find((n) => n.id === id);
-    if (!section || !node)
+    if (!node)
       return el(
         "div",
         { class: "panel-body" },
         el("p", { class: "doc-note" }, `No box "${id}" on this page.`),
       );
+    // A box without a section of its own still shows its name, kind and arrows.
+    const section = page.sections.find((s) => s.id === id) ?? { paragraphs: [], items: [] };
     const [sub, ...about] = section.paragraphs;
     const value = (key) => item(section, key)?.value;
     const paths = pathsOf(value("Paths") ?? "");

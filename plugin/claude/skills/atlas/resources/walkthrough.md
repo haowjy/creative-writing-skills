@@ -3,14 +3,7 @@
 Copy a starter and make it your own. The finished explainer opens from
 `file://` without a server, build step, or network access.
 
-## Choose a Starter
-
-- **editorial** (default): one page for a short, image-led explanation.
-- **tabbed**: separate views for a map, walkthrough, and evidence.
-- **canvas**: a map-first guide with a **Read | Map** toggle.
-- **scrolly**: a scrolling narrative with a map beside the story.
-- **doc**: a single-document Markdown reader with sticky **On this page** ToC and optional embedded maps.
-- **multidoc**: a multi-document handbook with grouped sidebar, `⌘K` search, ToC, and optional embedded maps.
+## Copy a Starter
 
 ```sh
 node <skill-dir>/scripts/init-explainer.mjs --list
@@ -34,7 +27,7 @@ one fenced Mermaid flowchart, a `:::kind` on each box, quoted arrow labels, and
 `## <box-id>` sections for what the details panel shows. In an explainer, `- Opens:` names
 another block's `data-id`, not a Markdown file. A child map needs only its
 script block. Where a map shows depends on the starter: in **editorial**,
-**tabbed**, **doc** and **multidoc**, a `<div class="map-frame" data-map="id">`
+**tabbed**, **doc**, **multidoc** and **catch-up**, a `<div class="map-frame" data-map="id">`
 shows the block whose `data-id` matches; **canvas** opens the first map block on
 the page, and **scrolly** the block with `data-id="system"`, else the first.
 
@@ -64,14 +57,17 @@ flowchart LR
 
 In **canvas**, put the reading view's Markdown in a
 `<script type="text/atlas-doc">` block. The **Read | Map** toggle switches
-between that text and the graph. In **doc**, write one
+between that text and the graph. In **doc** and **catch-up**, write one
 `<script type="text/markdown" id="doc-source">` block; in **multidoc**, write
 multiple `<script type="text/atlas-doc" data-group="..." data-id="..." data-title="...">`
-blocks. Both **doc** and **multidoc** render Markdown with local
+blocks. **doc**, **catch-up** and **multidoc** render Markdown with local
 `assets/marked.min.js` and mount any `<div class="map-frame" data-map="id"></div>`
 matching a `<script type="text/atlas-map" data-id="id">` block. An embedded map
 runs wider than the text column, up to 1280px across the page, so it stays usable
 beside its details panel; add `data-width="text"` to keep one inside the column.
+The "On this page" outline sits left of the text in **doc** and **catch-up**, and
+right in **multidoc**, whose left column already lists the documents; keep it
+where the starter puts it.
 
 ## Add Screenshots, Steps, and Evidence
 

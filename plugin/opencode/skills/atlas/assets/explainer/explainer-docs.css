@@ -1,9 +1,12 @@
 /* Shared docs styles: Markdown prose, code blocks with copy button, tables, and On-this-page ToC.
  * Requires explainer-base.css. Loaded before each starter's style.css. */
 
-/* ---- Right Table of Contents (On this page) ---- */
+/* ---- On-this-page outline (left in doc and catch-up, right in multidoc) ---- */
 
+/* The rail runs the article's full height: the starters' grids align items to the start, and a
+   rail only as tall as its outline gives the sticky outline no room, so it scrolls away. */
 .toc-rail {
+  align-self: stretch;
   min-width: 0;
 }
 

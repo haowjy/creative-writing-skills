@@ -310,7 +310,7 @@ code {
 
 .map-frame .map-workspace {
   grid-template-columns: minmax(0, 1fr) 336px;
-  height: clamp(460px, 64vh, 660px);
+  height: clamp(320px, var(--map-fit-height, 64vh), min(64vh, 660px));
 }
 
 .overview-cta {
@@ -711,7 +711,7 @@ code {
 
   .map-frame .map-workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(360px, 52vh) auto;
+    grid-template-rows: clamp(160px, var(--map-fit-height, 52vh), 52vh) auto;
     height: auto;
   }
 

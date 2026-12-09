@@ -133,7 +133,10 @@
       frame.append(workspace);
     }
 
-    return globalThis.AtlasMap.mountMaps(workspace, mapPages, rootId, options);
+    // On a phone the details panel would stack under the map as a tall block: it starts folded
+    // behind the map's details button, and opens in place when the reader picks a box.
+    const panelOpen = options.panelOpen ?? !matchMedia("(max-width: 719px)").matches;
+    return globalThis.AtlasMap.mountMaps(workspace, mapPages, rootId, { ...options, panelOpen });
   }
 
   function mountMapFrames(root, mapPages, options = {}) {

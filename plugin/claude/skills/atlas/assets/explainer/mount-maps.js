@@ -2,23 +2,34 @@
 import { createFullscreen, createMap } from "../atlas/js/map.js";
 import { parsePage } from "../atlas/js/pages.js";
 
-/** Parses every `<script type="text/atlas-map">` under `root` into a Map of id -> { id, title, caption, page }. */
+/**
+ * Parses one `<script type="text/atlas-map">` into { id, title, caption, page }. A line the map
+ * format rejects (an arrow without a quoted label, say) is left out of the drawing, so each one
+ * is named in the console with its line.
+ */
+export function parseMapScript(script) {
+  const id = script.dataset.id;
+  const title = script.dataset.title || id;
+  const caption = script.dataset.caption || "";
+  const raw = script.textContent.trim();
+  const heading = raw.startsWith("# ") ? "" : `# ${title}\n\n${caption ? `${caption}\n\n` : ""}`;
+  const page = parsePage(heading + raw);
+  if (page.problems.length) {
+    // Number lines from the map's own first line, not the heading added above it.
+    const added = heading.split("\n").length - 1;
+    const lines = page.problems
+      .map((p) => `  line ${p.line - added} of the map: ${p.message}`)
+      .join("\n");
+    console.warn(`Map "${id}" left out what it couldn't read:\n${lines}`);
+  }
+  return { id, title: page.title || title, caption, page };
+}
+
+/** Parses every `<script type="text/atlas-map">` under `root` into a Map of id -> parseMapScript's entry. */
 export function parseMapScripts(root = document) {
   const pages = new Map();
   for (const script of root.querySelectorAll('script[type="text/atlas-map"]')) {
-    const id = script.dataset.id;
-    if (!id) continue;
-    const title = script.dataset.title || id;
-    const caption = script.dataset.caption || "";
-    const raw = script.textContent.trim();
-    const text = raw.startsWith("# ")
-      ? raw
-      : `# ${title}\n\n${caption ? `${caption}\n\n` : ""}${raw}`;
-    const page = parsePage(text);
-    if (page.problems.length) {
-      console.warn(`Map "${id}" parse notes:`, page.problems);
-    }
-    pages.set(id, { id, title: page.title || title, caption, page });
+    if (script.dataset.id) pages.set(script.dataset.id, parseMapScript(script));
   }
   return pages;
 }

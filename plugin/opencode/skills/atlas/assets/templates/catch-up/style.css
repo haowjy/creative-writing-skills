@@ -1,0 +1,722 @@
+/* Catch-up — starter layout, item cards, filters, answer controls, and resolved/new states.
+ * Shared styles loaded before this file (override any token or rule here):
+ *   assets/atlas-map.css       — React Flow map canvas, nodes, edges, and details panel
+ *   assets/explainer-base.css  — light/dark palette tokens, reset, topbar, icon buttons, map frames
+ *   assets/explainer-docs.css  — prose typography, code blocks, tables, and On-this-page ToC */
+
+body {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ---- Topbar ---- */
+
+.topbar-inner {
+  max-width: 1328px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-meta {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.topbar-open {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar-open:hover {
+  text-decoration: underline;
+}
+
+.topbar-open.is-clear {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.topbar-link {
+  flex: none;
+  color: var(--link);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar-link:hover {
+  text-decoration: underline;
+}
+
+.topbar-link:focus-visible,
+.topbar-open:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- 2-column reading layout: the outline on the left, where reading starts ---- */
+
+.doc-shell {
+  max-width: 1328px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+
+/* An empty column mirrors the outline's, so the text sits in the middle of the page. */
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(156px, 1fr) minmax(0, 840px) minmax(156px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.doc-layout > .toc-rail {
+  grid-column: 1;
+  justify-self: end;
+  width: min(200px, 100%);
+}
+
+.doc-layout > .prose {
+  grid-column: 2;
+}
+
+/* Without an outline, drop the side columns so the text centers with the full reading width. */
+.doc-layout:not(:has(> .toc-rail:not([hidden]))) {
+  grid-template-columns: minmax(0, 840px);
+  justify-content: center;
+  gap: 0;
+}
+
+.doc-layout:not(:has(> .toc-rail:not([hidden]))) > .prose {
+  grid-column: auto;
+}
+
+.prose > h1:first-child {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+/* ---- Items: what waits on the reader ---- */
+
+/* When several groups have open items, the group select shares the row of the heading above
+   the items (catch-up.js wraps both in .items-head). */
+.prose .items-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 14px;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+
+.prose .items-head:has(> h2) {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.prose .items-head > :is(h2, h3) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.prose > .filter-select {
+  margin: 0 0 14px;
+}
+
+.items-empty {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.items-empty[hidden] {
+  display: none;
+}
+
+.items-empty.is-error {
+  color: var(--danger);
+}
+
+.prose .item {
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+  margin: 0 0 14px;
+  padding: 14px 18px 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+}
+
+.prose .item > :is(h3, h4):not(.map-frame *) {
+  margin-top: 2px;
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.item-group::before {
+  content: "· ";
+}
+
+.new-badge {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.prose .item.is-new {
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--border));
+  background: var(--accent-tint);
+}
+
+.prose .item.is-done {
+  background: transparent;
+  color: var(--muted);
+}
+
+/* Resolved items are reread for their outcome, so they stay plain text: muted, not struck. */
+.prose .item.is-done > :is(h3, h4) {
+  color: var(--ink-2);
+}
+
+.prose .item.is-done strong {
+  color: var(--ink-2);
+}
+
+/* The reader answered here; the agent hasn't resolved it yet. */
+.prose .item.is-answered {
+  background: transparent;
+}
+
+/* ---- Answer controls: options as buttons, a note, and where the answer was saved ---- */
+
+.answer {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.answer-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.answer-option {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer-option:hover {
+  border-color: var(--accent);
+}
+
+/* Pressed changes colour only, so the row keeps its size. */
+.answer-option[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-primary);
+}
+
+.answer-note {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.answer-note::placeholder {
+  color: var(--muted);
+}
+
+.answer-note-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.answer-state:empty {
+  display: none;
+}
+
+.answer-state::before {
+  content: "· ";
+}
+
+.answer-state.is-error {
+  color: var(--danger);
+}
+
+.answer-save {
+  flex: none;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  color: var(--link);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.answer-save.is-idle {
+  visibility: hidden;
+}
+
+.answer-option:focus-visible,
+.answer-note:focus-visible,
+.answer-save:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* ---- What you asked for: each request, with optional before/now contrast ----
+   When an entry has a .before, the pair sits side by side on a wide screen with a hairline
+   divider and stacks on a phone with hanging labels. Without .before, the entry runs full
+   width with no extra label row. */
+
+.prose .request {
+  padding: 12px 0 6px;
+}
+
+.prose .request:has(> .before) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 4px 16px;
+}
+
+.prose .request + .request {
+  border-top: 1px solid var(--border);
+}
+
+.prose .request > :is(h3, h4) {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.prose .request > .before {
+  color: var(--muted);
+}
+
+.prose .request > .before strong {
+  color: inherit;
+}
+
+.prose .request:has(> .before) > .before,
+.prose .request:has(> .before) > .now {
+  position: relative;
+  min-width: 0;
+}
+
+.prose .request:has(> .before) > .now {
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+.prose .request:has(> .before) > .before::before,
+.prose .request:has(> .before) > .now::before {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.prose .request:has(> .before) > .before::before {
+  content: "Before";
+  color: var(--muted);
+}
+
+.prose .request:has(> .before) > .now::before {
+  content: "Now";
+  color: var(--link);
+}
+
+.prose .request :is(p, ul, ol) {
+  margin: 0 0 6px;
+}
+
+/* ---- History: a timeline of the chapters across the top ---- */
+
+.prose .timeline {
+  margin: 8px 0 28px;
+  overflow-x: auto;
+}
+
+.prose .timeline > ol {
+  display: grid;
+  grid-auto-columns: minmax(72px, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: chapter;
+}
+
+.prose .timeline li {
+  position: relative;
+  margin: 0;
+  padding: 26px 6px 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.35;
+  counter-increment: chapter;
+}
+
+/* The track: from this dot to the next one. */
+.prose .timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.prose .timeline li::before {
+  content: counter(chapter);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 14px;
+}
+
+/* The newest chapter is where the work is now. */
+.prose .timeline li:last-child::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-primary);
+}
+
+.prose .timeline a {
+  color: var(--ink-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.prose .timeline a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* Anything else with data-updated newer than the reader's last visit. */
+.prose .is-new:not(.item) {
+  margin: 0 -12px 16px;
+  padding: 10px 12px 2px;
+  border-radius: var(--radius);
+  background: var(--accent-tint);
+}
+
+.prose .is-new:not(.item)::before {
+  content: "New";
+  display: block;
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* When a tinted block wraps a section heading (e.g. a new history chapter), keep section spacing
+   outside the tint and drop the heading's top border so "New" sits right above the title. */
+.prose .is-new:not(.item):has(> h2:first-child) {
+  margin-top: 24px;
+}
+
+.prose .is-new:not(.item) > :is(h2, h3):first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* New since the reader last looked: the tint keeps the request's own padding. */
+.prose .request.is-new:not(.item) {
+  margin: 0 -12px;
+  padding: 12px 12px 8px;
+}
+
+.prose .fold {
+  margin: 0 0 16px;
+}
+
+/* Every fold opens from a label in the link colour with a chevron after it: on its own row
+   (a <summary>), or, after a paragraph, at the end of that paragraph (catch-up.js), so an
+   item's depth costs no row and opens right under the line it explains. Either way the
+   control stays where it was, so a second click closes it. */
+.prose .fold > summary,
+.prose .fold-toggle {
+  color: var(--link);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prose .fold > summary {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 3px 0;
+  list-style: none;
+}
+
+.prose .fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose .fold-toggle {
+  display: inline;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  line-height: inherit;
+  text-align: left;
+}
+
+.prose .fold > summary::after,
+.prose .fold-toggle::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0 0.15em 0.2em 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.prose .fold[open] > summary::after,
+.prose .fold-toggle[aria-expanded="true"]::after {
+  margin-bottom: -0.05em;
+  transform: rotate(-135deg);
+}
+
+.prose .fold > summary:hover,
+.prose .fold-toggle:hover {
+  text-decoration: underline;
+}
+
+.prose .fold > summary:focus-visible,
+.prose .fold-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.prose .fold.is-inline > summary {
+  display: none;
+}
+
+.prose .fold[open] > summary {
+  margin-bottom: 8px;
+}
+
+.prose .fold.is-inline,
+.prose .item .fold {
+  margin-bottom: 12px;
+}
+
+/* Closed, an inline fold is only its toggle at the end of the paragraph above: no gap of its own. */
+.prose .fold.is-inline:not([open]) {
+  margin: 0;
+}
+
+.prose .fold.answered-items {
+  margin: 4px 0 16px;
+}
+
+.prose .fold.answered-items[hidden] {
+  display: none;
+}
+
+.prose .fold.answered-items > summary {
+  color: var(--muted);
+}
+
+.prose .fold.answered-items > summary:hover {
+  color: var(--ink);
+}
+
+.prose .fold.answered-items[open] > summary {
+  margin-bottom: 12px;
+}
+
+/* Inline code copies on click (catch-up.js); the copied state changes colour only. */
+.prose code.copyable {
+  cursor: copy;
+}
+
+.prose code.copyable:hover {
+  background: var(--accent-tint);
+}
+
+.prose code.copyable:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.prose code.copyable.is-copied {
+  background: var(--accent-tint);
+  color: var(--link);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+  .doc-layout {
+    grid-template-columns: minmax(0, 840px);
+    justify-content: center;
+    gap: 0;
+  }
+
+  .doc-layout > .prose {
+    grid-column: auto;
+  }
+
+  .toc-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner {
+    padding: 0 16px;
+  }
+
+  .topbar-meta {
+    display: none;
+  }
+
+  .doc-shell {
+    padding: 24px 16px 64px;
+  }
+
+  .prose > h1:first-child {
+    font-size: 24px;
+  }
+
+  .prose .item {
+    padding: 12px 14px 2px;
+  }
+
+  .prose :is(th, td) {
+    padding: 8px 10px;
+  }
+
+  .prose .request:has(> .before) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .prose .request:has(> .before) > .before,
+  .prose .request:has(> .before) > .now {
+    padding-left: 52px;
+    border-left: 0;
+  }
+
+  .prose .request:has(> .before) > .before::before,
+  .prose .request:has(> .before) > .now::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-bottom: 0;
+    line-height: 24.75px;
+  }
+}

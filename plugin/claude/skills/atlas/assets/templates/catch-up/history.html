@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing export rewrite: how it got here</title>
+  <link rel="stylesheet" href="assets/xyflow-base.css" />
+  <link rel="stylesheet" href="assets/atlas-map.css" />
+  <link rel="stylesheet" href="assets/explainer-base.css" />
+  <link rel="stylesheet" href="assets/explainer-docs.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- data-updated: when you last changed this page. -->
+<body data-updated="2026-12-08T15:40">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-title" id="topbarTitle">Billing export rewrite</span>
+        <span class="topbar-meta" id="updatedStamp"></span>
+      </div>
+
+      <a class="topbar-link" href="index.html">Catch-up page</a>
+
+      <button
+        type="button"
+        class="icon-btn"
+        id="themeBtn"
+        aria-label="Switch to dark theme"
+        title="Switch to dark theme"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <main class="doc-layout">
+      <aside class="toc-rail" id="tocRail" aria-label="On this page">
+        <div class="toc-sticky">
+          <div class="toc-heading">On this page</div>
+          <nav class="toc-nav" id="tocNav"></nav>
+        </div>
+      </aside>
+      <article class="prose" id="docContent" aria-label="History"></article>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       Optional companion history page beside index.html (Markdown rendered by
+       catch-up.js). <div class="timeline"> styles a numbered ordered list as
+       a horizontal timeline linking to each heading (lowercase, words joined
+       by "-"); the last entry highlights as current. <body data-updated> and
+       <div data-updated="..."> (with blank lines inside) mark changes newer
+       than the reader's last visit.
+       ===================================================================== -->
+  <script type="text/markdown" id="doc-source">
+# Billing export rewrite: how it got here
+
+From the first timeout to a staging export ready for customers. For what waits on you now, see the [catch-up page](index.html).
+
+<div class="timeline">
+
+1. [The timeout](#the-night-export-timed-out)
+2. [Streaming](#streaming-instead-of-building-in-memory)
+3. [Comparing](#checking-against-the-old-export)
+4. [Cutover](#planning-the-cutover)
+
+</div>
+
+## The night export timed out
+
+March's largest account outgrew the nightly job, which built every invoice in memory. The export stopped partway, and finance got no file that night.
+
+## Streaming instead of building in memory
+
+The exporter was rewritten to read each account's invoices in pages and write them as they arrive. Memory stays flat, and the largest account exports in 40 seconds.
+
+## Checking against the old export
+
+A week of staging runs compared every invoice with the old export. All but 41 matched; those differ by one cent on multi-currency lines, because the new exporter rounds each line before summing.
+
+<div data-updated="2026-12-08T15:40">
+
+## Planning the cutover
+
+The plan is to switch EU a day before the other regions, so a bad file reaches one region's accounting team first. It waits on two answers from you: the cutover order and the rounding.
+
+</div>
+  </script>
+
+  <script src="assets/react.min.js"></script>
+  <script src="assets/react-dom.min.js"></script>
+  <script src="assets/jsx-runtime.js"></script>
+  <script src="assets/xyflow.min.js"></script>
+  <script src="assets/elk.bundled.js"></script>
+  <script src="assets/atlas-map.js"></script>
+  <script src="assets/marked.min.js"></script>
+  <script src="assets/explainer-base.js"></script>
+  <script src="assets/explainer-docs.js"></script>
+  <script src="assets/catch-up.js"></script>
+</body>
+</html>

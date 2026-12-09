@@ -63,7 +63,9 @@ How the viewer and server work, for changing them. The rules an edit must keep a
 - The theme toggle sets the config's `tokens.dark` attribute on `<html>`; with no choice pinned it
   follows the system.
 - React, ReactDOM, `@xyflow/react`, `elkjs` (`vendor/elk-0.10.0.bundled.js`), and `marked` load from [`vendor/`](../vendor), the same files the
-  explainer starters copy. The viewer and an explainer opened from disk share the map renderer, details panel
+  explainer starters copy. A page published as a claude.ai artifact can't ship them, so
+  `scripts/publish-artifact.mjs` points its copies of the page's HTML files at the pinned CDN builds in `init-explainer.mjs`'s `cdn`
+  table, with `integrity` hashed from these files. The viewer and an explainer opened from disk share the map renderer, details panel
   and [full-screen controller](../js/fullscreen.js). Mermaid loads from the CDN in [`js/markdown.js`](../js/markdown.js),
   pinned with its `sha384`. `@xyflow/react`'s UMD build wants a `jsxRuntime` global, which
   [`js/jsx-runtime.js`](../js/jsx-runtime.js) maps onto React.
@@ -94,7 +96,16 @@ How the viewer and server work, for changing them. The rules an edit must keep a
   or above `READABLE_ZOOM`. Otherwise it opens at `READABLE_ZOOM` at the start of the level: on each axis
   the layout is centered if it fits, else starts at the free area's edge; when the first numbered box
   isn't visible there, the view moves to bring it to the leading edge, never past the layout's far end
-  (on an RL or BT page step 1 is at the right or bottom end). The Fit button always fits the whole level.
+  (on an RL or BT page step 1 is at the right or bottom end). On a phone (below 720px) it fits the
+  whole level instead, below `READABLE_ZOOM` if it must: a readable crop there shows a box or two and
+  hides that the map goes on. Before that fit, each level open sets `--map-fit-height` on the
+  `.map-workspace` to the height the level needs at the zoom its width allows (`publishFitHeight`:
+  the width fit, no lower than `READABLE_ZOOM` off a phone); the embedded starters' CSS clamps the
+  frame to it at every width, so a short map gets a short frame, and a map taller than the clamp is
+  fitted whole on a phone. A `ResizeObserver` reruns both when the width crosses the phone breakpoint
+  (the media query's change event fires before the frame is laid out at the new width); other
+  resizes keep the reader's view. Full-stage maps (canvas, scrolly) ignore the height. The Fit button
+  always fits the whole level.
 
 ## Arrow routing
 

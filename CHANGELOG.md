@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Bundles meridian-base 0.26: `/atlas` gains the catch-up page form, claude.ai publishing, and phone-friendly maps.
+
 ## [0.11.3] - 2026-12-08
 - Bundled meridian-base skills updated to 0.25.12: core skills no longer assume the work is code.
 

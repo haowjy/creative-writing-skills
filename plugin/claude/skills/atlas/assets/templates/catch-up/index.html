@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- The claude:search meta after the title says what the page is in two to four plain
+       sentences naming no person or private detail; claude.ai reads it when the page is
+       published as an artifact. -->
+  <title>Billing export rewrite</title>
+  <meta name="claude:search" content="A catch-up page for a rewrite of a nightly billing export. It lists the questions waiting on the reader, where the work stands with a map of the export path, and where each of their requests stands." />
+  <link rel="stylesheet" href="assets/xyflow-base.css" />
+  <link rel="stylesheet" href="assets/atlas-map.css" />
+  <link rel="stylesheet" href="assets/explainer-base.css" />
+  <link rel="stylesheet" href="assets/explainer-docs.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- data-updated: when you last changed this page. -->
+<body data-updated="2026-12-08T15:40">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-title" id="topbarTitle">Billing export rewrite</span>
+        <span class="topbar-meta" id="updatedStamp"></span>
+        <a class="topbar-open" id="openCount" href="#docContent">Waiting on you</a>
+      </div>
+
+      <a class="topbar-link" href="history.html">History</a>
+
+      <button
+        type="button"
+        class="icon-btn"
+        id="themeBtn"
+        aria-label="Switch to dark theme"
+        title="Switch to dark theme"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <main class="doc-layout">
+      <aside class="toc-rail" id="tocRail" aria-label="On this page">
+        <div class="toc-sticky">
+          <div class="toc-heading">On this page</div>
+          <nav class="toc-nav" id="tocNav"></nav>
+        </div>
+      </aside>
+      <article class="prose" id="docContent" aria-label="Catch-up"></article>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       Working example of a catch-up page (Markdown rendered by catch-up.js).
+       The sections below are one layout that works; adapt or drop any of them.
+
+       Hooks that catch-up.js and style.css read (leave blank lines inside
+       each div/details so its body renders as Markdown):
+       - <div class="item" data-id="..." data-options="A | B" data-group="..."
+              data-updated="2026-12-08T15:40" data-done="2026-12-08T15:40">
+         Adds clickable answer buttons (or "Done" if data-options is omitted),
+         a note box saved to answers.json (or db answers/<data-id> on claude.ai),
+         a group select when several groups have open items, and a top-bar open
+         count. Keep data-id stable once set; data-done marks an item resolved
+         and moves it into a collapsed "Answered (N)" section after the open items.
+       - <details class="fold"> right after a paragraph opens from an inline
+         toggle at the end of that paragraph.
+       - <div class="request"> styles a compact list entry. A <div class="before">
+         and <div class="now"> inside sit side by side on wide screens and stack
+         on a phone, for the rare entry where the before is the news.
+       - <body data-updated="..."> and data-updated on any element highlight
+         blocks newer than the reader's last visit.
+       - Inline code outside maps copies on click.
+       - In a map, every arrow needs a quoted label; the console names any
+         line a map drops.
+       ===================================================================== -->
+  <script type="text/markdown" id="doc-source">
+# Billing export rewrite
+
+The new exporter writes March's invoices correctly in staging. Two calls from you decide whether it ships to customers on Thursday: the cutover order and what to do with the 41 invoices that differ.
+
+## Needs you
+
+<div class="item" data-id="cutover-order" data-options="EU first | All regions at once" data-group="Export" data-updated="2026-12-08T15:40">
+
+### Cut over all regions at once, or EU first?
+
+**Recommendation: EU first.** The extra day costs nothing against Thursday, and a wrong export is the one risk staging can't test away. Without an answer by Wednesday noon, the cutover moves to next week.
+
+<details class="fold">
+<summary>2 options and their costs</summary>
+
+The new exporter matches the old one on 99.6% of staging invoices.
+
+- **EU first:** two deploys a day apart. A bad export reaches only EU accounting teams, who reconcile weekly and would catch it before month end.
+- **All regions at once:** one deploy and one rollback, and every region sees a bad export the same night.
+
+</details>
+
+</div>
+
+<div class="item" data-id="rounding" data-options="Accept the new rounding | Keep the old rounding" data-group="Finance" data-updated="2026-12-08T15:10">
+
+### Accept the 41 invoices that round differently?
+
+**Recommendation: accept the new rounding** and add a one-line note to the March export for finance.
+
+<details class="fold">
+<summary>Why they differ, and 2 options</summary>
+
+These invoices differ from the old export by one cent, all on multi-currency line items. The new exporter rounds each line, then sums; the old one summed, then rounded.
+
+- **New rounding:** totals match what customers see in the dashboard.
+- **Old rounding:** totals match last year's tax filings, but the export then disagrees with the dashboard.
+
+</details>
+
+</div>
+
+<div class="item" data-id="bucket-access" data-group="Finance" data-updated="2026-12-08T11:20">
+
+### Add the finance team to the staging bucket
+
+They need read access to `exports-staging` to compare files before Thursday. Only an org admin can grant it: **Settings → Storage → exports-staging → Share**.
+
+</div>
+
+<div class="item" data-id="csv-default" data-group="Export" data-updated="2026-12-08T09:05" data-done="2026-12-08T09:05">
+
+### Keep CSV as the default format?
+
+**Answered: yes.** XLSX stays opt-in per account.
+
+</div>
+
+<div class="item" data-id="v1-endpoint" data-group="Export" data-updated="2026-12-04T16:00" data-done="2026-12-04T16:00">
+
+### Drop the legacy `/v1/export` endpoint?
+
+**Answered: not in this change.** It gets its own deprecation notice in January.
+
+</div>
+
+## Where things stand
+
+The old export is one nightly job that builds every invoice in memory. The new one streams each account's invoices straight to storage, so a large account no longer stalls the rest.
+
+<div class="map-frame" data-map="export"></div>
+
+### Running
+
+| Who and what they're doing | Check with |
+| --- | --- |
+| Export agent, watching tonight's staging comparison | `run-7c1e` |
+| Priya, finance, checking March's EU file by hand once you grant bucket access | — |
+
+### Results
+
+| Result | State |
+| --- | --- |
+| [PR #321](https://github.com/acme/billing/pull/321) rounding note, `rounding-note` | Draft, CI failing: one snapshot test |
+| Release | None yet: v4.2 ships with the EU cutover |
+
+## What you asked for
+
+<div class="request" data-updated="2026-12-08T15:40">
+
+### Stop the export timing out on large accounts
+
+Streams per account in staging and finishes in 40 seconds. In review as [PR #318](https://github.com/acme/billing/pull/318), CI passing.
+
+</div>
+
+<div class="request" data-updated="2026-12-08T15:10">
+
+### Prove the new export matches the old one before customers get it
+
+Done: 41 of 9,872 staging invoices differ, all by one cent, which raised the rounding question above.
+
+</div>
+
+<div class="request" data-updated="2026-12-08T15:40">
+
+### No night where every region gets a bad file
+
+Waiting on your cutover call above: if you agree, EU goes first, a day ahead of the rest.
+
+</div>
+
+## Where the work lives
+
+- Notes: `~/work/billing-export/`
+- Checkout: `~/src/billing.worktrees/export-stream/`
+  </script>
+
+  <script
+    type="text/atlas-map"
+    data-id="export"
+    data-title="Nightly export path"
+    data-caption="One nightly run, from the scheduler to the finance team."
+  >
+```mermaid
+flowchart LR
+  scheduler["Nightly scheduler"]:::service
+  exporter["Exporter<br/><small>streams per account</small>"]:::module
+  bucket["Export bucket<br/><small>one file per account</small>"]:::store
+  finance["Finance team"]:::person
+
+  scheduler -->|"starts at 02:00 UTC"| exporter
+  exporter -->|"writes CSV"| bucket
+  finance -->|"downloads"| bucket
+```
+
+## exporter
+Reads each account's invoices in pages and writes them as they arrive, so memory stays flat.
+  </script>
+
+  <script src="assets/react.min.js"></script>
+  <script src="assets/react-dom.min.js"></script>
+  <script src="assets/jsx-runtime.js"></script>
+  <script src="assets/xyflow.min.js"></script>
+  <script src="assets/elk.bundled.js"></script>
+  <script src="assets/atlas-map.js"></script>
+  <script src="assets/marked.min.js"></script>
+  <script src="assets/explainer-base.js"></script>
+  <script src="assets/explainer-docs.js"></script>
+  <script src="assets/catch-up.js"></script>
+</body>
+</html>

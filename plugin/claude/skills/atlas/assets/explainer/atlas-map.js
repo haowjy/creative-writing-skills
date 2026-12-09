@@ -611,8 +611,8 @@ function resolveParticipant(levels, name) {
   return hits[0];
 }
 
-/** The item of a section with this key, or undefined. */
-const item = (section, key) => section.items.find((it) => it.key === key);
+/** The item of a section with this key, or undefined; a box may have no section of its own. */
+const item = (section, key) => section?.items.find((it) => it.key === key);
 
 /** Backtick-quoted repo paths in a list value. */
 const pathsOf = (value) => [...value.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
@@ -2298,14 +2298,15 @@ function createMapPanel({ page, path, nav, screens, env, resolveRoute, choose })
   }
 
   function boxPanel(id) {
-    const section = page.sections.find((s) => s.id === id);
     const node = page.mermaid.nodes.find((n) => n.id === id);
-    if (!section || !node)
+    if (!node)
       return el(
         "div",
         { class: "panel-body" },
         el("p", { class: "doc-note" }, `No box "${id}" on this page.`),
       );
+    // A box without a section of its own still shows its name, kind and arrows.
+    const section = page.sections.find((s) => s.id === id) ?? { paragraphs: [], items: [] };
     const [sub, ...about] = section.paragraphs;
     const value = (key) => item(section, key)?.value;
     const paths = pathsOf(value("Paths") ?? "");
@@ -2563,6 +2564,10 @@ const { createContext, Fragment, useContext, useEffect, useMemo, useRef, useStat
 const MAX_FIT_ZOOM = 1.1;
 /** Room kept round the fitted drawing and the overlays. */
 const FIT_PAD = 10;
+/** The furthest the reader can zoom out. */
+const MIN_ZOOM = 0.15;
+/** Below the width where a map's details panel sits beside it (dom.js adjustablePanel). */
+const PHONE = "(max-width: 719px)";
 /** Text width at which an arrow's label wraps. */
 const LABEL_WRAP = 124;
 
@@ -2826,14 +2831,16 @@ function freeArea(diagram) {
  * zoom (`readable: true`), open at READABLE_ZOOM showing the start of the level: on each axis the
  * layout is centered if it fits and otherwise starts at the free area's edge; when `focus` (the first
  * box of the numbered path) isn't then visible, it moves to bring `focus` to the leading edge, never
- * past the layout's far end. A page with no numbered path opens at its top-left.
+ * past the layout's far end. A page with no numbered path opens at its top-left. On a phone the
+ * opening view fits the whole level, below READABLE_ZOOM if it must: a readable crop of a screen
+ * that narrow shows a box or two and hides that the map goes on.
  */
 function fitLevel(flow, bounds, diagram, options = {}) {
   const free = diagram && freeArea(diagram);
   if (!bounds || !free?.width) return;
   const { readable = false, focus = null, ...viewportOptions } = options;
   const fit = fitZoom(bounds, free);
-  if (readable && fit < READABLE_ZOOM) {
+  if (readable && fit < READABLE_ZOOM && !matchMedia(PHONE).matches) {
     const zoom = READABLE_ZOOM;
     const offset = (start, end, freeStart, freeSize, focusStart, focusSize) => {
       if ((end - start) * zoom <= freeSize - 2 * FIT_PAD)
@@ -2858,6 +2865,29 @@ function fitLevel(flow, bounds, diagram, options = {}) {
   const x = free.x + (free.width - w) / 2;
   const y = free.y + (free.height - hgt) / 2;
   flow.setViewport({ x: x - bounds.x0 * zoom, y: y - bounds.y0 * zoom, zoom }, viewportOptions);
+}
+
+/**
+ * Publish as `--map-fit-height` on the workspace the height the map's row needs to show the level
+ * at the zoom its width allows (on a phone the width fit; elsewhere no smaller than READABLE_ZOOM,
+ * as fitLevel opens it), so a short level doesn't sit in a tall empty frame. The starter's CSS caps
+ * it; a level taller than the cap opens fitted whole on a phone and cropped elsewhere (fitLevel).
+ * Call before fitLevel: the fit reads the resized area.
+ */
+function publishFitHeight(bounds, diagram) {
+  const host = diagram.closest(".map-workspace");
+  if (!host) return;
+  if (!bounds) {
+    host.style.removeProperty("--map-fit-height");
+    return;
+  }
+  const free = freeArea(diagram);
+  const chrome = diagram.getBoundingClientRect().height - free.height;
+  const widthFit = (free.width - 2 * FIT_PAD) / Math.max(1, bounds.x1 - bounds.x0);
+  const floor = matchMedia(PHONE).matches ? MIN_ZOOM : READABLE_ZOOM;
+  const zoom = Math.max(floor, Math.min(MAX_FIT_ZOOM, widthFit));
+  const height = chrome + (bounds.y1 - bounds.y0) * zoom + 2 * FIT_PAD;
+  host.style.setProperty("--map-fit-height", `${Math.ceil(height)}px`);
 }
 
 function zoomToRect(flow, rect, area, zoom = 1.35, options = {}) {
@@ -3064,6 +3094,7 @@ function Flow({
     const firstStep = sourceEdges.filter((e) => e.step !== null).sort((a, b) => a.step - b.step)[0];
     const focus = firstStep ? (rectsNow.current?.get(firstStep.from) ?? null) : null;
     const frame = requestAnimationFrame(() => {
+      publishFitHeight(bounds.current, diagram);
       const area = areaNow.current;
       const transitionRect = transition?.box && rectsNow.current?.get(transition.box);
       if (
@@ -3106,6 +3137,23 @@ function Flow({
       if (timer) clearTimeout(timer);
     };
   }, [laidOut, placement.reset, sourceEdges, flow, diagram]);
+
+  // The fit height and opening zoom differ on a phone, so crossing that width (a rotated phone, a
+  // narrowed window) sizes and fits the level again. Other resizes keep the reader's view. A resize
+  // observer, not the media query's change event: that fires before the page has laid the frame out
+  // at the new width.
+  useEffect(() => {
+    if (!laidOut) return;
+    let phone = matchMedia(PHONE).matches;
+    const observer = new ResizeObserver(() => {
+      if (matchMedia(PHONE).matches === phone) return;
+      phone = !phone;
+      publishFitHeight(bounds.current, diagram);
+      fitLevel(flow, bounds.current, diagram, { readable: true });
+    });
+    observer.observe(diagram);
+    return () => observer.disconnect();
+  }, [laidOut, flow, diagram]);
 
   const renderedNodes = useMemo(
     () =>
@@ -3216,7 +3264,7 @@ function Flow({
         nodesDraggable: true,
         nodesConnectable: false,
         elementsSelectable: false,
-        minZoom: 0.15,
+        minZoom: MIN_ZOOM,
         maxZoom: 2,
         proOptions: { hideAttribution: true },
         "aria-label": `${page.title} diagram`,
@@ -3468,23 +3516,34 @@ function createMap(
 /* Starter-only map mounting: parses inline <script type="text/atlas-map"> blocks and owns drill-down. */
 const { createFullscreen, createMap } = __require("./map.js");
 const { parsePage } = __require("./pages.js");
-/** Parses every `<script type="text/atlas-map">` under `root` into a Map of id -> { id, title, caption, page }. */
+/**
+ * Parses one `<script type="text/atlas-map">` into { id, title, caption, page }. A line the map
+ * format rejects (an arrow without a quoted label, say) is left out of the drawing, so each one
+ * is named in the console with its line.
+ */
+function parseMapScript(script) {
+  const id = script.dataset.id;
+  const title = script.dataset.title || id;
+  const caption = script.dataset.caption || "";
+  const raw = script.textContent.trim();
+  const heading = raw.startsWith("# ") ? "" : `# ${title}\n\n${caption ? `${caption}\n\n` : ""}`;
+  const page = parsePage(heading + raw);
+  if (page.problems.length) {
+    // Number lines from the map's own first line, not the heading added above it.
+    const added = heading.split("\n").length - 1;
+    const lines = page.problems
+      .map((p) => `  line ${p.line - added} of the map: ${p.message}`)
+      .join("\n");
+    console.warn(`Map "${id}" left out what it couldn't read:\n${lines}`);
+  }
+  return { id, title: page.title || title, caption, page };
+}
+
+/** Parses every `<script type="text/atlas-map">` under `root` into a Map of id -> parseMapScript's entry. */
 function parseMapScripts(root = document) {
   const pages = new Map();
   for (const script of root.querySelectorAll('script[type="text/atlas-map"]')) {
-    const id = script.dataset.id;
-    if (!id) continue;
-    const title = script.dataset.title || id;
-    const caption = script.dataset.caption || "";
-    const raw = script.textContent.trim();
-    const text = raw.startsWith("# ")
-      ? raw
-      : `# ${title}\n\n${caption ? `${caption}\n\n` : ""}${raw}`;
-    const page = parsePage(text);
-    if (page.problems.length) {
-      console.warn(`Map "${id}" parse notes:`, page.problems);
-    }
-    pages.set(id, { id, title: page.title || title, caption, page });
+    if (script.dataset.id) pages.set(script.dataset.id, parseMapScript(script));
   }
   return pages;
 }
@@ -3692,6 +3751,7 @@ function mountMaps(host, pages, rootId, options = {}) {
   return api;
 }
 
+  __exports.parseMapScript = parseMapScript;
   __exports.parseMapScripts = parseMapScripts;
   __exports.mountMaps = mountMaps;
 

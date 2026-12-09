@@ -222,7 +222,7 @@ input {
   line-height: 1;
 }
 
-/* ---- Embedded React Flow map frame (used by doc, multidoc, editorial) ---- */
+/* ---- Embedded React Flow map frame (used by doc, multidoc, editorial, catch-up) ---- */
 
 .map-frame {
   margin: 20px 0 26px;
@@ -257,14 +257,15 @@ input {
 .map-frame .map-workspace {
   position: relative;
   display: grid;
-  height: clamp(380px, 52vh, 520px);
+  /* The map engine sets --map-fit-height to the level at the zoom the frame's width allows. */
+  height: clamp(320px, var(--map-fit-height, 52vh), min(52vh, 520px));
   min-height: 0;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .map-frame.is-wide .map-workspace {
-  height: clamp(440px, 66vh, 680px);
+  height: clamp(320px, var(--map-fit-height, 66vh), min(66vh, 680px));
 }
 
 .map-frame.is-fullscreen .map-workspace {
@@ -275,7 +276,7 @@ input {
 @media (max-width: 720px) {
   .map-frame .map-workspace {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(280px, 44vh) auto;
+    grid-template-rows: clamp(160px, var(--map-fit-height, 50vh), 50vh) auto;
     height: auto;
   }
 
