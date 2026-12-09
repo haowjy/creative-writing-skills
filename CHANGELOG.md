@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.4] - 2026-12-09
+
 - Bundles meridian-base 0.26: `/atlas` gains the catch-up page form, claude.ai publishing, and phone-friendly maps.
 
 ## [0.11.3] - 2026-12-08
