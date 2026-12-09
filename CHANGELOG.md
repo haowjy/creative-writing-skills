@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.5] - 2026-12-09
+
 - Bundles meridian-base 0.26.1: `/atlas` catch-up pages rely on the starter template, with fewer layout prescriptions.
 
 ## [0.11.4] - 2026-12-09

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mars_version": "0.47.0",
   "plugin_name": "creative-writing-skills",
-  "version": "0.11.4",
+  "version": "0.11.5",
   "inputs_hash": "sha256:8864f0ca2a37f87d3d3f6635fbf4cf1d5faeabf82f781a0e9c1a689d5078885e",
   "dependencies": {
     "meridian-base": {
@@ -15,7 +15,7 @@
     }
   },
   "files": {
-    "claude/.claude-plugin/plugin.json": "sha256:f36f0409b0e981dfdce2074f00a9103d89347e5dfdcdaa41800975012f342329",
+    "claude/.claude-plugin/plugin.json": "sha256:fba44380bc5e2283f465e2db8a4134921c5aba9a228cb740bde5c73792e73842",
     "claude/agents/brainstormer.md": "sha256:131c75d94dd0885a1128fd96e5417ba2123a7c8ca2f5fdc3b82e6c8b64490992",
     "claude/agents/character-sim.md": "sha256:09b62ca8f63018b7e1ce45c2ec1a8d355aa586a553f3358817a1e69b14ca8b9c",
     "claude/agents/cold-reader.md": "sha256:e690866e404b9d47ea3ea92b4e29f8d6d13c1ee4c4854d1d39757089d04295e3",
@@ -347,7 +347,7 @@
     "claude/skills/writing-sync/tests/test_unchanged.py": "sha256:9a995015896c35d1a2ed9e12df0b1ae5e3f345dd25d8005dcb83a009f11cfb07",
     "claude/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9",
     "opencode/index.mjs": "sha256:f37780cef7bf16e8a017b93b5fa22279446e91ac4f7399aa310a2bc715289cd4",
-    "opencode/package.json": "sha256:72b9cbbf09a32642f3284c12fbedc8deb25ac5699382184718d59d7cf7499a4c",
+    "opencode/package.json": "sha256:cf3ee234cc2e5ee76c09af61a3ff9564a893d2c5b8829f31dd638920d8ce4659",
     "opencode/skills/atlas/SKILL.md": "sha256:6676e6dfd67b3780e1f1b4338148e58203074a3607e995cea31b21e6fa8868e4",
     "opencode/skills/atlas/assets/atlas/.context/CONTEXT.md": "sha256:ddf1e7ee1484ab1bd0a0763c35d9dd6257a5c8d30a6b9ffd4bc215f3f2344e0f",
     "opencode/skills/atlas/assets/atlas/AGENTS.md": "sha256:f6fc7d102ec519d6f6692ee290d4d8b74f48d1ad0245a6aee0e5dd1a2bb051d0",
@@ -664,8 +664,8 @@
     "opencode/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9"
   },
   "root_files": {
-    ".claude-plugin/marketplace.json": "sha256:34c104ecc8cbd718bd6ce1cab79eb6ac393068197adff59fc5316d4c3263c36a",
-    "package.json": "sha256:7770d27de869e359bb6a7abd1bd047d88dc465ae9bee2d3a4ce6093832d20305"
+    ".claude-plugin/marketplace.json": "sha256:86eb666fcc2121338beb25b5f95812741fd51c18380bb5d403af51a183e52853",
+    "package.json": "sha256:cce4cc7559990f875d16fd589ceb0e981c70f10ba666bb0b5a8e36326c6442c8"
   },
   "root_directories": [
     ".claude-plugin"
