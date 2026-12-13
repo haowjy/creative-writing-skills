@@ -1,8 +1,26 @@
 # Other Harnesses
 
-The plugin also builds for Codex, Cursor, OpenCode, and Grok. Codex and
-OpenCode load skills but not agents, so use the `creative-writing-muse` skill
-there; Cursor and Grok load the agents too.
+The plugin also builds for Antigravity, Codex, Cursor, OpenCode, and Grok.
+Codex and OpenCode load skills but not agents, so use the
+`creative-writing-muse` skill there; Antigravity, Cursor, and Grok load the
+agents too.
+
+## Antigravity
+
+```bash
+agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/antigravity-plugin
+```
+
+For local development from a checkout:
+
+```bash
+agy plugin install ./antigravity-plugin
+```
+
+Agents and skills both load. For setup, run the `project-setup` skill. For
+writing, load `creative-writing-muse` or invoke the `muse` agent; specialist
+subagents (`writer`, `critic`, `reader-sim`, `continuity-checker`, `kb-lead`,
+and the rest) are available for dedicated passes.
 
 ## Codex
 

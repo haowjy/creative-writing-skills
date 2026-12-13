@@ -3,8 +3,8 @@
 Agents and skills for writing fiction: `muse` is the author's creative partner, and
 specialist agents draft, critique, simulate readers and keep the story's KB. The same
 source ships to meridian-cli and Claude Code projects through `mars add`, as a plugin for
-Claude Code, Codex, Cursor and OpenCode, and as Claude.ai skill zips on each GitHub
-Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
+Claude Code, Antigravity, Codex, Cursor and OpenCode, and as Claude.ai skill zips on each
+GitHub Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
 
 ## Rules
 
@@ -20,6 +20,12 @@ Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
   caused them. CI rebuilds with the `mars-agents` version pinned in
   `.github/workflows/ci.yml` and fails on any diff, so a hand edit, a stale tree, or a
   tree built by a different Mars version fails it.
+- **`antigravity-plugin/` is generated from `plugin/claude/`.** Run
+  `python3 scripts/build_antigravity_plugin.py` after `mars build plugin` and commit
+  the result. It stays outside `plugin/` so Mars's staleness check does not see it,
+  maps Claude model tiers (`opus`/`sonnet`/`haiku`) to Antigravity tiers
+  (`pro`/`flash`/`flash_lite`), and strips `creative-writing-skills:` skill prefixes.
+  CI rebuilds it and fails on any diff.
 - **Widen the dependency filters deliberately.** The `agents` and `skills` lists on
   `[dependencies.meridian-base]` in `mars.toml` hold every meridian-base item the shipped
   prose names, and each item they add is surface plugin users see. Keep include mode:
@@ -40,10 +46,12 @@ Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
 
 ```bash
 meridian mars build plugin                         # rebuild plugin/ and the catalogs
+python3 scripts/build_antigravity_plugin.py        # rebuild antigravity-plugin/ from plugin/claude/
 meridian mars check                                # package, frontmatter, stale plugin output
 python3 scripts/check_refs.py                      # every skill reference in plugin/claude resolves
 claude plugins validate plugin/claude              # plugin manifest and components
 claude plugins validate .claude-plugin/marketplace.json
+agy plugin validate --strict antigravity-plugin    # Antigravity plugin manifest, agents and skills
 python3 scripts/create_skill_zips.py               # Claude.ai zips/*.skill (CI does this on release)
 meridian -C "$PWD" mars version patch --push --no-tag   # release: bump, rebuild, commit, push; CI tags
 git config core.hooksPath .githooks                # once per clone: run these checks at commit

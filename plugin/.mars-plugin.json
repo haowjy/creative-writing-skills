@@ -3,11 +3,11 @@
   "mars_version": "0.47.0",
   "plugin_name": "creative-writing-skills",
   "version": "0.11.5",
-  "inputs_hash": "sha256:8864f0ca2a37f87d3d3f6635fbf4cf1d5faeabf82f781a0e9c1a689d5078885e",
+  "inputs_hash": "sha256:a198765813ea5aaabbddcf5410fa78546d16f4d3799023e6376b0099a23cd65c",
   "dependencies": {
     "meridian-base": {
-      "version": "0.26.1",
-      "commit": "4adeb4d2002753f68ffae9da9a8f46d4fbe0dc5d"
+      "version": "0.26.4",
+      "commit": "fb092c8779fb87f4d4f73d415883c7e435b146ba"
     },
     "writing-sync": {
       "version": "0.2.1",
@@ -170,11 +170,11 @@
     "claude/skills/llm-writing/resources/word-choice.md": "sha256:6cb930bb9f8dbf55cb8ce99c636beff942f48f5cb1a9040299f574f516b15e03",
     "claude/skills/md-validation/SKILL.md": "sha256:e7f941adda9c04845d388b29291b74d1332f06d77a51af18c08d3070ed3c1327",
     "claude/skills/md-validation/resources/mermaid-authoring.md": "sha256:65a7ae06541858c299acc601e9f91f8c72b9874b7b7ddc3c77198e08c71a5a15",
-    "claude/skills/project-setup/SKILL.md": "sha256:e94d91a5a92a3b4784d6ad5e5c4a93804d977b6c9e8a82ac4d5559c00264546a",
+    "claude/skills/project-setup/SKILL.md": "sha256:212697c700efbaa4d7f11627010a5e63b3d78c889b904e86d14ea2b9c3f106e9",
     "claude/skills/project-setup/resources/claude-code.md": "sha256:a3532163c44696b02595f7c9401c21475281b8b52d00b724bc3f0c9c2ba5e718",
     "claude/skills/project-setup/resources/claude-desktop.md": "sha256:ef9a439a50029b39be71e1da801ef990467bf523753b14efc5d137a3bb98d147",
     "claude/skills/project-setup/resources/meridian-cli.md": "sha256:5b47e7ca6971bfa07ce8a91f0de2d734feb4df35fbb2734df4401ea6dc5e2ee8",
-    "claude/skills/project-setup/resources/other-harnesses.md": "sha256:8c2a527df85074b0c1a03a8682fe888c1491127fc845038fb16139ab0cf3066c",
+    "claude/skills/project-setup/resources/other-harnesses.md": "sha256:33aad152831baf047739779307fd49a3a371f9e3f06825142473ed3f5a136d5f",
     "claude/skills/qi-layer/SKILL.md": "sha256:68c59bc15042417765835fe976b3849ce7c77965a7f2e3e5e21cf3036ebe8f38",
     "claude/skills/qi-maintenance/SKILL.md": "sha256:24466badbefdd574ebbf0bb3c400740ed15512660e787c98e2c33206b7126432",
     "claude/skills/reader-sim/SKILL.md": "sha256:8b51969601686851c73f4bd8ebbfd89a330e5478b41c073f8ed17dbaf6431191",
@@ -486,11 +486,11 @@
     "opencode/skills/llm-writing/resources/word-choice.md": "sha256:6cb930bb9f8dbf55cb8ce99c636beff942f48f5cb1a9040299f574f516b15e03",
     "opencode/skills/md-validation/SKILL.md": "sha256:e7f941adda9c04845d388b29291b74d1332f06d77a51af18c08d3070ed3c1327",
     "opencode/skills/md-validation/resources/mermaid-authoring.md": "sha256:65a7ae06541858c299acc601e9f91f8c72b9874b7b7ddc3c77198e08c71a5a15",
-    "opencode/skills/project-setup/SKILL.md": "sha256:a84692bdfd9f8b3f2e52c647561228000b1ac6e3145627a75147c8a42823658b",
+    "opencode/skills/project-setup/SKILL.md": "sha256:9067fe83ae6f61a6a1c76c040d3c539dae338472f2d8e8e569cc2ba1876b07ad",
     "opencode/skills/project-setup/resources/claude-code.md": "sha256:a3532163c44696b02595f7c9401c21475281b8b52d00b724bc3f0c9c2ba5e718",
     "opencode/skills/project-setup/resources/claude-desktop.md": "sha256:ef9a439a50029b39be71e1da801ef990467bf523753b14efc5d137a3bb98d147",
     "opencode/skills/project-setup/resources/meridian-cli.md": "sha256:5b47e7ca6971bfa07ce8a91f0de2d734feb4df35fbb2734df4401ea6dc5e2ee8",
-    "opencode/skills/project-setup/resources/other-harnesses.md": "sha256:8c2a527df85074b0c1a03a8682fe888c1491127fc845038fb16139ab0cf3066c",
+    "opencode/skills/project-setup/resources/other-harnesses.md": "sha256:33aad152831baf047739779307fd49a3a371f9e3f06825142473ed3f5a136d5f",
     "opencode/skills/qi-layer/SKILL.md": "sha256:68c59bc15042417765835fe976b3849ce7c77965a7f2e3e5e21cf3036ebe8f38",
     "opencode/skills/qi-maintenance/SKILL.md": "sha256:fa1d3ab0f0ae0c3d153dbea421e348e8baa02826dae27d5da6d3401f12f51105",
     "opencode/skills/reader-sim/SKILL.md": "sha256:8b51969601686851c73f4bd8ebbfd89a330e5478b41c073f8ed17dbaf6431191",

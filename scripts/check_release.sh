@@ -17,6 +17,7 @@ expect() { # label actual
 
 expect package.json "$(jq -r .version package.json)" "$v"
 expect plugin/claude/.claude-plugin/plugin.json "$(jq -r .version plugin/claude/.claude-plugin/plugin.json)" "$v"
+expect antigravity-plugin/.antigravity-plugin/plugin.json "$(jq -r .version antigravity-plugin/.antigravity-plugin/plugin.json)" "$v"
 expect plugin/.mars-plugin.json "$(jq -r .version plugin/.mars-plugin.json)" "$v"
 expect "marketplace.json ref" "$(jq -r '.plugins[0].source.ref' .claude-plugin/marketplace.json)" "v$v"
 

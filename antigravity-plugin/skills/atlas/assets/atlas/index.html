@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Atlas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  A viewer over a project's Markdown pages (README.md here says how to adopt it). It holds no content
+  and no colors: the dev server serves the project's atlas.config.mjs beside this page, the pages at
+  repo/<path>, and the color variables at tokens.css, built from the project's token files.
+  Open it through the dev server; from disk it can't read the pages. The server sends a Content-Security-Policy with it (server.mjs): scripts only from this server and the CDN, so a script inside rendered Markdown never runs. React, ReactDOM, @xyflow/react and marked load from vendor/, the same files the explainer starters copy; only Mermaid (js/markdown.js) comes from the CDN, with the first diagram. React stays on 18: 19 ships no UMD build, and @xyflow/react's UMD build needs React and ReactDOM as globals; js/jsx-runtime.js gives it the jsx runtime it expects.
+-->
+<link rel="stylesheet" href="vendor/xyflow-react-12.12.0-base.css" />
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="styles/map.css" />
+<link rel="stylesheet" href="styles/page.css" />
+
+<!-- Module scripts don't run from file://, so this note is what a page opened from disk shows. -->
+<div id="root" class="app">
+  <div class="doc-note pad">
+    <p>A browser won't read the map's pages from disk (file://).</p>
+    <p>Open the map through the dev server that serves it.</p>
+  </div>
+</div>
+<script src="js/boot.js"></script>
+
+<script src="vendor/react-18.3.1.production.min.js"></script>
+<script src="vendor/react-dom-18.3.1.production.min.js"></script>
+<script src="js/jsx-runtime.js"></script>
+<script src="vendor/xyflow-react-12.12.0.umd.js"></script>
+<script src="vendor/elk-0.10.0.bundled.js"></script>
+<script src="vendor/marked.min.js"></script>
+<script type="module" src="js/app.js"></script>

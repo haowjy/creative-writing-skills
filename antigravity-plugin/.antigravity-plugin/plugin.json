@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "creative-writing-skills",
+  "displayName": "Creative Writing Skills",
+  "version": "0.11.5",
+  "description": "Composable agents and skills for creative writing projects. The muse agent is the primary entry point: a creative partner that brainstorms, drafts, critiques, and maintains your story's knowledge base. On claude.ai (skills only), activate the creative-writing-muse skill instead.",
+  "category": "Writing",
+  "keywords": [
+    "creative-writing",
+    "fiction",
+    "novels",
+    "storytelling",
+    "editing",
+    "worldbuilding"
+  ],
+  "suggestedPrompts": [
+    "Run project-setup to set up my creative writing project",
+    "Brainstorm a story premise and main character arc with muse"
+  ],
+  "author": {
+    "name": "Jimmy Yao",
+    "email": "dev.jimm.py@gmail.com"
+  },
+  "homepage": "https://github.com/haowjy/creative-writing-skills",
+  "repository": "https://github.com/haowjy/creative-writing-skills",
+  "license": "Apache-2.0"
+}

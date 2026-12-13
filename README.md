@@ -13,17 +13,17 @@ Write novels, short stories, and serial fiction with AI that keeps your voice, t
 
 ## Quick Start
 
-1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), or [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok).
+1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), or [Antigravity, Codex, Cursor, OpenCode or Grok](#antigravity-codex-cursor-opencode-and-grok).
 2. **Run project setup once, before you write anything.** Muse never starts it for you:
 
    | App | Run |
    |---|---|
    | Claude.ai | turn on `project-setup` and ask it to set up your project |
    | Claude Code / Cowork | `/creative-writing-skills:project-setup` |
-   | Codex, Cursor, OpenCode, Grok | the `project-setup` skill |
+   | Antigravity, Codex, Cursor, OpenCode, Grok | the `project-setup` skill |
 
    It interviews you about the project, collects writing samples, and creates your `AGENTS.md` (the project's conventions), the `kb/` knowledge base layout and your first style files. Everything muse does reads those, so skipping this step makes it guess your conventions.
-3. **Start writing with muse**: turn on `creative-writing-muse` (Claude.ai, Cowork, Codex, OpenCode), or start the `muse` agent (`claude --agent creative-writing-skills:muse` in Claude Code; choose `muse` as the agent in Cursor and Grok).
+3. **Start writing with muse**: turn on `creative-writing-muse` (Claude.ai, Cowork, Antigravity, Codex, OpenCode), or start the `muse` agent (`claude --agent creative-writing-skills:muse` in Claude Code; choose `muse` as the agent in Antigravity, Cursor, and Grok).
 
 ## Installation
 
@@ -73,11 +73,14 @@ claude --agent creative-writing-skills:muse
 
 **Cowork**: turn on **creative-writing-muse** and describe the project; muse hands work to the other agents from there.
 
-### Codex, Cursor, OpenCode and Grok
+### Antigravity, Codex, Cursor, OpenCode and Grok
 
-The plugin builds for these too. Codex and OpenCode load the skills but not the agents, so turn on `creative-writing-muse` and work in one session; Cursor and Grok load both.
+The plugin builds for these too. Codex and OpenCode load the skills but not the agents, so turn on `creative-writing-muse` and work in one session; Antigravity, Cursor, and Grok load both.
 
 ```bash
+# Antigravity (CLI / App / IDE)
+agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/antigravity-plugin
+
 # Codex
 codex plugin marketplace add haowjy/creative-writing-skills
 codex plugin add creative-writing-skills@creative-writing-skills
@@ -138,7 +141,7 @@ flowchart TB
 
 ## Agents
 
-Claude Code, Cowork, Cursor and Grok run these. Elsewhere muse does each job itself with the matching skill.
+Antigravity, Claude Code, Cowork, Cursor and Grok run these. Elsewhere muse does each job itself with the matching skill.
 
 | Agent | Role |
 |---|---|
@@ -200,7 +203,7 @@ my-story/
 
 ## Compatibility
 
-| Feature | Claude.ai | Claude Code / Cowork | Cursor / Grok | Codex / OpenCode | Meridian |
+| Feature | Claude.ai | Claude Code / Cowork | Antigravity / Cursor / Grok | Codex / OpenCode | Meridian |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Skills | Marketplace or upload | Yes | Yes | Yes | Yes |
 | Agents | No (grayed out in chat) | Yes | Yes | No | Yes |

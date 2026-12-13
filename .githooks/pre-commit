@@ -40,6 +40,30 @@ else
 fi
 
 if [ "$fail" -eq 0 ]; then
+  echo "pre-commit: Antigravity plugin output (scripts/build_antigravity_plugin.py)..."
+  if ! python3 scripts/build_antigravity_plugin.py; then
+    fail=1
+  else
+    agy_stale=$(git diff --name-only -- antigravity-plugin)
+    agy_untracked=$(git ls-files --others --exclude-standard -- antigravity-plugin)
+    if [ -n "$agy_stale$agy_untracked" ]; then
+      echo >&2
+      echo "pre-commit: antigravity-plugin output differs from the index after rebuild:" >&2
+      printf '%s\n' "$agy_stale" "$agy_untracked" | grep -v '^$' | sed 's/^/  /' >&2
+      echo "pre-commit: stage antigravity-plugin/ and commit again." >&2
+      fail=1
+    fi
+  fi
+fi
+
+if [ "$fail" -eq 0 ] && command -v agy >/dev/null 2>&1; then
+  echo "pre-commit: Antigravity plugin validation (agy plugin validate)..."
+  if ! agy plugin validate --strict antigravity-plugin; then
+    fail=1
+  fi
+fi
+
+if [ "$fail" -eq 0 ]; then
   echo "pre-commit: skill references (scripts/check_refs.py)..."
   if ! python3 scripts/check_refs.py; then
     fail=1

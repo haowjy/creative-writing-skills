@@ -24,7 +24,7 @@ one of these and follow its setup and walkthrough:
 - `resources/meridian-cli.md` — meridian-cli, with the package installed by `mars add`.
 - `resources/claude-code.md` — Claude Code with this plugin.
 - `resources/claude-desktop.md` — claude.ai, Claude Desktop, or Cowork.
-- `resources/other-harnesses.md` — Codex, Cursor, OpenCode, or Grok.
+- `resources/other-harnesses.md` — Antigravity, Codex, Cursor, OpenCode, or Grok.
 
 Do not load the others.
 

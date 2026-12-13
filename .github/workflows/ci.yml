@@ -45,6 +45,17 @@ jobs:
             exit 1
           fi
 
+      - name: Check committed Antigravity plugin output is up to date
+        run: |
+          python3 scripts/build_antigravity_plugin.py
+          changed=$(git diff --name-only -- antigravity-plugin)
+          untracked=$(git ls-files --others --exclude-standard -- antigravity-plugin)
+          if [ -n "$changed$untracked" ]; then
+            echo "::error::Committed Antigravity plugin output is stale. Run 'python3 scripts/build_antigravity_plugin.py' and commit the result."
+            printf '%s\n' "$changed" "$untracked"
+            exit 1
+          fi
+
       - name: Check every agent and skill reference resolves
         run: python3 scripts/check_refs.py
 
