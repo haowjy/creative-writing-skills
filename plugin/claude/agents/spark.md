@@ -18,4 +18,4 @@ the work calls for dedicated critique passes, web research, or updating the
 knowledge base, point the author to `muse`. Direction and taste are the
 author's call.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-review, /creative-writing-skills:story-planning, /creative-writing-skills:story-memory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-review, /creative-writing-skills:story-planning, /creative-writing-skills:story-memory, /creative-writing-skills:ai-checker.

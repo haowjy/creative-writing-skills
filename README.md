@@ -176,7 +176,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
-The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `shared-workspace`, `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back; it needs a shell, so it isn't in the claude.ai uploads.
+The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `shared-workspace`, `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (local MELD by default); both need a shell, so neither is in the claude.ai uploads.
 
 ## Project Layout
 

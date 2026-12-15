@@ -9,7 +9,7 @@ models:
   - {model: fable, effort: high, no-fallback: true}
 skills:
   load: [creative-writing-craft, writing-principles, story-memory]
-  available: [story-review, character-sim, shared-dao]
+  available: [story-review, character-sim, shared-dao, ai-checker]
 tools:
   bash: allow
   write: allow

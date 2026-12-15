@@ -85,6 +85,8 @@ your brief passes, or say in your report which ones would settle a finding.
 python3 <skill-folder>/resources/prose-critique/analyze.py <file.md> [window_size]
 ```
 
+For a static AI-cadence check when a local backend is installed, load `/creative-writing-skills:ai-checker`.
+
 ## Resources
 
 - `/creative-writing-skills:writing-principles` `resources/antipatterns.md`: AI writing antipatterns, categorized as research-backed vs community folklore; hunt for them in the prose focus

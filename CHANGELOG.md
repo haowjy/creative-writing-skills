@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add `ai-checker` dependency (`>=0.1.0`) for optional static AI-cadence checks (local MELD backend); wire it into `skills.available` on `muse`, `spark`, `writer`, and `critic` plus optional pointers in `story-review` and `creative-writing-craft`.
+
 ## [0.11.5] - 2026-12-09
 
 - Bundles meridian-base 0.26.1: `/atlas` catch-up pages rely on the starter template, with fewer layout prescriptions.

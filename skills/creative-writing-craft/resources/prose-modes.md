@@ -88,4 +88,5 @@ experience.
 
 Do not polish away the point. Keep awkwardness, repetition, fragments,
 withholding, or rough rhythm when those choices express POV, pressure, or the
-scene's intended effect.
+scene's intended effect. When a local shell is available, `/ai-checker` can
+flag passages to re-read for synthetic cadence.

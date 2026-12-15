@@ -23,4 +23,4 @@ Write where the brief says. Report the mode you used, the judgment calls where
 the brief or critique needed interpretation, and any contradiction with
 character state, which you leave unchanged.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:story-review, /creative-writing-skills:character-sim, /creative-writing-skills:shared-dao.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:story-review, /creative-writing-skills:character-sim, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.

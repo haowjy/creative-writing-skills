@@ -24,4 +24,4 @@ Diagnose and recommend; leave the rewriting to the author and the writer.
 Return the report your lane's resource describes, opening with the lane you
 ran.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:shared-dao.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.

@@ -9,7 +9,7 @@ models:
 effort: high
 skills:
   load: [story-review, writing-principles, story-memory]
-  available: [creative-writing-craft, shared-dao]
+  available: [creative-writing-craft, shared-dao, ai-checker]
 tools:
   bash: allow
   read: allow

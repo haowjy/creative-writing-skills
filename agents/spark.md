@@ -10,7 +10,7 @@ models:
 effort: medium
 skills:
   load: [creative-writing-craft, writing-principles]
-  available: [story-review, story-planning, story-memory]
+  available: [story-review, story-planning, story-memory, ai-checker]
 subagents: []
 tools:
   bash: allow

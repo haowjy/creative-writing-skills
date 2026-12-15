@@ -24,8 +24,7 @@ Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
   `[dependencies.meridian-base]` in `mars.toml` hold every meridian-base item the shipped
   prose names, and each item they add is surface plugin users see. Keep include mode:
   it is what keeps meridian-base's `context-autosync` hook out of the plugin.
-- **Destination sync comes from the `writing-sync` dependency.** Don't vendor its
-  skills here.
+- **Destination sync and AI checking come from their own dependencies (`writing-sync`, `ai-checker`).** Don't vendor their skills here.
 - **Project setup has one interview.** `skills/project-setup` is
   `model-invocable: false` (users start it, agents never do); its resources hold one
   walkthrough per environment and `SKILL.md` loads exactly one.
@@ -98,3 +97,4 @@ retries. Releasing the same version again deletes nothing, because no tag exists
   still get the named skills onto the spawn, and Claude Code subagents load
   them when the brief names them.
 - **`spark` is a primary.** On its first real runs: spark drafts and advises without trying to spawn, gives craft feedback itself, and points to muse only for dedicated critique passes, web research or the knowledge base.
+- **`/ai-checker` in `creative-writing-skills`.** On the first local `muse` / `spark` / `writer` / `critic` runs: agents load `/ai-checker` only on polish/critique passes or when asked, skip cleanly when uninstalled in subagents or Meridian Flow, and report re-reading findings rather than bare scores.
