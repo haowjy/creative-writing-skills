@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.6] - 2026-12-15
+
 - Add `ai-checker` dependency (`>=0.1.0`) for optional static AI-cadence checks (local MELD backend); wire it into `skills.available` on `muse`, `spark`, `writer`, and `critic` plus optional pointers in `story-review` and `creative-writing-craft`.
 
 ## [0.11.5] - 2026-12-09

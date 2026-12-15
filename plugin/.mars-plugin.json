@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mars_version": "0.47.7",
   "plugin_name": "creative-writing-skills",
-  "version": "0.11.5",
+  "version": "0.11.6",
   "inputs_hash": "sha256:7734c4031e241a157a06603c23beecddc136a3b6e3293bb824c62a1630df886d",
   "dependencies": {
     "ai-checker": {
@@ -19,7 +19,7 @@
     }
   },
   "files": {
-    "claude/.claude-plugin/plugin.json": "sha256:fba44380bc5e2283f465e2db8a4134921c5aba9a228cb740bde5c73792e73842",
+    "claude/.claude-plugin/plugin.json": "sha256:26ac30759e9ce594c62f51bc319324c9e932de75746a91ace03018389bce4f68",
     "claude/agents/brainstormer.md": "sha256:131c75d94dd0885a1128fd96e5417ba2123a7c8ca2f5fdc3b82e6c8b64490992",
     "claude/agents/character-sim.md": "sha256:09b62ca8f63018b7e1ce45c2ec1a8d355aa586a553f3358817a1e69b14ca8b9c",
     "claude/agents/cold-reader.md": "sha256:e690866e404b9d47ea3ea92b4e29f8d6d13c1ee4c4854d1d39757089d04295e3",
@@ -358,7 +358,7 @@
     "claude/skills/writing-sync/tests/test_unchanged.py": "sha256:9a995015896c35d1a2ed9e12df0b1ae5e3f345dd25d8005dcb83a009f11cfb07",
     "claude/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9",
     "opencode/index.mjs": "sha256:b22dd933383281e87833f83b240b38a878eda7913157e4703a55d1a0859446eb",
-    "opencode/package.json": "sha256:cf3ee234cc2e5ee76c09af61a3ff9564a893d2c5b8829f31dd638920d8ce4659",
+    "opencode/package.json": "sha256:519942800dc030fa67e53f560cc56dae473f1a5f7b0cf6068ab3404ef7c1a1c7",
     "opencode/skills/ai-checker/.gitignore": "sha256:4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
     "opencode/skills/ai-checker/SKILL.md": "sha256:d60e82c0d413dc13399261a9fb5c84c1ed927ede761b43ef894794bcde07f8d5",
     "opencode/skills/ai-checker/resources/meld.md": "sha256:0c5607d8793c4251f578bc6e583ef5f3718f3a53af44007c0642c00f4e1f6855",
@@ -682,8 +682,8 @@
     "opencode/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9"
   },
   "root_files": {
-    ".claude-plugin/marketplace.json": "sha256:86eb666fcc2121338beb25b5f95812741fd51c18380bb5d403af51a183e52853",
-    "package.json": "sha256:cce4cc7559990f875d16fd589ceb0e981c70f10ba666bb0b5a8e36326c6442c8"
+    ".claude-plugin/marketplace.json": "sha256:5a39fbcfacc6c5d2056445803e6800be7982a0ec9bf12bb44f258f6d572e8528",
+    "package.json": "sha256:3f9cb5bd5b1cf8ce9673a2881ea533134d54c8205c79cf8477f40dabf09f147f"
   },
   "root_directories": [
     ".claude-plugin"
