@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Handbook</title>
+  <link rel="stylesheet" href="assets/xyflow-base.css" />
+  <link rel="stylesheet" href="assets/atlas-map.css" />
+  <link rel="stylesheet" href="assets/explainer-base.css" />
+  <link rel="stylesheet" href="assets/explainer-docs.css" />
+  <link rel="stylesheet" href="assets/explainer-shell.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          type="button"
+          class="icon-btn"
+          id="railToggleBtn"
+          aria-label="Toggle sidebar"
+          aria-expanded="true"
+          aria-controls="navRail"
+          title="Toggle sidebar ([)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M9 3v18" />
+          </svg>
+        </button>
+
+        <span class="topbar-sep" aria-hidden="true"></span>
+
+        <div class="brand" role="presentation">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+          </svg>
+          <span class="brand-name">Handbook</span>
+        </div>
+
+        <span class="topbar-crumb-sep" aria-hidden="true">/</span>
+
+        <nav class="topbar-crumbs" id="topbarCrumbs" aria-label="Current document"></nav>
+      </div>
+
+      <div class="topbar-right">
+        <button
+          type="button"
+          class="search-trigger"
+          id="searchTrigger"
+          aria-label="Search docs"
+          title="Search docs (⌘K or /)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="search-trigger-label">Search docs…</span>
+          <kbd class="kbd" id="searchKbd">⌘K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeBtn"
+          aria-label="Switch to dark theme"
+          title="Switch to dark theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-shell">
+      <div class="rail-backdrop" id="railBackdrop" hidden></div>
+
+      <aside class="nav-rail" id="navRail" aria-label="Documentation sections">
+        <div class="rail-scroll" id="railTree"></div>
+      </aside>
+
+      <div class="doc-stage" id="docStage">
+        <div class="doc-grid">
+          <main class="doc-main">
+            <article class="prose" id="docContent" aria-label="Document content"></article>
+            <nav class="doc-pager" id="docPager" aria-label="Adjacent pages"></nav>
+          </main>
+
+          <aside class="toc-rail" id="tocRail" aria-label="On this page">
+            <div class="toc-sticky">
+              <div class="toc-heading">On this page</div>
+              <nav class="toc-nav" id="tocNav"></nav>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick search dialog (⌘K / /) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div
+      class="cmd-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search documentation"
+    >
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          id="cmdInput"
+          class="cmd-input"
+          placeholder="Search docs, headings, and text…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Matching results"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Docs & Maps (edit directly and reload — zero build step)
+       ===================================================================== -->
+
+  <script
+    type="text/atlas-doc"
+    data-group="Getting Started"
+    data-id="overview"
+    data-title="Overview"
+  >
+# Overview
+
+This standalone handbook packages architecture notes, workflows, and reference tables in a single offline HTML folder. Edit any `<script type="text/atlas-doc">` block in `index.html` and reload — no build step or server required.
+
+## What lives here
+
+- **[Architecture](#architecture)** — request boundaries, single-owner leases, and an interactive system map.
+- **[Workflow](#workflow)** — how changes move from proposal to verified release.
+- **[Reference](#reference)** — environment settings, CLI flags, and sample configuration.
+
+## Core principles
+
+> **One source of truth:** Keep diagrams, invariants, and operational commands beside the behavior they explain so readers never cross-reference stale wikis.
+
+### Offline-first delivery
+
+Every script and stylesheet is vendored inside `assets/`. You can zip this folder, attach it to a PR, or open `index.html` directly over `file://`.
+  </script>
+
+  <script
+    type="text/atlas-doc"
+    data-group="Getting Started"
+    data-id="architecture"
+    data-title="Architecture"
+  >
+# Architecture
+
+All state mutations flow through an authenticated API gateway into a leased worker pool before settling in the primary store. Click the stacked **Worker** card below to drill into its internal stages.
+
+## Request flow
+
+<div class="map-frame" data-map="system"></div>
+
+## Boundaries
+
+- **Client:** Renders optimistic updates immediately and retries idempotently using `job_id`.
+- **API gateway:** Verifies caller identity, checks schema shape, and enqueues work without holding long locks.
+- **Worker:** Acquires an exclusive lease before running side effects and writes one atomic receipt.
+
+### Failure recovery
+
+If a worker crashes mid-execution, its lease expires after `LEASE_TTL_MS`. The next worker checks the `receipts` table first, ensuring settled jobs are never applied twice. See [Reference](#reference/configuration) for tuning defaults.
+  </script>
+
+  <script
+    type="text/atlas-doc"
+    data-group="Guides"
+    data-id="workflow"
+    data-title="Workflow"
+  >
+# Workflow
+
+Use this checklist when shipping a change that modifies a boundary, schema, or operational default.
+
+## 1. Frame the change
+
+Start by naming the invariant that changes and the failure mode you want to rule out. Link directly to affected components in [Architecture](#architecture).
+
+## 2. Implement and verify
+
+1. Update the domain module and its boundary contract together.
+2. Exercise the happy path and the timeout/retry path against a local instance.
+3. Update the matching handbook section or embedded map in the same commit.
+
+> **Tip:** Press `⌘K` (or `/`) anywhere in this handbook to jump straight to a section or setting name.
+
+## 3. Rollout checks
+
+Before promoting a release, confirm that receipt latency and lease contention stay within the bounds listed in [Reference](#reference).
+  </script>
+
+  <script
+    type="text/atlas-doc"
+    data-group="Guides"
+    data-id="reference"
+    data-title="Reference"
+  >
+# Reference
+
+Runtime defaults and configuration keys for the worker settlement pipeline.
+
+## Configuration
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `LEASE_TTL_MS` | `30000` | Maximum duration a worker holds an active job lease |
+| `MAX_CONCURRENCY` | `8` | Parallel jobs processed per worker instance |
+| `RECEIPT_RETENTION_DAYS` | `90` | Days to retain settled receipts before archiving |
+| `RETRY_BACKOFF_MS` | `500` | Base delay for exponential backoff on transient errors |
+
+## Sample bootstrap
+
+```ts
+import { createWorker } from "./worker";
+
+export const worker = createWorker({
+  leaseTtlMs: Number(process.env.LEASE_TTL_MS ?? 30_000),
+  maxConcurrency: Number(process.env.MAX_CONCURRENCY ?? 8),
+  onSettled: (receipt) => {
+    console.info("settled", receipt.jobId, receipt.settledAt);
+  },
+});
+```
+
+### Exit codes
+
+- `0` — clean shutdown after draining active leases.
+- `1` — invalid configuration or unreachable primary store at startup.
+  </script>
+
+  <!-- Optional embedded React Flow maps (referenced via data-map="...") -->
+  <script
+    type="text/atlas-map"
+    data-id="system"
+    data-title="Settlement request path"
+    data-caption="Click Worker to drill into its lease, execution, and settlement stages."
+  >
+```mermaid
+flowchart LR
+  client["Client<br/><small>browser or CLI</small>"]:::person
+  api["API gateway<br/><small>auth + dispatch</small>"]:::service
+  worker["Worker<br/><small>lease + settle</small>"]:::module
+  store["Primary store<br/><small>receipts + state</small>"]:::store
+
+  client -->|"1. submits job"| api
+  api -->|"2. enqueues"| worker
+  worker -->|"3. commits receipt"| store
+```
+
+## client
+Submits work with a deterministic `job_id` and displays optimistic state while settling.
+- Paths: `src/client/jobs.ts`
+
+## api
+Authenticates the caller, validates input, and enqueues the job.
+- Paths: `src/server/routes.ts`
+
+## worker
+Claims a single-owner lease, executes the task, and commits one atomic receipt.
+- Paths: `src/worker/run.ts`
+- Opens: worker-detail
+
+## store
+Holds durable domain rows, leases, and immutable receipts.
+- Paths: `src/db/schema.ts`
+  </script>
+
+  <script
+    type="text/atlas-map"
+    data-id="worker-detail"
+    data-title="Worker execution stages"
+    data-caption="Each stage verifies lease ownership before writing durable state."
+  >
+```mermaid
+flowchart LR
+  claim["Claim lease<br/><small>single owner</small>"]:::module
+  run["Run task<br/><small>isolated context</small>"]:::feature
+  settle["Settle receipt<br/><small>atomic commit</small>"]:::service
+
+  claim -->|"lease acquired"| run
+  run -->|"completed"| settle
+```
+
+## claim
+Acquires a bounded lease row so concurrent workers never run the same job twice.
+- Paths: `src/worker/lease.ts`
+
+## run
+Executes the job logic against a pinned snapshot.
+- Paths: `src/worker/run.ts`
+
+## settle
+Writes the receipt and releases the lease in one transaction.
+- Paths: `src/worker/settle.ts`
+  </script>
+
+  <script src="assets/react.min.js"></script>
+  <script src="assets/react-dom.min.js"></script>
+  <script src="assets/jsx-runtime.js"></script>
+  <script src="assets/xyflow.min.js"></script>
+  <script src="assets/elk.bundled.js"></script>
+  <script src="assets/atlas-map.js"></script>
+  <script src="assets/marked.min.js"></script>
+  <script src="assets/explainer-base.js"></script>
+  <script src="assets/explainer-docs.js"></script>
+  <script src="assets/explainer-shell.js"></script>
+  <script src="assets/multidoc.js"></script>
+</body>
+</html>

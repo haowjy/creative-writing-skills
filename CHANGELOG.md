@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Antigravity plugin in `plugin/agy/`, built by Mars 0.48: install with `agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy`. Agents run on the session's model, because Antigravity agent files can't name one yet.
+- Requires meridian-base 0.27 and meridian-prompter 0.9.7.
+- Agent model lists each cover a Claude, GPT, Google and open-weight model as automatic backups. `argon` and `argon-contributor` removed from `writer` and `muse`; `neon` added as the Google backup to every agent but `creative-researcher`, which gets `hydrogen` and `grok`; `writer` also gains `terra`. Open-weight backups now follow what fiction writers report: `glm` (GLM 5.3) for writing, critique, planning and character agents, `glm-flash` for `spark`, `kimi` for `creative-researcher`, replacing `deepseek`. `writer` falls back to `glm`, then `hy4-flash`.
+
 ## [0.11.6] - 2026-12-15
 
 - Add `ai-checker` dependency (`>=0.1.0`) for optional static AI-cadence checks (local MELD backend); wire it into `skills.available` on `muse`, `spark`, `writer`, and `critic` plus optional pointers in `story-review` and `creative-writing-craft`.

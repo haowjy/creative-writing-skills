@@ -5,7 +5,8 @@ models:
   - opus
   - sonnet
   - sol
-  - {model: deepseek, effort: low}
+  - glm
+  - neon
 skills:
   load: [character-sim, writing-principles]
   available: [story-memory]

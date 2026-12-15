@@ -5,7 +5,8 @@ models:
   - opus
   - sonnet
   - sol
-  - {model: deepseek, effort: low}
+  - glm
+  - neon
 skills: [story-planning, story-memory, intent-modeling, llm-writing]
 tools:
   bash: allow

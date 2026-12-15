@@ -5,7 +5,9 @@ mode: subagent
 models:
   - luna
   - sonnet
-  - {model: deepseek, effort: low}
+  - kimi
+  - hydrogen
+  - grok
 effort: medium
 skills:
   load: [creative-research]

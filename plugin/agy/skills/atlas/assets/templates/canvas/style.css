@@ -1,0 +1,274 @@
+/* Canvas-First Atlas — starter layout, Read | Map toggle, and Read view styles.
+ * Shared styles loaded before this file (override any token or rule here):
+ *   assets/atlas-map.css       — React Flow map canvas, nodes, edges, and details panel
+ *   assets/explainer-base.css  — light/dark palette tokens, reset, topbar, icon buttons, map frames
+ *   assets/explainer-docs.css  — prose typography, code blocks, and tables
+ *   assets/explainer-shell.css — 44px topbar, collapsible left sidebar, mobile drawer, ⌘K palette */
+
+html,
+body {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.rail-scroll {
+  padding: 12px 10px 20px;
+}
+
+/* ---- Canvas stage & Atlas map workspace ---- */
+
+.canvas-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  background: var(--canvas-bg);
+}
+
+.map-workspace {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+.map-workspace[hidden],
+.read-stage[hidden] {
+  display: none;
+}
+
+/* ---- Read | Map segmented toggle ---- */
+
+.mode-segmented {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  gap: 2px;
+  flex: none;
+}
+
+.mode-segmented[hidden] {
+  display: none;
+}
+
+.mode-segmented button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 110ms ease,
+    color 110ms ease,
+    box-shadow 110ms ease;
+}
+
+.mode-segmented button:hover {
+  color: var(--ink);
+}
+
+.mode-segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- Read view (Markdown prose & map sections) ---- */
+
+.read-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.read-prose {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 36px 28px 72px;
+  font-size: 14.5px;
+}
+
+.read-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.read-header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.read-prose > h1:first-child {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.read-prose .read-lead {
+  font-size: 15.5px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.read-section {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.read-section:last-child {
+  border-bottom: 0;
+}
+
+.read-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.read-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.read-section-title h2 {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 16px;
+}
+
+.read-section-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.read-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.read-paths li {
+  margin: 0;
+}
+
+.read-paths code {
+  font-size: 12px;
+  padding: 2px 7px;
+  color: var(--ink-2);
+}
+
+.read-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.read-action-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 110ms ease,
+    border-color 110ms ease;
+}
+
+.read-action-btn:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.read-focus-btn {
+  appearance: none;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 110ms ease,
+    color 110ms ease,
+    border-color 110ms ease;
+}
+
+.read-focus-btn:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+/* ---- Mobile responsive (<= 900px) ---- */
+
+@media (max-width: 900px) {
+  .read-prose {
+    padding: 24px 16px 56px;
+  }
+
+  .mode-segmented button {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .canvas-stage .map-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) 38dvh;
+  }
+
+  .canvas-stage .map-workspace.is-panel-hidden {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .canvas-stage .panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}

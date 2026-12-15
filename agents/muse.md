@@ -6,8 +6,8 @@ models:
   - opus
   - sonnet
   - sol
-  - {model: deepseek, effort: low}
-  - {model: argon, no-fallback: true}
+  - glm
+  - neon
 skills:
   load: [creative-writing-muse, story-workflow, story-planning, creative-writing-craft, writing-principles, story-memory, intent-modeling, llm-writing, writing-staffing]
   available: [story-review, reader-sim, character-sim, creative-research, shared-dao, grill, atlas, ai-checker]

@@ -4,9 +4,10 @@ description: "Lighter creative partner for brainstorming, craft advice, and draf
 mode: primary
 models:
   - sonnet
-  - {model: deepseek, effort: low}
+  - glm-flash
   - luna
   - opus
+  - neon
 effort: medium
 skills:
   load: [creative-writing-craft, writing-principles]

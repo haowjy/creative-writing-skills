@@ -5,7 +5,8 @@ models:
   - sonnet
   - opus
   - terra
-  - {model: deepseek, effort: low}
+  - glm
+  - neon
 effort: high
 skills: [story-review, shared-dao, story-memory]
 tools:

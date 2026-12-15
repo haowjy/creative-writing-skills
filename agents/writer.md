@@ -3,10 +3,12 @@ name: writer
 description: "Writes production prose in one mode: fresh draft, revision, bridge, alternate take, or line polish. Pass the brief or revision notes, the mode, the target path, and the style, character-state and canon files; returns the mode used, the judgment calls it made, and any contradiction with character state."
 models:
   - {model: opus, effort: high}
-  - argon
   - sonnet
-  - {model: argon-contributor, no-fallback: true}
   - {model: fable, effort: high, no-fallback: true}
+  - neon
+  - terra
+  - glm
+  - hy4-flash
 skills:
   load: [creative-writing-craft, writing-principles, story-memory]
   available: [story-review, character-sim, shared-dao, ai-checker]

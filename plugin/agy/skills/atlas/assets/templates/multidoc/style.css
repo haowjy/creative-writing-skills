@@ -1,0 +1,134 @@
+/* Multi-Document Handbook — starter layout and Prev/Next pager.
+ * Shared styles loaded before this file (override any token or rule here):
+ *   assets/atlas-map.css       — React Flow map canvas, nodes, edges, and details panel
+ *   assets/explainer-base.css  — light/dark palette tokens, reset, topbar, icon buttons, map frames
+ *   assets/explainer-docs.css  — prose typography, code blocks, tables, and On-this-page ToC
+ *   assets/explainer-shell.css — 44px topbar, collapsible left sidebar, mobile drawer, ⌘K palette */
+
+:root {
+  --rail-w: 248px;
+  --toc-top: 24px;
+  --heading-scroll-margin: 20px;
+}
+
+html,
+body {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* ---- Center reading stage + right ToC ---- */
+
+.doc-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.doc-grid {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 36px 32px 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 74ch) 210px;
+  justify-content: center;
+  gap: 48px;
+  align-items: start;
+}
+
+.doc-main {
+  min-width: 0;
+}
+
+/* ---- Previous / Next doc pager ---- */
+
+.doc-pager {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pager-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 110ms ease,
+    border-color 110ms ease;
+}
+
+.pager-card:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.pager-card.is-next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pager-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pager-dir svg {
+  width: 13px;
+  height: 13px;
+}
+
+.pager-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---- Responsive breakpoints ---- */
+
+@media (max-width: 1120px) {
+  .doc-grid {
+    grid-template-columns: minmax(0, 74ch);
+    gap: 0;
+  }
+
+  .toc-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .doc-grid {
+    padding: 24px 18px 64px;
+  }
+
+  .prose > h1:first-child {
+    font-size: 24px;
+  }
+
+  .doc-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager-card.is-next {
+    grid-column: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

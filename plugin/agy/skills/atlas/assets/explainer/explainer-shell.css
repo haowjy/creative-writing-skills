@@ -1,0 +1,399 @@
+/* Shared app shell: 44px topbar, collapsible left sidebar (desktop collapse + mobile drawer),
+ * and ⌘K / / command-palette search dialog.
+ * Requires explainer-base.css. Loaded before each starter's style.css. */
+
+:root {
+  --topbar-h: 44px;
+  --rail-w: 240px;
+}
+
+html,
+body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ---- App shell & 44px topbar ---- */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.topbar {
+  position: static;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px;
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 15px;
+  height: 15px;
+  color: var(--ink);
+  flex: none;
+}
+
+.topbar-crumb-sep {
+  color: var(--border-strong);
+  font-size: 13px;
+  flex: none;
+  user-select: none;
+}
+
+.topbar-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.topbar-crumbs button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: 4px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  transition:
+    color 120ms ease,
+    background 120ms ease;
+}
+
+.topbar-crumbs button:hover {
+  color: var(--ink);
+  background: var(--surface-muted);
+}
+
+.topbar-crumbs .crumb-group {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-crumbs .crumb-sep {
+  color: var(--border-strong);
+  flex: none;
+  user-select: none;
+}
+
+.topbar-crumbs [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+.search-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.search-trigger:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.search-trigger svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.search-trigger-label {
+  padding-right: 10px;
+}
+
+/* ---- Workspace shell & collapsible left navigation rail ---- */
+
+.workspace-shell {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.nav-rail {
+  width: var(--rail-w);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    width 160ms ease,
+    border-color 160ms ease;
+}
+
+.app-shell.is-rail-collapsed .nav-rail {
+  width: 0;
+  border-right-width: 0;
+}
+
+.rail-scroll {
+  width: var(--rail-w);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 10px 24px;
+}
+
+.rail-group {
+  margin-bottom: 18px;
+}
+
+.rail-group:last-child {
+  margin-bottom: 0;
+}
+
+.rail-group-label {
+  padding: 0 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rail-children {
+  list-style: none;
+  margin: 2px 0 4px 14px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rail-item {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 110ms ease,
+    color 110ms ease;
+}
+
+.rail-children .rail-item {
+  padding: 5px 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.rail-item:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.rail-item[aria-current="page"] {
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.rail-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.rail-count {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-item[aria-current="page"] .rail-count {
+  color: var(--ink-2);
+}
+
+.rail-badge-doc {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.rail-backdrop {
+  display: none;
+}
+
+.app-shell.is-fullscreen .topbar,
+.app-shell.is-fullscreen .nav-rail,
+.app-shell.is-fullscreen .rail-backdrop {
+  display: none;
+}
+
+/* ---- Command palette starter-only badges (base .cmd-* rules live in atlas-map.css) ---- */
+
+.cmd-item-kind {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+
+.cmd-item-group {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---- Mobile drawer & compact topbar (<= 900px) ---- */
+
+@media (max-width: 900px) {
+  .brand-name,
+  .topbar-crumb-sep,
+  .topbar-crumbs .crumb-group,
+  .topbar-crumbs .crumb-sep {
+    display: none;
+  }
+
+  .search-trigger {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .search-trigger-label,
+  .search-trigger .kbd {
+    display: none;
+  }
+
+  .nav-rail {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    width: min(272px, 84vw);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+
+  .rail-scroll {
+    width: 100%;
+  }
+
+  .app-shell.is-rail-collapsed .nav-rail {
+    width: min(272px, 84vw);
+    border-right-width: 1px;
+  }
+
+  .app-shell.is-rail-open-mobile .nav-rail {
+    transform: translateX(0);
+  }
+
+  .rail-backdrop {
+    position: fixed;
+    inset: var(--topbar-h) 0 0 0;
+    z-index: 55;
+    display: block;
+    background: var(--scrim);
+  }
+
+  .rail-backdrop[hidden] {
+    display: none;
+  }
+}

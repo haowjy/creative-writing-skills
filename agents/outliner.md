@@ -5,7 +5,8 @@ models:
   - sonnet
   - opus
   - terra
-  - {model: deepseek, effort: low}
+  - glm
+  - neon
 skills:
   load: [story-planning, story-memory]
   available: [md-validation]
