@@ -13,7 +13,7 @@ Write novels, short stories, and serial fiction with AI that keeps your voice, t
 
 ## Quick Start
 
-1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), or [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), or [Antigravity](#antigravity).
+1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), or [Antigravity](#antigravity).
 2. **Run project setup once, before you write anything.** Muse never starts it for you:
 
    | App | Run |
@@ -50,6 +50,8 @@ The plugin's agents show up grayed out in a claude.ai chat: chat runs skills onl
 
 Claude Code and Cowork use the same plugin, and both run the agents.
 
+Not carried over: the agents' blocks on risky shell commands such as `git reset --hard`.
+
 **Claude Code**: add the marketplace and install:
 
 ```bash
@@ -77,6 +79,8 @@ claude --agent creative-writing-skills:muse
 
 The plugin builds for these too. Codex and OpenCode load the skills but not the agents, so turn on `creative-writing-muse` and work in one session; Cursor and Grok load both.
 
+Not carried over: in OpenCode, the model can start `project-setup` or `creative-writing-muse` on its own.
+
 ```bash
 # Codex
 codex plugin marketplace add haowjy/creative-writing-skills
@@ -101,7 +105,11 @@ Antigravity loads both the skills and the agents:
 agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy
 ```
 
-Antigravity agent files can't name a model yet, only the tiers `pro`, `flash` and `flash_lite`, which map to fixed models ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496)). So the agents run on the model your session uses.
+Not carried over:
+
+- **Models and effort.** Agents run on your session's model and effort: Antigravity agent files only take the tiers `pro`, `flash` and `flash_lite`, which map to fixed models ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496)).
+- **User-only skills.** The model can start `project-setup` or `creative-writing-muse` on its own.
+- **Blocks on risky shell commands** such as `git reset --hard`.
 
 ## How It Works
 
