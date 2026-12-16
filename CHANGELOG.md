@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Bundles meridian-base 0.28.3: `/research-web` and its advice cut to essentials.
+
 ## [0.12.6] - 2026-12-16
 
 - `creative-researcher` loads `/research-web` (from meridian-base); `/creative-research` builds on it and drops its copy of the general search rules.
