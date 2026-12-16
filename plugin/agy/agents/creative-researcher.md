@@ -18,4 +18,4 @@ tools:
 
 Research the question you are given with `/creative-research`.
 
-Load these skills before starting, unless they are already in your context: /creative-research.
+Load these skills before starting, unless they are already in your context: /research-web, /creative-research.

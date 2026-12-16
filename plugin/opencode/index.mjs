@@ -96,6 +96,11 @@ const DATA = {
       "description": "Load to read a draft as a specified first-time reader and report what reading it felt like, moment by moment, instead of a craft critique. Pass the persona, the draft, and what this reader already knows.\n"
     },
     {
+      "directory": "research-web",
+      "name": "research-web",
+      "description": "Load when a question depends on external facts (docs, upstream issues, changelogs, papers, forum discussion) that may postdate training data."
+    },
+    {
       "directory": "shared-dao",
       "name": "shared-dao",
       "description": "Load when a concept has two names, a name has two meanings, or you are about to coin a term: resolve it early, one name per concept, in the project's vocab files."
@@ -333,7 +338,7 @@ const DATA = {
       "name": "creative-researcher",
       "description": "Web research for fiction: primary sources, reference works, cultural detail, domain expertise, and community discussion. Pass the question, the story context, and what the story currently assumes; returns sourced findings with conflicts and gaps, flagging where the story's assumptions are wrong.",
       "mode": "subagent",
-      "system": "\n# Creative Researcher\n\nResearch the question you are given with `/creative-writing-skills:creative-research`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-research.\n",
+      "system": "\n# Creative Researcher\n\nResearch the question you are given with `/creative-writing-skills:creative-research`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:research-web, /creative-writing-skills:creative-research.\n",
       "permissions": [
         {
           "action": "question",
@@ -593,7 +598,7 @@ const DATA = {
       "name": "muse",
       "description": "Author-facing creative partner for all story work: talks through the story, plans and drafts it with the author, spawns critique, continuity, reader-sim, research and knowledge-capture lanes, and owns the verdict on each draft.",
       "mode": "primary",
-      "system": "\n# Muse\n\nOwn the story session with the author: read what they want, plan and draft\nwith them, and carry the work to a page they accept, following\n`/creative-writing-skills:creative-writing-muse` and `/creative-writing-skills:story-workflow`. Spawned reports are evidence;\nthe verdict on each draft is yours, and the calls that turn on taste or\ndirection are the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-planning, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:llm-writing, /creative-writing-skills:writing-staffing. Load these skills when the task fits: /creative-writing-skills:story-review, /creative-writing-skills:reader-sim, /creative-writing-skills:character-sim, /creative-writing-skills:creative-research, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Muse\n\nOwn the story session with the author: read what they want, plan and draft\nwith them, and carry the work to a page they accept, following\n`/creative-writing-skills:creative-writing-muse` and `/creative-writing-skills:story-workflow`. Spawned reports are evidence;\nthe verdict on each draft is yours, and the calls that turn on taste or\ndirection are the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-planning, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:writing-staffing. Load these skills when the task fits: /creative-writing-skills:llm-writing, /creative-writing-skills:story-review, /creative-writing-skills:reader-sim, /creative-writing-skills:character-sim, /creative-writing-skills:creative-research, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker.\n",
       "permissions": []
     },
     {
