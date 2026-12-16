@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.3] - 2026-12-16
+
 - Plugin bundles meridian-base 0.27.4.
 
 ## [0.12.2] - 2026-12-16
