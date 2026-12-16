@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.6] - 2026-12-16
+
 - `creative-researcher` loads `/research-web` (from meridian-base); `/creative-research` builds on it and drops its copy of the general search rules.
 - `/creative-research`: how to search for fiction: pin the year and place, use encyclopedias as a map to primary sources (found through `/research-web`'s new archives advice), practitioners for professions, and period novels for how other fiction handled the material.
 - `muse`: `/llm-writing` is optional instead of preloaded.
