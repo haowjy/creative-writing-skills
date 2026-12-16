@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+- `/writing-staffing` How Many: spawn an agent when it buys parallel lanes, a fresh reader or critic, or a voice that would blur in your own context.
+- `/writing-staffing`: a new How Many section scales the number of agents to the work's stakes, and each lane's model now matches how hard and how important its work is, chosen from its agent's configured models.
+- Dropped "settled" as a gate for what reaches the KB (`/story-workflow`, `/story-memory` and its resources, `/writing-staffing` `resources/producers.md`, `README.md`): the KB records accepted prose and the author's rulings (what holds now, updated or removed when the author changes course); drafts and trials stay in the work directory.
+- Let projects keep their own KB, work-directory, vocab, instruction-file (`AGENTS.md` or existing `CLAUDE.md`) and issue layouts: `/creative-writing-muse`, `continuity-checker`, `/project-setup` (and its walkthroughs), `/story-workflow`, `/story-memory` (`kb-layout.md`, `writing-issues.md`), and `/story-planning` (`brainstorming.md`, `chapter-and-scene.md`) follow the project's own conventions first and work without git or Meridian-specific commands.
+- `/story-workflow`: track session state in one current-state note in the work directory (suggested in `/story-memory` `resources/kb-layout.md`), update the kb as soon as the author accepts a page or makes a ruling, place accepted pages into the author's chapter location when allowed (asked and recorded by `/project-setup`), and clarify that the lead or `kb-lead` records style-sheet updates, baselines, and recurring issues proposed by read-only critics.
+- `/story-memory`: define character state and its update rule once in `SKILL.md` (fixing the broken pointer in `/story-workflow` and deduplicating `prose-modes.md`), and return KB updates as text when working without a filesystem.
+- `/story-review`: read-only critics propose style-sheet updates (`copyedit.md`), prose baselines (`baseline.md`), and writing issues (`writing-issues.md`) in their reports rather than writing files; remove the hard-coded chapter glob from `baseline.md` and the "Route 1" example from `story-context.md`.
+- `/writing-staffing`: dropped the Meridian-specific fan-out command from SKILL.md, added a single-provider fan-out fallback, and added confirmed-versus-trial status to briefs (matched in `/creative-writing-craft` `prose-modes.md` and `/story-planning` `chapter-and-scene.md`).
+- Moved remaining Meridian-specific work-directory and conversation-carry details out of core skills (`/project-setup`, `/story-memory`).
+- Replaced arbitrary caps, counts, permission grants, and rigid sequencing rules with their underlying goals so capable models can judge: removed fixed critique-round and lane-count caps, hard `writer`-delegation and `reader-sim`/`outliner` sequencing bans, redundant permission/scripted-nudge lines, and small fixed option/file/example counts across `/story-workflow`, `/writing-staffing`, `/creative-writing-craft`, `/story-planning`, `/story-memory`, and `/story-review`.
+
 ## [0.12.1] - 2026-12-16
 
 - Bundles meridian-base 0.27.1: `kb-lead` now mines a work item's sessions and organizes its artifacts for a reader who was in none of them.

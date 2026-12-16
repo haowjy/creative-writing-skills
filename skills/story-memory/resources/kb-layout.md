@@ -1,7 +1,10 @@
 # KB Layout
 
-The knowledge base (`kb/`) is the project's durable memory. Every agent reads
-from it for context. This resource covers how to maintain it well.
+Follow the KB's own conventions when it has them; the layout below is a
+starting suggestion for a story KB that has none.
+
+The knowledge base is the project's durable memory. Every agent reads from it
+for context. This resource covers how to maintain it well.
 
 ## Layers
 
@@ -17,8 +20,8 @@ develops.
 and critic agents depend on these for voice consistency.
 
 **Vocab**: canonical story terms, aliases, and exclusions. Project-wide terms
-live in `kb/vocab.md`; domain terms live beside the domain they govern, such as
-`kb/world/vocab.md`.
+live in a vocab page at the KB root (for example `vocab.md`); domain terms live
+beside the domain they govern, such as `world/vocab.md`.
 
 **Issues**: tracked writing problems that span multiple chapters (recurring
 tics, pacing patterns, continuity errors). See `resources/writing-issues.md`.
@@ -35,6 +38,8 @@ Name files by what they describe (`fire-magic.md`, `protagonist.md`), not
 when they were written (`session-3-notes.md`).
 
 ### Organization
+
+Starting layout for a new KB:
 
 ```text
 kb/
@@ -56,8 +61,6 @@ kb/
   issues/
     <issue-name>.md        # tracked writing problems
 ```
-
-The project's `AGENTS.md` may customize this. Read it first.
 
 ### Linking
 
@@ -107,16 +110,20 @@ concepts.
 
 ## What Belongs in KB vs Work
 
-The kb records as settled only what the author confirmed or the finished
-prose establishes. Brainstorms, draft iterations, critique reports and
-provisional choices stay in the work directory. Extract the facts a finished
-chapter establishes with `resources/fact-extraction.md`.
+The kb records accepted prose and the author's rulings — what holds now,
+updated or removed whenever the author changes course. Brainstorms, draft
+iterations, critique reports and trials stay in the work directory. Extract
+the facts an accepted chapter establishes with `resources/fact-extraction.md`.
 
-The work directory is the runtime's work directory when it has one,
-otherwise `work/` in the project root:
+The work directory is the project's own work location if it has one, else the
+session's work directory if your runtime provides one, else `work/` in the
+project root. Follow the project's conventions when they set a layout;
+otherwise this is a starting layout (including a single current-state note,
+under whatever name fits the project):
 
 ```text
 work/
+  status.md              # current-state note: chapters, critique rounds, open questions, trials
   outline/               # current outline being worked
   drafts/                # draft iterations (v1, v2, etc.)
   critique-reports/      # critic output for each round
@@ -124,4 +131,5 @@ work/
 ```
 
 The author's direct edits are authoritative: when yours would conflict with
-theirs, say so instead of overwriting.
+theirs, say so instead of overwriting. Without a filesystem, return KB updates
+and the current-state note as text for the author to save.

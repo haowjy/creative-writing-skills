@@ -71,6 +71,7 @@ retries. Releasing the same version again deletes nothing, because no tag exists
 
 ## Watching
 
+- **Projects with external KBs or custom layouts (`/creative-writing-muse`, `continuity-checker`, `/project-setup`, `/story-planning`).** On the next runs in a project whose KB lives outside the repo (e.g., `meridian context kb`) or that keeps its own chapter-plan / issue / vocab paths: `muse` recognizes the project as set up instead of suggesting `/project-setup`, `continuity-checker` reads the project's KB and vocab pages, and outlines/brainstorms/issues land where the project keeps them.
 - **Muse runs the lifecycle from `/story-workflow`.** On the next muse
   sessions, and the next claude.ai or Codex sessions with
   `creative-writing-muse` on: it states its read in a line instead of a

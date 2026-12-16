@@ -4,14 +4,17 @@ Prose metrics are meaningless in isolation. "Average sentence length: 14.2 words
 
 ## Building the Baseline
 
-Run `analyze.py` against each published chapter and record the results. Run it from the project, with the script's full path: `<skill-folder>` is the story-review folder named when the skill loaded. It needs only Python 3.
+Run `analyze.py` against each accepted chapter, wherever the author keeps
+them, and include the baseline summary in your report rather than writing a
+file. Run it from the project, with the script's full path: `<skill-folder>`
+is the story-review folder named when the skill loaded. It needs only Python 3.
 
 ```bash
-for chapter in story/chapter*/[0-9]*chapter.md; do
+for chapter in <path-to-accepted-chapters>; do
     echo "=== $(basename "$chapter") ==="
     python3 <skill-folder>/resources/prose-critique/analyze.py "$chapter"
     echo ""
-done > baseline_report.txt
+done
 ```
 
 From the collected results, note:
@@ -35,6 +38,10 @@ The baseline captures mechanical patterns, not quality. A draft that matches eve
 
 ## Updating the Baseline
 
-When new chapters are published and approved, add them to the baseline. The baseline should represent the project as it currently stands, not a frozen snapshot from chapter 1. Author voice evolves: the baseline should track that evolution.
+When new chapters are accepted, include updated baseline numbers in your
+report so the session lead or `kb-lead` can update the project's baseline
+record. The baseline should represent the project as it currently stands, not
+a frozen snapshot from chapter 1. Author voice evolves: the baseline should
+track that evolution.
 
 If the project has distinct voices (different POV characters, different narrative modes), maintain separate baselines per voice/mode. Comparing a third-person chapter against first-person chapters will produce misleading deviations.

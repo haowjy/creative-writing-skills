@@ -17,7 +17,7 @@ normalizes the author's voice into generic good prose has failed.
 
 Name patterns, not every instance. A line edit that catalogs fifty individual
 sentences teaches the author nothing about what's going wrong. Find the
-three or four recurring patterns, name them, give representative examples,
+recurring patterns that matter most, name them, give representative examples,
 and let the author apply the insight across the manuscript.
 
 ## Check
@@ -41,8 +41,8 @@ and let the author apply the insight across the manuscript.
 
 ## Report
 
-For each pattern: name it, explain the reader cost, give two or three
-representative examples with passage references, and describe the direction
+For each pattern: name it, explain the reader cost, give representative
+examples with passage references, and describe the direction
 of a fix. "Sharper POV," "cleaner image," "stronger rhythm," "less
 explanation," "more pressure," "clearer referent" — say what the prose would
 gain, not just what's wrong.

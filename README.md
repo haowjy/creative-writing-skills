@@ -22,7 +22,7 @@ Write novels, short stories, and serial fiction with AI that keeps your voice, t
    | Claude Code / Cowork | `/creative-writing-skills:project-setup` |
    | Codex, Cursor, OpenCode, Grok, Antigravity | the `project-setup` skill |
 
-   It interviews you about the project, collects writing samples, and creates your `AGENTS.md` (the project's conventions), the `kb/` knowledge base layout and your first style files. Everything muse does reads those, so skipping this step makes it guess your conventions.
+   It interviews you about the project, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (yours if you have one, or a suggested layout) and your first style files. Everything muse does reads those, so skipping this step makes it guess your conventions.
 3. **Start writing with muse**: turn on `creative-writing-muse` (Claude.ai, Cowork, Codex, OpenCode), or start the `muse` agent (`claude --agent creative-writing-skills:muse` in Claude Code; choose `muse` as the agent in Cursor and Grok; `agy --agent muse` in Antigravity).
 
 ## Installation
@@ -61,7 +61,7 @@ Not carried over: the agents' blocks on risky shell commands such as `git reset 
 
 **Cowork**: in the sidebar, **Customize** → **Personal plugins** → **+** → **Create plugins** → **Add marketplace** → **Add from repository**, enter `haowjy/creative-writing-skills`, then install the **creative-writing-skills** plugin.
 
-Run the one-time project setup to create your `AGENTS.md`, `kb/` layout, and style files:
+Run the one-time project setup to set up your `AGENTS.md`, knowledge base, and style files:
 
 ```
 /creative-writing-skills:project-setup
@@ -150,9 +150,9 @@ flowchart TB
 
 **Explore:** brainstorm options from several angles, talk to your characters to find their voices, and outline once a direction is chosen.
 
-**Draft & Revise:** muse drafts and revises with you. Where agents run, it hands `writer` the passes that need their own session: an alternate take on another model, a polish pass you ask for, or a very long draft. Each critique runs one lane: a focus area for depth on one craft dimension, or an edit level, where editorial review gives a book editor's priorities across structure, voice, line quality, and surface. After two critique rounds on a chapter, muse brings you what is still open and you decide. A simulated reader gives moment-by-moment reactions to pivotal scenes.
+**Draft & Revise:** muse drafts and revises with you. Where agents run, it hands `writer` the passes that need their own session: an alternate take on another model, a polish pass you ask for, or a very long draft. Each critique runs one lane: a focus area for depth on one craft dimension, or an edit level, where editorial review gives a book editor's priorities across structure, voice, line quality, and surface. When more critique stops paying off, muse brings you what is still open and you decide. A simulated reader gives moment-by-moment reactions to pivotal scenes.
 
-**Knowledge:** when a chapter, revision, or ruling settles, muse records what settled in the kb (through `kb-lead` where agents run), so a trial direction stays a trial. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
+**Knowledge:** when you accept a chapter or revision or make a ruling, muse updates the kb (through `kb-lead` where agents run), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
 
 ## Agents
 
@@ -171,7 +171,7 @@ Claude Code, Cowork, Cursor and Grok run these. Elsewhere muse does each job its
 | **brainstormer** | Creative option generation for a scoped question or angle |
 | **outliner** | Sequences confirmed direction into arc, chapter, and beat-level outlines |
 | **style-creator** | Analyzes prose samples to produce style reference files for the project's voice |
-| **kb-lead** | Records settled work in the kb; the agent behind `story-memory` |
+| **kb-lead** | Records accepted prose and author rulings in the kb; the agent behind `story-memory` |
 
 Four general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow, and `kb-maintainer` restructures a knowledge base.
 
@@ -196,7 +196,9 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 
 The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `shared-workspace`, `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (local MELD by default); both need a shell, so neither is in the claude.ai uploads.
 
-## Project Layout
+## Suggested Project Layout
+
+`project-setup` follows the layout your project already has. For a new project, it suggests something like this:
 
 ```text
 my-story/
