@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Requires meridian-base 0.28, so projects that also install meridian-dev-workflow 0.29 can sync.
+
 ## [0.12.4] - 2026-12-16
 
 - Bundles meridian-base 0.27.5: `session-miner` names no tool and returns the command that opens each passage.
