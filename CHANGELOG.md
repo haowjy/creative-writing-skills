@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Plugin bundles meridian-base 0.27.4.
+
 ## [0.12.2] - 2026-12-16
 
 - `/writing-staffing` How Many: spawn an agent when it buys parallel lanes, a fresh reader or critic, or a voice that would blur in your own context.
