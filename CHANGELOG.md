@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Bundles meridian-base 0.27.5: `session-miner` names no tool and returns the command that opens each passage.
+
 ## [0.12.3] - 2026-12-16
 
 - Plugin bundles meridian-base 0.27.4.
