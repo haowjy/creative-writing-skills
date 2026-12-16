@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.7] - 2026-12-16
+
 - Bundles meridian-base 0.28.3: `/research-web` and its advice cut to essentials.
 
 ## [0.12.6] - 2026-12-16
