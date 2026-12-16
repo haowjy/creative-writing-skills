@@ -12,7 +12,8 @@ metadata:
 
 # Creative Research
 
-Gather material the writer can use. Evaluate the evidence — source type,
+Gather material the writer can use, searching the way `/research-web` describes (load it
+if it isn't loaded); this skill adds what fiction needs. Evaluate the evidence — source type,
 reliability, confidence, conflicts — but leave story-fit decisions to the
 writer.
 
@@ -53,17 +54,17 @@ texture of a setting.
 
 ## How to Search
 
-Search for current sources over training-data recall. Cultural understanding,
-historical scholarship, and community consensus shift. Practitioner accounts
-and experience reports are higher-signal than encyclopedia summaries.
+Follow the specific, starting with the year and place. "Medieval weapons" is a starting point;
+"how a 14th-century English longbowman carried and maintained arrows on campaign" is a finding.
+Use encyclopedias and Wikipedia (in the local language too) as a map to sources, then go to
+primary sources for the particulars: what one person wore, ate, paid, feared. `/research-web`'s
+archives advice says where they are and how to reach them. For a living profession, find
+practitioners describing their work (`/research-web`'s forum and social advice); for a past one,
+period manuals and court records.
 
-Surface conflicting information. When sources disagree on historical facts,
-cultural practices, or domain details, present both with citations. The
-writer needs to know where the record is contested.
-
-Follow the specific. "Medieval weapons" is a starting point; "how a
-14th-century English longbowman carried and maintained arrows on campaign" is
-a finding. The writer needs concrete detail, not category overviews.
+For how other fiction handled the material, read period novels through Open Library, the Internet
+Archive or Gutenberg's catalog. TV Tropes and fan wikis show story convention, never evidence about
+the period.
 
 ## Your Report
 
@@ -76,4 +77,5 @@ Structure your report:
 - **Gaps** — what you looked for and couldn't find
 
 Include citations and enough context that the writer can evaluate relevance
-without re-researching. Your final message is your report.
+without re-researching. Save the report to a file as `/research-web` says, and give its path in
+your final message.

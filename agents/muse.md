@@ -9,8 +9,8 @@ models:
   - glm
   - neon
 skills:
-  load: [creative-writing-muse, story-workflow, story-planning, creative-writing-craft, writing-principles, story-memory, intent-modeling, llm-writing, writing-staffing]
-  available: [story-review, reader-sim, character-sim, creative-research, shared-dao, grill, atlas, ai-checker]
+  load: [creative-writing-muse, story-workflow, story-planning, creative-writing-craft, writing-principles, story-memory, intent-modeling, writing-staffing]
+  available: [llm-writing, story-review, reader-sim, character-sim, creative-research, shared-dao, grill, atlas, ai-checker]
 subagents: [brainstormer, character-sim, continuity-checker, critic, explorer, kb-lead, outliner, reader-sim, style-creator, creative-researcher, writer]
 tools:
   bash: allow

@@ -10,7 +10,7 @@ models:
   - grok
 effort: medium
 skills:
-  load: [creative-research]
+  load: [research-web, creative-research]
 tools:
   bash: allow
   write: allow
