@@ -14,16 +14,18 @@ Name one lane per critic:
   structure, voice, line quality, and surface. Tell it to load
   `/creative-writing-skills:creative-writing-craft` for editorial review and line edits.
 
-Run focus areas as parallel lanes, scaled to stakes: one or two for a
-low-stakes passage, three for a standard chapter, four or five for a pivotal
-scene, with the dimension the scene's purpose rides on covered twice. For a pivotal scene or a
-disputed judgment, fan the same lane out to two model families (SKILL.md § Model Selection) and
-synthesize where they disagree. Use an editorial-review lane when the draft
-needs an order of work across concerns; use focus areas for depth on one.
+Run focus areas as parallel lanes scaled to what the passage risks — lighter
+coverage for low-stakes transitions, broader coverage (and extra attention on
+the dimension the scene's purpose rides on) for pivotal scenes. For a pivotal
+scene or a disputed judgment, fan the same lane out across model families
+(SKILL.md § Model Selection) and synthesize where they disagree. Use an
+editorial-review lane when the draft needs an order of work across concerns;
+use focus areas for depth on one.
 
 Brief each round's lanes with the earlier reports on the same chapter, so they
-can tell a recurring concern from a new one. Rounds stop at the limit in
-`/creative-writing-skills:story-workflow` § Own the Verdict.
+can tell a recurring concern from a new one. Stop adding rounds once critique
+hits diminishing returns or turns on taste, as `/creative-writing-skills:story-workflow` § Own the
+Verdict describes.
 
 ## `continuity-checker`
 
@@ -35,5 +37,6 @@ checks.
 
 Name the reader persona and its knowledge boundary: what this reader has
 already read. Tell it to load `/creative-writing-skills:character-sim` when the persona is a specific
-character type. Run it after the critique rounds converge, before presenting
-to the author: a scene can be technically clean and leave a reader cold.
+character type. Run it when you want felt-reader signal — especially once a draft is close to
+ready and before presenting to the author, since a scene can be technically
+clean and still leave a reader cold.

@@ -10,7 +10,7 @@ Guidance for capturing chapter beat and scene exploration. The author guides str
 
 **Pacing thoughts**: record as stated. "Fast-paced" stays abstract. "Slow build to the reveal" is preserved as-is. Don't translate pacing intentions into specific scene structures.
 
-**Opening/ending ideas**: multiple options coexist. The author might not decide yet, and that's fine.
+**Opening/ending ideas**: multiple options coexist until the author decides.
 
 ## The Author's Structure
 

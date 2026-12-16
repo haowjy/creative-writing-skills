@@ -12,9 +12,11 @@ How the layers' truth maps onto branches, merges, and shipped code.
   describe the intended system as if it were built.
 - **Code is ground truth for what's built.** When code and a doc disagree
   about what the code does, the doc is stale: say so, and fix or flag it.
-- **Deferred work** in `.context/TODO` and `FUTURE` names the affected path
-  and the concrete follow-up; a TODO comment in code needs a matching entry
-  or an issue.
+- **When to capture a code change:** once its review fixes have landed, or it
+  merged. If the change moves after that, capture again.
+- **Fix colocated docs in the checkout your brief names.** Edit the branch
+  the change lives on, never another checkout; with no checkout named, report
+  the gap to your caller instead.
 - **Current choices live beside the code.** Error codes, names, timers,
   sizes, ordering, and how a PR builds a feature are current choices. They go
   in `.context/` or an architecture page as the current implementation, not

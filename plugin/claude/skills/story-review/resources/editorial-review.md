@@ -54,7 +54,7 @@ of the author's attention.
   prescribing the fix; you are showing the author what kind of move would
   address the problem.
 - **Line/voice notes**: recurring patterns across passages, not every
-  sentence. Name the pattern, give two or three representative examples,
+  sentence. Name the pattern, give representative examples,
   and explain what the prose would gain from addressing it.
 - **Copy/proof notes**: only recurring surface patterns or items that block
   comprehension. A single typo does not belong in an editorial memo.

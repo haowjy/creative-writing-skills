@@ -1,15 +1,17 @@
 # Prose Modes
 
-Use the smallest mode that satisfies the brief. Read only the section matching
-the requested pass; combine sections only when the brief asks for a hybrid
-pass.
+Use the smallest mode that satisfies the brief, matching the section below to
+the requested pass.
 
-Before writing a character, read their style and character state. Character
-state is history, circumstances, and current knowledge; if it was not passed
-to you, find it, and do not invent circumstances. When the request
-contradicts character state, write to the request, note the contradiction in
-your report, and leave character state unchanged: the author decides which
-one is right.
+Before writing a character, read their style and character state
+(`/creative-writing-skills:story-memory`). If character state was not passed to you, find it, and do
+not invent circumstances. When the request contradicts character state, write
+to the request, note the contradiction in your report, and leave character
+state unchanged: the author decides which one is right.
+
+Keep a trial a trial. When the brief marks part of the plan as provisional or
+a trial, test it on the page without hardening it into canon or closing off
+alternatives, and note in your report how it played.
 
 Before you hand prose back in any mode, check it against the AI prose
 patterns in `/creative-writing-skills:writing-principles` `resources/antipatterns.md`, such

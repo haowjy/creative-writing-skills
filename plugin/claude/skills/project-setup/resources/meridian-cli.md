@@ -17,8 +17,10 @@ project runs the setup bootstrap on first launch.
 
 ## First Session
 
-1. Run this setup skill if the project has no `AGENTS.md` yet. Answer the
-   interview; it writes `AGENTS.md`, the `kb/` layout, and style files when
-   samples exist.
-2. Start `muse` and describe what you are working on. It reads `AGENTS.md`
-   and the kb before proposing a next step.
+1. Run this setup skill if the project hasn't been set up yet. Answer the
+   interview; it writes the project's instruction file, the kb layout, and
+   style files when samples exist. Meridian gives each task its own work
+   directory, so setup does not need to create a project-level `work/`
+   directory.
+2. Start `muse` and describe what you are working on. It reads the project's
+   instructions and the kb before proposing a next step.

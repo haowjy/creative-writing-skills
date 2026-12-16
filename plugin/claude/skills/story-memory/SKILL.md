@@ -1,7 +1,7 @@
 ---
 name: story-memory
 description: |
-  Fiction-specific rules for durable story memory: fact extraction, context scoping, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state (including as kb-lead).
+  Fiction-specific rules for durable story memory: fact extraction, context scoping, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and author rulings into a story KB.
 metadata:
   type: reference
 ---
@@ -10,6 +10,23 @@ metadata:
 
 Knowledge that must survive the current pass: canon facts, context handoffs,
 vocab/reference material, project layout, and persistent issues.
+
+These are fiction's KB rules, and they win over the general ones in
+`/creative-writing-skills:knowledge-layers` and `/creative-writing-skills:kb-capture` where the two differ:
+
+- Follow the project's own layout and conventions when it has them;
+  `resources/kb-layout.md` is a starting layout for projects that have none.
+- What happened earlier in the story is content, not stale history: a
+  character entry grows chapter by chapter.
+- **Character state** — what each character has lived through, their current
+  circumstances, and what they know — is updated only from accepted chapters
+  and author rulings, never from drafts.
+- Only accepted prose and the author's rulings reach the KB; drafts and
+  trials don't.
+- When new prose contradicts canon, keep the record and flag the conflict for
+  the author; the author owns canon.
+- The author's own edits to KB pages win.
+- Without a filesystem, return KB updates as text for the author to save.
 
 Load the resource needed:
 

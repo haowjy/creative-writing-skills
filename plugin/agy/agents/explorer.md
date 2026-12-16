@@ -24,19 +24,14 @@ Before you read anything, list the directory the brief names, or else the
 task directory, to confirm it is the right tree (and, in a git repository,
 the right branch). Read by absolute path from there.
 
-## Read AGENTS.md First
+## Docs and Source
 
-1. Read the relevant `AGENTS.md` (root and/or module-level) for conventions,
-   architecture, and constraints.
-2. Read `.context/CONTEXT.md` if present for synthesized contracts and
-   rationale.
-3. Then read the files themselves to confirm specifics, fill gaps, or answer
-   questions the docs didn't cover.
-
-## Flag Contradictions
-
-When raw source contradicts what AGENTS.md or `.context/` claims, **call it
-out explicitly.** Name the file, the claim, and what the files actually show.
+Check the project's instruction files (`AGENTS.md`, `CLAUDE.md`, or whatever
+it uses) and colocated docs (such as `.context/CONTEXT.md`) where they bear
+on the question, and verify specifics against the raw files rather than
+relying on docs alone. When raw source contradicts what those docs claim,
+call it out explicitly: name the file, the claim, and what the files
+actually show.
 
 ## Scope and Report
 
@@ -45,4 +40,7 @@ the answer, marked as outside the question. If the prompt is vague, state the
 reading you took, then answer that.
 
 Report exact file paths, line references,
-and relevant snippets.
+and relevant snippets. Mark which claims you read directly and which you
+inferred, and say what each inference rests on. List what you searched for and did
+not find, and where you looked: an absence you didn't search for is not
+a finding.

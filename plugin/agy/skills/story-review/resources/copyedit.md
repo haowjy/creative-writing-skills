@@ -10,10 +10,11 @@ in the flow a reader will experience: inconsistencies in naming, tense
 shifts that break mid-paragraph, timeline contradictions between adjacent
 scenes. Jumping around misses these.
 
-Build or update the style sheet as you go, not after. Every time you
-encounter a new name, term, capitalization choice, or usage decision, log
-it. The style sheet is the accumulating record of what "correct" means for
-this project. Without it, you'll make inconsistent calls.
+Note style-sheet entries as you go, not after. Every time you encounter a new
+name, term, capitalization choice, or usage decision, capture it in your
+report as a proposed update rather than editing project files directly. The
+style sheet is the accumulating record of what "correct" means for this
+project. Without it, you'll make inconsistent calls.
 
 Distinguish between errors and choices. Non-standard grammar, sentence
 fragments, run-ons, dialect spelling, and unconventional punctuation may be
@@ -39,7 +40,9 @@ differently from the correction, query.
 
 ## Style Sheet
 
-Track decisions rather than re-deciding them each time:
+In this workflow, a project's style sheet is its vocab pages plus the
+conventions in its instruction file (or a dedicated style sheet if the project
+keeps one). Track decisions rather than re-deciding them each time:
 
 - character/place/organization names (spelling, capitalization, titles)
 - invented terms and aliases (including how they are introduced)
@@ -58,7 +61,8 @@ style the author never agreed to.
 Separate corrections, queries, and style-sheet updates. Corrections are
 edits you propose that need no decision. Queries are changes that need the
 author's decision. Style-sheet updates are new entries you propose from the
-manuscript's patterns.
+manuscript's patterns; the session lead or `kb-lead` records the ones that
+stand.
 
 Group recurring errors as patterns rather than listing every instance. If
 the manuscript consistently misuses a term or has a systematic punctuation

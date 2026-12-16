@@ -37,8 +37,8 @@ Present options and tradeoffs, not a recommendation: convergence is the
 author's. Make each option concrete enough to evaluate and distinct enough to
 be a different choice. A good open question reframes the decision space.
 
-Save the document in the work directory's `brainstorm/` folder as
-`brainstorm-[topic].md`.
+Save the document where the project or work item keeps brainstorms (for example
+`brainstorm-[topic].md` in the work directory).
 
 ## Capturing the Author's Ideas
 
@@ -50,7 +50,7 @@ When recording a brainstorm the author leads, capture it as follows.
 
 Three tags for special context:
 
-**`<AI>...</AI>`**: AI suggestions and possibilities. Use when offering ideas the author didn't state. Keep brief: 2-3 options, not exhaustive lists.
+**`<AI>...</AI>`**: AI suggestions and possibilities. Use when offering ideas the author didn't state. Keep brief: a few concrete options, not exhaustive lists.
 
 **`<hidden>...</hidden>`**: Author-only information for planned reveals. Secret motivations, future twists, behind-the-scenes reasoning that readers and characters don't know yet.
 

@@ -53,8 +53,6 @@ Think about how the prose fails, not how it succeeds:
 
 In long content, give the middle passages extra attention: consistency and craft errors tend to cluster there rather than in openings or endings.
 
-When a section is strong, you can say so briefly, as a conclusion you reached by reading it critically.
-
 ## Calibrating to Stage
 
 **Early draft**: focus on structural and character issues. Line-level prose quality doesn't matter if the scene shouldn't exist or the character motivation is broken.

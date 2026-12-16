@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-16
+
 - `/writing-staffing` How Many: spawn an agent when it buys parallel lanes, a fresh reader or critic, or a voice that would blur in your own context.
 - `/writing-staffing`: a new How Many section scales the number of agents to the work's stakes, and each lane's model now matches how hard and how important its work is, chosen from its agent's configured models.
 - Dropped "settled" as a gate for what reaches the KB (`/story-workflow`, `/story-memory` and its resources, `/writing-staffing` `resources/producers.md`, `README.md`): the KB records accepted prose and the author's rulings (what holds now, updated or removed when the author changes course); drafts and trials stay in the work directory.

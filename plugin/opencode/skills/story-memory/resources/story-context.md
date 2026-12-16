@@ -16,16 +16,17 @@ wiki pages, style, character state. Default choice because files are
 stable, inspectable, and survive compaction. Scope tightly: pass the files
 that matter, not everything.
 
-**Carry this conversation or a prior run**: when the agent needs decisions,
-reasoning, or brainstorm context that has not been written down yet. The
-carried context captures the *why* behind choices: why the author picked this
-angle and what they rejected.
+**Carry conversation context (where your runtime can)**: when the agent needs
+decisions, reasoning, or brainstorm context that has not been written down yet
+— why the author picked this angle and what they rejected. Where your runtime
+cannot carry a conversation or prior run into a subagent, summarize those
+decisions in the brief instead.
 
 **Materialize first**: when context is too important to be ephemeral. If
 critical story decisions only live in conversation, write them to the kb or
 work directory *before* handoff. If a worker could accidentally contradict
-this context, materialize it. If it is supplementary background, carry the
-current conversation or a prior run.
+this context, materialize it rather than relying on carried or summarized
+conversation.
 
 ## What Each Agent Needs
 
@@ -35,11 +36,11 @@ Writers need enough to stay in voice and on-canon, not everything ever written. 
 
 - **Scene brief or outline**: what happens in this scene, the beats to hit
 - **Style**: how they sound. Look in the styles directory if this project has one; each reference says when it applies.
-- **Character state**: history, circumstances, and current knowledge for whoever appears. Pass whatever this project uses. If you cannot pass it, tell the writer where it lives.
-- **Continuity anchors**: the immediately preceding chapter or scene (for flow), plus any chapters that establish facts this scene references. Two to four files, not the entire manuscript.
-- **Vocab**: relevant `vocab.md` files when the scene uses invented terms, magic/faction names, titles, relationship labels, or genre terms with project-specific meanings
+- **Character state**: for whoever appears (`/creative-writing-skills:story-memory`). Pass whatever this project uses. If you cannot pass it, tell the writer where it lives.
+- **Continuity anchors**: the immediately preceding chapter or scene (for flow), plus the specific chapters that establish facts this scene references — targeted anchors, not the entire manuscript.
+- **Vocab**: relevant vocab pages when the scene uses invented terms, magic/faction names, titles, relationship labels, or genre terms with project-specific meanings
 
-Tell the writer where to find more if it needs to explore, for example: "the full arc outline is in the work directory; focus on the Route 1 section." Avoid passing everything preemptively.
+Tell the writer where to find more if it needs to explore, for example: "the full arc outline is in the work directory; focus on the second act." Avoid passing everything preemptively.
 
 ### Critics
 
@@ -50,9 +51,9 @@ Critics need the draft plus enough context to judge it against:
 - **Style**: so voice critics can compare against the target voice
 - **Character state**: so character and continuity critics can check it
 - **Prior chapters for continuity**: so continuity critics can cross-reference facts
-- **Author intent**: carry this conversation or a prior run when muse discussed direction with the author, or pass materialized decision notes
+- **Author intent**: pass materialized decision notes, or carry or summarize the direction discussion from this conversation
 - **Known issues**: tracked issues if the critic should watch for specific recurring problems
-- **Vocab**: relevant `vocab.md` files when consistency of naming, aliases, deprecated terms, or invented language matters
+- **Vocab**: relevant vocab pages when consistency of naming, aliases, deprecated terms, or invented language matters
 
 ### Brainstormers
 
@@ -71,7 +72,7 @@ Don't pass too much: brainstormers that receive the full project history tend to
 - **Continuity-checker**: the draft plus canon, timeline, character state, and vocab files for any domains the draft touches
 - **Character-state contradiction**: do not patch character state from a draft. Update only after the author confirms.
 - **KB restructuring**: the full kb directory structure — needs to see everything to rebuild connections
-- **Read past sessions**: carry the prior run to mine, and pass the kb paths where findings belong
+- **Read past sessions**: where your runtime can carry a prior run to mine, pass it along with the kb paths where findings belong; otherwise pass the saved notes or transcripts
 
 ## Cross-Phase Context
 
@@ -79,17 +80,18 @@ Carry forward what a previous phase learned. The writer benefits from seeing
 what the prior draft pass discovered when revising. The critic benefits from
 seeing prior critique rounds.
 
-Combine mechanisms when phases produce artifacts: carry the prior run for
-reasoning context, and pass files for the artifacts the prior phase created.
+Combine mechanisms when phases produce artifacts: pass files for the artifacts
+the prior phase created, and carry or summarize the reasoning context from the
+prior pass.
 
 ## Vocab Handoffs
 
 Treat vocabulary as operational story context. If a writer, critic, or
 brainstormer could choose the wrong name for a concept, pass the relevant
-`vocab.md` file or materialize the decision before handing off. This matters most
+vocab page or materialize the decision before handing off. This matters most
 for magic systems, factions, recurring in-world phrases, titles, relationship
 labels, and terms the author corrected during conversation.
 
-When a session settles terminology, record it before handoff: canonical name,
-meaning, aliases still in circulation, and boundaries that prevent likely
-confusion.
+When the author chooses terminology during a session, record it before handoff:
+canonical name, meaning, aliases still in circulation, and boundaries that
+prevent likely confusion.

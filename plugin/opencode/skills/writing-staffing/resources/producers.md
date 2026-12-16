@@ -21,7 +21,8 @@ arcs, and spawn `creative-researcher` alongside it for real-world grounding.
 
 ## `outliner`
 
-Outlining starts after the author confirms direction; brainstorm first.
+Start outlining once the author has confirmed direction; when direction is still
+open, brainstorm first rather than locking provisional ideas into structure.
 
 ## `character-sim`
 
@@ -33,4 +34,4 @@ they interact.
 
 Tell it to load `/creative-writing-skills:story-memory` for the fiction-specific fact categories and
 kb layout. When to spawn it and what its brief carries are in
-`/creative-writing-skills:story-workflow` § After Work Settles.
+`/creative-writing-skills:story-workflow` § Record Accepted Work.

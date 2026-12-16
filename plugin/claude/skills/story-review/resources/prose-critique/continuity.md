@@ -28,7 +28,7 @@ Continuity errors are factual contradictions between what the draft says and wha
 
 ### Terminology
 
-- **Canonical names:** Are characters, places, factions, magic, titles, and invented words named as the relevant `vocab.md` files define them? Watch for aliases the vocab retired and terms used outside the meaning their entry allows.
+- **Canonical names:** Are characters, places, factions, magic, titles, and invented words named as the project's vocab pages define them? Watch for aliases the vocab retired and terms used outside the meaning their entry allows.
 
 ### Established Rules
 

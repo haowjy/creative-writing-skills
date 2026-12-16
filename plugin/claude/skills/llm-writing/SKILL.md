@@ -17,7 +17,7 @@ Every reader lacks something you have. The person who asked was in the conversat
 
 Then write to that reader: lead with what they came for, give them what they lack, skip what they already have, and cut what only serves you. Break the piece into beats, each one move in the reader's journey. Check the source material it rests on.
 
-Draft the whole piece where you can revise it before it reaches its reader: the file itself, or a scratch file. Text sent straight into a chat, a PR or a commit gets no revision. Revise from the whole piece down to the words, as the reader you named: is each part correct, does it follow from what came before, can they follow it with what they know, and do they need it? After a local change, reread the beat around it.
+Text sent straight into a chat, a PR or a commit gets no revision. Revise from the whole piece down to the words, as the reader you named: is each part correct, does it follow from what came before, can they follow it with what they know, and do they need it? After a local change, reread the beat around it.
 
 ## Choose Words
 

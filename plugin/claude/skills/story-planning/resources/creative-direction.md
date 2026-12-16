@@ -30,5 +30,5 @@ confirmed and provisional parts marked.
 - **Arc planning**: multiple brainstorm rounds, structural outlining, deep
   research into comparable works.
 
-Get experiential reader signal on prose sketches before committing to a
-direction.
+When a direction turns on how it will feel to a first-time reader, test a
+prose sketch with reader-sim before committing.

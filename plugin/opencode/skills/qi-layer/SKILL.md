@@ -16,8 +16,11 @@ any tree agents work in: code, a KB, docs, a work directory.
 nested one when an agent works in its directory, on harnesses that load
 nested files. Codex loads only the files from the root down to where it
 started, so the root tells agents to read an area's `AGENTS.md` before
-changing that area. Write instructions there, not in a `CLAUDE.md`: Claude reads
-`AGENTS.md` only when no `CLAUDE.md` sits in the directory or above it. Every line costs every
+changing that area. If the project already keeps its instructions in
+`CLAUDE.md`, edit that file (when `CLAUDE.md` only imports `AGENTS.md`, edit
+`AGENTS.md`); otherwise write `AGENTS.md` rather than a
+`CLAUDE.md`, because Claude reads `AGENTS.md` only when no `CLAUDE.md` sits in
+the directory or above it. Every line costs every
 agent that works there, every time, so it holds only the most important
 information: what must an agent understand before working here? Write it
 like a prompt, as short as the directory allows, rarely past 200 lines.

@@ -7,6 +7,12 @@ metadata:
 
 # Knowledge Layers
 
+Follow the project's own conventions for layout and organization; this skill
+fills in where a project has none. A domain can bring its own rules for what
+its KB keeps; they win where they differ. For a code project, open
+`resources/code.md`; another domain names its rules in the project's
+instructions or a skill of its own (fiction's `/story-memory`, for example).
+
 Knowledge lives next to what it describes. Load `/qi-layer` before writing
 `AGENTS.md` or `.context/`.
 
@@ -14,15 +20,24 @@ Knowledge lives next to what it describes. Load `/qi-layer` before writing
 
 | Place | What goes there | Reader |
 |---|---|---|
-| Beside what it describes (`AGENTS.md`, `.context/`) | Knowledge about this directory and what's in it (code, chapters, docs), and its deferred work in `.context/TODO` (must-do) and `FUTURE` (nice-to-have) | An agent about to work in the directory |
+| Beside what it describes (`AGENTS.md`, `.context/`) | Knowledge about this directory and what's in it (code, chapters, docs), and its deferred work where the project keeps it | An agent about to work in the directory |
 | KB | Why the project is the way it is, where no one directory owns the reason; domain concepts; facts about the outside world | A future agent or the owner, without this work's context |
 | Work directory | This work item's state: what's in progress, its decisions and their reasons, open questions, scratch | Agents on this work item |
 
-Colocate first. Knowledge about one part of the project goes in its
-`AGENTS.md` or `.context/`, even when it reads like a concept: a doc far from
-what it describes isn't updated when that thing changes. The KB holds what
-would survive rewriting any one part. Deferred work that spans
-directories or needs outside visibility goes to the issue tracker.
+"KB" here means the project's lasting, topic-organized record of why it is the
+way it is, whatever the project calls it: a wiki, a notes vault, a story
+bible, a research log, a handbook, a shared drive of docs. It may live beside
+the project's files or elsewhere; use the KB the project or your
+environment names before creating one. A work directory
+is wherever in-flight work lives (`/work-artifacts` lists what projects call
+it).
+
+Colocate first. Knowledge about one part of the project goes in the docs beside
+it (`AGENTS.md`, `.context/`, or wherever the project keeps them), even when it
+reads like a concept: a doc far from what it describes isn't updated when that
+thing changes. The KB holds what would survive rewriting any one part. Deferred
+work follows the project's own conventions (`resources/deferred-work.md`
+describes what to record and a starting pattern).
 
 ## The KB Records Why
 
@@ -32,10 +47,12 @@ constraint behind it, and what would change it. The reason is the content.
 An agent that knows it can tell when it stops holding; an agent given only
 the verdict can only obey it. A rule whose reason nobody can state gets
 deleted. State the behavior and its reason without names, quotes or session
-IDs: a line lifted from a conversation reads as a ruling.
+IDs (except on the project's recurring-mistakes log, `resources/recurring-mistakes.md`):
+a line lifted from a conversation reads as a ruling.
 
-Organize by topic, not as a register of decisions: no decision IDs, no
-`decisions/` tree, no lists of rejected options. Keep a rejected option only
+Organize by topic: no decision IDs, no `decisions/` tree, no lists of rejected
+options. A KB that already keeps a decision register keeps it; add to it in its
+own format. Keep a rejected option only
 with the fact that sank it ("a fixed request deadline killed healthy long
 generations"). Without its reason it reads as a ban nobody can re-examine.
 
@@ -89,11 +106,12 @@ them in the same change as what they describe. In a code project,
 
 ## KB Operations
 
-A KB carries its own `AGENTS.md`, written per `/qi-layer`. Read it before
-writing; for that KB it wins over this skill. `resources/bootstrap.md` is a
-starting layout for a new KB.
+Read the KB's own conventions before writing; for that KB they win over this
+skill. `resources/bootstrap.md` is a starting layout for a new KB.
 
-- **Ingest:** to capture a settled change, follow `resources/capture.md`.
+- **Ingest:** to capture current choices or a finished change, spawn `kb-lead` (or load `/kb-capture` where no `kb-lead` agent is available).
+- **Recurring mistakes:** to record a mistake agents keep repeating, see
+  `resources/recurring-mistakes.md`.
 - **Maintain:** when moving or renaming a page, fix every reference to it.
 - **Sweep:** when asked, read each page in the tree against the project as
   it is now (its files, the other pages, the docs) and delete or correct what

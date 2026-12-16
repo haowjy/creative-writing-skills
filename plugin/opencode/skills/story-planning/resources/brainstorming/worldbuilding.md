@@ -8,8 +8,6 @@ Guidance for capturing exploration of fictional world elements: magic systems, c
 
 **Ready to document (a wiki page):** author has decided, single canonical version, polished and reader-ready.
 
-If the author seems to have finalized something, mention the option: "Sounds like you've decided on this: want to create a wiki page for it?"
-
 ## Capture the Exploration
 
 Record what the author states about their world. Don't elaborate.

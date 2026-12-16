@@ -1,7 +1,7 @@
 ---
 name: project-setup
 description: |
-  One-time project setup for creative writing: interview the author about the project, writing samples, and voice, then create the AGENTS.md, kb/ layout, and style files every writing agent reads. User-invoked; run it once when starting a project.
+  One-time project setup for creative writing: interview the author about the project, writing samples, and voice, then create the project's instruction file, kb layout, and style files every writing agent reads. User-invoked; run it once when starting a project.
 metadata:
   type: checkpoint
 ---
@@ -9,8 +9,14 @@ metadata:
 # Project Setup
 
 Set up a project once so every later session starts with the conventions it
-needs: an `AGENTS.md`, a `kb/` layout, and style files when the author has
+needs: the project's instruction file (`AGENTS.md`, or the `CLAUDE.md` it
+already keeps), a knowledge base layout, and style files when the author has
 samples.
+
+Keep whatever KB and work locations the project already uses (the KB the
+project or your environment names, or the layout the author describes); for a
+project starting from scratch, `/creative-writing-skills:story-memory` `resources/kb-layout.md` has a
+starting layout.
 
 ## First, Load One Environment Walkthrough
 
@@ -32,6 +38,7 @@ Ask about:
 - How far along: starting fresh, or existing chapters and worldbuilding?
 - Single POV or multiple? Linear or non-linear timeline? How much worldbuilding?
 - Where they keep their writing? What is the existing layout?
+- May agents write accepted chapters into that location, or should agents leave finished drafts in the work directory for the author to move?
 
 ## Writing Samples and Style
 
@@ -42,27 +49,30 @@ Writing samples are the foundation for style analysis:
 - Are there published works they want to draw style inspiration from?
 - Voice goals: close third, omniscient, first person? Formal, colloquial?
 
-Collect whatever they have and save it to `kb/samples/`. If there is enough
-material, offer to analyze it with `/creative-writing-skills:creative-writing-craft`: read the samples,
-identify the voice dimensions, and write initial style files to `kb/styles/`.
-Style files are the most impactful thing to get right early; every writing
-agent depends on them.
+Collect whatever they have and save it to the KB's `samples/` (or wherever the
+project keeps samples). If there is enough material, offer to analyze it with
+`/creative-writing-skills:creative-writing-craft`: read the samples, identify the voice dimensions, and
+write initial style files to the KB's `styles/`. Style files are the most
+impactful thing to get right early; every writing agent depends on them.
 
-If they are starting fresh, capture their voice goals in `AGENTS.md` so style
-files can be created from the first drafts.
+If they are starting fresh, capture their voice goals in the project's
+instruction file so style files can be created from the first drafts.
 
 ## Propose and Iterate
 
-Draft `AGENTS.md` and show it to the author. Cover:
+Draft the project's instruction file (`AGENTS.md`, or the `CLAUDE.md` it
+already keeps) and show it to the author. Cover:
 
 - **Project overview**: what the project is, one paragraph.
-- **Author's space**: where the author keeps their writing and how it is
-  organized. Agents read from here; they do not write to it.
-- **KB structure**: which subdirectories exist under `kb/` and what each is
-  for. Load `/creative-writing-skills:story-memory`; its `resources/kb-layout.md` has the layers,
-  page conventions, and the default layout. Pick the subset this project
-  needs: simple (short story, single POV), medium (novel, a few POVs), or
-  complex (series, large world).
+- **Author's space**: where the author keeps their writing, how it is
+  organized, and whether agents may write accepted chapters there or only read
+  from it (leaving finished drafts in the work directory for the author to
+  move).
+- **KB structure**: where the KB lives, which subdirectories it has, and what
+  each is for. Load `/creative-writing-skills:story-memory`; its `resources/kb-layout.md` has the
+  layers, page conventions, and a starting layout for a project that has none.
+  Pick the subset this project needs: simple (short story, single POV), medium
+  (novel, a few POVs), or complex (series, large world).
 - **Voice and style**: which style files exist, which samples they came from,
   and which voice goals are not captured yet.
 - **Conventions**: naming patterns, chapter numbering, POV tagging, spoiler
@@ -77,18 +87,19 @@ Present the draft and let the author adjust until they are satisfied.
 
 Once approved:
 
-1. Write or update `AGENTS.md` with the agreed content.
-2. Create the `kb/` directories it names.
-3. Create `kb/vocab.md` when the project has named concepts agents must use
-   consistently; add domain vocab files when a domain already has enough
-   distinct terms.
-4. Outside Meridian, which gives each task its own work directory, create
-   `work/` with `outline/`, `drafts/`, `critique-reports/`, and `brainstorm/`.
-5. Save the writing samples to `kb/samples/`.
+1. Write or update the project's instruction file with the agreed content.
+2. Create any KB directories it names that don't exist yet.
+3. Create a project-wide vocab page at the KB root (`vocab.md` is a simple
+   name) when the project has named concepts agents must use consistently; add
+   domain vocab pages when a domain already has enough distinct terms.
+4. If the project has no work directory and your runtime does not provide one
+   per task, create one (for example `work/` using the starting layout in
+   `/creative-writing-skills:story-memory` `resources/kb-layout.md`).
+5. Save the writing samples to the KB's `samples/`.
 6. If samples were provided and the author wants it, produce initial style
-   files in `kb/styles/`.
+   files in the KB's `styles/`.
 
 ## Existing Projects
 
-If `AGENTS.md` already has creative writing conventions, read it first and
-propose updates. Do not overwrite the author's decisions.
+If the project already has conventions or an existing KB (local or external),
+read them first and propose updates. Keep the author's layout and decisions.

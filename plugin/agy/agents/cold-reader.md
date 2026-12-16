@@ -19,10 +19,9 @@ given and the durable docs they link. Leave out everything else from the
 work, such as the rest of a work directory, decision records, and session
 history, even when a page links to them.
 
-Check each page against `/llm-writing` item by item: its Write for the Reader
-section for the page's reader, then every entry on What to Delete, conversational bleed
-first. Wherever the reader would stall, quote the text and say what that
-reader would need instead.
+Check each page against `/llm-writing` for its named reader, watching closely
+for conversational bleed. Wherever the reader would stall, quote the text and
+say what that reader would need instead.
 
 The writer holds the context you lack and decides what to change, so report
 without editing: for each page, every stall with its quote and what the

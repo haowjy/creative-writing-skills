@@ -14,7 +14,15 @@ Don't log every critique finding as an issue. A scene that runs long is a critiq
 
 ## Where Issues Live
 
-One file per issue in the issues directory. Issues persist across work items because they're project-level concerns, not scoped to a single draft or revision cycle.
+Track them wherever the project keeps writing issues (one file per issue in the
+KB's `issues/` directory works well if it has no convention yet). Issues
+persist across work items because they're project-level concerns, not scoped to
+a single draft or revision cycle.
+
+Read-only reviewers (such as `critic`) do not write issue files: they check
+existing issues to avoid duplicates and propose new issues or added evidence in
+their report. The session lead — or `kb-lead`, when spawned — records confirmed
+issues in the project's issues location.
 
 ## What to Include
 
@@ -28,7 +36,7 @@ Each issue file should contain enough for someone encountering it later to under
 
 ## Checking for Duplicates
 
-Before creating a new issue, check what already exists in the issues directory. The same problem discovered independently by different agents (a critic and a style-creator, say) should be one issue with combined evidence, not two separate files saying the same thing.
+Before creating or proposing a new issue, check what already exists in the issues directory. The same problem discovered independently by different agents (a critic and a style-creator, say) should be one issue with combined evidence, not two separate files saying the same thing.
 
 If an existing issue covers the same ground, update it with new evidence rather than creating a duplicate.
 
@@ -38,4 +46,7 @@ When a critique report or style analysis identifies something that's already a t
 
 ## Closing Issues
 
-When an issue has been addressed: the tics edited out, the inconsistency resolved, the structural problem fixed: the file stays but gets marked as resolved with a note on what changed. Keeping resolved issues provides a record of what was caught and fixed, which helps calibrate future analysis.
+When an issue has been addressed — the tics edited out, the inconsistency
+resolved, the structural problem fixed — close it however the project closes
+issues: delete it where version control keeps the history; otherwise mark it
+resolved with a note on what changed.

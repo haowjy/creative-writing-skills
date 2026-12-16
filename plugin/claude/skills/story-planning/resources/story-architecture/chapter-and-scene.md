@@ -45,9 +45,11 @@ Each beat carries:
 - Character state going in and going out (what changed)
 - Information the reader gains
 - Setup and payoff connections to other scenes
+- Confirmed versus trial status for any beat or choice the brief marks as provisional, so a writer never reads a trial as settled
 
 Put Mermaid diagrams inline where they clarify structure: arc flow, timeline,
-relationship maps. Save outlines in the work directory's `outline/` folder.
+relationship maps. Save outlines where the project keeps chapter plans, or in
+the work directory if it has no convention.
 
 ## Outline vs. Discovery
 

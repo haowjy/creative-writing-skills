@@ -8,8 +8,9 @@ disable-model-invocation: true
 
 # Qi Maintenance
 
-Treat the nearest `AGENTS.md` and current-truth `.context/` documents like
-comments attached to what they cover: read them before changing it.
+Treat the nearest colocated docs (`AGENTS.md`, `.context/`, or wherever the
+project keeps current-truth docs beside what they cover) like comments attached
+to it: read them before changing it.
 
 As you make a coherent change, keep those documents accurate in the same
 change. The gap test: guidance, or missing guidance, that would cause a
@@ -24,5 +25,5 @@ plan's intent, unless a later choice replaced the plan: then rewrite the intent.
 Load `/creative-writing-skills:qi-layer` when creating, moving, restructuring, or substantially
 rewriting colocated knowledge.
 
-Deferred work goes where `/creative-writing-skills:knowledge-layers` places it. Cross-cutting KB
-synthesis belongs to `kb-lead`, after the change settles.
+Deferred work follows the project's own conventions (see `/creative-writing-skills:knowledge-layers` `resources/deferred-work.md`).
+Cross-cutting KB synthesis belongs to `kb-lead`.

@@ -31,7 +31,7 @@ Check for conflicts between what the chapter establishes and what's already in t
 Entries are compressed, annotated, factual. "The protagonist learned that the
 mentor's secret project started three years before her arrival [Ch. 7]" is
 specific, sourced, factual. Treat vocab cautiously: update existing vocab
-entries only when the canonical term is already settled. Otherwise report
+entries only when the author has chosen the canonical term. Otherwise report
 candidate terms, aliases actually used, and chapter sources for the author to
-ratify. Future agents read these to maintain continuity; vague
+choose. Future agents read these to maintain continuity; vague
 entries create vague continuity.

@@ -18,7 +18,7 @@ and use **Customize** → **Skills** → **+** → **Upload skill**.
 
 1. Run `project-setup` from the plugin (on claude.ai, select the
    **project-setup** skill). It runs the same interview and produces
-   `AGENTS.md`, the `kb/` layout, and style files when samples exist.
+   `AGENTS.md`, the kb layout, and style files when samples exist.
 2. On claude.ai there is no project filesystem: the setup comes back as text
    for you to save, and later sessions need the relevant parts pasted in. In
    Cowork the files are written to the project.

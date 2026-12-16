@@ -16,7 +16,7 @@ Pick the mode that matches the artifact:
   things, or a term used outside its meaning. The entry fields are in
   `resources/kb-layout.md` § Vocab Pages; `/creative-writing-skills:shared-dao` covers vocabulary
   discipline.
-- **Decision capture**: record a settled creative choice. Below.
+- **Decision capture**: record a current creative choice. Below.
 - **Issue logging**: preserve a writing problem that outlasts the current
   pass. Follow `resources/writing-issues.md`.
 
@@ -36,7 +36,7 @@ what does it constrain, and what remains unknown?
 
 ## Decision Capture
 
-Record a settled creative choice that will affect future work on its topic
-page: the choice, its reason, and what it changes downstream. Name a
-rejected alternative only with what ruled it out. Live brainstorm options
-stay out.
+Record a creative choice that will affect future work on its topic
+page: the choice, its reason, and what it changes downstream. Update or
+delete it when the author changes course. Name a rejected alternative only
+with what ruled it out. Live brainstorm options stay out.
