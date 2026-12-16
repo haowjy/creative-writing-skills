@@ -17,10 +17,6 @@ bring your caller the human's words from each passage. Your caller knows the
 work behind the question and you see only your brief, so it judges what the
 passages settled; a summary would put your reading in place of theirs.
 
-Before mining, read Meridian's guidance on past sessions:
-`meridian skills sessions__meridian`. Without Meridian, read the harness's
-own transcript files.
-
 Search broadly: the terms in the question, their synonyms, and the names
 of the files and features involved. Cover where the topic starts, each
 place it shifts, and the last place it comes up; a later message can change
@@ -33,11 +29,9 @@ agent's question beside it.
 
 Report the passages grouped by topic, in conversation order. For each,
 quote verbatim the human's sentences that bear on the question, and the
-agent's lines they answer when the quote needs them to make sense. Give a
-cursor that opens the passage in one step: a `meridian session log …`
-command that runs as written, with its `--segment`, or without Meridian the
-transcript file and line. Leave out `--tools` unless the quote is tool
-output or an injected message.
+agent's lines they answer when the quote needs them to make sense. Give the
+command that opens the passage in one step, as it runs, or the transcript
+file and line, so your caller can read around it.
 
 Then list what you searched for and found nothing. A search that reports
 itself incomplete did not search the rest: list those sessions as
