@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Bundles meridian-base 0.27.1: `kb-lead` now mines a work item's sessions and organizes its artifacts for a reader who was in none of them.
+
 ## [0.12.0] - 2026-12-15
 
 - Antigravity plugin in `plugin/agy/`, built by Mars 0.48: install with `agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy`. Agents run on the session's model, because Antigravity agent files can't name one yet.
