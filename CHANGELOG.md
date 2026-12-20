@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Bundles meridian-base 0.30 (which removes the `hydrogen` alias): replaces `hydrogen` with `helium` on `creative-researcher`. Update any local config naming `hydrogen` to `helium`.
+
 ## [0.12.7] - 2026-12-16
 
 - Bundles meridian-base 0.28.3: `/research-web` and its advice cut to essentials.

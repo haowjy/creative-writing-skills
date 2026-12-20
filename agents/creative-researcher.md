@@ -6,7 +6,7 @@ models:
   - luna
   - sonnet
   - kimi
-  - hydrogen
+  - helium
   - grok
 effort: medium
 skills:
