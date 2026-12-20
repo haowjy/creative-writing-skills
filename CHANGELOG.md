@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Requires meridian-base 0.31, so projects that also install meridian-dev-workflow 0.33 can sync.
+
 ## [0.12.8] - 2026-12-20
 
 - Bundles meridian-base 0.30 (which removes the `hydrogen` alias): replaces `hydrogen` with `helium` on `creative-researcher`. Update any local config naming `hydrogen` to `helium`.
