@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.9] - 2026-12-20
+
 - Requires meridian-base 0.31, so projects that also install meridian-dev-workflow 0.33 can sync.
 
 ## [0.12.8] - 2026-12-20
