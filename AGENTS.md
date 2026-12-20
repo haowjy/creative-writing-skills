@@ -58,7 +58,10 @@ hook skips its Mars checks when bare `mars` isn't on PATH.
 
 `mars version patch --push --no-tag` (minor when the scope warrants it) promotes
 `[Unreleased]`, rebuilds `plugin/` so the marketplace `ref` names the new version,
-commits and pushes the branch, and makes no tag. `.github/workflows/release.yml` runs
+commits and pushes the branch, and makes no tag. When bumping `meridian-base` across a
+minor version, release `meridian-prompter` first (declared under `[local-dependencies]`)
+and run `meridian -C "$PWD" mars upgrade` before `mars version`, because `mars version`
+validates against the locked versions in `mars.lock`. `.github/workflows/release.yml` runs
 on that push: when `mars.toml`'s version has no tag, it runs `ci.yml`, then
 `scripts/check_release.sh` (the version in every file, the `## [V]` changelog section),
 and only then tags the commit and creates the GitHub Release with the `.skill` zips and
