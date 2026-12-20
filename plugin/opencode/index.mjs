@@ -18,7 +18,7 @@ const DATA = {
     {
       "directory": "atlas",
       "name": "atlas",
-      "description": "Load when the human wants a browsable HTML page of anything (product flow, process, story, codebase): a walkthrough, explanation, relationship map, Markdown atlas, or catch-up page of what waits on them. Not for one static Mermaid block. `resources/diagrams.md` holds diagram craft for any page."
+      "description": "Load when the human wants a browsable HTML page of anything (product flow, process, story, codebase): a walkthrough, explanation, relationship map, or Markdown atlas. Not for one static Mermaid block. `resources/diagrams.md` holds diagram craft for any page."
     },
     {
       "directory": "character-sim",

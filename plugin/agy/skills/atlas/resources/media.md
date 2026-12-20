@@ -1,116 +1,19 @@
 # Media Creation & Preparation
 
-All media scripts live under `scripts/` beside this skill and use Node.js
-built-ins (no npm install required) plus standard local CLIs (`ffmpeg` and
-`ffprobe` for video, `agent-browser` for web capture and PNG baking).
+Label proposals and illustrations so they can't be mistaken for observed results, and illustrative dimensions so they can't be mistaken for measurements. Mark controls in a drawn interface that don't work, keep scale and alignment identical across images being compared, and check that callouts don't cover the detail they explain.
 
-Label proposals and illustrations so they can't be mistaken for observed
-results, and illustrative dimensions so they can't be mistaken for
-measurements. Mark controls in a drawn interface that don't work, keep scale
-and alignment identical across images being compared, and check that callouts
-don't cover the detail they explain.
+## Capturing Web Pages & Element Regions (`scripts/capture-regions.mjs`)
 
-## Shared Region Manifest Format
-
-One JSON format drives live SVG overlays in the standalone walkthrough, baked
-annotated images for PRs or static docs, and screenshot regions in the Markdown
-Atlas:
-
-```json
-{
-  "shot-id": {
-    "image": "images/shot.png",
-    "width": 1280,
-    "height": 800,
-    "title": "Human-readable title",
-    "regions": [
-      {
-        "id": "region-1",
-        "label": "Short callout label",
-        "x": 120,
-        "y": 80,
-        "w": 240,
-        "h": 48,
-        "note": "Optional one-line explanation",
-        "arrow": [48, 42],
-        "color": "#1d4ed8",
-        "map": "overview/entry",
-        "code": "optional/source/path"
-      }
-    ]
-  }
-}
-```
-
-- `image` is resolved relative to the manifest JSON file.
-- `width`, `height`, `x`, `y`, `w`, `h`, and `arrow: [fromX, fromY]` are pixel
-  coordinates in the image's natural dimensions.
-- `id` is a lowercase slug (`a-z`, `0-9`, `-`), unique within a shot; each shot
-  must have at least one region.
-- `note`, `arrow`, and `color` are optional; Markdown Atlas ignores them, the
-  walkthrough shell renders them in its interactive overlay and legend, and
-  `annotate-image.mjs` accepts `note` while rendering `label`, `arrow`, and
-  `color` on callouts and in `--legend`.
-- `map` is a `"<group>/<node>"` string (in Markdown Atlas, `"<page>/<box>"`)
-  so the same manifest works unchanged across both modes.
-
-## Annotating Images (`scripts/annotate-image.mjs`)
-
-Use live SVG overlays inside the standalone walkthrough viewer so callouts stay
-crisp, interactive, and theme-aware. Use `annotate-image.mjs` when you want to
-validate a manifest or produce a portable annotated SVG or baked PNG (for
-GitHub PRs, chat, or Markdown docs).
-
-```sh
-# Validate every image path, natural dimensions, and region bounds
-node <skill-dir>/scripts/annotate-image.mjs --manifest screens.json --check
-
-# Render a standalone annotated SVG (base64-embedded image by default)
-node <skill-dir>/scripts/annotate-image.mjs --manifest screens.json --shot shot-id --out annotated.svg --legend
-
-# Bake a PNG (uses agent-browser at exact image dimensions)
-node <skill-dir>/scripts/annotate-image.mjs --manifest screens.json --shot shot-id --out annotated.png --legend
-```
-
-Pass `--link-image` to reference the source image by relative path instead of
-embedding it in the SVG.
-
-## Preparing Video Clips (`scripts/prep-video.mjs`)
-
-Keep each clip to one behavior (5–20 seconds). Target
-**2 MB or less per clip**; `prep-video.mjs` warns if an output exceeds 2 MB.
-
-```sh
-node <skill-dir>/scripts/prep-video.mjs \
-  --in raw-recording.mp4 \
-  --out videos/step-1.mp4 \
-  --start 1.0 --end 9.5 \
-  --max-width 1280 --crf 28 --poster-at 0.5
-```
-
-What it produces:
-- H.264 MP4 (`libx264`, `yuv420p`, `-movflags +faststart`, even dimensions ≤
-  `max-width`, muted unless `--keep-audio`) that plays directly over `file://`
-  in Safari, Chrome, and Firefox.
-- A poster JPEG (`videos/step-1.poster.jpg` by default, override with
-  `--poster`) extracted at `--poster-at` seconds so the video never shows a
-  blank black box before playback.
-
-## Capturing Web Pages & Element Boxes (`scripts/capture-regions.mjs`)
-
-For any web page (a product UI, form flow, or web reference),
-`capture-regions.mjs` snaps a screenshot and measures each named CSS selector's
-exact pixel bounding box (handling devicePixelRatio scaling automatically) into
-a `screens.json` manifest:
+For any web UI, `capture-regions.mjs` snaps a PNG screenshot and measures each named CSS selector's exact pixel bounding box (handling `devicePixelRatio` automatically) into a `screens.json` manifest consumed by `::: shot` and Markdown Atlas:
 
 ```sh
 # Capture from a URL
 node <skill-dir>/scripts/capture-regions.mjs \
   --url http://localhost:3000/dashboard \
   --viewport 1280x800 \
-  --out screens.json \
+  --out media/screens.json \
   --shot dashboard \
-  --image images/dashboard.png \
+  --image dashboard.png \
   --title "Dashboard overview" \
   --region "nav=[data-testid=sidebar]:Navigation sidebar" \
   --region "actions=.toolbar-actions:Primary actions"
@@ -118,16 +21,41 @@ node <skill-dir>/scripts/capture-regions.mjs \
 # Or capture from an already-authenticated agent-browser session
 node <skill-dir>/scripts/capture-regions.mjs \
   --session my-app \
-  --out screens.json \
+  --out media/screens.json \
   --shot review-bar \
-  --image images/review-bar.png \
+  --image review-bar.png \
   --title "Review bar" \
   --region "apply=[data-testid=apply-btn]:Apply button"
 ```
 
-`--region` splits on the last colon (`id=selector:Label`). For many regions or
-preset callout metadata (`note`, `arrow`, `color`, `map`, `code`), pass
-`--regions-file <spec.json>` containing a JSON array of
-`{ id, selector, label, ... }`. Pass `--strict` to fail without writing if any
-selector misses. Validate afterward with
-`node <skill-dir>/scripts/annotate-image.mjs --manifest screens.json --check`.
+- `--image` is resolved relative to `--out` (`screens.json`).
+- `--region` splits on the last colon (`id=selector:Label`). For many regions or extra metadata (`note`, `color`, `code`), pass `--regions-file <spec.json>` containing a JSON array of `{ id, selector, label, ... }`.
+- Pass `--strict` to fail without writing if any selector misses.
+- Use in an Atlas page with:
+
+```markdown
+::: shot "Dashboard Overview"
+manifest: media/screens.json
+shot: dashboard
+:::
+```
+
+Validate both the manifest and its image paths with `node <skill-dir>/scripts/atlas-check.mjs page.html`.
+
+## Preparing Video Clips (`ffmpeg`)
+
+Keep each clip focused on one behavior (5–20 seconds) and target **2 MB or less**. Convert raw recordings to a web-safe muted H.264 MP4 (`yuv420p`, even dimensions ≤ 1280 px, `+faststart` for instant playback):
+
+```sh
+ffmpeg -y -ss 1.0 -to 9.5 -i raw-recording.webm \
+  -vf "scale='trunc(min(iw,1280)/2)*2':-2,fps=24" \
+  -c:v libx264 -pix_fmt yuv420p -crf 28 -movflags +faststart -an \
+  media/step-1.mp4
+```
+
+Drop `-ss` / `-to` if no trimming is needed, or replace `-an` with `-c:a aac -b:a 96k` when audio matters. Reference the clip on a graph node with `video="media/step-1.mp4"` or embed `<video src="media/step-1.mp4" controls muted playsinline></video>` in Markdown prose.
+
+## Terminal Recordings (`vhs` & `asciinema`)
+
+- **Scripted CLI demos (`vhs`):** Write a short `.tape` file (`Output media/cli-demo.mp4`, `Set Width 1000`, `Set Height 540`, `Type "cmd"`, `Enter`, `Sleep 2s`) and run `vhs demo.tape` for crisp, repeatable MP4 or GIF clips without manual timing.
+- **Interactive terminal sessions (`asciinema`):** Record live sessions with `asciinema rec demo.cast` and convert to MP4/GIF with `agg demo.cast media/demo.gif` (or `ffmpeg` to MP4 for smaller files).

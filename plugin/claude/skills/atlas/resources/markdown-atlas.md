@@ -79,3 +79,13 @@ Change the pages in the same commit as what they describe, and say so in the
 project's `AGENTS.md`, beside the check in the project's gate. The check catches
 broken links, missing sections, and format errors; whether each word and arrow
 is still true is yours to read.
+
+## Converting to HTML Atlas
+
+When migrating a `tools/atlas/` folder to the HTML Atlas (`SKILL.md`):
+
+- Translate each Mermaid `flowchart` into a `::: graph` block (`subgraph` → `group ... end`, boxes → nodes, arrows → edges).
+- Move `## <box-id>` prose and `- Paths:` into `::: cards` (`{#id .kind}`) or `## <box-id>` with `- File: path:line` and frontmatter `source:`.
+- Convert child pages (`- Opens: child.md`) into either embedded child `::: graph` views (`opens="child"`) or linked subpages (`- Opens: child.html` with `parent: index.html | Hub Title`).
+- Convert `- Shot: <id>` references into `::: shot` blocks pointing at `manifest: screens.json`.
+- Validate all pages with `node <skill-dir>/scripts/atlas-check.mjs index.html [subpages...]`. Keep `tools/atlas/check.mjs` only if the repo still requires CI import/coverage checks (`arrows.imports`, `coverage`, `dependencies`) until those move to `atlas-check.mjs`.

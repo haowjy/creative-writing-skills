@@ -10,8 +10,8 @@ neighbors: put a short name on the connection and the sentence in a table under 
 each state.
 
 Mermaid expresses standard diagrams compactly. HTML or SVG allows precise custom composition, and
-[React Flow](react-flow.md) supports connected React components and selection
-coordinated with surrounding content.
+Atlas `::: graph` blocks (powered by React Flow) support interactive node cards, collapsible groups,
+and selection coordinated with surrounding prose.
 
 For large diagrams, frame the relevant region initially. Group or separate
 views when that clarifies the structure; add pan/zoom when shrinking would
