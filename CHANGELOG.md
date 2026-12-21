@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.12.11] - 2026-12-21
+
 - Bundles meridian-base 0.32.1 (`/atlas` Mermaid pan/zoom viewport, Atlas theming, and optional ID/title/height outline integration).
 
 ## [0.12.10] - 2026-12-21
