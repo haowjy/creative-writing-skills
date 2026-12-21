@@ -154,6 +154,17 @@ flowchart TB
 
 **Knowledge:** when you accept a chapter or revision or make a ruling, muse updates the kb (through `kb-lead` where agents run), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
 
+## Skills Worth Trying
+
+Muse draws on most skills on its own, but a few are worth asking for by name:
+
+- **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
+- **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
+- **`grill`** — stress-test a premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through the open decisions one by one.
+- **`character-sim`** — talk directly to a character in voice to discover how they speak or pressure-test a relationship before writing the scene.
+- **`reader-sim`** — drop a draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
+- **`creative-research`** — ground a scene in primary sources, historical detail, cultural texture, or how other authors handled similar material.
+
 ## Agents
 
 Claude Code, Cowork, Cursor and Grok run these. Elsewhere muse does each job itself with the matching skill.

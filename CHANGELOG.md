@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Bundles meridian-base 0.33 (adds `/swarm`) and wires `/swarm` into `muse`'s `skills.available` and the `meridian-base` plugin filter.
+- `creative-researcher`: note output path in agent description so callers pass target lane/report files.
+- `README.md`: add "Skills Worth Trying" callout highlighting `atlas`, `ai-checker`, `grill`, `character-sim`, `reader-sim`, and `creative-research`.
+
 ## [0.12.11] - 2026-12-21
 
 - Bundles meridian-base 0.32.1 (`/atlas` Mermaid pan/zoom viewport, Atlas theming, and optional ID/title/height outline integration).
