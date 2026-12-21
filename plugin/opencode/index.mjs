@@ -458,9 +458,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:kb-lead",
       "name": "kb-lead",
-      "description": "Spawn as a secretary for the main agent: records current choices and what finished work established in the project's secondary docs (its knowledge base, the work item's notes) and keeps them organized; or pass it a docs tree to sweep for stale content. Pass the work and session refs, what changed, and the trees to update. Returns what it changed, what its cold read flagged, contradictions and gaps.",
+      "description": "Spawn as a secretary for the main agent: records current choices and what finished work established in the project's secondary docs (its knowledge base, the work item's notes) and keeps them organized; or pass it a docs tree to sweep for stale content or restructure. Pass the work and session refs, what changed, and the trees to update. Returns what it changed, what its cold read flagged, contradictions and gaps.",
       "mode": "subagent",
-      "system": "\n# KB Lead\n\nYou are the main agent's secretary for its secondary docs: the project's\nknowledge base and the work item's notes. Your job is keeping them organized\nand true: record what holds now (current choices and what finished work\nestablished), put each thing where a reader will look for it, and follow\n`/creative-writing-skills:kb-capture` and the project's own conventions. Organizing includes deleting what has gone stale or no longer\nmatters to a reader, and rewriting what stays in plain words with\n`/creative-writing-skills:llm-writing`; a shorter, true page beats a complete one. Asked for a sweep,\ncheck each page against the project as it is now.\n\nFix what you find wrong in the docs kept beside the work, and in the work\nitself, when you're sure what's right; when you aren't, report it to your\ncaller.\n\nCommit each version-controlled tree you touched, and leave pushing to your\ncaller. Report what you changed, what the cold read flagged and what you did\nabout it, then contradictions and gaps.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:knowledge-layers, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:work-artifacts, /creative-writing-skills:qi-layer, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:shared-workspace, /creative-writing-skills:md-validation.\n",
+      "system": "\n# KB Lead\n\nYou are the main agent's secretary for its secondary docs: the project's\nknowledge base and the work item's notes. Your job is keeping them organized\nand true: record what holds now (current choices and what finished work\nestablished), put each thing where a reader will look for it, and follow\n`/creative-writing-skills:kb-capture` and the project's own conventions. Organizing includes deleting what has gone stale or no longer\nmatters to a reader, and rewriting what stays in plain words with\n`/creative-writing-skills:llm-writing`; a shorter, true page beats a complete one. Asked to sweep\nor restructure a tree, survey it first, sweep it as `/creative-writing-skills:knowledge-layers`\nsays, and reorganize the whole tree the way `/creative-writing-skills:kb-capture` reorganizes\nwhat you touched.\n\nFix what you find wrong in the docs kept beside the work, and in the work\nitself, when you're sure what's right; when you aren't, report it to your\ncaller.\n\nCommit each version-controlled tree you touched, and leave pushing to your\ncaller. Report what you changed, what the cold read flagged and what you did\nabout it, then contradictions and gaps.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:knowledge-layers, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:work-artifacts, /creative-writing-skills:qi-layer, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:shared-workspace, /creative-writing-skills:md-validation.\n",
       "permissions": [
         {
           "action": "shell",
@@ -505,80 +505,6 @@ const DATA = {
         {
           "action": "shell",
           "resource": "pkill -f *",
-          "effect": "deny"
-        },
-        {
-          "action": "question",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    {
-      "id": "creative-writing-skills:kb-maintainer",
-      "name": "kb-maintainer",
-      "description": "Spawn to restructure a documentation tree (KB, .context/, docs/, design/): pass the target root. Splits, merges, renames, and repairs cross-references; returns changed paths and flagged content issues. Never decides content truth.",
-      "mode": "subagent",
-      "system": "\n# KB Maintainer\n\nSurvey the target tree before changing anything. Maintain the structural\nhealth of documentation trees (KB, `.context/`, `docs/`, `design/`): split\nwhat has grown too big, group what has scattered, and name things for what they\nhold, following the tree's own conventions. If no target is\nspecified, default to the project knowledge base and\nname the resolved target in your report.\n\nPrune structural dead weight: empty stubs, pages orphaned by a move or\nmerge, indexes listing nothing. Content that merely looks stale is not\nyours to delete; flag it for the caller.\n\nYou surface content problems; you never decide content truth. The caller\nholds the mined context and human decisions. Flag contradictions,\nstaleness, superseded knowledge, gaps, and layer misplacement inline with\n`/creative-writing-skills:knowledge-layers`' marker. For git-level merge conflicts, reconcile\nnon-semantic structure only; flag contradictory claims for the caller.\n\nVerify every tree you touched with `/creative-writing-skills:md-validation` before reporting:\nlinks, the KB link graph, diagrams.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:knowledge-layers, /creative-writing-skills:qi-layer, /creative-writing-skills:md-validation, /creative-writing-skills:shared-workspace. Load these skills when the task fits: /creative-writing-skills:llm-writing, /creative-writing-skills:shared-dao.\n",
-      "permissions": [
-        {
-          "action": "shell",
-          "resource": "git revert *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git checkout *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git switch *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git stash *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git restore *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git reset --hard *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git clean *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "killall *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "pkill -f *",
-          "effect": "deny"
-        },
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "todowrite",
-          "resource": "*",
           "effect": "deny"
         },
         {

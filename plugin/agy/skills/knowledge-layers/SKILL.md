@@ -97,8 +97,7 @@ reason from what they load, and stale knowledge is worse than a gap.
 Delete rather than move aside: version control is the archive, and a tree
 without it, other than a work directory, gets a copy before you delete.
 Commit untracked files before deleting them, and say in the commit message
-what went and why. The agent that owns a tree's content deletes from it; a
-structural role flags instead.
+what went and why.
 
 `AGENTS.md` and `.context/` describe the tree that contains them: update
 them in the same change as what they describe. In a code project,
