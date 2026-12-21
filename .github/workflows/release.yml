@@ -1,9 +1,10 @@
 name: Release
 
-# Every push to main reads the version in mars.toml. When that version has no tag yet,
-# CI runs the checks and, only if they pass, tags this commit and publishes the
-# release. The author never tags locally (`mars version --no-tag`), so a commit that
-# fails a check never becomes a release.
+# Every push to main reads the version in mars.toml. When that version has no GitHub
+# Release yet, CI runs the checks and, only if they pass, tags this commit (if not
+# already tagged) and publishes the release. Documented command: `mars version --no-tag`,
+# so a commit that fails a check never gets tagged; forgetting `--no-tag` still
+# publishes the release as long as the tag points at this commit.
 
 on:
   push:
@@ -13,8 +14,8 @@ on:
 permissions:
   contents: write
 
-# Queue rather than cancel: a second push waits for the first to finish tagging, then
-# sees its tag and exits.
+# Queue rather than cancel: a second push waits for the first to finish releasing, then
+# sees its release and exits.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -22,6 +23,8 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     outputs:
       version: ${{ steps.read.outputs.version }}
       needed: ${{ steps.read.outputs.needed }}
@@ -32,12 +35,18 @@ jobs:
         run: |
           v=$(sed -n 's/^version *= *"\(.*\)"/\1/p' mars.toml | head -1)
           echo "version=$v" >> "$GITHUB_OUTPUT"
-          if git ls-remote --exit-code --tags origin "refs/tags/v$v" >/dev/null; then
-            echo "v$v is already tagged: nothing to release"
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "v$v release already exists: nothing to release"
             echo "needed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "needed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          tag_sha=$(git ls-remote origin "refs/tags/v$v" "refs/tags/v$v^{}" | tail -n 1 | awk '{print $1}')
+          if [ -n "$tag_sha" ] && [ "$tag_sha" != "$GITHUB_SHA" ]; then
+            echo "::warning::v$v tag points to $tag_sha, not $GITHUB_SHA; skipping release"
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "needed=true" >> "$GITHUB_OUTPUT"
 
   checks:
     needs: plan
@@ -56,10 +65,15 @@ jobs:
       - name: Check the version everywhere and the changelog section
         run: scripts/check_release.sh "$VERSION" "$RUNNER_TEMP/notes.md"
 
-      - name: Tag this commit
+      - name: Tag this commit if untagged
         run: |
-          git tag "v$VERSION"
-          git push origin "refs/tags/v$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null; then
+            echo "v$VERSION tag already exists on origin; skipping tag push"
+          else
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+              tag -a "v$VERSION" -m "v$VERSION"
+            git push origin "refs/tags/v$VERSION"
+          fi
 
       - name: Build Claude.ai skill packages
         run: python3 scripts/create_skill_zips.py

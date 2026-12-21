@@ -62,14 +62,17 @@ commits and pushes the branch, and makes no tag. When bumping `meridian-base` ac
 minor version, release `meridian-prompter` first (declared under `[local-dependencies]`)
 and run `meridian -C "$PWD" mars upgrade` before `mars version`, because `mars version`
 validates against the locked versions in `mars.lock`. `.github/workflows/release.yml` runs
-on that push: when `mars.toml`'s version has no tag, it runs `ci.yml`, then
-`scripts/check_release.sh` (the version in every file, the `## [V]` changelog section),
-and only then tags the commit and creates the GitHub Release with the `.skill` zips and
-that changelog section. Mars users, the zips and the Claude Code marketplace all serve
-that one tagged commit.
+on that push: when `mars.toml`'s version has no GitHub Release yet (and any existing tag
+points at the pushed commit), it runs `ci.yml`, then `scripts/check_release.sh` (the
+version in every file, the `## [V]` changelog section), tags the commit if untagged, and
+creates the GitHub Release with the `.skill` zips and that changelog section. Mars users,
+the zips and the Claude Code marketplace all serve that one tagged commit. Marketplace
+installs from `main` point at `v$VERSION` for the ~1 minute before CI creates the tag
+(accepted as part of gated tagging).
 
-A failed run means no release and no tag: fix the cause, push, and the next push
-retries. Releasing the same version again deletes nothing, because no tag exists.
+Because idempotency is keyed on the GitHub Release, a failed run before or after tagging
+retries on the next push or `workflow_dispatch`, and forgetting `--no-tag` still publishes
+the GitHub Release instead of silently skipping it.
 `../AGENTS.md` still tags locally for the other packages, which have no CI.
 
 ## Watching
