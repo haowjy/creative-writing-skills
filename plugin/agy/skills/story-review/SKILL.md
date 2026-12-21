@@ -12,6 +12,14 @@ Analytical review of existing prose. This skill is for diagnosis, not
 rewriting. Keep `/reader-sim` separate when the task needs a felt first-time
 reader experience rather than analytical critique.
 
+## Structure Before Prose
+
+Check structure before prose unless the caller asks specifically for a
+late-stage surface pass: causality, pacing, POV knowledge boundaries, and
+endings that don't state the theme or wrap up in a neat aphorism.
+
+## Edit Levels
+
 Choose the review level before reading. Start big before small unless the
 caller explicitly asks for a late-stage pass. The edit levels move from
 structural to surface, and each assumes the levels above it are stable:

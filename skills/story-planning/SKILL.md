@@ -11,6 +11,13 @@ metadata:
 
 Use this for pre-page decisions: what the story wants, what options exist, and how chosen direction becomes outline structure. Do not use it for production prose or critique.
 
+## Planning Judgment
+
+- **Propose defaults over questionnaires:** offer concrete defaults and a few pointed questions rather than multi-turn interviews.
+- **Calibrate voice early:** before committing to full chapters in a new voice, test the voice and pacing on a short scene so the writer can react before scale amplifies drift.
+
+## Resources
+
 Load only the resource needed:
 
 - `resources/creative-direction.md` — author-facing direction and option synthesis.

@@ -103,5 +103,6 @@ the GitHub Release instead of silently skipping it.
 - **Staffing says "tell it to load", not "attach" (#11).** Meridian muse runs
   still get the named skills onto the spawn, and Claude Code subagents load
   them when the brief names them.
-- **`spark` is a primary.** On its first real runs: spark drafts and advises without trying to spawn, gives craft feedback itself, and points to muse only for dedicated critique passes, web research or the knowledge base.
+- **`spark` is a primary.** On its first real runs: spark handles planning, voice matching, drafting, basic review, and story-note upkeep in one conversation (spawning `kb-lead` at milestones when needed) without telling the writer to switch to `muse` for story notes or review.
+- **`press` is a primary for nonfiction.** On its first real runs: press clarifies reader and thesis, keeps URL-cited source notes separate from drafts, flags unsupported claims or gaps instead of smoothing over them, and checks argument structure before line polish, loading `/nonfiction-writing` and `/llm-writing`.
 - **`/ai-checker` in `creative-writing-skills`.** On the first local `muse` / `spark` / `writer` / `critic` runs: agents load `/ai-checker` only on polish/critique passes or when asked, skip cleanly when uninstalled in subagents or Meridian Flow, and report re-reading findings rather than bare scores.

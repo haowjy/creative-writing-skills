@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-21
+
+- `press` and `nonfiction-writing`: add a primary nonfiction partner for articles, essays, posts, and research pieces (loading `/nonfiction-writing` and `/llm-writing`, with `explorer`, `kb-lead`, and `cold-reader` subagents) that keeps sourced research notes (with URL, print, or interview locators) separate from drafts, flags gaps, and checks argument structure before line polish.
+- `spark`: expand into a complete single-chat partner (`story-planning` and `story-memory` loaded, `story-review` and `ai-checker` available, `kb-lead` subagent) handling planning, sample-cited voice matching, early voice calibration, structure-before-prose review, and kb upkeep that follows the project's own notes folder, records layout in `AGENTS.md` when missing, keeps brainstorms in the work directory, updates at milestones, and syncs or records story-time shifts cleanly.
+- Surface load-bearing craft, anti-slop, planning, memory, and review principles in top-level `SKILL.md` files (`creative-writing-craft`, `writing-principles`, `story-planning`, `story-memory`, `story-review`) while keeping one canonical copy per rule.
+- Add four often-missed style-analysis dimensions + "don't imitate" note, add beat-list vs word-budget checks, add austere-fable retreat and symmetrical echo-parry dialogue antipatterns/failure modes, and add paragraph-focus / naming-discipline checks to prose review.
+
 ## [0.12.12] - 2026-12-21
 
 - Bundles meridian-base 0.33 (adds `/swarm`) and wires `/swarm` into `muse`'s `skills.available` and the `meridian-base` plugin filter.

@@ -3,7 +3,8 @@
 Follow the KB's own conventions when it has them; the layout below is a
 starting suggestion for a story KB that has none.
 
-The knowledge base is the project's durable memory. Every agent reads from it
+The knowledge base is the project's durable memory: `kb/` here, or whatever
+folder the project already keeps its story notes in. Every agent reads from it
 for context. This resource covers how to maintain it well.
 
 ## Layers

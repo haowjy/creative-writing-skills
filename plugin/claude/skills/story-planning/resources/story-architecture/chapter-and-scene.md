@@ -51,6 +51,13 @@ Put Mermaid diagrams inline where they clarify structure: arc flow, timeline,
 relationship maps. Save outlines where the project keeps chapter plans, or in
 the work directory if it has no convention.
 
+**Beat-list vs. word-budget check:** before handing an outline to a drafter,
+verify that the planned beats can play in real time within the target word
+budget. Packing too many chronological events into a tight word count forces
+rushed summary. If the beats don't fit, flag the contradiction and cut, merge,
+or split across scenes rather than silently compressing scenes that matter into
+summary.
+
 ## Outline vs. Discovery
 
 Some writers plan extensively before drafting. Some discover the story by

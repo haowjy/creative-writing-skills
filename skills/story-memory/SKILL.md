@@ -18,19 +18,32 @@ vocab/reference material, project layout, and persistent issues.
 These are fiction's KB rules, and they win over the general ones in
 `/knowledge-layers` and `/kb-capture` where the two differ:
 
-- Follow the project's own layout and conventions when it has them;
-  `resources/kb-layout.md` is a starting layout for projects that have none.
+- Follow the project's own layout and conventions when it has them (check
+  `AGENTS.md` and list the project before writing to find folders such as
+  `kb/`, `bible/`, `codex/`, or `world/`); `resources/kb-layout.md` is a
+  starting layout for projects that have none. When a project has no layout
+  recorded yet (or folders move), save where chapters, story notes, and style
+  files live in `AGENTS.md` so later sessions find them immediately.
 - What happened earlier in the story is content, not stale history: a
   character entry grows chapter by chapter.
 - **Character state** — what each character has lived through, their current
   circumstances, and what they know — is updated only from accepted chapters
   and author rulings, never from drafts.
-- Only accepted prose and the author's rulings reach the KB; drafts and
-  trials don't.
+- Only accepted prose and the author's rulings reach the KB; brainstorms,
+  drafts, and trials stay in the work directory (`resources/kb-layout.md`).
+- Update the KB at milestones (when a chapter finishes or canon settles) rather
+  than rewriting canon mid-brainstorm.
+- When a settled fact changes (a rename, a backstory revision), update the pages
+  that state it or flag them to the author. When a fact changes over story time,
+  record it as a change from that chapter on, keeping the earlier state.
 - When new prose contradicts canon, keep the record and flag the conflict for
   the author; the author owns canon.
+- **Scope briefs to the POV:** leave out-of-POV secrets and unlearned facts out
+  of scene briefs passed to drafters so knowledge cannot leak by accident.
 - The author's own edits to KB pages win.
 - Without a filesystem, return KB updates as text for the author to save.
+
+## Resources
 
 Load the resource needed:
 

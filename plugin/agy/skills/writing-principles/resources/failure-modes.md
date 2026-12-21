@@ -11,7 +11,8 @@ transportation. Both are calibration failures.
 The patterns: over-elaborating scope, flattening voice, info-dumping,
 labeling emotions, resolving tension prematurely, homogenizing character
 simulations, adding emotional commentary, collapsing ambiguity,
-over-intensifying language, mismatching project style.
+over-intensifying language, mismatching project style, austere-fable retreat,
+symmetrical echo-parry dialogue.
 
 ---
 
@@ -180,6 +181,37 @@ formal narration.
 what's there. Consistency across a project matters more than any individual
 sentence being optimal. If the project uses em dashes constantly, use em
 dashes. If it's casual first-person, stay casual.
+
+---
+
+## Austere-fable retreat
+
+**What happens.** Told to avoid AI slop or cut padding, you strip out warmth,
+humor, casual forms of address, and lived-in interiority until the prose reads
+like stiff, solemn minimalism.
+
+**What to do instead.** Keep the project's actual emotional temperature, wit,
+and domestic detail. Cut specific AI tells (stock somatic gestures, negation
+pairs, theme-summary endings) without flattening the voice into minimalism.
+
+**Why the instinct fires.** Overcorrecting against ornate or wordy AI patterns
+pushes the model toward a safe, austere register that avoids obvious tells
+while hollowing out the story's voice.
+
+---
+
+## Symmetrical echo-parry dialogue
+
+**What happens.** Two characters trade clipped 2–6 word lines that mirror each
+other's cadence and syntax like rhetorical ping-pong.
+
+**What to do instead.** Make turns asymmetric: let one character ramble while
+the other stays brief, interrupt speech with physical tasks, and let speakers
+answer past each other rather than echoing the previous line's shape.
+
+**Why the instinct fires.** Short, balanced exchanges read as punchy and
+dramatic in isolation, so the model falls into a rhythmic loop across a whole
+conversation.
 
 **Why the instinct fires.** The default register is the average of training
 data, and producing it is easier than overriding it to match an arbitrary

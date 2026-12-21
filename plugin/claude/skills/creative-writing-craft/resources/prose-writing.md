@@ -77,8 +77,9 @@ third time, then straightened a tie that was already straight" lets the reader
 see the nervousness and interpret it.
 
 Tell for logistics, show for moments that matter. Summary narration works for
-transitions, routine actions, and time compression. Showing everything is as
-exhausting as telling everything.
+transitions, routine actions, and time compression; don't compress a scene that
+matters into summary. Showing everything is as exhausting as telling
+everything.
 
 ## Point of View
 
@@ -89,3 +90,10 @@ interiority per scene.
 Convey non-POV characters through observable behavior. Write "She lined up
 the forks before answering" rather than "She felt angry." The narrator can't know what's
 happening in someone else's head.
+
+## Paragraph Focus
+
+Follow the project style file's paragraphing conventions. In most prose, keep
+one camera or subject focus per paragraph and break to a new paragraph when
+focus switches between characters rather than bouncing back and forth inside
+a single block.

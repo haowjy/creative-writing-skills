@@ -66,6 +66,12 @@ A sentence denies one reading so the next can name the "real" one: "It wasn't an
 ### Overused metaphor clusters
 Certain metaphor domains recur across AI-generated text regardless of prompting: weight/heaviness for emotional burden, light/dark for knowledge/ignorance, water/drowning for being overwhelmed. Individual uses are fine; the pattern is in the frequency and predictability.
 
+### Austere-fable retreat
+Overcorrecting against AI slop drains warmth, wit, and lived-in interiority into stiff, solemn minimalism. Flag it when restraint flattens the project's actual voice.
+
+### Symmetrical echo-parry dialogue
+Clipped back-and-forth lines that mirror each other's cadence and syntax ("It was sharp." / "If it's easy."). Break the symmetry with uneven turn lengths, interruptions, and action breaking up speech.
+
 ## Not Reliable: Word-Level "Slop Lists"
 
 Lists of specific words claimed to indicate AI authorship (delve, tapestry, testament, nuanced, etc.) are **not reliable detection signals.** They are:

@@ -73,6 +73,13 @@ Over-explaining breaks social simulation. Under-explaining breaks
 transportation. Generic style breaks aesthetic pleasure. Impenetrable style
 breaks flow.
 
+## Common AI-Shape Failure Modes
+
+- **Theme and aphorism endings:** don't close a scene by stating the theme or landing on a neat aphorism; let the reader draw the meaning.
+- **Stock somatic tells:** generic body-emotion shorthand (chest tightens, cold sweat, throat constricts) reads as automated "showing"; use a specific gesture or detail this POV would actually register.
+- **Symmetrical dialogue and formulaic tics:** clipped ping-pong exchanges, `"Not X. Y."` negation pairs, and repeating simile tics flatten distinct voices (see `resources/failure-modes.md` and `resources/antipatterns.md`).
+- **Austere-fable retreat:** overcorrecting against AI slop can drain warmth and wit into stiff, solemn minimalism (see `resources/failure-modes.md`).
+
 ## Punctuation Tells
 
 Readers increasingly associate em dashes with AI-generated prose. Default to

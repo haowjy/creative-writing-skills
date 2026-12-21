@@ -28,7 +28,21 @@ the same regardless of POV is its own file.
 
 ## What to Analyze
 
-Dimensions worth investigating: the text determines which matter:
+Dimensions worth investigating — the text determines which matter; back each
+pattern you record with a brief sample citation. The first four are often
+missed when reading samples:
+
+- **Time handling and scene proximity** *(often missed)*: real-time scenes
+  versus summary or montage (for example, whether the author plays scenes in
+  real time with hard breaks rather than summary bridges).
+- **Character introductions and naming discipline** *(often missed)*: whether
+  the narrator name-drops characters immediately or withholds names until
+  spoken naturally in dialogue or revealed by action.
+- **Paragraph camera and subject boundaries** *(often missed)*: whether the
+  author breaks paragraphs on every character or subject shift.
+- **Emotional temperature and forms of address** *(often missed)*: baseline
+  warmth, domestic humor, nicknames, and forms of address, so restraint in one
+  sample isn't misread as coldness everywhere.
 
 - **Sentence patterns**: length distribution, rhythm, how it shifts with
   emotional intensity. Fragment usage, compound tendencies.
@@ -54,6 +68,8 @@ Each style file teaches a voice through principles, not catalogs:
   does it work?
 - **Representative examples**: one or two with chapter citations showing the
   principle in action.
+- **Don't imitate**: a short note on tics, unintended habits, or tones to avoid
+  so drafters don't reproduce noise or overcorrect into the wrong register.
 - **Chapter pointers**: where to see more of the pattern in context.
 
 A writer who internalizes the principle produces natural variation. A writer

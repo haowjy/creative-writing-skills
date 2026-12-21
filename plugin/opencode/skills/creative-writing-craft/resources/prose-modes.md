@@ -30,6 +30,10 @@ Read before drafting:
 - Relevant prior scene/chapter context
 - Vocab/canon anchors that constrain terminology or facts
 
+Before writing, check the beat list against the word budget; if too many events
+are packed in to play in real time, flag the mismatch in your report instead of
+compressing scenes that matter into summary.
+
 Write the full beat before judging line polish. `resources/prose-writing.md`
 governs immersion, rhythm, psychic distance, and interiority;
 `resources/scene-construction.md` governs entry, dialogue, pacing, and

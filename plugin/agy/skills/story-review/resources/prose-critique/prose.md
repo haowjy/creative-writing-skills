@@ -18,7 +18,9 @@ Can the reader follow what's happening? Prose can be lyrical and still be clear.
 
 **Action clarity**: in physical sequences (fights, chases, complex movement), can the reader picture what's happening? Unclear blocking is a common problem in action scenes.
 
-**Pronoun confusion**: when multiple characters of the same gender are in a scene, pronoun references can become ambiguous. "She turned to her and told her she was wrong." Who is who?
+**Paragraph focus and pronoun tracking**: flag paragraphs that bounce camera or subject focus between characters where the style calls for one focus per paragraph, and check for ambiguous pronoun references when multiple characters share a pronoun ("She turned to her and told her she was wrong").
+
+**Character introduction and naming discipline**: check whether character introductions and name reveals match the project style file (for example, withholding names until spoken in dialogue rather than narrator name-drops).
 
 **Temporal clarity**: is the timeline of events within a scene clear? Flashbacks, memories, and time jumps need clear signals.
 

@@ -54,6 +54,8 @@ break (whitespace or divider) resets time and place cleanly. A soft transition
 within a scene compresses time: "The next three weeks passed in a blur of
 training."
 
-Match transition weight to what's being skipped. If nothing important happens
-between scenes, a hard break is enough. If the skipped time matters
-emotionally, a brief transitional passage acknowledges it.
+Match transition weight to what's being skipped, following the project style
+file's preference for time handling. If nothing important happens between
+scenes, a hard break is enough. If the skipped time matters emotionally, a
+brief transitional passage acknowledges it. Don't compress a scene that
+matters into summary.

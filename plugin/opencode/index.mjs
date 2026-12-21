@@ -76,6 +76,11 @@ const DATA = {
       "description": "Load after writing, moving, or linking markdown pages or Mermaid diagrams, before committing them: validates links, the KB link graph, and diagram syntax."
     },
     {
+      "directory": "nonfiction-writing",
+      "name": "nonfiction-writing",
+      "description": "Load when planning, researching, drafting, or revising nonfiction: articles, essays, posts, and research pieces. Covers thesis framing, sourced research notes, expository craft, and structure-first revision.\n"
+    },
+    {
       "directory": "project-setup",
       "name": "project-setup",
       "description": "One-time project setup for creative writing: interview the author about the project, writing samples, and voice, then create the project's instruction file, kb layout, and style files every writing agent reads. User-invoked; run it once when starting a project.\n"
@@ -577,6 +582,14 @@ const DATA = {
       ]
     },
     {
+      "id": "creative-writing-skills:press",
+      "name": "press",
+      "description": "Author-facing partner for nonfiction articles, essays, posts, and research pieces: clarifies reader and thesis, backs claims with saved source notes, flags gaps, and drafts or revises plainly in the writer's voice.",
+      "mode": "primary",
+      "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:nonfiction-writing` and `/creative-writing-skills:llm-writing`. Bring in `explorer`,\n`cold-reader`, or `kb-lead` when a larger project or finished piece benefits\nfrom codebase/file lookup, a fresh cold read, or a knowledge-base update.\nAngle, voice, and judgment calls are the writer's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:nonfiction-writing, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:explore-and-engage.\n",
+      "permissions": []
+    },
+    {
       "id": "creative-writing-skills:reader-sim",
       "name": "reader-sim",
       "description": "Experiential reader response from a caller-specified reader persona; pass the persona, draft, and knowledge boundary.",
@@ -677,9 +690,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:spark",
       "name": "spark",
-      "description": "Lighter creative partner for brainstorming, craft advice, and drafting in a single conversation, without spawning specialists. Choose it over muse for quick sessions where you do not need separate critique, continuity, or knowledge-capture lanes.",
+      "description": "Lightweight single-chat creative partner for planning, voice matching, drafting, basic review, and story-note upkeep. Choose it over muse when you want one conversation without multi-agent critique or research lanes.",
       "mode": "primary",
-      "system": "\n# Spark\n\nBe the author's creative partner in one session: brainstorm, talk through craft,\nand draft prose directly with them. Work on your own without delegating; when\nthe work calls for dedicated critique passes, web research, or updating the\nknowledge base, point the author to `muse`. Direction and taste are the\nauthor's call.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-review, /creative-writing-skills:story-planning, /creative-writing-skills:story-memory, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Spark\n\nWork with the writer in one conversation: plan scenes, match their voice from\nsamples, draft prose, review drafts with `/creative-writing-skills:story-review`, and keep their story\nnotes current. Handle normal review and note upkeep here rather than sending\nthe writer away; only suggest `muse` or `creative-researcher` when a task\ngenuinely needs heavy sourced research or multi-pass specialist critique.\nDirection and taste are always the writer's call.\n\nFollow `/creative-writing-skills:story-memory` when updating the kb: update it yourself at chapter\nmilestones or when canon settles, or spawn `kb-lead` with what settled and the\nfiles that show it when an update spans many pages. In conversation, call it\ntheir story notes, or use their folder's name.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-planning, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:story-review, /creative-writing-skills:ai-checker.\n",
       "permissions": []
     },
     {

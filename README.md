@@ -172,7 +172,8 @@ Claude Code, Cowork, Cursor and Grok run these. Elsewhere muse does each job its
 | Agent | Role |
 |---|---|
 | **muse** | Author-facing creative partner for all story work: talks, plans, and drafts with you, hands off critique and knowledge capture, and owns the verdict |
-| **spark** | Lighter creative partner: brainstorms, advises and drafts with you in one conversation, without spawning specialists |
+| **spark** | Lighter creative partner: plans, matches your voice, drafts, reviews and keeps your story notes in one conversation, without critique or research lanes |
+| **press** | Author-facing nonfiction partner for articles, essays, posts, and research pieces: clarifies reader and thesis, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
 | **writer** | Production prose in one mode (draft, revision, bridge, alternate take, line polish) for passes that need their own session |
 | **critic** | Diagnoses a draft in one lane: a focus area (structure, character, voice, prose, continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
 | **reader-sim** | Experiential reader response to a draft, moment by moment |
@@ -203,6 +204,7 @@ Three general-purpose helpers ship with them for the work around the writing: `e
 | **writing-staffing** | Which agent takes which lane, what to tell it to load, and how many lanes to run (only where agents run) |
 | **project-setup** | One-time guided setup (you start it): interviews you, then creates `AGENTS.md`, the kb layout, and style files |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
+| **nonfiction-writing** | Nonfiction craft for articles, essays, posts, and research pieces: thesis framing, sourced research notes, expository craft, and structure-first revision |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
 The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `shared-workspace`, `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (local MELD by default); both need a shell, so neither is in the claude.ai uploads.
