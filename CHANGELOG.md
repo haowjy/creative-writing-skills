@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Bundles meridian-base 0.32 and drops `kb-maintainer` from the `meridian-base` agent list (`kb-lead` now handles restructuring).
+
 ## [0.12.9] - 2026-12-20
 
 - Requires meridian-base 0.31, so projects that also install meridian-dev-workflow 0.33 can sync.

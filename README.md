@@ -173,7 +173,7 @@ Claude Code, Cowork, Cursor and Grok run these. Elsewhere muse does each job its
 | **style-creator** | Analyzes prose samples to produce style reference files for the project's voice |
 | **kb-lead** | Records accepted prose and author rulings in the kb; the agent behind `story-memory` |
 
-Four general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow, and `kb-maintainer` restructures a knowledge base.
+Three general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, and `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow.
 
 ## Skills
 
