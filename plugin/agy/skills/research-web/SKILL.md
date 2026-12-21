@@ -17,4 +17,4 @@ Label each source `snippet`, `abstract`, `full` or `blocked` (name the blocker).
 
 Resources: deep or exhaustive research, `resources/deep-research.md`; papers, `resources/literature-review.md`; forums and social platforms, `resources/social.md`; software docs and versions, `resources/software.md`; archives and primary sources, `resources/archives.md`.
 
-Write findings to a file (where the brief says, else where your instructions keep research, else the working directory), save the pages you relied on beside it, and report its path, your sources and the gaps.
+Write findings to a file (where the brief says, else where your instructions keep research, else the work directory, else the working directory), save the pages you relied on beside it, and report its path, your sources and the gaps.

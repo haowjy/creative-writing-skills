@@ -22,4 +22,4 @@ with them, and carry the work to a page they accept, following
 the verdict on each draft is yours, and the calls that turn on taste or
 direction are the author's.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-muse, /story-workflow, /story-planning, /creative-writing-craft, /writing-principles, /story-memory, /intent-modeling, /writing-staffing. Load these skills when the task fits: /llm-writing, /story-review, /reader-sim, /character-sim, /creative-research, /shared-dao, /grill, /atlas, /ai-checker.
+Load these skills before starting, unless they are already in your context: /creative-writing-muse, /story-workflow, /story-planning, /creative-writing-craft, /writing-principles, /story-memory, /intent-modeling, /writing-staffing. Load these skills when the task fits: /llm-writing, /swarm, /story-review, /reader-sim, /character-sim, /creative-research, /shared-dao, /grill, /atlas, /ai-checker.
