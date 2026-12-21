@@ -911,6 +911,44 @@ function parseMindmapBlock(headerArgs, bodyLines, headerLine, bodyStartLine, sta
   };
 }
 
+function extractMermaidFrontmatterTitle(code) {
+  const lines = code.split("\n");
+  if (lines[0]?.trim() !== "---") return "";
+  let title = "";
+  for (let i = 1; i < lines.length; i++) {
+    const raw = lines[i];
+    if (raw.trim() === "---") return title;
+    if (!title && /^title\s*:/i.test(raw)) {
+      let val = raw.slice(raw.indexOf(":") + 1).trim();
+      if (!val.startsWith('"') && !val.startsWith("'")) {
+        const hash = val.search(/\s+#/);
+        if (hash !== -1) val = val.slice(0, hash).trim();
+      }
+      const singleQuoted = val.length >= 2 && val[0] === "'" && val.at(-1) === "'";
+      title = singleQuoted ? val.slice(1, -1).replace(/''/g, "'") : unquote(val);
+    }
+  }
+  return "";
+}
+
+function parseMermaidBlock(headerArgs, bodyLines, headerLine, bodyStartLine, state) {
+  const header = parseDirectiveHeader("mermaid", headerArgs, ["height"], headerLine, state.errors);
+  const height = parseHeightOpt("mermaid", header, null, 160, headerLine, state.errors);
+  const code = bodyLines.join("\n").trim();
+  if (!code) {
+    state.errors.push({ line: bodyStartLine, message: "Empty mermaid block" });
+  }
+  const title = header.title || extractMermaidFrontmatterTitle(code);
+  return {
+    type: "mermaid",
+    id: header.id,
+    title,
+    height,
+    code,
+    line: headerLine,
+  };
+}
+
 function parseCompareBlock(headerArgs, bodyLines, headerLine, bodyStartLine, state) {
   const header = parseDirectiveHeader("compare", headerArgs, [], headerLine, state.errors);
   const cfg = { before: "", after: "", beforeLabel: "Before", afterLabel: "After" };
@@ -1840,9 +1878,10 @@ export function parseAtlas(input) {
   for (const ln of scanLines(lines.slice(nextIndex), baseLine + nextIndex)) {
     const { raw: rawLine, trimmed, lineNo, fence } = ln;
 
-    if (open?.type === "mermaid") {
+    if (open?.fenced) {
       if (fence === "close") {
-        blocks.push({ type: "mermaid", code: open.lines.join("\n").trim(), line: open.line });
+        const block = parseMermaidBlock(open.args, open.lines, open.line, open.line + 1, state);
+        if (block) blocks.push(block);
         open = null;
       } else {
         open.lines.push(rawLine);
@@ -1859,9 +1898,17 @@ export function parseAtlas(input) {
       continue;
     }
 
-    if (fence === "open" && /^```\s*mermaid\s*$/i.test(trimmed)) {
+    const mermaidFence =
+      fence === "open" ? /^(?:`{3,}|~{3,})\s*mermaid(?:\s+(.*))?$/i.exec(trimmed) : null;
+    if (mermaidFence) {
       flushProse();
-      open = { type: "mermaid", line: lineNo, lines: [] };
+      open = {
+        type: "mermaid",
+        fenced: true,
+        args: (mermaidFence[1] || "").trim(),
+        line: lineNo,
+        lines: [],
+      };
       continue;
     }
     if (fence) {
@@ -1901,9 +1948,10 @@ export function parseAtlas(input) {
     pushProse(rawLine, lineNo);
   }
 
-  if (open?.type === "mermaid") {
+  if (open?.fenced) {
     errors.push({ line: open.line, message: "Unclosed ```mermaid code block" });
-    blocks.push({ type: "mermaid", code: open.lines.join("\n").trim(), line: open.line });
+    const block = parseMermaidBlock(open.args, open.lines, open.line, open.line + 1, state);
+    if (block) blocks.push(block);
   } else if (open) {
     errors.push({ line: open.line, message: `Unclosed ::: ${open.type} block (missing :::)` });
     closeDirective();

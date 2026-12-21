@@ -17,7 +17,7 @@ Write a single `.html` file — no JS/CSS copied beside it:
 
 ```html
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script type="module" src="https://cdn.jsdelivr.net/gh/haowjy/meridian-base@v0.29.1/runtime/atlas/atlas.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/haowjy/meridian-base@v0.32.1/runtime/atlas/atlas.js"></script>
 <script type="text/markdown">
 ---
 title: Page Title
@@ -81,7 +81,7 @@ Every `::: <directive>` block closes with a bare `:::` line (directives do not n
 
 - **Chart (`::: chart "Title" height=340`):** Raw Apache ECharts `option` JSON object (bar, line, scatter, Sankey, treemap, heatmap).
 - **Mind map (`::: mindmap "Title" height=380`):** Markdown `#` headings or indented `-` bullets rendered with Markmap.
-- **Sequence / ER / State / Git (` ```mermaid `):** Standard Mermaid fenced code block.
+- **Sequence / ER / State / Git (```` ```mermaid [id] ["Title"] [height=N] ````):** Standard Mermaid fenced code block with optional ID, title (or Mermaid YAML frontmatter `title:`), and height; renders in a pan/zoom viewport (`−`, `100%`, `+`, `Fit`) and joins the page outline.
 - **Before / After (`::: compare "Title"`):** Draggable comparison slider (`before:`, `after:`, optional `beforeLabel:`, `afterLabel:`).
 - **Annotated screenshot (`::: shot "Title"`):** Numbered interactive hotspots from `manifest: screens.json` (plus optional `shot: <id>`) from `scripts/capture-regions.mjs`, or inline `src:` + `region: x,y,w,h | Label | Note` lines.
 - **Timeline (`::: timeline "Title"`):** Chronological roadmap with `## Era` groups, `- [Status] **Milestone** — Summary` rows, automatic status filter chips, and collapsible indented sub-bullets.
@@ -106,7 +106,7 @@ amber -> oak : "mentored by"
 :::
 ```
 
-- **Views:** a graph's first token is its ID. Other visual blocks take an explicit ID as the first bare token *before a quoted title or option* (`::: cards cast "Cast Roster"`); always give an explicit ID to any view you target with `focus:`, `Opens:`, or `#id`, because derived IDs append `-2` if a heading already uses the same title.
+- **Views:** a graph's first token is its ID. Other visual blocks take an explicit ID as the first bare token *before a quoted title or option* (`::: cards cast "Cast Roster"`, ```` ```mermaid lifecycle "Spawn Lifecycle" ````); always give an explicit ID to any view you target with `focus:`, `Opens:`, or `#id`, because derived IDs append `-2` if a heading already uses the same title.
 - **Items:** add `{#id .kind}` to a card heading (`### Amber (Ambertwo) {#amber .primary} [Pallet]`), a timeline milestone (`- [Published] **Arc 00** {#arc00} — Lab escape`), or a shot region label (`region: 10,20,30,40 | Header {#shot-header} | Note`). Without `{#id}`, the ID is derived from the title. A labeled graph node (`oak["Professor Oak"]`) defines an item too; a bare `oak` line or edge endpoint only points at one.
 - **References:** a graph edge or group member names any item; a timeline row `- @arc00` (or `- [Published] @arc00`, with no trailing text — it pulls the item's title and first paragraph automatically) repeats an item; a prose link `[Amber](#amber)` targets any item, view, or heading; `Opens:` targets a view, an item, or another `.html` file.
 - **Fields:** `- Opens:`, `- File:`, and `- Link:` lines set the same fields in graph `## id` details, cards, and timeline sub-bullets; any other `- Key: Value` line is a fact row.

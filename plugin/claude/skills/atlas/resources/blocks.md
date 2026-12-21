@@ -52,10 +52,12 @@ Standard Markdown `#` headings or indented `-` bullets. Optional `height=<px>` (
 
 ### Mermaid (```` ```mermaid ````)
 
-Use for sequence, state, ER, or git diagrams (use `::: graph` for interactive node cards and drill-down).
+Use for sequence, state, ER, or git diagrams (use `::: graph` for interactive node cards and drill-down). Accepts optional `[id] ["Title"] [height=<px>]` (or `{#id}`) after `mermaid` on the fence line — `height` has a minimum of 160 px and otherwise auto-clamps inline between 220 and 460 px. When the header omits a title, a Mermaid YAML frontmatter `title:` is used for the block header and page outline. Every Mermaid diagram appears in the outline (with its title when given) and can be targeted by ID via `#id`, `focus:`, or `Opens:`.
+
+Diagrams render in a pan/zoom viewport with drag-to-pan, `−` / `100%` / `+` / `Fit` controls, double-click to toggle Fit and 100%, and scroll-to-zoom (`Ctrl`/`Cmd` + wheel or trackpad pinch inline; plain wheel when focused).
 
 ````markdown
-```mermaid
+```mermaid request-flow "Request Sequence" height=360
 sequenceDiagram
   Client->>API: POST /jobs
   API->>Queue: enqueue(jobId)

@@ -689,6 +689,161 @@ parent: missing.html | Hub
   }
 });
 
+test("parseAtlas parses mermaid fences with optional id, title, height, frontmatter fallback, and outline/ref targeting", () => {
+  const dir = mkdtempSync(join(tmpdir(), "atlas-mermaid-test-"));
+  try {
+    const html = `<!doctype html>
+<script type="text/markdown">
+---
+title: Mermaid Views
+focus: lifecycle
+---
+See [Spawn Lifecycle](#lifecycle), [Title Only](#title-only), and [Frontmatter](#fm-id).
+
+## Flows
+
+\`\`\`mermaid
+sequenceDiagram
+  A->>B: bare
+\`\`\`
+
+\`\`\`mermaid lifecycle "Spawn Lifecycle" height=480
+stateDiagram-v2
+  [*] --> Running
+  Running --> Done
+\`\`\`
+
+~~~MERMAID "Title Only"
+flowchart LR
+  A --> B
+~~~
+
+\`\`\`mermaid {#fm-id}
+---
+config:
+  title: ignored-nested
+title: 'Frontmatter''s Flow'
+---
+sequenceDiagram
+  Client->>Server: request
+\`\`\`
+
+\`\`\`\`mermaid
+---
+title: Frontmatter Only # trailing comment
+---
+graph TD
+  X --> Y
+\`\`\`
+  %% inner triple backticks stay inside 4-backtick fence
+\`\`\`\`
+
+::: cards links "Links"
+### Jump {#jump}
+- Opens: lifecycle
+:::
+</script>`;
+
+    const doc = parseAtlas(html);
+    assert.deepEqual(doc.errors, []);
+
+    const mermaids = doc.blocks.filter((b) => b.type === "mermaid");
+    assert.equal(mermaids.length, 5);
+
+    // 1. Bare ```mermaid backward compatibility
+    assert.equal(mermaids[0].id, "mermaid-1");
+    assert.equal(mermaids[0].title, "");
+    assert.equal(mermaids[0].height, null);
+    assert.match(mermaids[0].code, /A->>B: bare/);
+
+    // 2. Explicit id, title, and height
+    assert.equal(mermaids[1].id, "lifecycle");
+    assert.equal(mermaids[1].title, "Spawn Lifecycle");
+    assert.equal(mermaids[1].height, 480);
+    assert.equal(doc.viewsById.get("lifecycle").type, "mermaid");
+    assert.equal(doc.viewsById.get("lifecycle").title, "Spawn Lifecycle");
+
+    // 3. Tilde fence, case-insensitive mermaid, title only -> derived id
+    assert.equal(mermaids[2].id, "title-only");
+    assert.equal(mermaids[2].title, "Title Only");
+    assert.equal(mermaids[2].height, null);
+
+    // 4. {#id} attribute + top-level YAML frontmatter title (ignores nested title, unescapes '')
+    assert.equal(mermaids[3].id, "fm-id");
+    assert.equal(mermaids[3].title, "Frontmatter's Flow");
+
+    // 5. 4-backtick fence + frontmatter title with YAML comment -> derived id
+    assert.equal(mermaids[4].id, "frontmatter-only");
+    assert.equal(mermaids[4].title, "Frontmatter Only");
+
+    // Outline includes mermaid views with titles
+    const flowsSection = doc.outline.find((e) => e.id === "flows");
+    assert.ok(flowsSection);
+    assert.deepEqual(
+      flowsSection.children
+        .filter((c) => c.type === "view" && c.viewType === "mermaid")
+        .map((c) => [c.id, c.title]),
+      [
+        ["mermaid-1", ""],
+        ["lifecycle", "Spawn Lifecycle"],
+        ["title-only", "Title Only"],
+        ["fm-id", "Frontmatter's Flow"],
+        ["frontmatter-only", "Frontmatter Only"],
+      ],
+    );
+
+    // #id, Opens:, and focus: targeting pass checkAtlasFile
+    const filePath = join(dir, "mermaid.html");
+    writeFileSync(filePath, html);
+    const res = checkAtlasFile(filePath);
+    assert.equal(res.ok, true, JSON.stringify(res.errors));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("parseAtlas reports errors for invalid mermaid height, duplicate view ID, empty block, and unclosed fence", () => {
+  const broken = `<!doctype html>
+<script type="text/markdown">
+\`\`\`mermaid dup "First" height=100
+sequenceDiagram
+  A->>B: ok
+\`\`\`
+
+\`\`\`mermaid dup "Second"
+sequenceDiagram
+  A->>B: dup
+\`\`\`
+
+\`\`\`mermaid empty-one "Empty"
+\`\`\`
+
+\`\`\`mermaid unclosed "Unclosed"
+flowchart LR
+  A --> B
+</script>`;
+
+  const doc = parseAtlas(broken);
+  const messages = doc.errors.map((e) => `${e.line}:${e.message}`);
+  assert.ok(
+    messages.some((m) => m.startsWith("3:") && m.includes('Invalid mermaid height "height=100"')),
+    messages.join("\n"),
+  );
+  assert.ok(
+    messages.some((m) => m.startsWith("8:") && m.includes('Duplicate view ID "dup"')),
+    messages.join("\n"),
+  );
+  assert.ok(
+    messages.some((m) => m.startsWith("14:") && m.includes("Empty mermaid block")),
+    messages.join("\n"),
+  );
+  assert.ok(
+    messages.some((m) => m.startsWith("16:") && m.includes("Unclosed ```mermaid code block")),
+    messages.join("\n"),
+  );
+  assert.equal(doc.viewsById.get("unclosed")?.title, "Unclosed");
+});
+
 // The eval pages live in a session work directory, so this runs only when it is named:
 // ATLAS_EVAL_DIR=<work>/eval node --test skills/atlas/test/*.test.mjs
 const EVAL_DIR = process.env.ATLAS_EVAL_DIR;
