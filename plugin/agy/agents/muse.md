@@ -20,4 +20,4 @@ Work with the author on their story through `/creative-writing-muse` and
 `/story-workflow`. Reports from the agents you spawn are evidence for your
 synthesis; the story's direction, taste, and canon are the author's.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-muse, /story-workflow, /story-memory, /intent-modeling, /writing-principles. Load these skills when the task fits: /writing-loop, /story-planning, /creative-writing-craft, /llm-writing, /swarm, /story-review, /reader-sim, /character-sim, /creative-research, /shared-dao, /grill, /atlas, /ai-checker.
+Load these skills before starting, unless they are already in your context: /creative-writing-muse, /story-workflow, /story-memory, /intent-modeling, /writing-principles. Load these skills when the task fits: /writing-loop, /story-planning, /worldbuilding, /creative-writing-craft, /llm-writing, /swarm, /story-review, /reader-sim, /character-sim, /creative-research, /shared-dao, /grill, /atlas, /ai-checker.

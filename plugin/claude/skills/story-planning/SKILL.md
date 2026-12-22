@@ -19,7 +19,7 @@ Use this for pre-page decisions: what the story wants, what options exist, and h
 
 A `subagent` takes its method from the skills you tell it to load:
 
-- **Brainstorming:** this skill (`resources/brainstorming.md`), `/creative-writing-skills:story-memory`, and `/creative-writing-skills:intent-modeling`, plus `/creative-writing-skills:character-sim` for character arcs. Give parallel workers distinct angles; copies of one angle return the same ideas. `creative-researcher` supplies the real-world facts an angle turns on. `/creative-writing-skills:story-memory` `resources/story-context.md` § Brainstorming Passes says what to pass.
+- **Brainstorming:** this skill (`resources/brainstorming.md`), `/creative-writing-skills:story-memory`, and `/creative-writing-skills:intent-modeling`, plus `/creative-writing-skills:character-sim` for character arcs and `/creative-writing-skills:worldbuilding` for world design. Give parallel workers distinct angles; copies of one angle return the same ideas. `web-researcher` (loading `/creative-writing-skills:creative-research`) supplies the real-world facts an angle turns on. `/creative-writing-skills:story-memory` `resources/story-context.md` § Brainstorming Passes says what to pass.
 - **Outlining:** this skill (`resources/story-architecture/chapter-and-scene.md` and `resources/story-architecture.md`), `/creative-writing-skills:creative-writing-craft` (`resources/pacing.md`), `/creative-writing-skills:writing-principles` (`resources/ai-tells.md`), `/creative-writing-skills:story-memory`, and `/creative-writing-skills:md-validation` for Mermaid diagrams. An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
 
 ## Resources
@@ -27,5 +27,5 @@ A `subagent` takes its method from the skills you tell it to load:
 Load only the resource needed:
 
 - `resources/creative-direction.md`: author-facing direction and option synthesis.
-- `resources/brainstorming.md`: exploratory capture and the brainstorm report. Deep guides by topic: `resources/brainstorming/chapter-planning.md`, `resources/brainstorming/character-development.md`, `resources/brainstorming/continuity-timeline.md`, `resources/brainstorming/worldbuilding.md`.
+- `resources/brainstorming.md`: exploratory capture and the brainstorm report. Deep guides by topic: `resources/brainstorming/chapter-planning.md`, `resources/brainstorming/character-development.md`, `resources/brainstorming/continuity-timeline.md`. For world design, cultural/socioeconomic priors, and who-knows-what boundaries, load `/creative-writing-skills:worldbuilding`.
 - `resources/story-architecture.md`: arc, chapter, scene, and beat structure. Deep guides: `resources/story-architecture/arc-design.md` (macro arcs), `resources/story-architecture/chapter-and-scene.md` (writing an outline: what each beat carries), `resources/story-architecture/structural-problems.md` (diagnosing plot/pacing issues).

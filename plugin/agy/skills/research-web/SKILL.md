@@ -15,6 +15,21 @@ Prefer issue trackers and experience reports over marketing. Judge an unfamiliar
 
 Label each source `snippet`, `abstract`, `full` or `blocked` (name the blocker). Stop when new queries stop finding sources you'd cite. When a host rate-limits, back off and mark it `blocked`.
 
-Resources: deep or exhaustive research, `resources/deep-research.md`; papers, `resources/literature-review.md`; forums and social platforms, `resources/social.md`; software docs and versions, `resources/software.md`; archives and primary sources, `resources/archives.md`.
+Open the resource that matches the question before your first search:
 
-Write findings to a file (where the brief says, else where your instructions keep research, else the work directory, else the working directory), save the pages you relied on beside it, and report its path, your sources and the gaps.
+- Deep or exhaustive research: `resources/deep-research.md`
+- Papers: `resources/literature-review.md`
+- How a model or prompting technique behaves: `resources/model-behavior.md`
+- Forums and social platforms: `resources/social.md`
+- Software docs and versions: `resources/software.md`
+- Archives and primary sources: `resources/archives.md`
+
+Write findings to a file (where the brief says, else where your instructions keep research, else the work directory, else the working directory), with every source's full URL. Save the raw text of the pages and searches you relied on in a `sources/` folder beside that file, by sending a command's output straight to disk:
+
+```bash
+mkdir -p "<findings-dir>/sources"
+wfetch "<url>" > "<findings-dir>/sources/<name>.md"
+wsearch "<query>" > "<findings-dir>/sources/search-<topic>.txt"
+```
+
+A built-in fetch or search tool may hand you a model's summary instead of the page, so quote from the saved text. Without `wfetch`, save a page with `curl -fsSL "<url>"`; without `wsearch`, use the built-in search and save the pages you rely on. Report the file's path, your sources and the gaps.

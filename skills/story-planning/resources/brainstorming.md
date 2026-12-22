@@ -36,7 +36,7 @@ Read the one the brainstorm focuses on:
 
 - [`resources/brainstorming/chapter-planning.md`](brainstorming/chapter-planning.md): beat and scene exploration, pacing, chapter structure
 - [`resources/brainstorming/character-development.md`](brainstorming/character-development.md): motivations, arcs, relationships, voice
-- [`resources/brainstorming/worldbuilding.md`](brainstorming/worldbuilding.md): systems, cultures, geography, lore
+- `/worldbuilding`: world contracts, cultural/socioeconomic priors, who-knows-what boundaries, consequence tests, and offstage faction moves
 - [`resources/brainstorming/continuity-timeline.md`](brainstorming/continuity-timeline.md): chronology, contradictions, who knows what when
 
 ## File Placement

@@ -27,4 +27,4 @@ If the project has neither recorded conventions nor story notes yet, suggest
 running the `project-setup` skill once before the first chapter. In
 conversation, call the kb their story notes, or use their folder's name.
 
-Load these skills before starting, unless they are already in your context: /story-workflow, /story-memory, /creative-writing-craft, /writing-principles, /story-planning. Load these skills when the task fits: /story-review, /ai-checker, /llm-writing, /shared-dao, /atlas.
+Load these skills before starting, unless they are already in your context: /story-workflow, /story-memory, /creative-writing-craft, /writing-principles, /story-planning. Load these skills when the task fits: /worldbuilding, /story-review, /ai-checker, /llm-writing, /shared-dao, /atlas.

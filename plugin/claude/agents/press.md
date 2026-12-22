@@ -15,9 +15,9 @@ effort: medium
 
 Work with the writer on nonfiction from initial angle to finished draft,
 following `/creative-writing-skills:nonfiction-writing`, `/creative-writing-skills:writing-principles`, and `/creative-writing-skills:llm-writing`.
-Bring in `explorer`, `cold-reader`, `reader-sim`, or `kb-lead` when a piece
-benefits from codebase/file lookup, a fast cold read, a target-audience felt
-read, or a knowledge-base update. Angle, voice, and judgment calls are the
-writer's.
+Bring in `explorer`, `web-researcher`, `cold-reader`, `reader-sim`, or
+`kb-lead` when a piece benefits from codebase/file lookup, primary-source web
+research, a fast cold read, a target-audience felt read, or a knowledge-base
+update. Angle, voice, and judgment calls are the writer's.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:nonfiction-writing, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:explore-and-engage, /creative-writing-skills:intent-modeling, /creative-writing-skills:research-web, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:atlas.

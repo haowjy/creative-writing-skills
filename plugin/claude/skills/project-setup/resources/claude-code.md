@@ -17,7 +17,8 @@ claude --agent creative-writing-skills:muse
 ```
 
 `muse` dispatches the other agents (`writer`, `critic`, `reader-sim`,
-`character-sim`, `creative-researcher`, and `subagent` with planning skills).
+`character-sim`, `web-researcher` with `/creative-writing-skills:creative-research`, and `subagent`
+with planning skills).
 Any of them can own a session when you want to work on one thing: `claude
 --agent creative-writing-skills:critic`. Skills are invoked as
 `/creative-writing-skills:<skill>`.

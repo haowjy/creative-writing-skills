@@ -59,7 +59,9 @@ folders when already underway:
 
 - **Book (novel, web serial, short stories):** prose in `manuscript/` (or the
   author's existing `chapters/`/`story/`), durable story notes in `kb/` (using
-  the subset of `/story-memory` `resources/kb-layout.md` that fits the scale).
+  the subset of `/story-memory` `resources/kb-layout.md` that fits the scale),
+  and `/worldbuilding` when the story's setting needs explicit contracts or a
+  `common-knowledge.md` boundary table.
   - *Bringing writing samples or existing chapters:* read them, save samples
     under `kb/samples/` (or the project's samples folder), analyze voice with
     `/creative-writing-craft` `resources/style-analysis.md` into `kb/styles/`,
@@ -72,7 +74,8 @@ folders when already underway:
   `characters/` and `timeline/`). Read any existing pieces for voice matching
   and pair with `/nonfiction-writing` (or `press`).
 - **World or setting:** `characters/`, `places/`, `factions/`, `timeline/`,
-  `rules/` (or adopt existing world folders).
+  `rules/` (or adopt existing world folders), paired with `/worldbuilding` to
+  set explication and values contracts and any `common-knowledge.md` matrix.
 - **Script:** `episodes/` and `notes/`.
 
 ## 3. Quietly Settle `AGENTS.md` & Scratch Space

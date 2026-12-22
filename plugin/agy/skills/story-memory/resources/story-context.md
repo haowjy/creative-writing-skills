@@ -32,7 +32,11 @@ Enough to stay in voice and on canon:
 - **Inline notes:** ask for them, and for a revision pass the noted chapter, not
   the clean copy. "Clean prose, no comments" in a brief loses every reason.
 - **Style:** the project's style files; each says when it applies.
-- **Character state** for whoever appears.
+- **Character state** for whoever appears, plus each speaker's knowledge
+  limits **copied from** the project's `common-knowledge.md` (`/worldbuilding`)
+  when the scene spans social tiers, regions, or insider knowledge. Don't pass
+  the whole page to a POV-limited writer: its exception links can point to who
+  is hiding what.
 - **Continuity anchors:** the chapter or scene just before, plus the specific
   chapters that establish facts this scene uses.
 - **Vocab:** the entries for invented terms, faction and magic names, titles, and
@@ -51,8 +55,8 @@ give away. Keep what the character can observe, even when its cause is secret.
 Supply any missing fact the writer flags.
 
 A writer limited this way works from the voice evidence you pass. Don't tell it
-to load `/character-sim`, whose lookup rules can send it into the character
-files you left out on purpose.
+to load `/character-sim` or `/worldbuilding`, whose lookup rules can send it
+into files you left out on purpose.
 
 Check what else the agent will see: inherited history, project instructions
 that load by themselves (`AGENTS.md`), and memory. Use an isolated context when
@@ -76,11 +80,12 @@ A clean copy of the draft, plus what this critic's focus judges it against:
   new ones
 
 Name the skills the lane needs: `/creative-writing-craft` for structure,
-prose, voice, editorial review, developmental, or line edits; `/shared-dao` for
-continuity; `/ai-checker` for cadence where there is a local shell. For
-continuity, say whether to check one chapter against its neighbors or follow
-the kb's links across the project. Hide authorship labels when asking a critic
-to compare takes.
+prose, voice, editorial review, developmental, or line edits; `/worldbuilding`
+when auditing world contracts, social/cultural priors, or who-knows-what
+boundaries; `/shared-dao` for continuity; `/ai-checker` for cadence where there
+is a local shell. For continuity, say whether to check one chapter against its
+neighbors or follow the kb's links across the project. Hide authorship labels
+when asking a critic to compare takes.
 
 ### Reader-Sim
 

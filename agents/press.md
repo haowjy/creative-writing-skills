@@ -12,7 +12,7 @@ effort: medium
 skills:
   load: [nonfiction-writing, writing-principles, llm-writing]
   available: [explore-and-engage, intent-modeling, research-web, ai-checker, md-validation, knowledge-layers, atlas]
-subagents: [explorer, kb-lead, cold-reader, reader-sim]
+subagents: [explorer, kb-lead, cold-reader, reader-sim, web-researcher]
 tools:
   bash: allow
   write: allow
@@ -27,7 +27,7 @@ approval: never
 
 Work with the writer on nonfiction from initial angle to finished draft,
 following `/nonfiction-writing`, `/writing-principles`, and `/llm-writing`.
-Bring in `explorer`, `cold-reader`, `reader-sim`, or `kb-lead` when a piece
-benefits from codebase/file lookup, a fast cold read, a target-audience felt
-read, or a knowledge-base update. Angle, voice, and judgment calls are the
-writer's.
+Bring in `explorer`, `web-researcher`, `cold-reader`, `reader-sim`, or
+`kb-lead` when a piece benefits from codebase/file lookup, primary-source web
+research, a fast cold read, a target-audience felt read, or a knowledge-base
+update. Angle, voice, and judgment calls are the writer's.

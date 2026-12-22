@@ -14,7 +14,7 @@ marketplace-repository = "haowjy/creative-writing-skills"
 
 [dependencies.meridian-base]
 url = "https://github.com/haowjy/meridian-base"
-version = ">=0.33.0, <0.34.0"
+version = ">=0.34.0, <0.35.0"
 # Everything in meridian-base except its hooks, which act on a user's whole harness, not on
 # their writing. A hook meridian-base adds later must be added here: `scripts/check_refs.py`
 # fails when the built plugin ships one.

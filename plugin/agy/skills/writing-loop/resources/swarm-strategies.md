@@ -29,10 +29,10 @@ leave audible seams and drifting facts.
   that don't overlap and check each for continuity, timeline, setup and payoff,
   or vocabulary. Reconcile the slices yourself: a contradiction between two
   slices is invisible from inside either one.
-- **Expand (before the prose):** `creative-researcher` workers on independent
-  factual questions, or `subagent`s on distinct story angles
-  (`/story-planning` § Handing Planning to a `subagent`), before committing to
-  an outline.
+- **Expand (before the prose):** `web-researcher` workers (loading
+  `/creative-research`) on independent factual questions, or `subagent`s on
+  distinct story angles (`/story-planning` § Handing Planning to a
+  `subagent`), before committing to an outline.
 
 ## What Changes From a Code Swarm
 
@@ -48,6 +48,7 @@ leave audible seams and drifting facts.
   git worktree; managing those is your job, not the author's.
 - **The final verifier checks your synthesis** against the reports and the
   page, and catches minority findings you dropped or evidence you misread. Use
-  `creative-researcher` for a research synthesis and a fresh `critic` for
-  claims about the story, with `/shared-dao` for canon and vocabulary. Work
-  too small to need this check is better run as ordinary parallel agents.
+  `web-researcher` (loading `/creative-research`) for a research synthesis and
+  a fresh `critic` for claims about the story, with `/shared-dao` for canon
+  and vocabulary. Work too small to need this check is better run as ordinary
+  parallel agents.

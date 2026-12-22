@@ -43,7 +43,8 @@ assumed when the brief didn't tell you):
   relevant, and `/creative-writing-skills:writing-principles` `resources/ai-tells.md` (flagging a tell
   only when it costs *this* story something, never as proof of AI authorship).
 - **Continuity:** open `resources/continuity.md` (and `/creative-writing-skills:shared-dao` for
-  cross-project vocab).
+  cross-project vocab, plus `/creative-writing-skills:worldbuilding` when checking who-knows-what
+  boundaries, social/cultural priors, or deliberately open blanks).
 
 Even with an assigned focus, flag serious issues outside it (a voice reviewer
 spotting a plot hole should say so). In multi-critic parallel lanes, stay deep

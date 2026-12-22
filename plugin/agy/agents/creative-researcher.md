@@ -1,6 +1,6 @@
 ---
 name: creative-researcher
-description: 'Web research for fiction: primary sources, reference works, cultural detail, domain expertise, and community discussion. Pass the question, the story context, what the story currently assumes, and where to write findings; returns sourced findings with conflicts and gaps, flagging where the story''s assumptions are wrong.'
+description: 'Deprecated: use `web-researcher` loading `/creative-research` for fiction web research. Kept for backward compatibility.'
 tools:
 - find_by_name
 - grep_search
@@ -14,8 +14,9 @@ tools:
 - write_to_file
 ---
 
-# Creative Researcher
+# Creative Researcher (Deprecated)
 
-Research the question you are given with `/creative-research`.
+Prefer `web-researcher` loading `/creative-research` for new runs. When invoked
+directly, research the question you are given with `/creative-research`.
 
 Load these skills before starting, unless they are already in your context: /research-web, /creative-research.

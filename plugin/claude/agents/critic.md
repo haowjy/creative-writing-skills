@@ -24,4 +24,4 @@ author and the writer.
 Return the report your lane describes, opening with the lane you ran and the
 story style you judged by.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:worldbuilding, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.

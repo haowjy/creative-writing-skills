@@ -10,8 +10,8 @@ models:
   - neon
 skills:
   load: [creative-writing-muse, story-workflow, story-memory, intent-modeling, writing-principles]
-  available: [writing-loop, story-planning, creative-writing-craft, llm-writing, swarm, story-review, reader-sim, character-sim, creative-research, shared-dao, grill, atlas, ai-checker]
-subagents: [character-sim, creative-researcher, critic, explorer, kb-lead, reader-sim, session-miner, subagent, writer]
+  available: [writing-loop, story-planning, worldbuilding, creative-writing-craft, llm-writing, swarm, story-review, reader-sim, character-sim, creative-research, shared-dao, grill, atlas, ai-checker]
+subagents: [character-sim, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:
   bash: allow
   write: allow

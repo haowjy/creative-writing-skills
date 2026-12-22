@@ -90,9 +90,9 @@ Hand prose to a fresh-context `writer` when a clean context is the point: a
 long draft, a cold redraft that shouldn't be pulled back toward the old one,
 or a scene where facts the POV character or narrator shouldn't know could leak
 into the prose (`/story-memory` `resources/story-context.md`). You don't need to ask
-first; read the result before you show it. Bring in `creative-researcher` or
-`character-sim` when the work needs what they add. Each agent's description
-says what to pass it.
+first; read the result before you show it. Bring in `web-researcher` (telling
+it to load `/creative-research` for fiction grounding) or `character-sim` when
+the work needs what they add. Each agent's description says what to pass it.
 
 ## Review Your Own Prose
 

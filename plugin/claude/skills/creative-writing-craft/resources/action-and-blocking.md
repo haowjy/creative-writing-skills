@@ -48,16 +48,23 @@ choice after, cutting exchanges that leave the board unchanged:
 
 Models lose spatial continuity in raw prose: multi-hop relative positions drift,
 invented exact distances contradict themselves, and long exchanges drop held
-objects, pinned limbs, or blocked sightlines. Keep the geography grounded
-backstage outside the finished prose:
+objects, pinned limbs, or blocked sightlines. Write and maintain this backstage
+blocking in a linked chapter working note (for example
+`.context/<chapter>-blocking.md` opening with `For [Chapter N](../chNN.md)`,
+`/creative-writing-skills:story-memory` § Notes on a Chapter) so it stays out of the finished prose,
+survives across sessions, and can be checked during revision or continuity
+review:
 
-- **Anchor to named landmarks and barriers** (gate, wagon bed, ditch, balcony,
-  vertical transitions) rather than inventing arbitrary exact feet the prose
-  never needs and later scenes might contradict.
-- **Track physical state across beats** (each actor's position, facing and what
-  cover blocks their sightline, posture, held props, and any pinned or wounded
-  limb) so no one teleports, strikes with a trapped arm, or sees through cover.
-- **Keep staging language out of the prose:** translate backstage positions
-  into lived sensory detail filtered through the narrator's or POV character's
-  eye (reach, a dozen paces, blocked by the cart axle), never grid or game-rule
+- **Map the space in 2D/3D with named landmarks and barriers** (ASCII diagram,
+  zone list, or elevation sketch covering horizontal layout, vertical levels
+  such as stairs/balconies/ditches, cover, exits, and sightlines) rather than
+  inventing arbitrary exact feet the prose never needs and later scenes might
+  contradict.
+- **Track physical state across beats** in that note (each actor's zone and
+  elevation, facing and what cover blocks their sightline, posture, held props,
+  and any pinned or wounded limb) so no one teleports, strikes with a trapped
+  arm, or sees through cover.
+- **Keep staging language out of the prose:** translate the blocking note into
+  lived sensory detail filtered through the narrator's or POV character's eye
+  (reach, a dozen paces, blocked by the cart axle), never grid or game-rule
   terms.
