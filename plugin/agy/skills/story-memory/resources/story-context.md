@@ -60,7 +60,9 @@ The draft, plus what this critic's focus judges it against:
   draft did what it set out to do. Say when a chapter is meant to be quiet, or
   the critic has to guess.
 - **Style**, for voice
-- **Character state** and **prior chapters**, for character and continuity
+- **Prior chapters**, for structure, pacing, character and continuity: a critic
+  can't tell a rest from a stall without the chapters around it
+- **Character state**, for character and continuity
 - **Canon, timeline, and vocab pages** the draft touches, for continuity; a
   cross-project check can follow the kb's links itself
 - **Known issues** and earlier critique, so it can tell recurring problems from

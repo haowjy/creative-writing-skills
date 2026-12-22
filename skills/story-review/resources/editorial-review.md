@@ -23,8 +23,8 @@ and where does it fall short?
    draft pay that promise, or does it drift toward a different book?
 2. **Developmental structure**: premise, causality, stakes, pacing, escalation,
    character arc, scene purpose, chapter/section function, each judged by the
-   pacing style the story is using (`/writing-principles`
-   `resources/pacing.md`). Can the story bear its own weight, or is the architecture asking too much of the reader?
+   pacing style that stretch is using (`/writing-principles`
+   `resources/pacing.md`); name any style you assumed. Can the story bear its own weight, or is the architecture asking too much of the reader?
 3. **Voice and style**: POV control, narrator/character voice, tone, dialogue,
    rhythm, texture, stylistic consistency. Does the prose belong to this
    story, or is it competent-generic draped over the material?

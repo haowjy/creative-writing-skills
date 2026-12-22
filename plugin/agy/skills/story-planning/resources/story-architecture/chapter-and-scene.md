@@ -26,7 +26,7 @@ gets from it.
 
 Questions to ask about a scene:
 - What would the reader miss if it were cut: a change, or the company, mood, comedy or rest it gives? (If nothing, cut it or combine it with another scene.)
-- Whose scene is it? (Which character drives the action or has the most at stake?)
+- Whose scene is it? (Whose experience is at the center of it?)
 - What does the reader learn? (New information, new character depth, new tension.)
 - How does it connect to the arc? (Advance, complicate, deepen, resolve, or give rest from it.)
 
@@ -46,7 +46,7 @@ Each beat carries:
 - What happens, in order, with the emotional register and its trajectory
 - Character state going in and going out (what changed, if anything)
 - Information the reader gains
-- Intended reader questions (what the scene wants a first-time reader wondering, so blind `reader-sim` can be compared against it)
+- Intended reader questions, where the scene runs on curiosity or suspense (what it wants a first-time reader wondering, so blind `reader-sim` can be compared against it)
 - Setup and payoff connections to other scenes
 - Confirmed versus trial status for any beat or choice the brief marks as provisional, so a writer never reads a trial as settled
 
@@ -74,5 +74,6 @@ instead of the story produces technically correct but emotionally dead fiction.
 
 For discovery writers: structural awareness during drafting helps you recognize
 when you've wandered into a dead end. You don't need a detailed outline, but
-knowing what your current arc's central question is helps you evaluate whether
-a scene is exploring that question or avoiding it.
+knowing what your current arc is for (its central question, or the mood,
+relationship or progress it carries) helps you evaluate whether a scene serves
+it or avoids it.

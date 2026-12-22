@@ -45,7 +45,7 @@ Lead with the things that damage the reading experience: broken causation, chara
 Think about how the prose fails, not how it succeeds:
 
 - **Motivation.** Does this character have a reason to do what they're doing here? Would they actually say this?
-- **Causation.** Does this scene follow logically from the previous one? Is the character's reaction earned by what happened?
+- **Causation.** In a plot-driven stretch, does this scene follow logically from the previous one? In any style, is the character's reaction earned by what happened?
 - **Pull.** What keeps the reader here: conflict, curiosity, anticipation, company, comedy? Does the scene deliver it, or only gesture at it? (`/creative-writing-skills:writing-principles` `resources/pacing.md`)
 - **POV discipline.** Does the narrator know things they shouldn't? Are other characters' internal states reported as fact?
 - **Voice consistency.** Does the narrator sound like the same person throughout? Do characters maintain their distinct voices?

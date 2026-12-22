@@ -2,7 +2,7 @@
 
 Evaluate plot logic, pacing, scene purpose, stakes, and setup/payoff.
 
-Open `/writing-principles` `resources/pacing.md` first and work out which pacing style each stretch is using. Say in your report which you judged it by, and whether the author told you or you assumed it. A scene that doesn't advance the plot is a finding only when it also fails at what it was going for.
+Open `/writing-principles` `resources/pacing.md` first and work out which pacing style each stretch is using. Say in your report which you judged it by, and whether the author told you or you assumed it. Judge a quiet scene by what it is meant to give and how it sits beside its neighbors, not by whether it advances the plot. A plot-driven scene that stalls is still a finding.
 
 ## Plot Logic
 

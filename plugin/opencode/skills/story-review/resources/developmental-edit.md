@@ -53,8 +53,9 @@ chapter-level diagnosis unreliable.
   does it matter to *this* character? Small, personal stakes count; vague ones
   don't.
 - **Information design**: what is withheld, revealed, repeated, or
-  explained? Is the reader holding questions that create forward pull, or
-  has the draft answered everything too early? When blind `reader-sim` signal is
+  explained? Where the story runs on curiosity or suspense, is the reader
+  holding questions that create forward pull, or has the draft answered
+  everything too early? When blind `reader-sim` signal is
   available, diff its questions against intended hooks
   (`resources/reader-sim-signal.md`).
 - **Genre contract**: is the draft paying the kind of reward it promised? A

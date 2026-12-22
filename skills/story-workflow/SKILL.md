@@ -65,7 +65,7 @@ never reaches a writer as a rule.
 
 Before drafting a chapter or major scene, test the premise the way a skeptical
 reader would: do the antagonists, bystanders, and logistics hold up, and what
-do you want the reader left wondering?
+do you want the reader left feeling or wondering?
 
 ## Speak Up
 

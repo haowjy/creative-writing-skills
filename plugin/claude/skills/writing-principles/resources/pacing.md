@@ -12,6 +12,10 @@ the opening promised, and state the style you assumed so the author can correct
 you. A genre label isn't enough, because one story uses several styles: a
 thriller has a hangout chapter, and a cozy story has a tense one.
 
+A missing plot is not evidence of a quiet style. When the brief, the opening or
+the nearby chapters promise momentum, a chapter that stalls is a failed plot
+chapter, however pleasant its banter.
+
 Judge a quiet chapter beside its neighbors. After a hard arc it may be the rest
 the reader needs, which reading it alone won't show.
 

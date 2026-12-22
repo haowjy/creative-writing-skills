@@ -4,8 +4,9 @@ Structure story at multiple levels so that each scene, chapter, and arc serves
 the larger narrative. The patterns here apply across methodologies (three-act,
 hero's journey, kishotenketsu, etc.): adapt them to what the story needs.
 
-Settle the pacing style before the structure (`/writing-principles`
-`resources/pacing.md`). An arc or chapter can be there for company, rest, or
+Settle what each arc or chapter is for, and so its pacing style or mix of
+styles (`/writing-principles` `resources/pacing.md`), before its structure. It
+can be there for company, rest, or
 the pleasure of watching someone improve, and shaping it as rising conflict
 plans a different story from the one the author wants.
 

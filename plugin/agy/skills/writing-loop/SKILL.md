@@ -22,7 +22,7 @@ draft: the author can't agree to a cost or direction they haven't seen. Before
 the first spawn, propose these and get their yes:
 
 - **The scene:** what it must do, which beats are confirmed and which are
-  trials, and the questions a first-time reader should be left holding
+  trials, and what a first-time reader should be left feeling or wondering
   (`/story-planning` `resources/story-architecture/chapter-and-scene.md`).
 - **The premise:** the result of the skeptical-reader test in
   `/story-workflow` § Set Direction. A hole is cheapest to fix before the
