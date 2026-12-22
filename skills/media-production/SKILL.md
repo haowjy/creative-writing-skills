@@ -72,6 +72,16 @@ Follow the audio order the plan chose; default to audio first:
     states; modest single-shot head turns on flat 2D art) so video models
     animate the transition instead of cross-fading.
 
+### Optional: Mock the Shot in Grey 3D First
+
+When a shot depends on camera movement, positions or timing, mock it with
+`/scene-blocking` (or ask the author to start it) and get the movement approved
+there, where a retake is free. Check the backend's live docs for whether it takes
+a reference video. If it does, send the mock with captions off and tell the model
+to keep its camera, positions and timing and ignore its grey look; keyframes and
+character sheets supply the look. If it doesn't, use the mock's stills as layout
+references for Keyframes A and B.
+
 ### 3. Use Video Models as In-Betweeners
 
 - **Delta prompts only:** when passing start (or start+end) frames, describe

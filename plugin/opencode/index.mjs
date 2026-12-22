@@ -131,6 +131,11 @@ const DATA = {
       "description": "Load when a question depends on external facts (docs, upstream issues, changelogs, papers, forum discussion) that may postdate training data."
     },
     {
+      "directory": "scene-blocking",
+      "name": "scene-blocking",
+      "description": "Experimental. Load to mock a scene with grey 3D figures in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays from different cameras.\n"
+    },
+    {
       "directory": "screen-and-sound-craft",
       "name": "screen-and-sound-craft",
       "description": "Experimental. Load when the source or the output is a storyboard, animation, film, video, images, sound, or music: adapting prose to screen or audio, writing prose from a clip or track, or reviewing a cut or mix. Not for prose-only work. To generate media, add `/media-production`.\n"

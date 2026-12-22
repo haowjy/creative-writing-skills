@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- **Added `/scene-blocking` (experimental):** mocks a scene with grey 3D figures in Baku (headless Blender), as stills or a short captioned video. The bundled kit (`scripts/blockout.js`) supplies figures, postures, walking, held weapons, sets, cameras and captions, and reports who is out of frame, hidden, out of reach or out of sight, including from anywhere in a given space. The skill suggests building on Astra where available. Resources cover kinds of scene, Baku, and Blender. `model-invocable: false`, like the other experimental skills.
+- `/screen-and-sound-craft` and `/media-production` point to it, and `/media-production` can use a mock as the motion reference for a video generator (untested).
+
 ## [0.17.0] - 2026-12-22
 
 - **Added `/screen-and-sound-craft` (experimental):** generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose → beats/keyframes/sound`, `video/images → prose`, `audio/music → story`, and blind visual/audio review).
