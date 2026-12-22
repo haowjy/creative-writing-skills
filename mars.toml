@@ -14,7 +14,7 @@ marketplace-repository = "haowjy/creative-writing-skills"
 
 [dependencies.meridian-base]
 url = "https://github.com/haowjy/meridian-base"
-version = ">=0.34.0, <0.35.0"
+version = ">=0.35.0, <0.36.0"
 # Everything in meridian-base except its hooks, which act on a user's whole harness, not on
 # their writing. A hook meridian-base adds later must be added here: `scripts/check_refs.py`
 # fails when the built plugin ships one.
@@ -36,9 +36,16 @@ version = ">=0.1.0"
 url = "https://github.com/haowjy/meridian-prompter"
 
 [settings]
+min_mars_version = "0.51.0"
 targets = [
     ".claude",
     ".codex",
 ]
 models_cache_ttl_hours = 24
-agent_emission = "always"
+
+[settings.native_agents]
+harnesses = [
+    "claude",
+    "codex",
+]
+every_agent = true

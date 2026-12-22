@@ -2,7 +2,7 @@
 name: story-planning
 description: >
   Planning work before prose: creative direction, brainstorming, outlining, and story architecture. Load when deciding what should happen or how a story should be structured.
-model-invocable: true
+model-invocable: false
 metadata:
   type: mode-shift
 ---

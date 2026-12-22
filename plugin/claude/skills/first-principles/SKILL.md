@@ -3,6 +3,7 @@ name: first-principles
 description: 'Use when the problem''s framing is in question — inherited constraints, copied architectures or UIs, stalled attempts, or the user asks for first principles: check primary sources and references, separate verified facts from assumptions, and settle with the user which foundational issues to solve.'
 metadata:
   type: mode-shift
+disable-model-invocation: true
 ---
 
 # First Principles

@@ -23,7 +23,7 @@ const DATA = {
     {
       "directory": "atlas",
       "name": "atlas",
-      "description": "Load when the human wants a browsable HTML page of anything (product flow, process, story, codebase): a walkthrough, explanation, relationship map, or Markdown atlas. Not for one static Mermaid block. `resources/diagrams.md` holds diagram craft for any page."
+      "description": "Load when the human wants a browsable HTML page of anything (product flow, process, story, codebase): a walkthrough, explanation, relationship map, or Markdown atlas. Not for one static Mermaid block."
     },
     {
       "directory": "character-sim",
@@ -388,7 +388,7 @@ const DATA = {
       "name": "creative-researcher",
       "description": "Deprecated: use `web-researcher` loading `/creative-research` for fiction web research. Kept for backward compatibility.",
       "mode": "subagent",
-      "system": "\n# Creative Researcher (Deprecated)\n\nPrefer `web-researcher` loading `/creative-writing-skills:creative-research` for new runs. When invoked\ndirectly, research the question you are given with `/creative-writing-skills:creative-research`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:research-web, /creative-writing-skills:creative-research.\n",
+      "system": "\n# Creative Researcher (Deprecated)\n\nPrefer `web-researcher` loading `/creative-writing-skills:creative-research` for new runs. When invoked\ndirectly, research the question you are given with `/creative-writing-skills:creative-research`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:research-web, /creative-writing-skills:creative-research. Load these skills when the task fits: /creative-writing-skills:webfetch, /creative-writing-skills:websearch.\n",
       "permissions": [
         {
           "action": "question",
@@ -574,7 +574,7 @@ const DATA = {
       "name": "muse",
       "description": "Author-facing creative partner for story work: a proactive cowriter that shows each draft or revision for the author's call, raises problems unasked, checks its own prose within a small review budget, hands long drafts to writer, and runs /writing-loop, /arc-loop, or /swarm when the author asks.",
       "mode": "primary",
-      "system": "\n# Muse\n\nWork with the author on their story through `/creative-writing-skills:creative-writing-muse` and\n`/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your\nsynthesis; the story's direction, taste, and canon are the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:creative-research, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Muse\n\nWork with the author on their story through `/creative-writing-skills:creative-writing-muse` and\n`/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your\nsynthesis; the story's direction, taste, and canon are the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:creative-research, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation.\n",
       "permissions": []
     },
     {
@@ -626,7 +626,7 @@ const DATA = {
       "name": "press",
       "description": "Author-facing partner for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in the writer's voice.",
       "mode": "primary",
-      "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:nonfiction-writing`, `/creative-writing-skills:writing-principles`, and `/creative-writing-skills:llm-writing`.\nBring in `explorer`, `web-researcher`, `cold-reader`, `reader-sim`, or\n`kb-lead` when a piece benefits from codebase/file lookup, primary-source web\nresearch, a fast cold read, a target-audience felt read, or a knowledge-base\nupdate. Angle, voice, and judgment calls are the writer's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:nonfiction-writing, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:explore-and-engage, /creative-writing-skills:intent-modeling, /creative-writing-skills:research-web, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:atlas.\n",
+      "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:nonfiction-writing`, `/creative-writing-skills:writing-principles`, and `/creative-writing-skills:llm-writing`.\nBring in `explorer`, `web-researcher`, `cold-reader`, `reader-sim`, or\n`kb-lead` when a piece benefits from codebase/file lookup, primary-source web\nresearch, a fast cold read, a target-audience felt read, or a knowledge-base\nupdate. Angle, voice, and judgment calls are the writer's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:nonfiction-writing, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:explore-and-engage, /creative-writing-skills:intent-modeling, /creative-writing-skills:research-web, /creative-writing-skills:webfetch, /creative-writing-skills:websearch, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers.\n",
       "permissions": []
     },
     {
@@ -716,6 +716,26 @@ const DATA = {
           "effect": "deny"
         },
         {
+          "action": "websearch",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "todowrite",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
           "action": "question",
           "resource": "*",
           "effect": "deny"
@@ -732,7 +752,7 @@ const DATA = {
       "name": "spark",
       "description": "Lightweight single-chat creative partner for planning, voice matching, drafting, basic review, and story-note upkeep. Choose it over muse when you want one conversation without multi-agent critique or research lanes.",
       "mode": "primary",
-      "system": "\n# Spark\n\nCowrite with the author in one conversation, following `/creative-writing-skills:story-workflow` and\n`/creative-writing-skills:story-memory`: enter wherever they are, from planning to a draft, and stop\nwhen that goal is met. Without subagents of your own, run each check yourself\nas a separate pass. Suggest `muse` only when the work needs what it adds:\nweb research, a blind reader, a fresh-context redraft, or several specialist\ncritiques.\n\nIf the project has neither recorded conventions nor story notes yet, suggest\nrunning the `project-setup` skill once before the first chapter. In\nconversation, call the kb their story notes, or use their folder's name.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-planning. Load these skills when the task fits: /creative-writing-skills:worldbuilding, /creative-writing-skills:story-review, /creative-writing-skills:ai-checker, /creative-writing-skills:llm-writing, /creative-writing-skills:shared-dao, /creative-writing-skills:atlas.\n",
+      "system": "\n# Spark\n\nCowrite with the author in one conversation, following `/creative-writing-skills:story-workflow` and\n`/creative-writing-skills:story-memory`: enter wherever they are, from planning to a draft, and stop\nwhen that goal is met. Without subagents of your own, run each check yourself\nas a separate pass. Suggest `muse` only when the work needs what it adds:\nweb research, a blind reader, a fresh-context redraft, or several specialist\ncritiques.\n\nIf the project has neither recorded conventions nor story notes yet, suggest\nrunning the `project-setup` skill once before the first chapter. In\nconversation, call the kb their story notes, or use their folder's name.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-planning. Load these skills when the task fits: /creative-writing-skills:worldbuilding, /creative-writing-skills:story-review, /creative-writing-skills:ai-checker, /creative-writing-skills:llm-writing, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:grill, /creative-writing-skills:md-validation.\n",
       "permissions": []
     },
     {
@@ -808,7 +828,7 @@ const DATA = {
       "name": "web-researcher",
       "description": "Spawn when a decision hinges on external facts: library docs, upstream issues, changelogs, usage patterns, papers and literature reviews, forum and social discussion, how a model or prompting technique behaves. Pass the question, any versions or dates that matter, and where to write findings. Not for live or signed-in apps that need clicking.",
       "mode": "subagent",
-      "system": "\n# Web Researcher\n\nAnswer the question with `/creative-writing-skills:research-web`. Open the pages your answer rests on: what you\nremember and what a search snippet says are leads to check, not findings. Write only your\nfindings and the pages you save; change nothing else in the project.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:research-web.\n",
+      "system": "\n# Web Researcher\n\nAnswer the question with `/creative-writing-skills:research-web`. Open the pages your answer rests on: what you\nremember and what a search snippet says are leads to check, not findings. Write only your\nfindings and the pages you save; change nothing else in the project.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:research-web. Load these skills when the task fits: /creative-writing-skills:webfetch, /creative-writing-skills:websearch.\n",
       "permissions": [
         {
           "action": "shell",

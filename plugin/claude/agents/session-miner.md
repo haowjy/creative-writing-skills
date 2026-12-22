@@ -6,6 +6,27 @@ disallowedTools:
 - Edit
 - Write
 - NotebookEdit
+- WebSearch
+- WebFetch
+- Agent
+- SendMessage
+- ListAgents
+- TaskCreate
+- TaskGet
+- TaskList
+- TaskOutput
+- TaskUpdate
+- TaskStop
+- TodoWrite
+- Workflow
+- CronCreate
+- CronDelete
+- CronList
+- PushNotification
+- EnterWorktree
+- ExitWorktree
+- RemoteTrigger
+- ScheduleWakeup
 - AskUserQuestion
 effort: medium
 ---

@@ -16,4 +16,4 @@ Answer the question with `/creative-writing-skills:research-web`. Open the pages
 remember and what a search snippet says are leads to check, not findings. Write only your
 findings and the pages you save; change nothing else in the project.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:research-web.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:research-web. Load these skills when the task fits: /creative-writing-skills:webfetch, /creative-writing-skills:websearch.

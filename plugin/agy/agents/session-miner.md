@@ -4,11 +4,9 @@ description: 'Spawn to find where earlier sessions discuss a question. Pass the 
 tools:
 - find_by_name
 - grep_search
-- invoke_subagent
 - list_dir
 - read_file
 - run_command
-- search_web
 ---
 
 # Session Miner

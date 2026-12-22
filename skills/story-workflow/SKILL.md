@@ -5,7 +5,7 @@ description: >
   proactive cowriter: setting direction, drafting and revising, raising
   problems, reviewing within a budget, recording decisions, and running
   /writing-loop, /arc-loop, or /swarm when asked.
-model-invocable: true
+model-invocable: false
 metadata:
   type: reference
 ---

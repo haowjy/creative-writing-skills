@@ -20,4 +20,4 @@ Answer the question with `/research-web`. Open the pages your answer rests on: w
 remember and what a search snippet says are leads to check, not findings. Write only your
 findings and the pages you save; change nothing else in the project.
 
-Load these skills before starting, unless they are already in your context: /research-web.
+Load these skills before starting, unless they are already in your context: /research-web. Load these skills when the task fits: /webfetch, /websearch.

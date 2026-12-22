@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Set `model-invocable: false` across all 9 remaining skills (`creative-research`, `creative-writing-craft`, `nonfiction-writing`, `story-memory`, `story-planning`, `story-review`, `story-workflow`, `worldbuilding`, `writing-principles`) so each Agent sees only the skills it declares under `load`/`available` while writers can still start any skill with `/<skill>`.
+- Removed `atlas` from `spark`, `muse`, and `press`'s `skills.available` so writers start `/atlas` explicitly instead of agents picking it up unasked.
+- Completed `skills.available` after `meridian-base`'s `model-invocable: false` flip: added `webfetch`/`websearch` to `creative-researcher` and `press`, `intent-modeling`/`grill`/`md-validation` to `spark`, and `md-validation` to `muse`.
+- Replaced deprecated `settings.agent_emission = "always"` with `[settings.native_agents]` and `min_mars_version = "0.51.0"`.
+- Bundles `meridian-base 0.35.0` (honest `model-invocable: false`, `/atlas` Flow Fast Path + automatic `page:` check, lean `session-miner`).
+
 ## [0.15.1] - 2026-12-22
 
 - **Evidence-backed `models:` & `when:` routing (`muse`, `writer`, `critic`, `reader-sim`, `character-sim`):** aligned model ordering and task-first `when:` notes with `meridian-dev-workflow`'s code profiles and late-2026 benchmarks (Lech Mazur CW, AIRoleplayBench, EQ-Bench CW/Longform v3, TrueStandard pushback sycophancy & 23-tell study, AA-PersonalityBench), using standard `meridian-base` aliases only (drops the custom `hy4` alias from `mars.toml`). Moves `neon` to #2 on `muse`/`critic`/`reader-sim`; adds `astra` (`no-fallback: true`), `fable` (`no-fallback: true`), `kimi` (`kimi-k3`), and `grok` where measured; replaces `sonnet`/`sol` on `critic` (high pushback fold) and sets `critic` default effort to `medium`; adds `when:` notes across `character-sim`; keeps `glm-flash` and `hy4-flash` as `no-fallback: true` cheap opt-ins on `writer`.

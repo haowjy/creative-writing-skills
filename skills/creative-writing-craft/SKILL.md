@@ -5,7 +5,7 @@ description: >
   production modes, POV and prose, dialogue, openings and scenes, pacing
   styles, comedy and tonal shifts, action blocking, style analysis, and genre
   addenda.
-model-invocable: true
+model-invocable: false
 metadata:
   type: reference
 ---

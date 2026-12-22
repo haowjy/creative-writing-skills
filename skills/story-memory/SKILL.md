@@ -5,7 +5,7 @@ description: >
   scoping, chapter notes and clean copies, reference writing, KB layout, and
   issue tracking. Load when preserving or retrieving story state, including when
   recording accepted prose and author rulings into a story KB.
-model-invocable: true
+model-invocable: false
 metadata:
   type: reference
 ---

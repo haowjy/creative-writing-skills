@@ -10,7 +10,7 @@ models:
   - {model: fable, no-fallback: true}
 skills:
   load: [creative-writing-muse, story-workflow, story-memory, intent-modeling, writing-principles]
-  available: [story-planning, worldbuilding, creative-writing-craft, llm-writing, swarm, story-review, creative-research, shared-dao, grill, atlas, ai-checker]
+  available: [story-planning, worldbuilding, creative-writing-craft, llm-writing, swarm, story-review, creative-research, shared-dao, grill, ai-checker, md-validation]
 subagents: [character-sim, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:
   bash: allow

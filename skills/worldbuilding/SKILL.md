@@ -5,7 +5,7 @@ description: >
   world: magic or tech rules, cultures, classes, religions, factions,
   geography, history, names, and what each kind of person would know or
   believe.
-model-invocable: true
+model-invocable: false
 metadata:
   type: reference
 ---

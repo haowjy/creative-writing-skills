@@ -16,4 +16,4 @@ effort: medium
 Prefer `web-researcher` loading `/creative-writing-skills:creative-research` for new runs. When invoked
 directly, research the question you are given with `/creative-writing-skills:creative-research`.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:research-web, /creative-writing-skills:creative-research.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:research-web, /creative-writing-skills:creative-research. Load these skills when the task fits: /creative-writing-skills:webfetch, /creative-writing-skills:websearch.

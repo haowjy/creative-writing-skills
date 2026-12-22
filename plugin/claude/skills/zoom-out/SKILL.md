@@ -3,6 +3,7 @@ name: zoom-out
 description: 'Use when you''ve lost the bigger picture or start in an area you don''t know: work out what the area is for, how its parts connect and why it''s shaped this way.'
 metadata:
   type: mode-shift
+disable-model-invocation: true
 ---
 
 # Zoom Out

@@ -4,6 +4,7 @@ description: >
   Universal reader-trust, economy, and AI-tells principles across fiction and
   nonfiction, with consolidated AI tells and nonfiction addenda in resources/.
   Load when drafting, critiquing, or diagnosing why prose feels flat.
+model-invocable: false
 metadata:
   type: principle
 ---

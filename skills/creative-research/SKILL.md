@@ -5,7 +5,7 @@ description: >
   detail, cultural texture, domain accuracy, or how other authors handled
   similar material. Pass the question and story context; returns a sourced
   report the writer can draw from.
-model-invocable: true
+model-invocable: false
 metadata:
   type: reference
 ---

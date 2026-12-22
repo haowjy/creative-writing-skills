@@ -4,7 +4,7 @@ description: >
   Review work after prose exists: editorial review, craft critique,
   continuity/voice review, copyediting, proofreading, and weighing reader-sim
   reports. Load when diagnosing a draft rather than rewriting it.
-model-invocable: true
+model-invocable: false
 metadata:
   type: mode-shift
 ---

@@ -11,7 +11,7 @@ models:
 effort: medium
 skills:
   load: [story-workflow, story-memory, creative-writing-craft, writing-principles, story-planning]
-  available: [worldbuilding, story-review, ai-checker, llm-writing, shared-dao, atlas]
+  available: [worldbuilding, story-review, ai-checker, llm-writing, shared-dao, intent-modeling, grill, md-validation]
 subagents: [kb-lead]
 tools:
   bash: allow

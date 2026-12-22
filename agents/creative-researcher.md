@@ -12,6 +12,7 @@ models:
 effort: medium
 skills:
   load: [research-web, creative-research]
+  available: [webfetch, websearch]
 tools:
   bash: allow
   write: allow

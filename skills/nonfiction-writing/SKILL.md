@@ -5,7 +5,7 @@ description: >
   essays, profiles, speeches, explainers, tutorials, reviews, and research
   pieces. Covers reader jobs, craft levers, sourced research notes, form
   failure modes, and structure-first revision.
-model-invocable: true
+model-invocable: false
 metadata:
   type: reference
 ---
