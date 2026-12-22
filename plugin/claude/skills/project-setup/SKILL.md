@@ -1,106 +1,131 @@
 ---
 name: project-setup
 description: |
-  One-time project setup for creative writing: interview the author about the project, writing samples, and voice, then create the project's instruction file, kb layout, and style files every writing agent reads. User-invoked; run it once when starting a project.
+  One-time project onboarding and setup: adapts to any existing workspace, gathers project goals and writing samples, settles spoiler-free conventions, KB layout, and initial style files, then hands into the first writing step. User-invoked; run once when starting a project.
 metadata:
   type: checkpoint
 disable-model-invocation: true
 ---
 
-# Project Setup
+# Project Setup & Onboarding
 
-Set up a project once so every later session starts with the conventions it
-needs: the project's instruction file (`AGENTS.md`, or the `CLAUDE.md` it
-already keeps), a knowledge base layout, and style files when the author has
-samples.
+Onboard the author smoothly from an empty workspace (or an already-scaffolded
+project) to their first real writing step. Keep setup light and conversational
+rather than running a heavy configuration form.
 
-Keep whatever KB and work locations the project already uses (the KB the
-project or your environment names, or the layout the author describes); for a
-project starting from scratch, `/creative-writing-skills:story-memory` `resources/kb-layout.md` has a
-starting layout.
+## First: Inspect Silently & Load One Environment Walkthrough
 
-## First, Load One Environment Walkthrough
+Inspect the workspace before asking anything: check for a starter or existing
+`AGENTS.md` / `CLAUDE.md`, prose or draft folders (`manuscript/`, `chapters/`,
+`story/`, `Draft.md`, `episodes/`), notes/KB folders (`kb/`, `research/`,
+`notes/`), and any existing chapters or samples. Adapt to what is already there
+and skip any question the workspace already answers.
 
-Ask the author where they work, or infer it from the session, then read exactly
-one of these and follow its setup and walkthrough:
+Infer the environment from the session (or ask once if unclear), then read
+**exactly one** walkthrough and follow its environment notes:
 
-- `resources/meridian-cli.md` — meridian-cli, with the package installed by `mars add`.
-- `resources/claude-code.md` — Claude Code with this plugin.
-- `resources/claude-desktop.md` — claude.ai, Claude Desktop, or Cowork.
-- `resources/other-harnesses.md` — Codex, Cursor, OpenCode, or Grok.
+- `resources/meridian-flow.md`: Meridian Flow Space (web or local CLI wrappers).
+- `resources/meridian-cli.md`: meridian-cli, with the package installed by `mars add`.
+- `resources/claude-code.md`: Claude Code with this plugin.
+- `resources/claude-desktop.md`: claude.ai, Claude Desktop, or Cowork.
+- `resources/other-harnesses.md`: Codex, Cursor, OpenCode, Grok, or Antigravity.
 
 Do not load the others.
 
-## Learn About the Project
+## 1. Lightweight Onboarding Intake
 
-Ask about:
+Ask only what is not already recorded in the workspace (in Meridian Flow, the
+UI onboarding has already captured these in `AGENTS.md`; skip straight to
+§ 2). Keep it to one brief conversational pass covering the five onboarding
+signals:
 
-- What kind of project: novel, short story collection, serial?
-- How far along: starting fresh, or existing chapters and worldbuilding?
-- Single POV or multiple? Linear or non-linear timeline? How much worldbuilding?
-- Where they keep their writing? What is the existing layout?
-- May agents write accepted chapters into that location, or should agents leave finished drafts in the work directory for the author to move?
+- **What you're working on:** a novel, web serial, or short stories (`book`);
+  non-fiction (`article`); a world or setting (`world`); or a script (`script`).
+- **Stage:** starting fresh, or already underway (if underway, ask what
+  chapters, notes, or writing samples they want to bring in).
+- **Experience:** new to writing, writing for yourself, publishing online/books,
+  or professional.
+- **Working style:** plan it out first, find it as you go, or some of both.
+- **Where you want help:** ideas and plotting, drafting, revising, keeping the
+  world straight, or honest feedback.
 
-## Writing Samples and Style
+## 2. Branch by Kind of Work & Starting State
 
-Writing samples are the foundation for style analysis:
+Match the layout to what they are making, or adopt the project's existing
+folders when already underway:
 
-- Do they have sample chapters or scenes already written?
-- Do they have writing from other projects that captures the voice they want?
-- Are there published works they want to draw style inspiration from?
-- Voice goals: close third, omniscient, first person? Formal, colloquial?
+- **Book (novel, web serial, short stories):** prose in `manuscript/` (or the
+  author's existing `chapters/`/`story/`), durable story notes in `kb/` (using
+  the subset of `/creative-writing-skills:story-memory` `resources/kb-layout.md` that fits the scale).
+  - *Bringing writing samples or existing chapters:* read them, save samples
+    under `kb/samples/` (or the project's samples folder), analyze voice with
+    `/creative-writing-skills:creative-writing-craft` `resources/style-analysis.md` into `kb/styles/`,
+    and share a quick voice read (*what stood out and what not to imitate*).
+  - *Starting fresh (no samples yet):* capture rough voice feel (POV, tense,
+    register, touchstones) and plan a short early voice-calibration scene so
+    `kb/styles/` grows from real prose rather than abstract adjectives.
+- **Non-fiction / Article (`press`):** draft in `Draft.md` or `drafts/`,
+  sourced research notes in `research/` (skip fiction folders like
+  `characters/` and `timeline/`). Read any existing pieces for voice matching
+  and pair with `/creative-writing-skills:nonfiction-writing` (or `press`).
+- **World or setting:** `characters/`, `places/`, `factions/`, `timeline/`,
+  `rules/` (or adopt existing world folders).
+- **Script:** `episodes/` and `notes/`.
 
-Collect whatever they have and save it to the KB's `samples/` (or wherever the
-project keeps samples). If there is enough material, offer to analyze it with
-`/creative-writing-skills:creative-writing-craft`: read the samples, identify the voice dimensions, and
-write initial style files to the KB's `styles/`. Style files are the most
-impactful thing to get right early; every writing agent depends on them.
+## 3. Quietly Settle `AGENTS.md` & Scratch Space
 
-If they are starting fresh, capture their voice goals in the project's
-instruction file so style files can be created from the first drafts.
+Propose concrete defaults and confirm only real boundary calls (especially: may
+agents write accepted chapters directly into the prose folder, or leave
+finished drafts in work/scratch for the author to move?).
 
-## Propose and Iterate
+Merge into (or draft) the project's instruction file (`AGENTS.md`, or an
+existing `CLAUDE.md`), keeping durable writer preferences distinct from
+project-specific conventions:
 
-Draft the project's instruction file (`AGENTS.md`, or the `CLAUDE.md` it
-already keeps) and show it to the author. Cover:
+- **About the writer** (skip if already stored in a personal/user `AGENTS.md`,
+  as in Meridian Flow): experience, working style, and where they want help.
+- **About this project (spoiler-free):** kind of work, stage, and a brief
+  premise/scope. Keep `AGENTS.md` free of late-book plot twists and hidden
+  antagonist secrets, because every agent (including blind `reader-sim` and
+  POV-scoped writers) may receive it automatically. Store hidden plot secrets in
+  dedicated KB or work files instead.
+- **Layout, write boundary, style & vocab:** where prose and notes/KB live,
+  whether agents may edit the prose folder directly, active style files
+  (`kb/styles/`) or voice goals, naming/POV conventions, and early canonical
+  terms (`kb/vocab.md` at the KB root when named terms exist).
 
-- **Project overview**: what the project is, one paragraph.
-- **Author's space**: where the author keeps their writing, how it is
-  organized, and whether agents may write accepted chapters there or only read
-  from it (leaving finished drafts in the work directory for the author to
-  move).
-- **KB structure**: where the KB lives, which subdirectories it has, and what
-  each is for. Load `/creative-writing-skills:story-memory`; its `resources/kb-layout.md` has the
-  layers, page conventions, and a starting layout for a project that has none.
-  Pick the subset this project needs: simple (short story, single POV), medium
-  (novel, a few POVs), or complex (series, large world).
-- **Voice and style**: which style files exist, which samples they came from,
-  and which voice goals are not captured yet.
-- **Conventions**: naming patterns, chapter numbering, POV tagging, spoiler
-  handling, anything else project-specific.
-- **Shared vocabulary**: early canonical terms, aliases, invented words, genre
-  terms with project-specific meanings, and terms agents should avoid or
-  distinguish.
+**Scratch / work space rule:**
 
-Present the draft and let the author adjust until they are satisfied.
+- **If using Meridian Flow** (which auto-manages `.meridian/scratch/`) or
+  `meridian-cli` (which auto-manages per-task work directories), **do not**
+  create `work/` or `scratch/` folders in the project.
+- **Otherwise** (Claude Code, Cowork, Cursor, Codex, OpenCode, Grok,
+  Antigravity, or plain local repos), consider creating a `work/` or `scratch/`
+  folder for tentative brainstorms, outlines, draft iterations, and critique
+  reports so working files stay separate from finished prose and `kb/`.
 
-## Create the Files
+**Local projects** (Claude Code, meridian-cli, and other local harnesses): offer
+git and optional source tags for planning notes, following
+`resources/local-projects.md`.
 
-Once approved:
+Once approved, create only what's missing, and never overwrite the author's
+own decisions. On hosts without a filesystem (claude.ai), return
+the files as text to save.
 
-1. Write or update the project's instruction file with the agreed content.
-2. Create any KB directories it names that don't exist yet.
-3. Create a project-wide vocab page at the KB root (`vocab.md` is a simple
-   name) when the project has named concepts agents must use consistently; add
-   domain vocab pages when a domain already has enough distinct terms.
-4. If the project has no work directory and your runtime does not provide one
-   per task, create one (for example `work/` using the starting layout in
-   `/creative-writing-skills:story-memory` `resources/kb-layout.md`).
-5. Save the writing samples to the KB's `samples/`.
-6. If samples were provided and the author wants it, produce initial style
-   files in the KB's `styles/`.
+## 4. Warm Handoff into the First Writing Step
 
-## Existing Projects
+Do not stop at "setup complete." Briefly orient the author on what is ready and
+how to continue in their environment:
 
-If the project already has conventions or an existing KB (local or external),
-read them first and propose updates. Keep the author's layout and decisions.
+- **Where agents run** (Meridian Flow, meridian-cli, Claude Code, Cowork,
+  Cursor, Grok, Antigravity): `spark` for lightweight single-chat fiction,
+  `muse` for multi-agent chapter production, or `press` for non-fiction (plus
+  optional skills like `reader-sim`, `character-sim`, or `atlas` when
+  installed).
+- **On skill-only hosts** (claude.ai, Claude Desktop chat, Codex, OpenCode):
+  turn on `creative-writing-muse` for fiction or `nonfiction-writing` for
+  non-fiction.
+
+Then open the creative door directly (*"Anything else I should know? Your idea,
+your style, where you're stuck"*) and move straight into their first real
+writing step.

@@ -1,12 +1,6 @@
 # Worldbuilding
 
-Guidance for capturing exploration of fictional world elements: magic systems, cultures, history, geography. This is story-planning. When the author has decided and wants polished reference, write a wiki page with `/creative-writing-skills:story-memory` `resources/story-reference-writing.md`.
-
-## Brainstorm vs Document
-
-**Still story-planning (this skill):** exploring possibilities, multiple options coexist, skeletal and exploratory, things are undecided.
-
-**Ready to document (a wiki page):** author has decided, single canonical version, polished and reader-ready.
+Guidance for capturing exploration of fictional world elements: magic systems, cultures, history, geography. Keep competing versions in the planning note. Record each ruling on its topic's page as the author makes it (`/creative-writing-skills:story-memory`), even while the rest of the system is still open.
 
 ## Capture the Exploration
 
@@ -42,7 +36,3 @@ Use whatever structure fits. The author's brainstorm might be hierarchical, syst
 **Geography and locations**: world layout, important places, travel logistics. Keep as vague as the author left it.
 
 **History and lore**: events timeline, legends, how past affects present. Multiple versions of history can coexist until the author decides.
-
-## When to Transition
-
-When the author has finalized a worldbuilding element and wants it documented as reference, write the wiki page per `/creative-writing-skills:story-memory` `resources/story-reference-writing.md`. The story-planning note captures the exploration. The wiki page captures the decision.

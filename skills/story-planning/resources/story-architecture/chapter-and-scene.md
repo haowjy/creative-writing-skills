@@ -44,6 +44,7 @@ Each beat carries:
 - What happens, in order, with the emotional register and its trajectory
 - Character state going in and going out (what changed)
 - Information the reader gains
+- Intended reader questions (what the scene wants a first-time reader wondering, so blind `reader-sim` can be compared against it)
 - Setup and payoff connections to other scenes
 - Confirmed versus trial status for any beat or choice the brief marks as provisional, so a writer never reads a trial as settled
 
@@ -51,12 +52,13 @@ Put Mermaid diagrams inline where they clarify structure: arc flow, timeline,
 relationship maps. Save outlines where the project keeps chapter plans, or in
 the work directory if it has no convention.
 
-**Beat-list vs. word-budget check:** before handing an outline to a drafter,
-verify that the planned beats can play in real time within the target word
-budget. Packing too many chronological events into a tight word count forces
-rushed summary. If the beats don't fit, flag the contradiction and cut, merge,
-or split across scenes rather than silently compressing scenes that matter into
-summary.
+**Premise and practicality check:** before handing beats to a drafter, sanity-check
+that off-POV actors, obstacles, and logistics hold up under skeptical scrutiny
+rather than existing only to serve the protagonist's beat.
+
+**Leave length to the writer.** Put a word count in an outline only when the
+author asked for one. Then check that the beats can play in real time within
+it, and if they can't, tell the author and offer to cut, merge or split them.
 
 ## Outline vs. Discovery
 

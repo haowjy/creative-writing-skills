@@ -47,6 +47,20 @@ When every sentence follows the same pattern, such as subject, verb, object,
 repeat, the prose flattens regardless of content. A devastating scene and a
 mundane scene should not read the same way.
 
+Use English clause slots deliberately rather than enforcing part-of-speech bans:
+
+- **Topic and stress:** the clause opening anchors the known topic (whose story
+  the sentence is telling), while the clause end carries natural emphasis, so put
+  reveals, turns, and punchlines in the stress slot instead of trailing off on
+  minor logistics.
+- **Functional voice and modifiers:** passive voice and modifiers are packaging
+  levers, not errors. A short passive keeps the POV or known topic in subject
+  position; a long passive moves an emphatic agent into the end `by`-phrase.
+  Judge each word by what it does, not by its grammatical category.
+- **Fresh words inside clear syntax:** unexpected diction engages when the
+  sentence structure stays unmistakable; accidental syntactic ambiguity stalls
+  reading rather than creating depth.
+
 ## Sensory Grounding
 
 Ground scenes in specific sensory details filtered through the POV character's
@@ -93,7 +107,11 @@ happening in someone else's head.
 
 ## Paragraph Focus
 
-Follow the project style file's paragraphing conventions. In most prose, keep
-one camera or subject focus per paragraph and break to a new paragraph when
-focus switches between characters rather than bouncing back and forth inside
-a single block.
+Follow the project style file's paragraphing conventions. Keeping the
+grammatical subject stable across consecutive sentences maintains smooth flow,
+while bouncing two characters back and forth across subject and object slots
+inside one paragraph can make the reader lose track. In most prose, keep one
+camera or subject focus per paragraph and break to a new paragraph where a
+subject switch clouds who is acting.
+
+Sources and linguistic background: `/writing-principles` `resources/research.md`.

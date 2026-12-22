@@ -3,7 +3,7 @@
 [![CI](https://github.com/haowjy/creative-writing-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/haowjy/creative-writing-skills/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Write novels, short stories, and serial fiction with AI that keeps your voice, tracks your continuity, and gets better the more you use it. From first brainstorm to polished draft, muse, your creative partner, talks through the story with you, drafts and revises in your voice, and draws on shared skills for the craft. Where your app runs agents, specialists take the critique, reader-reaction and continuity passes in sessions of their own.
+Write fiction and nonfiction with AI that keeps your voice, tracks your continuity and sources, and gets better the more you use it. For fiction, `muse` is your orchestrated creative lead (and `spark` is the lighter single-chat partner); for articles, essays, and research pieces, `press` keeps sourced research separate from drafts. Where your app runs agents, specialists take drafting, critique, blind reader reaction, and knowledge-base passes in sessions of their own.
 
 **What you get:**
 - **Brainstorm without committing**: explore plot options, character arcs, and world mechanics before deciding anything
@@ -18,12 +18,16 @@ Write novels, short stories, and serial fiction with AI that keeps your voice, t
 
    | App | Run |
    |---|---|
-   | Claude.ai | turn on `project-setup` and ask it to set up your project |
-   | Claude Code / Cowork | `/creative-writing-skills:project-setup` |
+   | Claude.ai / Claude Desktop chat | turn on `project-setup` and ask it to set up your project |
+   | Cowork | run `project-setup` from the plugin in your project folder |
+   | Claude Code | `/creative-writing-skills:project-setup` |
    | Codex, Cursor, OpenCode, Grok, Antigravity | the `project-setup` skill |
+   | Meridian Flow | built-in Space onboarding runs automatically (run `project-setup` later to add `kb/styles/` or conventions) |
 
-   It interviews you about the project, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (yours if you have one, or a suggested layout) and your first style files. Everything muse does reads those, so skipping this step makes it guess your conventions.
-3. **Start writing with muse**: turn on `creative-writing-muse` (Claude.ai, Cowork, Codex, OpenCode), or start the `muse` agent (`claude --agent creative-writing-skills:muse` in Claude Code; choose `muse` as the agent in Cursor and Grok; `agy --agent muse` in Antigravity).
+   It runs a short onboarding pass, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (yours if you have one, or a suggested layout) and your first style files. Everything later sessions do reads those, so skipping this step makes agents guess your conventions.
+3. **Start writing:**
+   - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
+   - **Agent-capable apps** (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (orchestrated fiction lead), `spark` (single-chat fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
 
 ## Installation
 
@@ -113,7 +117,7 @@ Not carried over:
 
 ## How It Works
 
-Muse talks, plans and drafts with you, and decides what to do with every draft and critique. Where agents run, it hands the passes that read better from outside to specialists in their own sessions; where they don't, it runs each pass itself, one at a time, with the same skills.
+Muse talks, plans and drafts with you, and decides what to do with every draft and critique. Where agents run, it delegates passes that need a fresh context, POV isolation, or independent review to specialists in their own sessions; where they don't, it runs the checks the task calls for itself in separate passes (flagging where a single chat cannot provide a blind read).
 
 ```mermaid
 flowchart TB
@@ -125,22 +129,21 @@ flowchart TB
 
     subgraph Explore ["Explore & Plan"]
         direction LR
-        B[brainstormer] ~~~ CS[character-sim]
-        CS ~~~ O[outliner]
+        P[subagent + /story-planning] ~~~ CS[character-sim]
+        CS ~~~ CRES[creative-researcher]
     end
 
     subgraph Draft ["Draft & Revise"]
         direction TB
-        W[muse drafts, or writer] --> CR[critic lanes]
+        W[muse drafts, or writer] --> CR[critic lanes & continuity]
         CR -->|findings or editorial memo| W
         M -.->|pivotal scenes| RS[reader-sim]
-        M -.->|canon check| CC[continuity-checker]
     end
 
     subgraph Maintain ["Knowledge"]
         direction LR
         KL[kb-lead]
-        SC[style-creator]
+        SA[style analysis via /creative-writing-craft]
     end
 
     Explore -->|direction confirmed| Draft
@@ -150,14 +153,15 @@ flowchart TB
 
 **Explore:** brainstorm options from several angles, talk to your characters to find their voices, and outline once a direction is chosen.
 
-**Draft & Revise:** muse drafts and revises with you. Where agents run, it hands `writer` the passes that need their own session: an alternate take on another model, a polish pass you ask for, or a very long draft. Each critique runs one lane: a focus area for depth on one craft dimension, or an edit level, where editorial review gives a book editor's priorities across structure, voice, line quality, and surface. When more critique stops paying off, muse brings you what is still open and you decide. A simulated reader gives moment-by-moment reactions to pivotal scenes.
+**Draft & Revise:** muse is a proactive cowriter: it drafts and revises in the conversation, shows you each draft or revision, and waits for your call on taste, direction, and canon before the next one. It raises problems without being asked (continuity breaks, off-POV logic, unsettled forks the draft touches, contradictions with the kb), proposes the next move, and offers contrasting takes when a direction isn't proven. It hands a long draft, a cold redraft, or a pass where hidden facts could steer the prose to a fresh-context `writer` on its own. It also checks its own prose: when it has written a scene or more and can name a specific doubt, it runs a blind simulated reader for a doubt about what a reader will take away, or a `critic` for a craft, structure, or continuity doubt. It tells you in one line and folds the result into what it shows you. By default that's one review per stretch of work, whatever you treat as one piece (a scene, a chapter draft, an evening's revisions); muse asks once if it's unclear and records your answer. A second review in the same stretch runs only when you ask. A kb-lead pass runs when you ask for it. Your project's instructions can narrow or widen that budget. Turn on `writing-loop` and settle a chapter plan to let muse run drafting, blind reading, critique, and revision on its own until the calls left are taste, proportion, canon, or direction.
 
-**Knowledge:** when you accept a chapter or revision or make a ruling, muse updates the kb (through `kb-lead` where agents run), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
+**Knowledge:** when you accept a chapter or revision or make a ruling, muse updates the kb itself (or through `kb-lead` when you ask for a large pass), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
 
 ## Skills Worth Trying
 
 Muse draws on most skills on its own, but a few are worth asking for by name:
 
+- **`writing-loop`** — turn on when you want `muse` to shift from cowriter into an autonomous multi-agent drafting, blind-reader, and critique loop; it settles the chapter plan with you first, then runs through to your taste and direction boundary.
 - **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
 - **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
 - **`grill`** — stress-test a premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through the open decisions one by one.
@@ -167,89 +171,92 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 
 ## Agents
 
-Claude Code, Cowork, Cursor and Grok run these. Elsewhere muse does each job itself with the matching skill.
+Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity run these. Elsewhere turn on `creative-writing-muse` (fiction) or `nonfiction-writing` (nonfiction) and run the checks the task calls for in one conversation (without true blind-read or POV isolation inside a single chat).
 
 | Agent | Role |
 |---|---|
 | **muse** | Author-facing creative partner for all story work: talks, plans, and drafts with you, hands off critique and knowledge capture, and owns the verdict |
 | **spark** | Lighter creative partner: plans, matches your voice, drafts, reviews and keeps your story notes in one conversation, without critique or research lanes |
 | **press** | Author-facing nonfiction partner for articles, essays, posts, and research pieces: clarifies reader and thesis, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
-| **writer** | Production prose in one mode (draft, revision, bridge, alternate take, line polish) for passes that need their own session |
-| **critic** | Diagnoses a draft in one lane: a focus area (structure, character, voice, prose, continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
-| **reader-sim** | Experiential reader response to a draft, moment by moment |
+| **writer** | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) for passes that need their own session |
+| **critic** | Diagnoses a draft in one lane: a focus area (structure, character, voice, prose, or cross-project continuity with `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
+| **reader-sim** | Blind experiential reader response to a fiction or nonfiction draft, moment by moment |
 | **character-sim** | In-character conversation for voice discovery and relationship testing |
-| **continuity-checker** | Cross-references content against established canon for contradictions |
 | **creative-researcher** | Web research for real-world grounding: historical and cultural detail, domain accuracy, primary sources, flagging where the story's assumptions are wrong |
-| **brainstormer** | Creative option generation for a scoped question or angle |
-| **outliner** | Sequences confirmed direction into arc, chapter, and beat-level outlines |
-| **style-creator** | Analyzes prose samples to produce style reference files for the project's voice |
-| **kb-lead** | Records accepted prose and author rulings in the kb; the agent behind `story-memory` |
+| **kb-lead** | Records accepted prose, research findings, and author rulings in the kb; loads `/story-memory` for fiction |
 
 Four general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow, and `subagent` takes a bounded task none of the others fit.
+
+*(Four legacy specialist profiles—`continuity-checker`, `style-creator`, `brainstormer`, and `outliner`—remain installed with `model-invocable: false` for backward compatibility, pointing to `critic` or `subagent`.)*
 
 ## Skills
 
 | Skill | Purpose |
 |---|---|
 | **creative-writing-muse** | The muse's method: one creative partner that talks, plans, drafts, and revises with you; turn it on in any app |
-| **creative-writing-craft** | Prose modes (fresh draft, revision, bridge, alternate take, line polish) and craft references for prose, scenes, style, voice, and genre |
-| **writing-principles** | Reader reward channels, AI failure modes, and fiction-specific taste discipline |
+| **creative-writing-craft** | Prose modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish) and craft references for prose, scenes, dialogue, withholding, comedy/tonal shifts, action blocking, and style analysis |
+| **writing-principles** | Universal reader-trust, economy, and anti-AI-slop principles across fiction and nonfiction, with `resources/fiction.md`, `resources/nonfiction.md`, `resources/genre/`, `resources/antipatterns.md`, and `resources/research.md` |
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before pages exist |
 | **story-review** | Editorial review, developmental edit, line edit, copyedit, proofreading, craft critique, and reader-signal synthesis |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
-| **story-workflow** | The lifecycle of story work: intent, direction, drafting, critique rounds, the verdict, knowledge capture, presenting |
-| **reader-sim** | First-time reader simulation from a specified persona |
+| **story-workflow** | The default proactive-cowriter lifecycle: intent-routed entry, planning, raising problems unasked, drafting shown draft by draft, the doubt-driven review budget, post-acceptance KB capture, and opting into `/writing-loop` or `/swarm` |
+| **writing-loop** | Opt-in autonomous chapter production: settles the plan and its review coverage with you first, then drafts (POV-scoped `writer`), runs the confirmed blind `reader-sim` and `critic` lanes, repairs what they find, and stops at your taste and direction calls or the round limit |
+| **reader-sim** | Blind first-time reader simulation from a specified persona (`resources/fiction.md` and `resources/nonfiction.md`) |
 | **character-sim** | In-character conversation for voice and relationship testing |
 | **creative-research** | Research for factual grounding: historical detail, cultural texture, domain accuracy, how other authors handled similar material |
-| **writing-staffing** | Which agent takes which lane, what to tell it to load, and how many lanes to run (only where agents run) |
 | **project-setup** | One-time guided setup (you start it): interviews you, then creates `AGENTS.md`, the kb layout, and style files |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
 | **nonfiction-writing** | Nonfiction craft for articles, essays, posts, and research pieces: thesis framing, sourced research notes, expository craft, and structure-first revision |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
-The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `shared-workspace`, `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (local MELD by default); both need a shell, so neither is in the claude.ai uploads.
+The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `research-web`, `swarm`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell, so neither is in the claude.ai uploads.
 
 ## Suggested Project Layout
 
-`project-setup` follows the layout your project already has. For a new project, it suggests something like this:
+`project-setup` follows the layout your project already has (and skips `work/` in Meridian Flow or meridian-cli, which manage scratch/work space automatically). For a new local fiction project, it suggests something like this:
 
 ```text
 my-story/
-├── AGENTS.md              # Project conventions (created by project-setup)
-├── story/                 # Chapters and manuscript
-├── work/                  # Current drafting effort
+├── AGENTS.md              # Project conventions (spoiler-free; created by project-setup)
+├── manuscript/            # Chapters and manuscript (or chapters/, story/)
+├── work/                  # Current drafting effort (skip in Flow / meridian-cli)
+│   ├── status.md          # Current-state note
 │   ├── outline/
 │   ├── drafts/
 │   ├── critique-reports/
 │   └── brainstorm/
 └── kb/                    # Durable knowledge base
+    ├── vocab.md           # Project-wide canonical terms
     ├── styles/            # Voice reference files
+    ├── samples/           # Author prose samples
     ├── characters/        # Character state and profiles
     ├── world/             # Locations, lore, systems
     ├── timeline/          # Chronology
     ├── canon/             # Established facts
-    └── issues/            # Tracked writing problems
+    ├── issues/            # Tracked writing problems
+    └── atlas/             # Browsable HTML story maps (/atlas)
 ```
 
 ## Compatibility
 
-| Feature | Claude.ai | Claude Code / Cowork | Cursor / Grok | Codex / OpenCode | Meridian |
+| Feature | Claude.ai / Desktop chat | Claude Code / Cowork | Cursor / Grok / Antigravity | Codex / OpenCode | Meridian CLI / Flow |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Skills | Marketplace or upload | Yes | Yes | Yes | Yes |
 | Agents | No (grayed out in chat) | Yes | Yes | No | Yes |
 | Lanes on another provider's model | No | No | No | No | Yes |
-| Project setup | Text to save | Writes files | Writes files | Writes files | Writes files |
+| Auto prose-only review reads & managed scratch | No | No | No | No | Flow (scratch in CLI too) |
+| Project setup | Text to save | Writes files | Writes files | Writes files | Writes files (UI onboarding in Flow) |
 
-## Advanced: Meridian
+## Advanced: Meridian & Meridian Flow
 
-[Meridian](https://github.com/haowjy/meridian-cli) is a command-line tool that lets agents in Claude Code, Codex, OpenCode, Cursor and Pi start each other. With it, muse can hand a lane to a model from another provider: an alternate take, or the same high-stakes critique sent to two model families whose blind spots differ. A harness's own agent tool reaches only its own provider.
+[Meridian](https://github.com/haowjy/meridian-cli) is a command-line orchestrator that lets agents across Claude Code, Codex, OpenCode, Cursor, Antigravity, and Pi (the Pi coding agent) start each other and route lanes across different model providers (for example, sending a high-stakes critique to two model families whose blind spots differ). **Meridian Flow** builds on the same package in a dedicated writing Space with built-in UI onboarding, managed scratch space, margin comments, and automatic prose-only reads (`read: prose`) that strip inline drafting comments on `reader-sim` and `critic`.
 
 ```bash
 meridian mars add haowjy/creative-writing-skills
 meridian mars sync
 ```
 
-Then run `meridian` in the project directory: the session runs as muse, and a new project runs setup on first launch (`meridian bootstrap` runs it again). `writer` defaults to Opus at high effort.
+Then run `meridian` in the project directory: the session runs as `muse` (or `meridian -a spark` / `meridian -a press`), and a new project runs setup on first launch (`meridian bootstrap` runs it again). Note that `writer` defaults to Opus at high effort for prose quality—override it in `mars.toml` if you prefer a lighter default model.
 
 ## Development
 

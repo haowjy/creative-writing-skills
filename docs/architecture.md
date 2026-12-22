@@ -85,7 +85,6 @@ Skills carry the methodology that makes the smaller agent set work:
 | story-memory | Context selection, fact extraction, reference writing, artifacts, and issues |
 | reader-sim | Persona-bound first-time reader simulation |
 | character-sim | In-character simulation for voice and relationship exploration |
-| writing-staffing | Compose compact teams and critic panels |
 | llm-writing | Intentional language discipline for fiction and nonfiction artifacts |
 | shared-dao | Canonical terminology and vocabulary discipline |
 

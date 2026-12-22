@@ -1,97 +1,118 @@
 # Story Context
 
-Every specialist handoff starts with a context decision. Get it wrong and the
-writer invents facts that contradict established canon, the critic misses a
-continuity issue because it never saw the relevant chapter, or the brainstormer
-explores territory the author already rejected.
+What to pass when you hand story work to another agent. Too little, and the
+writer invents facts that contradict canon or the critic misses a continuity
+break in a chapter it never saw. Too much, and secrets leak into the prose, a
+blind reader learns the plan, and brainstorms settle into what already exists.
 
-This resource covers the judgment: what story context to pass, when to materialize decisions before handoff, and how much is enough.
+## Ways to Pass Context
 
-## Choose the Right Mechanism
-
-Three options, each for a different situation:
-
-**Pass files**: when context already exists as files — chapters, outlines,
-wiki pages, style, character state. Default choice because files are
-stable, inspectable, and survive compaction. Scope tightly: pass the files
-that matter, not everything.
-
-**Carry conversation context (where your runtime can)**: when the agent needs
-decisions, reasoning, or brainstorm context that has not been written down yet
-— why the author picked this angle and what they rejected. Where your runtime
-cannot carry a conversation or prior run into a subagent, summarize those
-decisions in the brief instead.
-
-**Materialize first**: when context is too important to be ephemeral. If
-critical story decisions only live in conversation, write them to the kb or
-work directory *before* handoff. If a worker could accidentally contradict
-this context, materialize it rather than relying on carried or summarized
-conversation.
+- **Files** are the default: chapters, outlines, wiki pages, style, character
+  state. They are stable, inspectable, and survive compaction. Pass the ones
+  that matter to this job.
+- **The conversation** holds what nobody has written down, such as why the
+  author picked this angle and what they rejected. Carry it into the agent
+  where your runtime can, or summarize it in the brief.
+- **Write it down first** when a worker could otherwise contradict it. A story
+  decision that lives only in chat gets paraphrased or dropped on the way. Put
+  it in the project's files and pass the file.
 
 ## What Each Agent Needs
 
 ### Writers
 
-Writers need enough to stay in voice and on-canon, not everything ever written. The essential context:
+Enough to stay in voice and on canon:
 
-- **Scene brief or outline**: what happens in this scene, the beats to hit
-- **Style**: how they sound. Look in the styles directory if this project has one; each reference says when it applies.
-- **Character state**: for whoever appears (`/story-memory`). Pass whatever this project uses. If you cannot pass it, tell the writer where it lives.
-- **Continuity anchors**: the immediately preceding chapter or scene (for flow), plus the specific chapters that establish facts this scene references — targeted anchors, not the entire manuscript.
-- **Vocab**: relevant vocab pages when the scene uses invented terms, magic/faction names, titles, relationship labels, or genre terms with project-specific meanings
+- **Scene brief or outline:** what happens and the beats to hit. Give no word
+  count unless the author asked for one: a writer told a length writes to the
+  number, not the scene.
+- **Style:** the project's style files; each says when it applies.
+- **Character state** for whoever appears.
+- **Continuity anchors:** the chapter or scene just before, plus the specific
+  chapters that establish facts this scene uses.
+- **Vocab:** the entries for invented terms, faction and magic names, titles, and
+  relationship labels the scene uses. Pass them rather than sending the writer
+  to `/shared-dao`, whose lookups can reach terms the POV character hasn't
+  learned.
 
-Tell the writer where to find more if it needs to explore, for example: "the full arc outline is in the work directory; focus on the second act." Avoid passing everything preemptively.
+**Limit the brief to what the POV character can know** when hidden facts could
+steer the prose. A writer told a secret and told not to reveal it still writes
+toward it, so leave out-of-POV secrets, unrevealed plans, and future twists out
+of the brief and every attached file. Pass excerpts, not pointers to a full
+outline or another character's page. Keep what the character can observe, even
+when its cause is secret. Supply any missing fact the writer flags.
+
+A writer limited this way works from the voice evidence you pass. Don't tell it
+to load `/character-sim`, whose lookup rules can send it into the character
+files you left out on purpose.
+
+Check what else the agent will see: inherited history, project instructions
+that load by themselves (`AGENTS.md`), and memory. Use an isolated context when
+those hold spoilers, or label the draft **not POV-isolated**. Other drafts can
+simply be told where to look for background.
 
 ### Critics
 
-Critics need the draft plus enough context to judge it against:
+The draft, plus what this critic's focus judges it against:
 
-- **The draft being reviewed**: always pass the draft files
-- **The scene brief or outline**: so the critic can check whether the draft achieved what it was supposed to
-- **Style**: so voice critics can compare against the target voice
-- **Character state**: so character and continuity critics can check it
-- **Prior chapters for continuity**: so continuity critics can cross-reference facts
-- **Author intent**: pass materialized decision notes, or carry or summarize the direction discussion from this conversation
-- **Known issues**: tracked issues if the critic should watch for specific recurring problems
-- **Vocab**: relevant vocab pages when consistency of naming, aliases, deprecated terms, or invented language matters
+- **Scene brief or outline** and the **author's intent**, to check whether the
+  draft did what it set out to do
+- **Style**, for voice
+- **Character state** and **prior chapters**, for character and continuity
+- **Canon, timeline, and vocab pages** the draft touches, for continuity; a
+  cross-project check can follow the kb's links itself
+- **Known issues** and earlier critique, so it can tell recurring problems from
+  new ones
 
-### Brainstormers
+### Reader-Sim
 
-Brainstormers need constraints, not answers:
+Pass three things: the clean draft with inline notes stripped, the reader
+persona, and what this reader already knows (earlier chapters or context).
+Outlines, beat sheets, author intent, and writer rationales stay out, and so
+does the doubt that made you run it: a reader told what to look for is no
+longer blind. The value of the read is the gap between what you meant and what
+a stranger found, and a reader who knows the plan closes that gap for you.
+Check the doubt against its report yourself (`/story-review`
+`resources/reader-sim-signal.md`).
 
-- **The question being explored**: scoped tightly in the prompt
-- **Established context that constrains the answer**: character state, timeline, prior decisions that limit the design space
-- **What's been rejected**: so they don't re-propose dead ends
-- **Existing vocabulary**: enough vocab context to avoid minting new names for concepts the project has already named
+Check what else it will see, as for writers. Run it in an isolated context when
+that holds spoilers, or label the read **non-blind** and leave it out of
+question comparisons.
 
-Don't pass too much: brainstormers that receive the full project history tend to produce conservative ideas that fit neatly into existing patterns instead of exploring fresh territory.
+### Brainstorming Passes
+
+Constraints, not answers:
+
+- **The question being explored**, scoped tightly
+- **What limits the answer:** character state, timeline, prior decisions
+- **What's been rejected**, so they don't propose it again
+- **Existing vocab**, so they don't coin a second name for something
+
+Leave out the full project history: workers who receive it tend to return
+conservative ideas that fit neatly into existing patterns.
 
 ### Knowledge Maintenance
 
-- **Fact extraction**: pass the chapter files to extract from, plus existing canon files, timeline entries, and vocab files for deduplication
-- **Continuity-checker**: the draft plus canon, timeline, character state, and vocab files for any domains the draft touches
-- **Character-state contradiction**: do not patch character state from a draft. Update only after the author confirms.
-- **KB restructuring**: the full kb directory structure — needs to see everything to rebuild connections
-- **Read past sessions**: where your runtime can carry a prior run to mine, pass it along with the kb paths where findings belong; otherwise pass the saved notes or transcripts
+- **Fact extraction:** the accepted chapters, plus the canon, timeline, and
+  vocab files to check for duplicates
+- **KB restructuring:** the full kb directory, since rebuilding links needs all
+  of it
+- **Mining past sessions:** the prior run where your runtime can carry it, or
+  the saved notes and transcripts, plus the kb paths where findings belong
 
-## Cross-Phase Context
+## Between Passes
 
-Carry forward what a previous phase learned. The writer benefits from seeing
-what the prior draft pass discovered when revising. The critic benefits from
-seeing prior critique rounds.
+Carry forward what the last pass learned: the files it made, and the reasoning
+behind them. A writer revising needs what the prior draft discovered.
 
-Combine mechanisms when phases produce artifacts: pass files for the artifacts
-the prior phase created, and carry or summarize the reasoning context from the
-prior pass.
+Settle names before handing off. When the author chooses or corrects a term,
+record the canonical name, its meaning, aliases still in use, and what it
+doesn't cover; a worker with two names in front of it will use both.
 
-## Vocab Handoffs
+## Raw Markdown on Disk
 
-Treat vocabulary as operational story context. If a writer, critic, or
-brainstormer could choose the wrong name for a concept, pass the relevant
-vocab page or materialize the decision before handing off. This matters most
-for magic systems, factions, recurring in-world phrases, titles, relationship
-labels, and terms the author corrected during conversation.
+`resources/local-files.md` covers stripping inline comments before a review.
+Hosts with a built-in clean reader, such as Meridian Flow, do it for you.
 
-When the author chooses terminology during a session, record it before handoff:
-canonical name, meaning, aliases still in circulation, and boundaries that
-prevent likely confusion.
+Sources for limiting POV knowledge and keeping readers blind:
+`/writing-principles` `resources/research.md`.

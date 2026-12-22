@@ -1,19 +1,31 @@
 # creative-writing-skills
 
-Agents and skills for writing fiction: `muse` is the author's creative partner, and
-specialist agents draft, critique, simulate readers and keep the story's KB. The same
-source ships to meridian-cli and Claude Code projects through `mars add`, as a plugin for
-Claude Code, Codex, Cursor and OpenCode, and as Claude.ai skill zips on each GitHub
-Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
+Agents and skills for fiction and nonfiction writing: `muse` is the orchestrated
+fiction lead, `spark` is the lightweight single-chat fiction partner, `press` is
+the nonfiction partner, and specialist agents handle drafting, critique, blind
+reader simulation, character simulation, research, and KB capture. The same
+source ships via **Mars** (Meridian's package/build manager) to meridian-cli
+and Meridian Flow, as plugins for Claude Code, Cowork, Codex, Cursor, OpenCode,
+Grok, and Antigravity, and as Claude.ai `.skill` zips on each GitHub Release.
+Codex, OpenCode, and Claude.ai chat get skills without agents.
 
 ## Rules
 
-- **Write muse's method into the skills.** `creative-writing-muse` and `story-workflow`
-  are the only copy of how muse works; the `muse` agent body holds only its job, the
-  verdict it owns, and that the author has the final say. Behavior written into the
-  agent body never reaches the users who get skills but no agents. The split mirrors
-  meridian-dev-workflow's `/solo-dev` and `/dev-workflow`, so a lesson from one package
-  has an obvious home in the other.
+- **Write method into skills, not agent bodies.** `creative-writing-muse` and
+  `story-workflow` hold how `muse` works; agent bodies hold only the job,
+  boundaries, and handoff contract. Behavior trapped in an agent body never
+  reaches skill-only hosts (Claude.ai, Codex, OpenCode).
+- **Write how to brief an agent into its `description`,** which a lead reads
+  when it spawns: what to pass, which extra skills to name, what comes back.
+  What each agent may know has one home, `skills/story-memory/resources/story-context.md`;
+  descriptions point there. `kb-lead` belongs to `meridian-base`, so its fiction
+  brief is in `/story-workflow` § Record Accepted Work.
+- **Meridian Flow overrides & model aliases.** Agent `models:` lists use
+  Meridian model aliases (resolved via `meridian mars models aliases`).
+  `critic` and `reader-sim` declare `harness-overrides: { meridian-flow: { read: prose } }`
+  so Meridian Flow strips inline `<!-- ... -->` and `%% ... %%` drafting
+  comments automatically on read; Mars preserves this key without lowering it
+  to CLI harnesses.
 - **`plugin/` and the root catalogs are Mars output.** `meridian mars build plugin`
   writes `plugin/`, `.claude-plugin/`, `.cursor-plugin/` and `package.json` from the
   source and the published dependency graph; commit them with the source change that
@@ -26,14 +38,18 @@ Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
   plugin ships any hook.
 - **Destination sync and AI checking come from their own dependencies (`writing-sync`, `ai-checker`).** Don't vendor their skills here.
 - **Project setup has one interview.** `skills/project-setup` is
-  `model-invocable: false` (users start it, agents never do); its resources hold one
-  walkthrough per environment and `SKILL.md` loads exactly one.
-  `bootstrap/project-setup`, meridian-cli's first-run document, only names the skill
-  and the walkthrough to follow.
-- **`/writing-principles` Economy ends on a question on purpose** ("What's the reader
-  already doing for you?"). It's an experiment: whether a question sets off a self-check
-  that the same point as a statement doesn't. Nothing has tested it yet, so keep the
-  question until a comparison on the same brief shows the statement does as well.
+  `model-invocable: false` (users start it, agents never do); its resources hold
+  one walkthrough per environment and `SKILL.md` loads exactly one.
+  `bootstrap/project-setup/BOOTSTRAP.md`, meridian-cli's first-run document,
+  only names the skill and the meridian-cli walkthrough.
+- **Core skills stay free of `scripts/` dirs.** `scripts/create_skill_zips.py`
+  excludes any skill containing a `scripts/` directory from Claude.ai `.skill`
+  zips; put shell-only helpers in a separate dependency skill (like
+  `ai-checker` or `writing-sync`) or under `resources/` when optional.
+- **`/writing-principles` Economy ends on a question on purpose** ("What's the
+  reader already doing for you?"). It is an untested hypothesis on whether a
+  question triggers a better self-check than a statement; keep it until a
+  side-by-side comparison settles it.
 
 ## Commands
 
@@ -55,53 +71,34 @@ hook skips its Mars checks when bare `mars` isn't on PATH.
 
 ## Releasing
 
-`mars version patch --push --no-tag` (minor when the scope warrants it) promotes
-`[Unreleased]`, rebuilds `plugin/` so the marketplace `ref` names the new version,
-commits and pushes the branch, and makes no tag. When bumping `meridian-base` across a
-minor version, release `meridian-prompter` first (declared under `[local-dependencies]`)
-and run `meridian -C "$PWD" mars upgrade` before `mars version`, because `mars version`
-validates against the locked versions in `mars.lock`. `.github/workflows/release.yml` runs
-on that push: when `mars.toml`'s version has no GitHub Release yet (and any existing tag
-points at the pushed commit), it runs `ci.yml`, then `scripts/check_release.sh` (the
-version in every file, the `## [V]` changelog section), tags the commit if untagged, and
-creates the GitHub Release with the `.skill` zips and that changelog section. Mars users,
-the zips and the Claude Code marketplace all serve that one tagged commit. Marketplace
-installs from `main` point at `v$VERSION` for the ~1 minute before CI creates the tag
-(accepted as part of gated tagging).
+`mars version patch --push --no-tag` (minor when the scope warrants it)
+promotes `[Unreleased]`, rebuilds `plugin/` so the marketplace `ref` names the
+new version, commits and pushes the branch, and makes no tag. When bumping
+`meridian-base` across a minor version, release the local dev-tool dependency
+`meridian-prompter` (`[local-dependencies]` in `mars.toml`) first if it shares
+the `meridian-base` version range, and run `meridian -C "$PWD" mars upgrade`
+before `mars version`, because `mars version` validates against `mars.lock`.
+`.github/workflows/release.yml` runs on that push: when `mars.toml`'s version
+has no GitHub Release yet (and any existing tag points at the pushed commit),
+it runs `ci.yml`, then `scripts/check_release.sh` (version parity and changelog
+section), tags the commit if untagged, and creates the GitHub Release with the
+`.skill` zips and that changelog section.
 
-Because idempotency is keyed on the GitHub Release, a failed run before or after tagging
-retries on the next push or `workflow_dispatch`, and forgetting `--no-tag` still publishes
-the GitHub Release instead of silently skipping it.
-`../AGENTS.md` still tags locally for the other packages, which have no CI.
+Because idempotency is keyed on the GitHub Release, a failed run before or
+after tagging retries on the next push or `workflow_dispatch`, and forgetting
+`--no-tag` still publishes the GitHub Release instead of silently skipping it.
 
-## Watching
+## Watching (Unverified Behavioral Checks)
 
-- **Projects with external KBs or custom layouts (`/creative-writing-muse`, `continuity-checker`, `/project-setup`, `/story-planning`).** On the next runs in a project whose KB lives outside the repo (e.g., `meridian context kb`) or that keeps its own chapter-plan / issue / vocab paths: `muse` recognizes the project as set up instead of suggesting `/project-setup`, `continuity-checker` reads the project's KB and vocab pages, and outlines/brainstorms/issues land where the project keeps them.
-- **Muse runs the lifecycle from `/story-workflow`.** On the next muse
-  sessions, and the next claude.ai or Codex sessions with
-  `creative-writing-muse` on: it states its read in a line instead of a
-  question list; it drafts in its own context and spawns `writer` only for
-  an alternate take, an author-asked polish pass, or a very long draft; every
-  plan marks confirmed versus provisional parts; after two critique rounds on
-  a chapter it presents the open concerns and lets the author decide.
-- **`kb-lead` briefs name what settled.** When a chapter or ruling
-  settles, muse spawns `kb-lead` with what settled and the files that show
-  it, and a trial direction lands in the kb as a trial, not canon (#10). If
-  trials still harden, story-memory needs the three kinds of story knowledge
-  #10.1 proposes.
-- **`critic` covers editorial review.** Asked for an editorial review, a
-  critic reads the whole draft before writing,
-  leads with the overall diagnosis, orders notes by reader cost, and writes
-  no replacement prose. Callers name a focus area or an edit level; a critic
-  with neither says which lane it chose.
-- **Writer and critic without `/llm-writing`.** Writer drafts and line
-  polish avoid the negation pairs and summary endings `antipatterns.md`
-  lists, and the writer's report stays readable. If drafts show more
-  explanatory smoothing than before, compare a run with `/llm-writing` back
-  on the same brief before restoring it.
-- **Staffing says "tell it to load", not "attach" (#11).** Meridian muse runs
-  still get the named skills onto the spawn, and Claude Code subagents load
-  them when the brief names them.
-- **`spark` is a primary.** On its first real runs: spark handles planning, voice matching, drafting, basic review, and story-note upkeep in one conversation (spawning `kb-lead` at milestones when needed) without telling the writer to switch to `muse` for story notes or review.
-- **`press` is a primary for nonfiction.** On its first real runs: press clarifies reader and thesis, keeps URL-cited source notes separate from drafts, flags unsupported claims or gaps instead of smoothing over them, and checks argument structure before line polish, loading `/nonfiction-writing` and `/llm-writing`.
-- **`/ai-checker` in `creative-writing-skills`.** On the first local `muse` / `spark` / `writer` / `critic` runs: agents load `/ai-checker` only on polish/critique passes or when asked, skip cleanly when uninstalled in subagents or Meridian Flow, and report re-reading findings rather than bare scores.
+Items below await real-task verification; remove an item once real sessions
+confirm it holds reliably.
+
+- **Projects with external KBs or custom layouts (`/creative-writing-muse`, `critic` continuity lane, `/project-setup`, `/story-planning`).** Verify that `muse` recognizes an external or custom-path KB as set up instead of suggesting `project-setup`, `critic` on continuity reads the project's KB and vocab pages, and outlines/brainstorms/issues land where the project keeps them.
+- **Muse proactive-cowriter default & opt-in `/writing-loop` (`muse.md`, `/story-workflow`, `/writing-loop`).** Verify that `muse` shows each draft or revision and waits for the author's call, raises problems unasked, and reviews its own prose only on a scene or more of new prose plus a doubt it can name (reader doubt: blind `reader-sim`; craft, structure, or continuity doubt: `critic`; one review per stretch of work by default, the stretch being whatever the author treats as one piece of work (asked once and recorded when unclear), a second in the same stretch only on the author's ask; no `kb-lead` or `cold-reader` unless asked), including on fast/literal models like `deepseek-flash` (watch for the trigger firing on every draft), records each ruling on its topic's page as it's made (not only in the state note or chat) and follows the kb links it touches, still hands long drafts to `writer` without asking, and once the author confirms a `/writing-loop` plan, runs the loop without stopping to ask between steps.
+- **KB capture discipline (`kb-lead`, `/story-memory`).** Verify that accepted prose and author rulings update the KB cleanly while brainstorms, drafts, and trial directions stay in the work directory (never hardening into canon).
+- **`critic` editorial review & cross-project continuity.** Verify that editorial reviews read the full draft first, lead with an overall diagnosis ordered by reader cost without writing replacement prose, and cross-project continuity passes walk KB links with `/shared-dao`.
+- **`writer` and `critic` without `/llm-writing`.** `/llm-writing` was intentionally omitted from `writer` and `critic` to avoid over-smoothing fiction voice into expository prose; watch for negation pairs and summary endings staying absent without losing readability.
+- **Brief wording in agent descriptions ("tell it to load", not "attach").** Verify that Meridian runs still attach/load the named skills on spawns and Claude Code subagents load them from the brief wording.
+- **`spark` primary runs.** Verify that `spark` handles planning, voice matching, drafting, separate-pass review, and story-note upkeep (spawning `kb-lead` loading `/story-memory` for multi-page milestones), detects uninitialized projects, and escalates only when web research, blind reader simulation, fresh-context redrafts, or multi-pass specialist critique are needed.
+- **`press` primary runs.** Verify that `press` loads `/writing-principles` (`resources/nonfiction.md`) alongside `/nonfiction-writing` and `/llm-writing`, uses `/research-web` and `/ai-checker` when appropriate, matches writer voice from existing pieces, and uses `cold-reader` vs. blind `reader-sim` appropriately.
+- **`/ai-checker` usage.** Verify agents treat `/ai-checker` as leads to inspect (not scores to chase into `austere-fable retreat`) and skip cleanly when no local shell or detector is installed.

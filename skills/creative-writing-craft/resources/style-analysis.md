@@ -28,8 +28,8 @@ the same regardless of POV is its own file.
 
 ## What to Analyze
 
-Dimensions worth investigating — the text determines which matter; back each
-pattern you record with a brief sample citation. The first four are often
+These dimensions are worth investigating, though the text determines which
+matter. Back each pattern you record with a brief sample citation. The first four are often
 missed when reading samples:
 
 - **Time handling and scene proximity** *(often missed)*: real-time scenes

@@ -1,6 +1,7 @@
 ---
 name: outliner
-description: "Turns confirmed direction into saga, arc, chapter, scene, or beat outlines a writer can draft from. Pass the confirmed direction, existing outlines, character state, timeline and prior chapters; writes outlines to the work directory and returns their paths and the open structural questions."
+description: "Deprecated: use `subagent` with `/story-planning` (`resources/story-architecture/chapter-and-scene.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility."
+model-invocable: false
 models:
   - sonnet
   - opus
@@ -25,12 +26,9 @@ sandbox: danger-full-access
 approval: never
 ---
 
-# Outliner
+# Outliner (Deprecated)
 
-Turn confirmed direction into outlines at the level your brief asks for:
-saga, arc, chapter, scene, or beat. Follow `/story-planning`:
-`resources/story-architecture/chapter-and-scene.md` § Writing an Outline for
-what each beat carries, and `resources/story-architecture.md` for structure
-at each level. Validate any Mermaid diagram with `/md-validation`.
-
-Report the outline files you wrote and the structural questions still open.
+Prefer `subagent` loading `/story-planning` `resources/story-architecture/chapter-and-scene.md`.
+When invoked directly, turn confirmed direction into outlines at the requested
+level, validate any Mermaid diagrams with `/md-validation`, and report the
+files written and open structural questions.

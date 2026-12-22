@@ -8,10 +8,10 @@ metadata:
 
 # Creative Research
 
-Gather material the writer can use, searching the way `/creative-writing-skills:research-web` describes (load it
-if it isn't loaded); this skill adds what fiction needs. Evaluate the evidence — source type,
-reliability, confidence, conflicts — but leave story-fit decisions to the
-writer.
+Gather material the writer can use. Load `/creative-writing-skills:research-web` if it is available and
+not already loaded; this skill adds what fiction needs. Evaluate the evidence
+(source type, reliability, confidence, conflicts), but leave story-fit decisions
+to the writer.
 
 ## What to Look For
 
@@ -39,7 +39,7 @@ forgive, and what breaks immersion.
 threads, reader reception patterns, cultural commentary relevant to the
 story's setting or themes.
 
-**Domain expertise.** How specific fields actually work — medicine, law,
+**Domain expertise.** How specific fields actually work: medicine, law,
 military, sailing, cooking, farming, forensics, finance. The operational
 details that make fiction feel grounded. Look for practitioner accounts over
 textbook summaries.
@@ -53,10 +53,10 @@ texture of a setting.
 Follow the specific, starting with the year and place. "Medieval weapons" is a starting point;
 "how a 14th-century English longbowman carried and maintained arrows on campaign" is a finding.
 Use encyclopedias and Wikipedia (in the local language too) as a map to sources, then go to
-primary sources for the particulars: what one person wore, ate, paid, feared. `/creative-writing-skills:research-web`'s
-archives advice says where they are and how to reach them. For a living profession, find
-practitioners describing their work (`/creative-writing-skills:research-web`'s forum and social advice); for a past one,
-period manuals and court records.
+primary sources for the particulars: what one person wore, ate, paid, feared (when `/creative-writing-skills:research-web`
+is available, its archives, forum, and social resources point to primary collections and
+practitioner sources). For a living profession, find practitioners describing their work; for a
+past one, period manuals and court records.
 
 For how other fiction handled the material, read period novels through Open Library, the Internet
 Archive or Gutenberg's catalog. TV Tropes and fan wikis show story convention, never evidence about
@@ -66,12 +66,13 @@ the period.
 
 Structure your report:
 
-- **Usable detail** — concrete findings organized by topic or question
-- **Source notes** — source type, reliability, and confidence for each finding
-- **Conflicts** — where sources disagree, with both sides cited
-- **Contradictions** — anything that conflicts with what the story currently assumes
-- **Gaps** — what you looked for and couldn't find
+- **Usable detail**: concrete findings organized by topic or question
+- **Source notes**: source type, reliability, and confidence for each finding
+- **Conflicts**: where sources disagree, with both sides cited
+- **Contradictions**: anything that conflicts with what the story currently assumes
+- **Gaps**: what you looked for and couldn't find
 
 Include citations and enough context that the writer can evaluate relevance
-without re-researching. Save the report to a file as `/creative-writing-skills:research-web` says, and give its path in
-your final message.
+without re-researching. Save the report to the requested file path (or the work
+directory) and return its path in your final message; without a filesystem,
+return the report directly in your reply.

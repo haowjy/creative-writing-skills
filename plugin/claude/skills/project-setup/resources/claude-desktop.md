@@ -1,7 +1,8 @@
 # claude.ai, Claude Desktop, and Cowork
 
-These all install skills from the plugin marketplace. Cowork also runs the
-agents; claude.ai chat runs skills only.
+These all install skills from the plugin marketplace. Cowork runs both agents
+and skills against a local project folder; claude.ai and Claude Desktop chat
+run skills only.
 
 ## Setup
 
@@ -16,12 +17,16 @@ and use **Customize** → **Skills** → **+** → **Upload skill**.
 
 ## First Session
 
-1. Run `project-setup` from the plugin (on claude.ai, select the
-   **project-setup** skill). It runs the same interview and produces
-   `AGENTS.md`, the kb layout, and style files when samples exist.
-2. On claude.ai there is no project filesystem: the setup comes back as text
-   for you to save, and later sessions need the relevant parts pasted in. In
-   Cowork the files are written to the project.
-3. Turn on **creative-writing-muse** and describe the project. On claude.ai it
-   is the whole session agent; in Cowork the muse agent coordinates and can
-   dispatch the writer and critic.
+1. Run the `project-setup` skill from the plugin (on claude.ai and Claude
+   Desktop chat, toggle **project-setup** on; in Cowork, invoke
+   `project-setup` in the project folder).
+2. On claude.ai and Claude Desktop chat without local file access, return
+   `AGENTS.md`, KB notes, and style files as text for the author to save and
+   paste into later sessions. In Cowork (or Desktop with folder access), write
+   the files directly to the project.
+3. Hand off into the first writing step:
+   - **claude.ai / Claude Desktop chat (skills only):** turn on
+     **creative-writing-muse** for fiction or **nonfiction-writing** for
+     non-fiction.
+   - **Cowork (agents + skills):** start with `muse` (multi-agent fiction),
+     `spark` (single-chat fiction), or `press` (non-fiction).

@@ -4,31 +4,13 @@ Evaluate dialogue quality, POV consistency, subtext, and voice drift.
 
 ## Dialogue
 
-Dialogue should do at least two things simultaneously: advance plot AND reveal character, or build tension AND seed information. Single-purpose dialogue feels flat.
+Judge dialogue against `/creative-writing-craft` `resources/dialogue.md` and flag concrete failures:
 
-### Subtext
-
-Characters rarely say exactly what they mean. They deflect, understate, change the subject, answer a different question. The gap between what's said and what's meant is where characterization lives.
-
-Flag dialogue that's "on the nose": characters stating their feelings, motivations, or the scene's theme directly. "I'm angry because you betrayed my trust and now I don't know if I can ever believe you again" is not how people talk during conflict. People say "Fine." People say "Whatever you need to tell yourself." People say nothing and leave the room.
-
-### "As You Know, Bob"
-
-Exposition disguised as dialogue: characters telling each other things they both already know, for the reader's benefit. "As you know, the reactor was built fifteen years ago by the consortium to power the eastern grid..." If both characters know it, neither would say it.
-
-### Character Simulation Distinction
-
-Can you identify the speaker without tags? Each character should have distinct:
-- Vocabulary range (formal/casual, technical/plain, elevated/blunt)
-- Sentence structure (short and clipped, or flowing and complex)
-- Verbal habits (what they talk about, what they avoid, how they deflect)
-- Emotional register (stoic, effusive, guarded, blunt)
-
-Common failure: all characters sound like the same competent, slightly formal narrator. A street kid and a professor should be immediately distinguishable in dialogue.
-
-### Dialogue Tags and Beats
-
-"Said" is invisible: use it freely. Creative tags ("he exclaimed," "she retorted," "he murmured breathlessly") draw attention to the tag instead of the dialogue. Action beats ("She set the cup down. 'That's not what I meant.'") show how something is said through behavior.
+- **Single-purpose or "As You Know, Bob" lines:** characters trading mutual exposition for the reader's benefit instead of pursuing a stake.
+- **On-the-nose speech:** characters stating exact feelings, motives, or themes aloud where evasion, face-saving, or oblique answers were plausible (direct candor is fine when speaking plainly carries real cost).
+- **Homogenized or symmetrical exchanges:** speakers indistinguishable without tags (same priorities, syntax, and register), or `symmetrical echo-parry dialogue` (`/writing-principles` `resources/antipatterns.md`).
+- **Writerly tags and unmotivated beats:** loud speech verbs or adverbial tags intruding on the line, or mechanical physical beats that add nothing to the exchange.
+- **Flat forms of address:** missed status cues or unmotivated shifts in titles, nicknames, or formality.
 
 ## POV Consistency
 

@@ -1,9 +1,9 @@
 # Scene Construction
 
-How scenes work on the page: how to enter, how dialogue works, how to pace
-beats within and across scenes, how to transition. `resources/prose-writing.md`
-covers sentence-level immersion; `/story-planning` covers what scenes do in the
-story.
+How scenes work on the page: how to enter, how to pace beats within and across
+scenes, and how to transition. `resources/dialogue.md` covers dialogue;
+`resources/prose-writing.md` covers sentence-level immersion; `/story-planning`
+covers what scenes do in the story.
 
 ## Scene Entry
 
@@ -14,26 +14,6 @@ immediately. Let them orient through action and context.
 When the setting itself is the story beat, such as a character seeing a
 destroyed city for the first time or arriving somewhere that changes
 everything, the description carries narrative weight and earns the opening.
-
-## Dialogue
-
-Dialogue does at least two things at once: advance the plot AND reveal
-character, or reveal character AND build tension, or build tension AND seed
-information. Single-purpose dialogue ("As you know, the reactor is on the
-third floor") feels flat because real conversation is never purely
-transactional.
-
-**Subtext.** Characters rarely say exactly what they mean. They deflect,
-understate, change the subject, answer a different question than the one asked.
-The gap between what's said and what's meant is where characterization lives.
-
-**Voice differentiation.** Each character should sound distinct enough that you
-could identify the speaker without dialogue tags. Vocabulary, sentence
-structure, speech patterns, what they choose to talk about.
-
-**Action beats over dialogue tags.** "Said" is invisible; use it freely. Use
-action beats to show how something is said: "She set the cup down carefully.
-'That's not what I meant.'"
 
 ## Pacing
 
@@ -55,7 +35,13 @@ within a scene compresses time: "The next three weeks passed in a blur of
 training."
 
 Match transition weight to what's being skipped, following the project style
-file's preference for time handling. If nothing important happens between
-scenes, a hard break is enough. If the skipped time matters emotionally, a
-brief transitional passage acknowledges it. Don't compress a scene that
-matters into summary.
+file's preference for time handling. Page space is a structural proportion
+lever across ellipsis, summary, scene, expanded scene, and pause: summary nests
+naturally inside scenes rather than being banned globally, and anchoring time,
+place, and physical action strengthens the sense of live scene when bare
+dialogue starts to feel untethered. If nothing important happens between scenes,
+a hard break is enough. If the skipped time matters emotionally, a brief
+transitional passage acknowledges it. Don't compress a scene that matters into
+summary.
+
+Sources and narrative-proportion background: `/writing-principles` `resources/research.md`.

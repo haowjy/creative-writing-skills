@@ -59,15 +59,36 @@ kb/
     <chapter-or-arc>.md    # hard facts per chapter/arc
   styles/
     <style-name>.md        # voice reference files
+  samples/
+    <sample-name>.md       # author prose samples for style analysis
   issues/
     <issue-name>.md        # tracked writing problems
+  atlas/
+    <map-name>.html        # browsable story maps (/atlas), linking by relative path (e.g. ../characters/amber.md)
 ```
 
 ### Linking
 
-Link to related pages with relative paths. Cross-reference instead of
-duplicating: one source of truth per concept. A character page links to
+Link to related pages with relative paths. Prefer linking (or reorganizing,
+then linking) to copying: one source of truth per concept, with a line of
+context beside a link where the page needs it to read on its own. A character page links to
 the location page for their home, the timeline entry for their arc, etc.
+The kb has two front pages, one per reader:
+
+- **`AGENTS.md`, for agents to navigate:** what counts as settled, which
+  folder wins when two disagree, where proposals go, and the routes file names
+  don't show ("what a villager would know: `world/common-knowledge.md`")
+  (`/qi-layer`). Harnesses load it at the start or when an agent begins work
+  in the folder, so an agent has it without searching; it loads every time,
+  so it carries routes, not a list of every page. Repository overviews in
+  these files cost tokens without helping coding agents, and a kb's file
+  names and folders already show most of its layout.
+- **`README.md`, for the author:** the full browsable index, each page linked
+  with a line on what it covers. Update it, and any route in `AGENTS.md`,
+  when you add, rename, or remove a page.
+Browsable story maps built with `/atlas` live at `kb/atlas/*.html` (unless the
+project keeps atlases elsewhere) and link to story docs by relative path (for
+example `../characters/amber.md`).
 
 ### Readability
 
@@ -99,21 +120,24 @@ both forward silently.
 
 ## When to Create vs Update
 
-**Create** a new page when a concept is finalized enough to be referenced
-by other agents. Don't create pages for things still being brainstormed.
+**Create** a topic page for its first settled fact. Topics with nothing
+settled yet stay in planning notes.
 
 **Update** an existing page when new chapters establish facts about it,
 when the author makes decisions that change it, or when a page has become
 stale.
 
-**Split** when a page grows past ~200 lines or covers multiple unrelated
-concepts.
+**Split** a page when a reader looking for one fact on it has to read
+through another topic to find it; **merge** two pages that answer the same
+question.
 
 ## What Belongs in KB vs Work
 
-The kb records accepted prose and the author's rulings — what holds now,
-updated or removed whenever the author changes course. Brainstorms, draft
-iterations, critique reports and trials stay in the work directory. Extract
+The kb records accepted prose and the author's rulings: what holds now,
+updated or removed whenever the author changes course. Draft iterations and
+critique reports stay in the work directory. Brainstorm options, proposals,
+and trials go where the project keeps planning notes, marked as proposals,
+or in the work directory when it has none. Extract
 the facts an accepted chapter establishes with `resources/fact-extraction.md`.
 
 The work directory is the project's own work location if it has one, else the

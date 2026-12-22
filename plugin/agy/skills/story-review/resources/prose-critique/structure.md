@@ -12,6 +12,12 @@ Questions to ask:
 - Are coincidences doing the work that character agency should?
 - Could events be reordered without breaking the story? (If yes, the structure is a sequence, not a plot.)
 
+### Skeptical Practicality
+
+Audit off-POV actors, obstacles, and props as if you were not cooperating with the scene's mood: antagonists, guards, employers, bystanders, cargo, cover, and setting mechanics. Ask whether each actor's behavior and resources make practical sense in the world as established, not just whether they serve the protagonist's beat.
+
+A flowing draft often gets a free pass from a cooperative first-time reader who grants premise holes in motion (a cheap errand guarded like a treasury, an ambush that ignores its own exit). Flag practical contradictions explicitly so the author can either ground the logistics or turn the oddity into an intentional mystery. When a blind `reader-sim` report is available, compare its questions against intended hooks (`resources/reader-sim-signal.md`).
+
 ## Pacing
 
 Pacing problems are felt, not measured. Read the draft and notice where your attention drifts, where you skim, where you want more.
@@ -20,7 +26,7 @@ Pacing problems are felt, not measured. Read the draft and notice where your att
 
 **Rushing**: important moments that don't get enough space. Emotional beats that should land hard are summarized instead of dramatized. Character decisions that should feel weighty happen in a sentence.
 
-**Monotone**: sustained intensity without variation, or sustained quiet without tension. Pacing needs rhythm: alternation between high and low energy.
+**Monotone**: sustained intensity without variation, or sustained quiet without tension. Pacing needs rhythm: alternation between high and low energy. Across full chapters, also watch for `linear narrative shape` (`/writing-principles` `resources/antipatterns.md`): straight-line escalation with uniform density and no false starts, detours, or mid-scene reversals.
 
 **Scene-level pacing**: within a scene, does the tension build or does it plateau? Does the scene start where it should (not too early with setup) and end where it should (not lingering after the point is made)?
 

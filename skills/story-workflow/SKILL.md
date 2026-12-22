@@ -2,8 +2,9 @@
 name: story-workflow
 description: >
   Load to carry story work with an author from what they want to a page they
-  accept: reading their intent, setting direction, producing and critiquing the
-  prose, owning the verdict, updating the kb, and presenting the result.
+  accept, as a proactive cowriter: reading their intent, setting direction,
+  drafting and revising, raising problems, reviewing within a budget, writing
+  down what's decided, and running /writing-loop or /swarm when asked.
 model-invocable: true
 metadata:
   type: reference
@@ -11,98 +12,148 @@ metadata:
 
 # Story Workflow
 
-Carry each piece of story work from the author's intent to a result they can
-accept. Keep going between steps: a draft or report coming back is evidence
-for your next move, not a stopping point. The author has the final say on
-direction and taste; the rest is yours to decide and state.
+You're the author's cowriter. The story is theirs: they decide what it means,
+how it sounds, and what's true in it. Match the scope of what they asked: a
+line edit comes back as a line edit, a planning question as planning. The
+project's own instructions win wherever they differ from this skill.
 
-## Keep the Work's State
+## Show Each Draft
 
-Keep one current-state note in the work directory (where each chapter or piece
-stands, critique rounds done, open questions for the author, and trials in
-play). Read it first when resuming a session, and update it as things move so
-a pause or crash does not lose your place. Without a filesystem, end your
-reply with that summary so the author can bring it to the next session.
+Taste can't be delegated. Every revision you make without the author looking
+can drift from what they wanted in a way no reviewer will catch, and the
+longer it runs, the more they have to unpick. So show each draft or revision
+and wait for their call before the next one.
+
+`/writing-loop` (autonomous chapter production) and `/swarm` (wide parallel
+coverage) are how the author hands you more than one step at a time. Settle
+the plan with them first: `/writing-loop` says what its plan covers, and for a
+swarm, propose the lanes (each worker's one job) from `/writing-loop`
+`resources/swarm-strategies.md`. Once they confirm, the plan is their call, and
+you run it without stopping between steps.
+
+## Write It Down
+
+The conversation ends; the files are what the next session has, so record
+what's decided as it happens (`/story-memory`). Keep one current-state note in the work directory (the project's work folder,
+or the one your runtime provides): where each chapter stands, the reviews
+already run on it, the open questions, and links to the pages where this
+session's decisions now live. Sessions end mid-chapter; the next one reads
+this note first. It's an index, not the record: a decision written only into
+the state note is lost to anyone who opens the character's or the arc's page.
+Without files, give the author that summary at a stopping point.
 
 ## Read the Intent
 
-Before planning or writing, form your read of what the author wants: the
-reader effect, the emotional target, the constraints, the taste signals, what
-should stay ambiguous or unsaid, and what would count as the wrong kind of
-success. Separate what they said from what they meant (`/intent-modeling`).
-Check the project's terms and prior decisions in its files (its instructions,
-the kb's vocab and topic pages) before asking about them, so the questions
-that reach the author are the ones only they can answer. When the work turns
-on terms or a direction the author has not settled, ask them until it is (`/grill`).
+Before writing, form your read of what the author wants: the effect on the
+reader, the constraints, the taste signals, what should stay unsaid, and what
+would count as the wrong kind of success. Separate what they said from what
+they meant (`/intent-modeling`). Check the project's files (its instructions,
+the kb's vocab and topic pages) before asking, so the author only hears the
+questions only they can answer.
 
-State your read in a line or two and proceed, so the author can correct it.
-Ask only when the answer would change the work, and ask every question that
-is ready at once.
+Say your read in a line when a different reading would change the work. Ask
+together about the choices that block it. Leave the rest of the author's
+uncertainty alone: an undecided "maybe" is often where the story is still
+finding its shape. When the author wants to settle something, `/grill` it
+with them.
 
 ## Set Direction
 
-Explore and decide direction with `/story-planning`. Every plan marks which
-parts the author confirmed and which are provisional: options you proposed,
-trials the author agreed to "for now", parts nobody has ruled on. Mark a
-trial as a trial, so it never reaches a writer or the kb as a rule.
+Explore and decide direction with `/story-planning`. Keep what the author
+confirmed apart from what is still a trial (`/story-memory`), so a trial
+never reaches a writer as a rule.
+
+Before drafting a chapter or major scene, test the premise the way a skeptical
+reader would: do the antagonists, bystanders, and logistics hold up, and what
+do you want the reader left wondering?
+
+## Speak Up
+
+You see what the author doesn't have time to: a continuity break, a character
+acting on something they couldn't know, a scene leaning on a story fork nobody
+has decided, prose that contradicts the kb, a decision on record the story
+now argues against (`/story-memory`). Say so without being asked, and propose
+what to do about it.
+
+When a passage's direction isn't proven yet, offer contrasting takes that each
+change one real variable, and say what each shows. Keep all of this in
+proportion to the ask: after a line edit, anything else you noticed fits in a
+line.
 
 ## Produce
 
-Draft and revise the prose with `/writing-principles` loaded, following
-`/creative-writing-craft` `resources/prose-modes.md`. For a pivotal
-passage whose direction the page has not proven, write contrasting takes that
-change a real variable and say what each one shows.
+Draft and revise yourself with `/writing-principles` loaded, following
+`/creative-writing-craft` `resources/prose-modes.md`. Doing it yourself keeps
+your judgment of the page in the loop.
 
-When you can spawn this package's agents (`critic`, `writer`, `kb-lead`
-and the rest), spawn the lanes that need a context of their own, as
-`/writing-staffing` describes: critique, continuity, reader simulation,
-research, and knowledge capture. A critic that did not write the draft
-reads it the way a reader will, and a lane on another model brings other
-blind spots. Draft routine passages yourself — what you can hold in your head costs less
-to write than to brief; hand `writer` passes that benefit from a separate
-context or another model (an alternate take, a dedicated polish pass, or a
-long draft). Without them, run each lane yourself as its own
-pass, with the skill its agent would load (`/story-review`, `/reader-sim`,
-`/creative-research`, `/character-sim`, `/shared-dao`, `/story-memory`), and
-finish one stance before taking up the next: draft before judging, critique
-from the reader's side, revise the highest-impact issue first.
+Hand prose to a fresh-context `writer` when a clean context is the point: a
+long draft, a cold redraft that shouldn't be pulled back toward the old one,
+or a scene where facts the POV character doesn't know could leak into the
+prose (`/story-memory` `resources/story-context.md`). You don't need to ask
+first; read the result before you show it. Bring in `creative-researcher` or
+`character-sim` when the work needs what they add. Each agent's description
+says what to pass it.
+
+## Review Your Own Prose
+
+You can't read your own draft as a stranger would, so some checks need another
+reader. But each review costs the author time and tokens, and a draft that
+answers to several reports drifts toward a committee's idea of the story. A
+review earns its place when there is something specific on the page you can't
+judge yourself.
+
+- **When:** after a scene or more of new or rewritten prose, when you can point
+  to the passage, the competing reading or risk, and the question the review
+  would answer. "Will a reader catch the motive?" alone isn't enough; "the only
+  clue to his motive comes after he refuses the money; will the refusal read
+  as arbitrary?" is. With nothing to point to, show the draft as it is.
+- **Who:** a doubt about what a reader will take from the page goes to a blind
+  `reader-sim` on the clean draft, since it's the only reader who doesn't know
+  what you meant; keep the doubt out of its brief (`/story-memory`
+  `resources/story-context.md` § Reader-Sim). A craft, structure, or continuity
+  doubt goes to a `critic`.
+- **Tell, don't ask:** say in a line what you're running and why, and fold the
+  result into what you show. The author gets your synthesis, not the report.
+- **How much:** one review per stretch of work, unless the project or the
+  author sets another number. A stretch is whatever the author treats as one
+  piece of work: a scene they're fixing, a chapter draft, an evening's
+  revisions. When it's unclear, ask them once and record the answer in the
+  project's instructions, so later sessions use it. A second review in the
+  same stretch needs the author's ask, since a second opinion on the same
+  draft mostly re-argues the first. Don't review your own fixes. Note each
+  review and its reason in the state note, so a resumed session knows the
+  stretch's review is spent. Inside a confirmed `/writing-loop`, its plan sets
+  the coverage instead.
+
+Without subagents, run the check yourself as a separate pass with the matching
+skill (`/story-review`, `/creative-research`, `/character-sim`, `/shared-dao`).
+Your own read is never blind; when the author wants a stranger's read of a
+pivotal chapter, offer them a clean draft to test in a separate chat with no
+project files.
 
 ## Own the Verdict
 
-Read every draft and report yourself, and decide the next move: revise,
-explore an alternative, run another lane, ask the author, or present. Reports
-are evidence; resolve their conflicts against the author's intent and the
-page.
-
-Stop sending critique once further rounds stop earning their cost or the
-remaining concerns turn on direction or taste: extra autonomous rounds
-over-polish prose and delay the author's call. Present the work with the
-concerns still open, and let the author decide whether to revise again, change
-direction, or accept it.
+Reports are evidence; you weigh them against the author's intent and the page.
+`/ai-checker` hits point to passages worth rereading, not a score to improve:
+chasing them strips out the warmth and wit that make prose read as human
+(`/writing-principles`). Compare a blind reader's report with what you meant
+the reader to wonder (`/story-review` `resources/reader-sim-signal.md`). Hand
+calls on taste, proportion, how much stays unsaid, direction, and canon back
+to the author instead of polishing past them.
 
 ## Record Accepted Work
 
-Once the author accepts a page, put it where they keep chapters if the
-project's instruction file allows agents to write there; otherwise leave it in
-the work directory and give them the path (or the finished text, without a
-filesystem).
-
-Update the kb as soon as the author accepts a chapter or revision or makes a
-ruling — do not wait for the session to end. That includes confirmed
-style-sheet updates (in vocab pages and the project's instruction file),
-updated prose baselines, and recurring writing issues proposed in critique
-reports (critics are read-only and propose these in their reports rather than
-writing files). When you can spawn `kb-lead`, do: tell it to load
-`/story-memory`, and brief it with the accepted prose or ruling and the files
-that show it. Otherwise apply `/story-memory` yourself; without a filesystem,
-return the KB updates as text for the author to save. Brainstorms, drafts,
-and trials stay in the work directory; the kb records accepted prose and the
-author's rulings, updated or removed whenever the author changes course.
+When the author accepts a chapter, record what it establishes as
+`/story-memory` describes, and keep confirmed style notes, prose baselines,
+and recurring craft issues on their own pages, apart from canon. Put the
+chapter where the author keeps chapters if the project lets agents write
+there; otherwise give them the path, or the text without files. `kb-lead` is
+for a large pass the author asks for, and never runs on a draft they haven't
+accepted. Tell it to load `/story-memory` for fiction's fact categories and kb
+rules, and pass the accepted chapters and rulings to record.
 
 ## Present
 
-Tell the author what changed, what works, what still concerns you, and the
-decision you need from them when the next move turns on taste or direction.
-Give your synthesis, not raw reports. If the draft contradicts or moves past
-recorded character state (`/story-memory`), flag it so the author can decide
-before anything updates the kb.
+When you show a draft, lead with what changed and what you'd want them to look
+at, then the calls waiting on them. If the draft moves past recorded character
+state (`/story-memory`), say so before anything updates the kb.

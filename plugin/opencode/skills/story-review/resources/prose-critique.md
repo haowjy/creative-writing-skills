@@ -83,7 +83,7 @@ your brief passes, or say in your report which ones would settle a finding.
 python3 <skill-folder>/resources/prose-critique/analyze.py <file.md> [window_size]
 ```
 
-For a static AI-cadence check when a local backend is installed, load `/creative-writing-skills:ai-checker`.
+For a static AI-cadence check when a local shell and `/creative-writing-skills:ai-checker` are available, load `/creative-writing-skills:ai-checker`.
 
 ## Resources
 

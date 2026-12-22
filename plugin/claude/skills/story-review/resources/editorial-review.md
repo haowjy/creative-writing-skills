@@ -41,8 +41,8 @@ of the author's attention.
 
 ## Editorial Memo Shape
 
-- **Overall diagnosis**: the kind of revision this draft needs — not
-  everything that could be improved, but the dominant problem. A draft that
+- **Overall diagnosis**: the kind of revision this draft needs. Give
+  the dominant problem, not everything that could be improved. A draft that
   needs structural work should hear that, not a list of fifty line notes
   that will be moot after restructuring.
 - **Priority queue**: highest-impact fixes first, with rationale. Order by
@@ -89,5 +89,5 @@ from inside the draft, not to take the draft away from them.
 
 **Name what works, briefly.** An editorial memo that only catalogs failures
 teaches the author nothing about their strengths. One or two sentences
-identifying what the draft does well — and why — help the author understand
+identifying what the draft does well (and why) help the author understand
 which instincts to trust during revision.

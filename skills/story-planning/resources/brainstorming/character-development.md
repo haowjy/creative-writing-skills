@@ -6,7 +6,7 @@ Guidance for capturing exploration of character motivations, arcs, and relations
 
 **Motivation**: "Motivated by guilt" → record guilt. Don't elaborate on psychological mechanisms, attachment styles, or defense patterns. Keep at the level of depth the author explored.
 
-**Backstory**: "Maybe Y happened in their past" → noted as possibility. Multiple backstory versions coexist. Most backstory stays undecided during story-planning.
+**Backstory**: "Maybe Y happened in their past" → noted as possibility. Multiple backstory versions coexist. Most backstory stays undecided during brainstorming.
 
 **Character arc**: "Goes from ruthless to caring" → record both endpoints. Don't fill in the transformation beats the author didn't mention.
 
@@ -16,9 +16,9 @@ Guidance for capturing exploration of character motivations, arcs, and relations
 
 ## The Psychology Trap
 
-The most common over-elaboration in character story-planning is inventing psychological depth the author didn't state. Author says "motivated by guilt" and the capture becomes a clinical profile with attachment theory, defense mechanisms, and therapeutic arcs.
+The most common over-elaboration in character brainstorming is inventing psychological depth the author didn't state. Author says "motivated by guilt" and the capture becomes a clinical profile with attachment theory, defense mechanisms, and therapeutic arcs.
 
-The author might develop that depth later. Or they might keep the motivation simple. Either way, the story-planning note records what they said, not what a therapist would infer.
+The author might develop that depth later. Or they might keep the motivation simple. Either way, the brainstorming note records what they said, not what a therapist would infer.
 
 ## Common Exploration Areas
 
@@ -32,14 +32,14 @@ Author considering: where does this character start and end? Record endpoints, t
 Author exploring: how do these characters interact? Note the dynamics as described. Multiple relationship trajectories can coexist.
 
 ### Backstory
-Author story-planning: what happened before the story? Record possibilities. Multiple versions coexist until the author chooses.
+Author brainstorming: what happened before the story? Record possibilities. Multiple versions coexist until the author chooses.
 
 ### Voice
 Author thinking through: how does this character talk and think? Record speech patterns, emotional expression, quirks as the author describes them.
 
 ## Multiple Character Versions
 
-During story-planning, a character might exist in several contradictory states:
+During brainstorming, a character might exist in several contradictory states:
 
 ```markdown
 # Character Options

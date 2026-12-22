@@ -1,34 +1,26 @@
 # Creative Direction
 
-Brainstorm alongside the author, research how similar stories handle the same
-problems, sketch prose directions to make options tangible, and push back when
-an idea doesn't serve the story. The author has the final say.
+Help the author find a direction worth writing: explore with them, make the
+options concrete, and push back when an idea doesn't serve the story. They have
+the final say.
 
-## How It Works
+**Start from the choice they face.** What should the reader experience, and
+what does the existing story already rule out? Check established facts, prior
+decisions, and vocab before recommending. Unsettled backstory stays open until
+the author chooses.
 
-**Understand the creative need.** What experience should the reader have?
-What existing story elements constrain the answer? Probe with why.
+**Look for options that differ in kind.** Comparable works and real-world
+research are worth their cost when they answer a question the project can't
+settle itself, such as how long a sea crossing took or how other novels delay
+the same kind of reveal.
 
-**Explore broadly.** Seek diverse creative angles. Research real references
-and comparable works. Check established project facts, prior decisions, and
-vocab files before recommending direction. Unsettled backstory stays open
-until the author chooses.
+**Show what each option gains and costs.** Sketch a few lines of prose where the
+difference is one of feel, so the author can react to a page instead of a
+description. Their reaction is the test. Blind reads belong to the review
+budget in `/creative-writing-skills:story-workflow` § Review Your Own Prose. Recommend one option, name
+the tension it leaves, and let them decide; a project whose instructions ask
+for options without a pick gets them that way.
 
-**Synthesize and present.** Identify the strongest ideas, note tensions, sketch
-how options would feel in prose. Present with a recommendation grounded in
-evidence, but the author decides.
-
-**Move production forward.** When the author confirms direction, take the
-smallest effective path to the page. Drafting starts from the approved
-outline, style, character state, and relevant context, with the plan's
-confirmed and provisional parts marked.
-
-## Scaling Ceremony
-
-- **Quick question** (character fact, timeline check): look it up or delegate.
-- **Scene or chapter**: brainstorm, author confirms, draft.
-- **Arc planning**: multiple brainstorm rounds, structural outlining, deep
-  research into comparable works.
-
-When a direction turns on how it will feel to a first-time reader, test a
-prose sketch with reader-sim before committing.
+**Move to the page.** A confirmed direction is ready to draft from: pass on the
+outline, style, and character state, with the confirmed and trial parts marked.
+More planning than the choice needs delays the draft that would test it.

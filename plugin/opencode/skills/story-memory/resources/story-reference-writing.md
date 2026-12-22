@@ -1,6 +1,6 @@
 # Story Reference Writing
 
-Load `/creative-writing-skills:llm-writing` if it is not already loaded. This resource is for story
+Load `/creative-writing-skills:llm-writing` if available and not already loaded. This resource is for story
 support material, not narrative prose: clear, durable, source-aware writing
 that supports the story instead of becoming it. Every entry needs a reader, a
 purpose, and a reason to exist. `resources/kb-layout.md` says where each page
@@ -37,6 +37,8 @@ what does it constrain, and what remains unknown?
 ## Decision Capture
 
 Record a creative choice that will affect future work on its topic
-page: the choice, its reason, and what it changes downstream. Update or
-delete it when the author changes course. Name a rejected alternative only
+page: the choice, its reason, and what it changes downstream. Record the
+reason for an author ruling too (or that none was given), so a later session
+can tell whether it still holds. Update or delete it when the author changes
+course. Name a rejected alternative only
 with what ruled it out. Live brainstorm options stay out.

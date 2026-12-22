@@ -1,98 +1,137 @@
 # Prose Modes
 
-Use the smallest mode that satisfies the brief, matching the section below to
-the requested pass.
+Pick the smallest mode that satisfies the brief, and follow its section below.
+Every mode works from the brief, the voice evidence (style files, samples,
+nearby chapters), and the state of each character who appears
+(`/story-memory`).
 
-Before writing a character, read their style and character state
-(`/story-memory`). If character state was not passed to you, find it, and do
-not invent circumstances. When the request contradicts character state, write
-to the request, note the contradiction in your report, and leave character
-state unchanged: the author decides which one is right.
+**A brief limited to what the POV character knows is limited on purpose.** Work
+strictly from the files passed to you. Reading the full arc outline or another
+character's file puts secrets in your head that leak into the prose. Flag a
+missing fact in your report instead of inventing one.
 
-Keep a trial a trial. When the brief marks part of the plan as provisional or
-a trial, test it on the page without hardening it into canon or closing off
-alternatives, and note in your report how it played.
+**Established character state holds.** A request can contradict it by accident,
+and the page would then break continuity without anyone choosing to. A change
+the author asked for, or a brief that marks one as approved or as a trial, can
+depart from it. Report every contradiction and leave the record unchanged.
 
-Before you hand prose back in any mode, check it against the AI prose
-patterns in `/writing-principles` `resources/antipatterns.md`, such
-as negation pairs and tidy-summary endings.
+**A trial stays a trial.** Test the provisional parts of a brief on the page
+without closing off the alternatives, and report how they played.
+
+Before you hand prose back, reread it for default phrasing and for explanation
+that weakens the effect you wanted. `/writing-principles`
+`resources/antipatterns.md` helps diagnose a problem that keeps recurring.
 
 ## Fresh Draft
 
-Build new prose from the brief, outline, style, character state, and relevant canon.
-Decide the scene's pressure before writing: what changes, what the POV wants,
-what the reader should wonder, and what should remain unsaid.
+Decide the scene's pressure before writing: what changes, what the POV
+character wants, what the reader should wonder, and what stays unsaid. Let
+the scene run as long as it needs. If the brief gives no length, don't pick
+one. If the author asked for a length and the beats can't play in real time
+within it, say so in your report instead of compressing scenes that matter
+into summary.
 
-Read before drafting:
-- Scene brief or outline
-- Style for voice, POV, and register
-- Character state for whoever appears
-- Relevant prior scene/chapter context
-- Vocab/canon anchors that constrain terminology or facts
+Write the full beat before judging line polish: discovery and surface polish
+pull against each other, and scoring an early stretch on finish chokes genuine
+turns. Reread the previous beat to carry its voice into the next.
 
-Before writing, check the beat list against the word budget; if too many events
-are packed in to play in real time, flag the mismatch in your report instead of
-compressing scenes that matter into summary.
+`resources/prose-writing.md` covers immersion, rhythm, psychic distance, and
+interiority; `resources/scene-construction.md` covers entry, pacing, and
+transitions. `resources/dialogue.md`, `resources/withholding-and-iceberg.md`,
+`resources/comedy-and-tonal-shift.md`, and
+`resources/action-and-blocking.md` are for scenes that lean on those skills.
 
-Write the full beat before judging line polish. `resources/prose-writing.md`
-governs immersion, rhythm, psychic distance, and interiority;
-`resources/scene-construction.md` governs entry, dialogue, pacing, and
-transitions. Then cut the defaults you did not choose: generic phrases,
-explanatory smoothing, fake clarity, or vague language that avoids a sharper
-choice. Ambiguity, silence, repetition, compression, and fragmentation stay
-when they create the intended reader effect.
+Leave a brief inline note (`<!-- ... -->`) where a line's job isn't visible
+on the page: a planted setup or callback, a deliberate withholding, a beat that
+looks cuttable but carries something a later scene needs, a direction you found
+while drafting. A reviser, human or agent, who can't see why a line is there
+will cut or smooth it. In a sentence, say what the line does to a reader who
+doesn't know your plan; a note that defends the theme ("this shows his grief")
+stiffens the prose and hides a weak line. Skip the note where the page already
+shows the job. When the project keeps this rationale in companion files
+instead, its `AGENTS.md` says where; write it there. Blind reads never see
+notes: in Meridian Flow, `reader-sim` and `critic` read with them stripped;
+elsewhere, strip them first (`/story-memory` `resources/local-files.md`).
+
+Then cut the defaults you did not choose: generic phrases, explanatory
+smoothing, and vague language that avoids a sharper choice. Ambiguity, silence,
+repetition, compression, and fragmentation stay when they create the intended
+reader effect.
 
 ## Revision
 
-Revise from synthesized critique, not from every raw finding. Identify the
-reader effect that failed, then touch the smallest surface that can fix it.
-Preserve voice, strong images, useful ambiguity, and working structure.
-
-Read before revising:
-- Current draft
-- Critique synthesis, prioritized by impact
-- Original brief or author intent
-- Style, character state, and canon relevant to the findings
+Revise from the synthesized critique and the original intent, not from every
+raw finding. Identify the reader effect that failed, then touch the smallest
+surface that can fix it. Preserve voice, strong images, useful ambiguity, and
+working structure.
 
 Revision is not always line editing. A pacing problem might need a cut, a
 scene-order change, or a stronger beat. A voice problem might need different
-interiority, not prettier sentences. Note judgment calls where you decline or
-reinterpret a critique finding.
+interiority, not prettier sentences. Report the findings you declined or
+reinterpreted.
+
+- **Replace or delete before you add.** Weak model-written prose is usually
+  explaining too much already, so an inserted explanation makes it worse.
+- **Keep the facts fixed.** A line edit that changes canon, causality, or
+  backstory slips past everyone, because nobody rereads a polish for plot. Flag
+  a fix that needs a new story fact in your report.
+
+## Cold Redraft
+
+For problems of structure, space, or cadence that run through a whole scene, or
+an area that keeps getting patched and now shows stiff seams. A fresh-context
+writer working from the scene's mission breaks out of the old draft's
+assumptions more cleanly than another local edit.
+
+Read before redrafting:
+- The scene mission, confirmed constraints, and what the prior draft failed to
+  land
+- Style, character state, and the canon the POV character can know
+- The specific images, lines, or beats worth saving, without the full old
+  draft: its phrasing pulls the rewrite back into the same groove
+
+Where the old draft is already in your context, redraft from the mission
+without quoting or patching its lines. A fresh session is cleaner.
+
+Report what changed structurally and which saved elements stayed or were
+dropped.
 
 ## Bridge / Connective Tissue
 
 Connect scenes, compress time, change emotional register, or carry a small
-character moment. The bridge should feel like the same story at a different
-pressure level, not a full scene pretending to be a transition.
+character moment. The bridge should feel like the same story at a lower
+pressure, not a full scene pretending to be a transition.
 
 Read before bridging:
-- Scene/chapter before and after the bridge
-- Required timeline or location change
-- Emotional state entering and leaving
-- Any setup/payoff the bridge must preserve
+- The scene or chapter before and after
+- The required change of time or place
+- Each character's emotional state entering and leaving
+- Any setup or payoff the bridge must preserve
 
-Keep it light. Orient the reader, move time, seed the necessary detail, and
-stop. If the passage develops its own conflict and turn, it has become a scene;
-ask whoever briefed you whether that expansion is wanted.
+Orient the reader, move time, seed the necessary detail, and stop. A passage
+that develops its own conflict and turn has become a scene; ask whoever briefed
+you whether they want one there.
 
 ## Alternate Take
 
-Write a competing approach when direction is not proven on the page. Change a
-real variable: POV distance, entry point, emotional register, reveal timing,
-structure, or scene pressure. Cosmetic variation wastes the pass.
+Write a competing approach when the direction isn't proven on the page. Name
+the one variable this take explores before writing: POV distance, entry point,
+emotional register, reveal timing, structure, or scene pressure. Cosmetic
+variation wastes the pass.
 
-Before writing, name the variable this take explores. After writing, note what
-this take proves or reveals: stronger voice, better tension, cleaner causality,
-more interesting omission, or a direction that should be discarded.
+Report what the take shows: a stronger voice, better tension, cleaner
+causality, a more interesting omission, or a direction to discard.
 
 ## Line Polish
 
-Polish only after structure, causality, and voice are settled. Read the passage
-aloud internally for rhythm and pressure. Cut filler, sharpen images, vary
-sentence movement, and remove explanatory lines that pre-chew the reader's
-experience.
+Polish after structure, causality, and voice are settled, since earlier polish
+gets thrown away with the lines. Read for rhythm and pressure as if aloud. Cut
+filler, sharpen images, vary sentence movement, and remove lines that explain
+what the reader already got.
 
 Do not polish away the point. Keep awkwardness, repetition, fragments,
 withholding, or rough rhythm when those choices express POV, pressure, or the
-scene's intended effect. When a local shell is available, `/ai-checker` can
-flag passages to re-read for synthetic cadence.
+scene's intended effect. `/ai-checker` can flag synthetic cadence to reread
+where there is a local shell.
+
+Sources and writing-process studies: `/writing-principles` `resources/research.md`.

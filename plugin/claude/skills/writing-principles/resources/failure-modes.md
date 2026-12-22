@@ -74,7 +74,7 @@ dread settled over her." Emotional states as direct facts.
 
 **What to do instead.** Show through character-specific action. "She picked up
 her coffee cup with exaggerated care, as if the alternative was throwing it"
-- fury revealed through behavior only this character would exhibit. Show when
+(fury revealed through behavior only this character would exhibit). Show when
 the moment matters (emotional peaks, character-defining choices). Tell when
 emotional texture doesn't matter (transitions, time compression).
 
@@ -182,6 +182,10 @@ what's there. Consistency across a project matters more than any individual
 sentence being optimal. If the project uses em dashes constantly, use em
 dashes. If it's casual first-person, stay casual.
 
+**Why the instinct fires.** The default register is the average of training
+data, and producing it is easier than overriding it to match an arbitrary
+specific style.
+
 ---
 
 ## Austere-fable retreat
@@ -202,7 +206,7 @@ while hollowing out the story's voice.
 
 ## Symmetrical echo-parry dialogue
 
-**What happens.** Two characters trade clipped 2–6 word lines that mirror each
+**What happens.** Two characters trade clipped lines that mirror each
 other's cadence and syntax like rhetorical ping-pong.
 
 **What to do instead.** Make turns asymmetric: let one character ramble while
@@ -212,7 +216,3 @@ answer past each other rather than echoing the previous line's shape.
 **Why the instinct fires.** Short, balanced exchanges read as punchy and
 dramatic in isolation, so the model falls into a rhythmic loop across a whole
 conversation.
-
-**Why the instinct fires.** The default register is the average of training
-data, and producing it is easier than overriding it to match an arbitrary
-specific style.

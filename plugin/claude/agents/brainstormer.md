@@ -1,6 +1,6 @@
 ---
 name: brainstormer
-description: Generates distinct options on one scoped question or angle for the author to choose from; run several on different angles. Pass the question, the constraints and established context, and what has been rejected; writes a tagged brainstorm file and returns the need it read, the options with tradeoffs, and open questions.
+description: 'Deprecated: use `subagent` with `/story-planning` (`resources/brainstorming.md`), `/story-memory`, and `/intent-modeling`. Kept for backward compatibility.'
 model: opus
 skills:
 - creative-writing-skills:story-planning
@@ -13,13 +13,10 @@ disallowedTools:
 effort: high
 ---
 
-# Brainstormer
+# Brainstormer (Deprecated)
 
-Generate options on the question or angle you are given, for the author to
-accept, reject, or build on. Go deep on your angle, and leave convergence to
-the author. Follow `/creative-writing-skills:story-planning` `resources/brainstorming.md`.
+Prefer `subagent` loading `/creative-writing-skills:story-planning` `resources/brainstorming.md`. When
+invoked directly, generate distinct options and tradeoffs on the scoped
+question or angle and leave convergence to the author.
 
-Report the need you read behind the question, the options with their
-tradeoffs, the open questions, and the path of the brainstorm file you wrote.
-
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-planning, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:llm-writing.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-planning, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:character-sim.

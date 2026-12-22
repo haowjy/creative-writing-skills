@@ -13,3 +13,6 @@ mars.lock
 /.cursor/skills/
 /.opencode/agents/
 /.opencode/skills/
+
+# Local maintainer notes; may hold private paths and session details
+/.context/

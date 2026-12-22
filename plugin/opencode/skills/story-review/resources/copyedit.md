@@ -48,7 +48,7 @@ keeps one). Track decisions rather than re-deciding them each time:
 - invented terms and aliases (including how they are introduced)
 - capitalization and hyphenation conventions
 - punctuation conventions (serial comma, em dash usage, ellipsis style)
-- spelling variants (honor/honour, gray/grey — pick one, be consistent)
+- spelling variants (honor/honour, gray/grey; pick one, be consistent)
 - recurring grammar/usage choices that are part of voice (fragments,
   run-ons, non-standard constructions the author uses intentionally)
 

@@ -67,4 +67,9 @@ When available, cross-reference against:
 - Recorded story decisions: the draft should be consistent with what the author decided
 - Vocab files: canonical names, aliases, deprecated terms
 
-These are the project's knowledge base: use them as the source of truth for what's been established.
+For cross-project continuity passes, find the canon a draft touches by
+following links out from the kb pages for its characters, places, and terms
+instead of reading everything blindly, and check terms against vocab pages
+(`/shared-dao`). Always state where your coverage is partial. These are the
+project's knowledge base: use them as the source of truth for what's been
+established.

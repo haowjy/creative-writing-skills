@@ -1,43 +1,25 @@
-# Other Harnesses
+# Other Harnesses (Codex, Cursor, OpenCode, Grok, Antigravity)
 
-The plugin also builds for Codex, Cursor, OpenCode, and Grok. Codex and
-OpenCode load skills but not agents, so use the `creative-writing-muse` skill
-there; Cursor and Grok load the agents too.
+Use this walkthrough when onboarding a project on Codex, Cursor, OpenCode,
+Grok, or Antigravity. All five have local filesystem access, so write
+`AGENTS.md`, `kb/`, and `kb/styles/` directly to the project (and create a
+`work/` or `scratch/` folder if the project doesn't already have one).
 
-## Codex
+## Skill-Only Harnesses (Codex, OpenCode)
 
-```bash
-codex plugin marketplace add haowjy/creative-writing-skills
-codex plugin add creative-writing-skills@creative-writing-skills
-```
+Skills load; agents do not.
 
-Skills load; agents do not. For setup, run the `project-setup` skill. For
-writing, load `creative-writing-muse` and work in one session: plan, draft,
-critique, revise.
+- After settling `AGENTS.md`, `kb/`, and any initial `kb/styles/` files, direct
+  the author to load `creative-writing-muse` for fiction or
+  `nonfiction-writing` for non-fiction, working in one session.
 
-## Cursor
+## Agent-Capable Harnesses (Cursor, Grok, Antigravity)
 
-```bash
-agent plugin marketplace add https://github.com/haowjy/creative-writing-skills
-```
+Both agents and skills load.
 
-Then install the plugin from Cursor's Customize UI. For local development,
-point the agent at the built tree: `agent --plugin-dir <checkout>/plugin/cursor`.
-Agents and skills load.
-
-## OpenCode
-
-```bash
-opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
-```
-
-Skills load; agents do not. Use `creative-writing-muse` as above.
-
-## Grok
-
-```bash
-grok plugin marketplace add https://github.com/haowjy/creative-writing-skills
-grok plugin install creative-writing-skills --trust
-```
-
-Agents and skills load from the same tree Claude Code uses.
+- After settling `AGENTS.md`, `kb/`, and any initial `kb/styles/` files, direct
+  the author to start `muse` (multi-agent fiction), `spark` (lightweight
+  single-chat fiction), or `press` (non-fiction), for example with `agy --agent muse`
+  in Antigravity, or by selecting the agent in Cursor or Grok.
+- Note for Antigravity: agent files run on the session's active model and
+  effort rather than per-agent model lists.

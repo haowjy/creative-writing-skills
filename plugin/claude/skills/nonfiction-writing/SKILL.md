@@ -8,8 +8,11 @@ metadata:
 
 # Nonfiction Writing
 
-For articles, essays, posts, and research pieces. Pairs with `/creative-writing-skills:llm-writing`
-for reader framing, plain word choice, and avoiding AI prose tells.
+For articles, essays, posts, and research pieces. Pairs with
+`/creative-writing-skills:writing-principles` (`resources/nonfiction.md`) for reader trust and the tells
+of AI prose, and `/creative-writing-skills:llm-writing` for reader framing and plain word choice. Start
+from what the writer brought (research, framing, a draft to write or review)
+and stop when it's done.
 
 ## Thesis
 
@@ -21,31 +24,42 @@ around a vague frame.
 
 Check `AGENTS.md` and list the project before writing to find where it keeps
 research notes and drafts (for example `research/`, `sources/`, `notes/`, or
-`kb/`). When a project has no layout recorded yet (or folders move), record where
-drafts and research notes live in `AGENTS.md` so later sessions find them. Keep
-source notes separate from the draft.
+`kb/`). When the layout isn't recorded yet, or folders move, note it in
+`AGENTS.md` so later sessions find them. Keep source notes separate from the
+draft.
 
 - Back factual claims, figures, and quotes with saved source notes that carry a
   locator (URL, or title/page/date for print and interviews) and note what was
   actually read (full page, abstract, or snippet).
 - Cite where a claim started rather than who repeated it. When sources
   disagree, record both and say which is more current or authoritative.
-- Surface unsupported claims, stale numbers, and open gaps openly instead of
-  smoothing over them with confident prose.
+- Flag unsupported claims, stale numbers, and missing evidence. Confident prose
+  over a gap costs the reader's trust in everything around it.
 
 ## Expository Craft
 
-- Lead with the point, the stakes, or a concrete case. Cut throat-clearing
-  openings that define the topic from first principles before getting to the
-  argument.
-- Ground claims in concrete examples, named cases, and real numbers rather than
-  abstractions.
-- Don't wrap a nuanced piece in a tidy aphorism ending; see `/creative-writing-skills:llm-writing` for
-  AI prose tells and voice craft.
+- Match the writer's register and cadence from their existing pieces or style
+  notes. Plain word choice serves their voice; it doesn't replace it.
+- Lead with the point, ground claims in concrete examples and numbers, and cut
+  throat-clearing and tidy aphorism endings.
 
 ## Structure Before Polish
 
-When reviewing or revising a draft, judge the argument and evidence first:
-does the thesis hold, does each section earn its place, are the claims backed
-by the saved sources, and where would a skeptical reader push back? Fix gaps
-in logic, ordering, and evidence before polishing sentences.
+Judge the argument and evidence before the sentences: does the thesis hold, does
+each section earn its place, do the saved sources back the claims, and where
+would a skeptical reader push back? Polish spent on a section that then gets cut
+or moved is wasted.
+
+## Fresh Eyes
+
+You can't read your own draft as a stranger would. The two outside reads answer
+different questions, and each costs the writer time and tokens:
+
+- `cold-reader` finds where a stranger stops following, and wording that only
+  makes sense inside your conversation (`/creative-writing-skills:llm-writing`
+  `resources/cold-read.md`).
+- A blind `reader-sim` reports how a particular target reader takes the
+  argument (`/creative-writing-skills:reader-sim` `resources/nonfiction.md`).
+
+Without subagents, check comprehension against `/creative-writing-skills:llm-writing` in a separate
+pass, or offer the writer a clean draft to test in a fresh chat.

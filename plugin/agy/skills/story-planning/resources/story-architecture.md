@@ -32,7 +32,7 @@ other. Can you reorder the scenes without the story breaking? If yes, the
 structure is a sequence, not a plot.
 
 **Stakes that escalate.** Each structural level should raise the stakes from
-the previous one. Escalation doesn't always mean bigger explosions — stakes can
+the previous one. Escalation doesn't always mean bigger explosions. Stakes can
 escalate emotionally, morally, or informationally.
 
 **Setup and payoff.** Every significant payoff needs setup, and every
@@ -41,6 +41,18 @@ arrives. Track open setups explicitly across arcs.
 
 **Tension and release.** Sustained tension becomes numbness. The reader needs
 variation in intensity at every scale: within scenes, chapters, and arcs.
+
+## Zoom-Layered Dependency Graphs (Optional)
+
+For multi-arc or multi-POV stories where causal chains, setups/payoffs, and
+asymmetric character knowledge outgrow linear outlines, track structure at
+zoomed layers: a coarse saga spine, a detailed active arc (setup-to-payoff
+dependencies and knowledge gates), and loose chapter seeds that stay open to
+live discovery. Keep the project's existing Markdown files as the single source
+of truth agents read directly, and use `/atlas` optionally where installed and
+usable when the author wants an interactive visual map. Keep future arcs
+provisional so graphs clarify dependencies without choking discovery on the
+page.
 
 ## Resources
 

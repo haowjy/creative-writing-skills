@@ -11,7 +11,7 @@ may be doing necessary setup; a scene that reads well may be structurally
 redundant. You cannot make developmental judgments from a single passage.
 
 Separate structural problems from execution problems. A scene that
-dramatizes the right beat but does it clumsily is an execution issue — it
+dramatizes the right beat but does it clumsily is an execution issue: it
 needs rewriting, not cutting. A scene that dramatizes the wrong beat, or a
 beat that has no structural function, is a developmental issue no amount of
 rewriting will fix.
@@ -29,12 +29,17 @@ chapter-level diagnosis unreliable.
 - **Causality**: do events cause or complicate each other, or merely follow
   in sequence? Could scenes be reordered without breaking the story? If yes,
   the structure is a chronicle, not a plot.
-- **Scene function**: what changes by the end of each scene — character
-  knowledge, relationships, power dynamics, stakes, emotional state? If
+- **Skeptical practicality**: do off-POV actors, obstacles, and logistics hold
+  up practically rather than existing only to serve the protagonist's beat?
+  (`resources/prose-critique/structure.md` § Skeptical Practicality.)
+- **Scene function**: what changes by the end of each scene (character
+  knowledge, relationships, power dynamics, stakes, emotional state)? If
   nothing changes, the scene is a candidate for cutting or compression.
 - **Pacing**: where does pressure rise, plateau, rush, or sag? Watch for
-  sustained intensity without variation (numbing) and sustained quiet
-  without tension (drifting).
+  sustained intensity without variation (numbing), sustained quiet without
+  tension (drifting), and `linear narrative shape` (`/writing-principles`
+  `resources/antipatterns.md`) where escalation runs in a predictable straight
+  line without detours or reversals.
 - **Character arc**: are decisions motivated by established want, fear,
   wound, pressure, or new information? Or do characters do what the plot
   needs regardless of who they are?
@@ -43,7 +48,9 @@ chapter-level diagnosis unreliable.
   tension.
 - **Information design**: what is withheld, revealed, repeated, or
   explained? Is the reader holding questions that create forward pull, or
-  has the draft answered everything too early?
+  has the draft answered everything too early? When blind `reader-sim` signal is
+  available, diff its questions against intended hooks
+  (`resources/reader-sim-signal.md`).
 - **Genre contract**: is the draft paying the kind of reward it promised? A
   mystery that never lets the reader reason alongside the detective breaks
   its contract. A romance that doesn't let the reader feel the connection

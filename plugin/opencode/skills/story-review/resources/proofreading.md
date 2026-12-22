@@ -8,7 +8,7 @@ error reveals a larger unresolved issue.
 ## Method
 
 Read slowly and literally. Proofreading is the one editorial pass where you
-are not reading for meaning, flow, or pleasure — you are reading for the
+are not reading for meaning, flow, or pleasure. You are reading for the
 surface. Reading at normal speed causes your mind to auto-correct errors and
 fill in missing words. Slow down.
 
@@ -20,7 +20,7 @@ a new paragraph. Compare against the established decisions.
 Separate your proofing pass from any developmental or line-level reactions.
 If you notice a structural problem or a voice issue, note it under a
 separate heading at the end of your report. Do not mix proofing corrections
-with craft observations — the author may have closed the structural
+with craft observations. The author may have closed the structural
 revision and does not expect to reopen it.
 
 ## Check

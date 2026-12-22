@@ -6,7 +6,7 @@ Patterns that distinguish AI-generated prose from human-written prose. Organized
 
 These patterns have been identified in peer-reviewed studies with measurable effect sizes. They're worth investigating when you spot them, though none are proof in isolation.
 
-**Sources:** Kobak et al. (2024), BEA 2025 shared task, Ghostbuster (NAACL 2024), RAID (ACL 2024), Nature HSSCOMMS (2025), Shaib et al. (EMNLP 2024), "Creativity Has Left the Chat" (2024).
+**Sources:** See `resources/research.md` for background and links where verified (Kobak et al. 2024, BEA 2025, Ghostbuster, RAID, Nature HSSCOMMS 2025, Shaib et al., "Creativity Has Left the Chat", StoryScope).
 
 ### Lower lexical variability
 AI text tends to reuse a narrower working vocabulary than human text of comparable length and genre. Measurable via MATTR (Moving Average Type-Token Ratio) or similar windowed metrics. Raw TTR is unreliable at varying text lengths.
@@ -38,6 +38,9 @@ Sentences fall into one structure even as the content changes: the same clause o
 ### Attractor-state fluency
 The prose reads smoothed rather than written: every passage gets the same measured control, mundane or devastating, and emotional peaks get the tone of transitions. Alignment homogenizes tone and style beyond word repetition. Flag it as a holistic finding when the prose reads well but doesn't feel lived-in.
 
+### Linear narrative shape
+Scenes and chapters advance in a straight, low-variance line from setup to escalation to payoff, with uniform paragraph density and few false starts, digressions, asymmetric detours, or mid-scene reversals. Narrative-level features separate AI from human fiction across full stories even after surface style rewrites, because human stories vary widely in shape while models cluster in one predictable progression (`resources/research.md`). Flag it when the predictability flattens tension or makes the turn feel mechanical.
+
 ## Community-Identified Structural Patterns
 
 These patterns are widely recognized by writers and editors who work with AI output. They haven't been formally studied with controlled experiments, but they're consistent enough across models and prompting approaches to be useful investigation triggers.
@@ -59,6 +62,9 @@ Every moment treated as profound: a conversation about dinner plans carries the 
 
 ### Tidy-summary endings
 Scenes and chapters end with a paragraph that summarizes the emotional meaning of what just happened. "As I watched the sunset, I realized that..." or "For the first time, I understood that..." Real prose more often ends on action, image, or dialogue: letting the reader draw the conclusion.
+
+### Substitute profundity
+Short, sculpted, fake-wise aphorism kickers ("The road never asked who paid." / "Fear is a choice. So is power.") that perform weight without earning it. These are distinct from verbose tidy-summary endings. Replace the aphorism with the concrete action, sensory detail, or causal beat the scene actually earned (`resources/research.md`).
 
 ### Negation pairs
 A sentence denies one reading so the next can name the "real" one: "It wasn't anger. It was something quieter." The pair performs insight without delivering any: the denied reading is one nobody held, and the replacement is usually vaguer than a concrete image would be. Once is a choice; several in a chapter is a tic. The fix is usually to cut the denial and render the thing itself through what the character does or notices.
