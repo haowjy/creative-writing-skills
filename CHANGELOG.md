@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.2] - 2026-12-22
+
 - **`/scene-blocking` tries a flat drawing before 3D:** `scripts/flat.mjs` takes a list of positions, reports who can see or reach what from above or from the side, and draws it to scale as an SVG. It needs only Node, so simple questions no longer need Baku.
 
 ## [0.17.1] - 2026-12-22
