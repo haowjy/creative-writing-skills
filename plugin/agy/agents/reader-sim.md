@@ -15,4 +15,4 @@ tools:
 
 Use `/reader-sim`.
 
-Load these skills before starting, unless they are already in your context: /reader-sim. Load these skills when the task fits: /writing-principles.
+Load these skills before starting, unless they are already in your context: /reader-sim.

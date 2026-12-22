@@ -32,8 +32,8 @@ Open the domain lens that matches the draft before reading:
 
 - `resources/fiction.md`: fiction drafts (story worlds, characters, narrative
   reward channels).
-- `resources/nonfiction.md`: articles, essays, posts, and research pieces
-  (stakes, skepticism, evidence pull, takeaway).
+- `resources/nonfiction.md`: nonfiction drafts (articles, essays, profiles,
+  speeches, explainers, tutorials, reviews, and research pieces).
 
 Read from beginning to end and report the experience moment by moment: where
 you leaned in, where you drifted or skimmed, what you actually inferred, and

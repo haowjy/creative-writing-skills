@@ -76,8 +76,10 @@ A clean copy of the draft, plus what this critic's focus judges it against:
 - **Character state**, for character and continuity
 - **Canon, timeline, and vocab pages** the draft touches, for continuity; a
   cross-project check can follow the kb's links itself
-- **Known issues** and earlier critique, so it can tell recurring problems from
-  new ones
+- **Known project issues** (such as `kb/issues/`), so it can tell recurring
+  project tics from deliberate style choices. Leave prior scores, round numbers,
+  and earlier review verdicts on this same draft out of a fresh critic's brief
+  so they don't anchor its judgment; compare reports across rounds yourself.
 
 Name the skills the lane needs: `/creative-writing-craft` for structure,
 prose, voice, editorial review, developmental, or line edits; `/worldbuilding`
@@ -92,9 +94,9 @@ when asking a critic to compare takes.
 Pass three things: a clean copy of the draft (`/story-memory` § Notes on a
 Chapter), the reader
 persona, and what this reader already knows (earlier chapters or context).
-Outlines, beat sheets, author intent, and writer rationales stay out, and so
-does the doubt that made you run it: a reader told what to look for is no
-longer blind. The value of the read is the gap between what you meant and what
+Outlines, beat sheets, author intent, writer rationales, and prior review
+scores, round numbers, or verdicts stay out, and so does the doubt that made
+you run it: a reader told what to look for is no longer blind. The value of the read is the gap between what you meant and what
 a stranger found, and a reader who knows the plan closes that gap for you.
 Check the doubt against its report yourself (`/story-review`
 `resources/reader-sim-signal.md`).
@@ -133,7 +135,10 @@ blind spots; otherwise vary the focus or the persona.
 ## Between Passes
 
 Carry forward what the last pass learned: the files it made, and the reasoning
-behind them. A writer revising needs what the prior draft discovered.
+behind them. A writer making targeted revisions needs what the prior draft
+discovered. For a cold redraft, give the normal writer brief (§ Writers), plus
+what the prior draft failed to land and any lines worth saving. Leave out the
+rejected draft and the chat history.
 
 Settle names before handing off. When the author chooses or corrects a term,
 record the canonical name, its meaning, aliases still in use, and what it

@@ -110,6 +110,8 @@ judge yourself.
   doubt goes to a `critic`.
 - **Tell, don't ask:** say in a line what you're running and why, and fold the
   result into what you show. The author gets your synthesis, not the report.
+  Follow `/story-memory` `resources/story-context.md` on what each reviewer
+  sees, and compare reports across rounds yourself.
 - **How much:** one review per stretch of work, unless the project or the
   author sets another number. A stretch is whatever the author treats as one
   piece of work: a scene they're fixing, a chapter draft, an evening's
@@ -136,6 +138,39 @@ chasing them strips out the warmth and wit that make prose read as human
 the reader to wonder (`/story-review` `resources/reader-sim-signal.md`). Hand
 calls on taste, proportion, how much stays unsaid, direction, and canon back
 to the author instead of polishing past them.
+
+## When It's Stuck
+
+Stop polishing sentences in the same thread when any of these shows up:
+
+- **Repeat rejection:** the author rejects two takes in a row, or says the page
+  still feels flat without pointing to a line fix.
+- **Confirmed blind-reader miss:** a blind `reader-sim` misreads a turn you
+  already revised to fix. (This doesn't buy an extra review beyond the
+  stretch's budget, and don't wait for a `critic` to stop finding notes; an
+  adversarial critic can always argue taste.)
+- **Same-axis spinning:** new brainstorms or takes swap wording or props while
+  leaving the same setup, room, POV, or conflict intact.
+- **Plot-convenience or bloat:** reaching the next beat forces a character out
+  of character, or the draft grows longer each pass to patch earlier
+  assumptions.
+
+Tell the author what you think is actually wrong and propose one of these:
+
+- **Step up one level:** revisit the scene's premise, whose POV it's in, where
+  it starts or ends, or whether to cut or merge it before editing another line.
+- **Cold redraft in a fresh context:** hand a fresh `writer` a cold-redraft
+  brief (`/story-memory` `resources/story-context.md` § Between Passes;
+  `/creative-writing-craft` `resources/prose-modes.md`).
+- **Break same-axis brainstorming:** keep a short list of rejected pitches so
+  they don't return, explicitly name and ban the obvious defaults, and look for
+  options that change a real variable (incentive, who knows what, cost, timing).
+  When testing prose directions, generate 2 or 3 contrasting takes independently
+  without letting them read each other, and put the fork to the author instead
+  of guessing again.
+
+Without subagents, redraft from the brief without quoting the old draft, or
+give the author the brief to run in a fresh chat.
 
 ## Record Accepted Work
 

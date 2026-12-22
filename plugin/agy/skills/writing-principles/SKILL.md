@@ -1,7 +1,7 @@
 ---
 name: writing-principles
 description: |
-  Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with consolidated AI tells and nonfiction addenda in resources/. Load when drafting, critiquing, simulating readers, or diagnosing why prose feels flat.
+  Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with consolidated AI tells and nonfiction addenda in resources/. Load when drafting, critiquing, or diagnosing why prose feels flat.
 metadata:
   type: principle
 ---

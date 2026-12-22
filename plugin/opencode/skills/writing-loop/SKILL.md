@@ -23,7 +23,7 @@ the first spawn, propose these and get their yes:
 
 - **The scene:** what it must do, which beats are confirmed and which are
   trials, and what a first-time reader should be left feeling or wondering
-  (`/creative-writing-skills:story-planning` `resources/story-architecture/chapter-and-scene.md`).
+  (`/creative-writing-skills:story-planning` `resources/outlining.md`).
 - **The premise:** the result of the skeptical-reader test in
   `/creative-writing-skills:story-workflow` § Set Direction. A hole is cheapest to fix before the
   prose exists.
@@ -40,13 +40,19 @@ draft or report is evidence for your next move, not a reason to stop and ask.
 Log each spawn and its reason in the state note.
 
 Review one clean copy (`/creative-writing-skills:story-memory` § Notes on a Chapter) and don't edit the
-chapter while it's out, so every report describes the same text. Label a
-`reader-sim` report non-blind when its context held spoilers or the plan. When several fixes point to the same fault,
-repair the beat or scene that causes it, because patched lines leave the cause
-in place; a cold redraft (`/creative-writing-skills:creative-writing-craft`
-`resources/prose-modes.md`) frees a draft whose structure keeps pulling
-revisions back. Changes to the agreed story, emphasis, or canon go to the
-author.
+chapter while it's out, so every report describes the same text. Brief each
+fresh reviewer per `/creative-writing-skills:story-memory` `resources/story-context.md` (no prior
+scores, round numbers, or earlier review verdicts). Label a `reader-sim` report
+non-blind when its context held spoilers or the plan.
+
+When several fixes point to the same fault, a fresh `reader-sim` confirms a
+misread you already revised to fix, or revisions oscillate between word swaps
+and invented plot beats (or bloat the draft), stop patching lines. If a round
+remains in the agreed plan, repair the beat or scene that causes it, or run a
+cold redraft (`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`;
+`/creative-writing-skills:story-memory` `resources/story-context.md` § Between Passes). If the agreed
+rounds are spent, hand the draft back with the defect named. Changes to the
+agreed story, emphasis, or canon go to the author.
 
 ## Stop and Hand It Back
 

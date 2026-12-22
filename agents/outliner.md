@@ -1,6 +1,6 @@
 ---
 name: outliner
-description: "Deprecated: use `subagent` with `/story-planning` (`resources/story-architecture/chapter-and-scene.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility."
+description: "Deprecated: use `subagent` with `/story-planning` (`resources/outlining.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility."
 model-invocable: false
 models:
   - sonnet
@@ -28,7 +28,7 @@ approval: never
 
 # Outliner (Deprecated)
 
-Prefer `subagent` loading `/story-planning` `resources/story-architecture/chapter-and-scene.md`.
+Prefer `subagent` loading `/story-planning` `resources/outlining.md`.
 When invoked directly, turn confirmed direction into outlines at the requested
 level, validate any Mermaid diagrams with `/md-validation`, and report the
 files written and open structural questions.

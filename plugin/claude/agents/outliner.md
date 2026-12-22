@@ -1,6 +1,6 @@
 ---
 name: outliner
-description: 'Deprecated: use `subagent` with `/story-planning` (`resources/story-architecture/chapter-and-scene.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility.'
+description: 'Deprecated: use `subagent` with `/story-planning` (`resources/outlining.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility.'
 model: sonnet
 skills:
 - creative-writing-skills:story-planning
@@ -13,7 +13,7 @@ effort: high
 
 # Outliner (Deprecated)
 
-Prefer `subagent` loading `/creative-writing-skills:story-planning` `resources/story-architecture/chapter-and-scene.md`.
+Prefer `subagent` loading `/creative-writing-skills:story-planning` `resources/outlining.md`.
 When invoked directly, turn confirmed direction into outlines at the requested
 level, validate any Mermaid diagrams with `/creative-writing-skills:md-validation`, and report the
 files written and open structural questions.

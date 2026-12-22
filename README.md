@@ -177,7 +177,7 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 |---|---|
 | **muse** | Author-facing creative partner for all story work: talks, plans, and drafts with you, hands off critique and knowledge capture, and owns the verdict |
 | **spark** | Lighter creative partner: plans, matches your voice, drafts, reviews and keeps your story notes in one conversation, without critique or research lanes |
-| **press** | Author-facing nonfiction partner for articles, essays, posts, and research pieces: clarifies reader and thesis, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
+| **press** | Author-facing nonfiction partner for articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces: matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
 | **writer** | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) for passes that need their own session |
 | **critic** | Diagnoses a draft in one lane: a focus area (structure, character, voice, prose, or cross-project continuity with `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
 | **reader-sim** | Blind experiential reader response to a fiction or nonfiction draft, moment by moment |
@@ -207,7 +207,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **creative-research** | Research for factual grounding: historical detail, cultural texture, domain accuracy, how other authors handled similar material |
 | **project-setup** | One-time guided setup (you start it): interviews you, then creates `AGENTS.md`, the kb layout, and style files |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
-| **nonfiction-writing** | Nonfiction craft for articles, essays, posts, and research pieces: thesis framing, sourced research notes, expository craft, and structure-first revision |
+| **nonfiction-writing** | Nonfiction craft across forms (articles, essays, profiles, speeches, explainers, tutorials, reviews, research): reader jobs, five craft levers, sourced research notes, form failure modes, and structure-first revision |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
 The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `research-web`, `swarm`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell, so neither is in the claude.ai uploads.

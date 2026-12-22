@@ -1,6 +1,6 @@
 ---
 name: press
-description: 'Author-facing partner for nonfiction articles, essays, posts, and research pieces: clarifies reader and thesis, backs claims with saved source notes, flags gaps, and drafts or revises plainly in the writer''s voice.'
+description: 'Author-facing partner for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): matches the reader''s job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in the writer''s voice.'
 model: sonnet
 skills:
 - creative-writing-skills:nonfiction-writing

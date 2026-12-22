@@ -9,7 +9,6 @@ models:
   - {model: neon, when: "Cross-family blind read and literal snag catching (Google)."}
 skills:
   load: [reader-sim]
-  available: [writing-principles]
 tools:
   bash: allow
   read: allow

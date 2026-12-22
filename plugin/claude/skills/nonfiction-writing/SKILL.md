@@ -1,24 +1,52 @@
 ---
 name: nonfiction-writing
 description: |
-  Load when planning, researching, drafting, or revising nonfiction: articles, essays, posts, and research pieces. Covers thesis framing, sourced research notes, expository craft, and structure-first revision.
+  Load when planning, researching, drafting, or revising nonfiction: articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces. Covers reader jobs, craft levers, sourced research notes, form failure modes, and structure-first revision.
 metadata:
   type: reference
 ---
 
 # Nonfiction Writing
 
-For articles, essays, posts, and research pieces. Pairs with
-`/creative-writing-skills:writing-principles` (`resources/nonfiction.md`) for reader trust and the tells
-of AI prose, and `/creative-writing-skills:llm-writing` for reader framing and plain word choice. Start
-from what the writer brought (research, framing, a draft to write or review)
-and stop when it's done.
+For articles, essays, profiles, speeches, explainers, tutorials, reviews, and
+research pieces. Pairs with `/creative-writing-skills:writing-principles` (`resources/nonfiction.md`)
+for reader trust and empirical AI tells, and `/creative-writing-skills:llm-writing` for reader framing
+and plain word choice. Start from what the writer brought (research, framing,
+lived material, or a draft to write or review) and stop when it's done.
 
-## Thesis
+## Reader Job and Levers
 
-Settle what the piece is arguing or exploring before drafting. If the thesis is
-still provisional, say so and let the research test it rather than writing
-around a vague frame.
+Start from **what the reader came to do and what they already know**. Don't
+force every piece into a thesis-first analytical post: leading with the point
+fits readers who came to decide, act, or look something up, and fights readers
+who came to live through a story, think alongside someone, or be moved.
+
+Set five levers from the writer's material and intent (ask only when a
+different answer would change the piece; forms below are example settings, not
+templates):
+
+- **Where the point lands:** stated early (briefs, arguments, how-tos), earned
+  late or discovered on the way and left partly open (personal or exploratory
+  essays, narrative pieces), or oscillating between *what is* and *what could
+  be* (speeches, persuasive pieces). Any form can open without a thesis; none
+  can open without a reason to read on.
+- **What pulls the reader forward:** a task to finish, an open question, a
+  sequence of events (*anecdote* alternating with *reflection*), contrast, or
+  the company of a specific mind.
+- **What earns belief:** reasoning and numbers, witnessed scenes and lived
+  experience, direct quotation from the work being judged, or earned speaker
+  authority. **Never invent witnessed scenes, quotes, or personal anecdotes**;
+  ask the writer for real material or stay in the register the sources support.
+- **Distance and proportion:** live scene vs. summary, concrete case vs.
+  explanation, and what to leave for the reader to connect. Keep one reader
+  job in charge: mixing scene and digression works when they serve one job,
+  while stuffing background explanation into step-by-step instructions breaks
+  both.
+- **Stance and voice:** guide, peer thinking aloud, witness, advocate, or
+  critic, and how exposed or certain the writer is. Match the writer's register
+  and cadence from their existing pieces or style notes, and protect their
+  stance and pronouns when revising (`/creative-writing-skills:writing-principles`
+  `resources/nonfiction.md`).
 
 ## Sources and Research Notes
 
@@ -36,30 +64,42 @@ draft.
 - Flag unsupported claims, stale numbers, and missing evidence. Confident prose
   over a gap costs the reader's trust in everything around it.
 
-## Expository Craft
-
-- Match the writer's register and cadence from their existing pieces or style
-  notes. Plain word choice serves their voice; it doesn't replace it.
-- Lead with the point, ground claims in concrete examples and numbers, and cut
-  throat-clearing and tidy aphorism endings.
-
 ## Structure Before Polish
 
-Judge the argument and evidence before the sentences: does the thesis hold, does
-each section earn its place, do the saved sources back the claims, and where
-would a skeptical reader push back? Polish spent on a section that then gets cut
-or moved is wasted.
+Judge whether the piece does its reader job and whether the evidence holds
+before polishing sentences; polish spent on a section that gets cut or moved is
+wasted. Check the failure mode that breaks the kind of piece you're writing:
+
+- **Argument and research:** hollow concessions (*"balanced, complementary
+  approach"*) instead of meeting the strongest objection on its own ground;
+  unbacked claims or smoothed uncertainty; claims shifting silently during
+  editing.
+- **Narrative, profile, and memoir:** real material forced into a neat arc,
+  one vivid anecdote standing in for a typical case, or events with no turn or
+  insight (situation without a story).
+- **Exploratory essay:** turns that teach nothing, or retreating to *"it's
+  complex"* instead of naming what changed.
+- **Speech and persuasive:** essay prose written for the eye instead of the
+  ear, too many ideas for a listener who can't reread, or spelling out
+  conclusions the audience should draw.
+- **Tutorial, how-to, and explainer:** blurring studying with working
+  (explanation dumped into steps), wrong assumed starting knowledge, or too
+  many new ideas introduced at once.
+- **Criticism and review:** balanced pros-and-cons without quoting or pointing
+  closely at the work itself.
 
 ## Fresh Eyes
 
-You can't read your own draft as a stranger would. The two outside reads answer
-different questions, and each costs the writer time and tokens:
+You can't read your own draft as a stranger would. Pass a fresh reader clean
+prose without prior scores, round numbers, or your defense of why it works. The
+two outside reads answer different questions, and each costs the writer time
+and tokens:
 
 - `cold-reader` finds where a stranger stops following, and wording that only
   makes sense inside your conversation (`/creative-writing-skills:llm-writing`
   `resources/cold-read.md`).
-- A blind `reader-sim` reports how a particular target reader takes the
-  argument (`/creative-writing-skills:reader-sim` `resources/nonfiction.md`).
+- A blind `reader-sim` reports how a particular target reader experiences the
+  piece (`/creative-writing-skills:reader-sim` `resources/nonfiction.md`).
 
 Without subagents, check comprehension against `/creative-writing-skills:llm-writing` in a separate
 pass, or offer the writer a clean draft to test in a fresh chat.

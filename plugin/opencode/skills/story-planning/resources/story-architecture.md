@@ -1,75 +1,77 @@
 # Story Architecture
 
-Structure story at multiple levels so that each scene, chapter, and arc serves
-the larger narrative. The patterns here apply across methodologies (three-act,
-hero's journey, kishotenketsu, etc.): adapt them to what the story needs.
+Think about structure from the reader's job rather than from a template.
+Forcing a plot-escalation formula onto an arc built for company, rest,
+progression, or contrast plans a different story from the one the author wants.
 
-Settle what each arc or chapter is for, and so its pacing style or mix of
-styles (`/creative-writing-skills:creative-writing-craft` `resources/pacing.md`), before its structure. It
-can be there for company, rest, or
-the pleasure of watching someone improve, and shaping it as rising conflict
-plans a different story from the one the author wants.
+Settle what this saga, arc, chapter, or scene is supposed to give the reader
+first (`/creative-writing-skills:creative-writing-craft` `resources/pacing.md`), then use the levers
+below that serve that job.
 
-## Structural Levels
+## Structural Levers
 
-Stories operate at nested scales. Decisions at one level constrain and enable
-decisions at others.
+- **Connection:** in a plot-driven stretch, events link by cause and
+  consequence (`"therefore"` and `"but"`, not `"and then"`). Elsewhere they
+  link by contrast, echo, return, or deepening familiarity with a place and its
+  people. Know which you are using; events with nothing between them are a
+  list.
+- **Information and expectation:**
+  - *Setup and payoff:* every significant payoff needs groundwork, and every
+    significant setup needs payoff (or an intentional red herring). Track open
+    setups across arcs.
+  - *Suspense vs. surprise:* hide setup until it pays when you want surprise;
+    show the danger, secret, or promised payoff early (the bomb under the
+    table) when you want dread, anticipation, or dramatic irony while the
+    characters don't know.
+  - *Coincidence:* coincidence getting characters *into* trouble feels natural;
+    coincidence getting them *out* of trouble breaks trust unless the story's
+    contract is farce or divine intervention.
+- **Stakes and emotional trajectory:** track whether what is at risk, or the
+  character's fortune and emotional state, actually moves across beats. Where a
+  story promises a climb, later stretches risk more emotionally, morally, or
+  materially; where it promises comfort, keep stakes small and particular to
+  someone.
+- **Variation and proportion:** sustained intensity numbs, and sustained quiet
+  of one kind dulls. Vary intensity, mood, company, and scale across scenes,
+  chapters, and arcs. Compression belongs to crises and transitions; aftermath
+  needs enough room to land.
+- **Countering LLM structural defaults (`/creative-writing-skills:writing-principles`
+  `resources/ai-tells.md`):** where the story runs on clash or long arcs, set
+  real opposition, hard choices between competing values or two kinds of loss
+  (not good vs. bad), what an ending costs, what stays unjudged, and competing
+  threads across arcs.
 
-**Saga/Series**: the full story spanning multiple arcs. What's the overarching
-question or transformation? How do arcs build on each other?
+## Diagnosing Structural Problems
 
-**Arc**: a self-contained narrative movement spanning multiple chapters. Each
-plot-driven arc has its own question, rising tension, and resolution, and also
-advances the saga. An arc in another style gives the reader something the saga
-would be poorer without.
+Check a problem against what the stretch was meant to give
+(`/creative-writing-skills:creative-writing-craft` `resources/pacing.md`), not against a fixed plot
+curve:
 
-**Chapter**: a unit of reading. The reader gets something complete from it and
-wants to come back for the next one.
+- **Flat or saggy middle:** in a plot-driven arc, complications repeat the same
+  kind of obstacle instead of changing the nature of the problem (add a
+  reframing shift: new truth, flipped ally, changed stakes). In a quiet or
+  slow-burn stretch, scenes stopped bringing new particulars or shades of
+  change.
+- **Disconnected scenes or filler:** scenes link only by chronology (`"and
+  then"`), or deliver only what neighboring stretches already gave. Cut,
+  combine, or fold necessary information into a scene already doing work.
+- **Deflating stakes or rushed aftermath:** later arcs feel less consequential
+  than earlier ones (deepen personal or moral cost rather than just scaling up
+  spectacle), or the resolution doesn't leave space to feel what changed.
+- **Forced or convenient beats:** when every draft makes a character act dumb
+  or out of character to reach the next beat, fix the beat, premise, or
+  off-POV logistics instead of polishing the dialogue.
 
-**Scene**: the fundamental building block. A scene happens in a specific time
-and place, involves specific characters, and gives the reader something they
-would miss if it were cut.
+## Complex Dependencies (Optional)
 
-## What Makes Structure Work
+When multi-arc stories, parallel timelines, setup/payoff chains, or asymmetric
+character knowledge outgrow linear outlines:
 
-**Something holding the events together.** In a plot-driven story that is
-cause: "therefore" and "but", not "and then". Other stories connect events by
-contrast, echo, or growing familiarity with a place and its people. Know which
-you are using; events with nothing between them are only a list.
-
-**Stakes sized to the story.** Where a story promises a climb, later parts put
-more at risk than earlier ones, emotionally or morally as well as physically.
-Where it promises comfort, keep them small and particular to someone.
-
-**Setup and payoff.** Every significant payoff needs setup, and every
-significant setup needs payoff. Setup for a surprise stays unnoticed until it
-pays; setup for suspense or a promised payoff is shown. Track open setups
-explicitly across arcs.
-
-**Variation.** Sustained tension becomes numbness, and so does sustained quiet
-of one kind. Vary intensity, mood, and company at every scale: within scenes,
-chapters, and arcs.
-
-## Zoom-Layered Dependency Graphs (Optional)
-
-For multi-arc or multi-POV stories where causal chains, setups/payoffs, and
-asymmetric character knowledge outgrow linear outlines, track structure at
-zoomed layers: a coarse saga spine, a detailed active arc (setup-to-payoff
-dependencies and knowledge gates), and loose chapter seeds that stay open to
-live discovery. Keep the project's existing Markdown files as the single source
-of truth agents read directly, and use `/creative-writing-skills:atlas` optionally where installed and
-usable when the author wants an interactive visual map. Keep future arcs
-provisional so graphs clarify dependencies without choking discovery on the
-page.
-
-## Resources
-
-- [`resources/story-architecture/arc-design.md`](story-architecture/arc-design.md): arc components (hook,
-  complications, midpoint shift, crisis, resolution) and arc pacing.
-- [`resources/story-architecture/chapter-and-scene.md`](story-architecture/chapter-and-scene.md): writing
-  an outline (what each beat carries), chapter design (internal completeness,
-  external pull), scene design (what each gives the reader), outline vs discovery
-  writing.
-- [`resources/story-architecture/structural-problems.md`](story-architecture/structural-problems.md):
-  common problems (saggy middle, rushed ending, filler arcs, disconnected
-  scenes, deflating stakes) and when to use diagrams.
+- Track structure in **zoomed layers**: a coarse saga spine, a detailed active
+  arc (setup-to-payoff dependencies and knowledge gates), and loose chapter
+  seeds that stay open to discovery. Keep future arcs provisional.
+- Use inline **Mermaid diagrams** only when the dependency graph is too tangled
+  to hold in your head (parallel timelines, open plot threads, relationship
+  shifts), never as decoration. Keep the project's Markdown files as the single
+  source of truth, and use `/creative-writing-skills:atlas` optionally where installed when the author
+  wants an interactive visual map.

@@ -93,7 +93,7 @@ const DATA = {
     {
       "directory": "nonfiction-writing",
       "name": "nonfiction-writing",
-      "description": "Load when planning, researching, drafting, or revising nonfiction: articles, essays, posts, and research pieces. Covers thesis framing, sourced research notes, expository craft, and structure-first revision.\n"
+      "description": "Load when planning, researching, drafting, or revising nonfiction: articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces. Covers reader jobs, craft levers, sourced research notes, form failure modes, and structure-first revision.\n"
     },
     {
       "directory": "project-setup",
@@ -183,7 +183,7 @@ const DATA = {
     {
       "directory": "writing-principles",
       "name": "writing-principles",
-      "description": "Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with consolidated AI tells and nonfiction addenda in resources/. Load when drafting, critiquing, simulating readers, or diagnosing why prose feels flat.\n"
+      "description": "Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with consolidated AI tells and nonfiction addenda in resources/. Load when drafting, critiquing, or diagnosing why prose feels flat.\n"
     },
     {
       "directory": "writing-sync",
@@ -575,9 +575,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:outliner",
       "name": "outliner",
-      "description": "Deprecated: use `subagent` with `/story-planning` (`resources/story-architecture/chapter-and-scene.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility.",
+      "description": "Deprecated: use `subagent` with `/story-planning` (`resources/outlining.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility.",
       "mode": "all",
-      "system": "\n# Outliner (Deprecated)\n\nPrefer `subagent` loading `/creative-writing-skills:story-planning` `resources/story-architecture/chapter-and-scene.md`.\nWhen invoked directly, turn confirmed direction into outlines at the requested\nlevel, validate any Mermaid diagrams with `/creative-writing-skills:md-validation`, and report the\nfiles written and open structural questions.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-planning, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:md-validation.\n",
+      "system": "\n# Outliner (Deprecated)\n\nPrefer `subagent` loading `/creative-writing-skills:story-planning` `resources/outlining.md`.\nWhen invoked directly, turn confirmed direction into outlines at the requested\nlevel, validate any Mermaid diagrams with `/creative-writing-skills:md-validation`, and report the\nfiles written and open structural questions.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-planning, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:md-validation.\n",
       "permissions": [
         {
           "action": "shell",
@@ -619,7 +619,7 @@ const DATA = {
     {
       "id": "creative-writing-skills:press",
       "name": "press",
-      "description": "Author-facing partner for nonfiction articles, essays, posts, and research pieces: clarifies reader and thesis, backs claims with saved source notes, flags gaps, and drafts or revises plainly in the writer's voice.",
+      "description": "Author-facing partner for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in the writer's voice.",
       "mode": "primary",
       "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:nonfiction-writing`, `/creative-writing-skills:writing-principles`, and `/creative-writing-skills:llm-writing`.\nBring in `explorer`, `web-researcher`, `cold-reader`, `reader-sim`, or\n`kb-lead` when a piece benefits from codebase/file lookup, primary-source web\nresearch, a fast cold read, a target-audience felt read, or a knowledge-base\nupdate. Angle, voice, and judgment calls are the writer's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:nonfiction-writing, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:explore-and-engage, /creative-writing-skills:intent-modeling, /creative-writing-skills:research-web, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:atlas.\n",
       "permissions": []
@@ -629,7 +629,7 @@ const DATA = {
       "name": "reader-sim",
       "description": "Spawn for a blind first read of a fiction or nonfiction draft: what reading it felt like to one persona, moment by moment, instead of a craft critique. Pass only the persona, the clean draft, and what that reader already knows; leave out your doubt, the author's intent, and the outline (`/story-memory` `resources/story-context.md` § Reader-Sim). Returns the felt experience, anchored to the text.",
       "mode": "all",
-      "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim. Load these skills when the task fits: /creative-writing-skills:writing-principles.\n",
+      "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim.\n",
       "permissions": [
         {
           "action": "shell",

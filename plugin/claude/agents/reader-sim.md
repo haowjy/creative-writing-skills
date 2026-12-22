@@ -16,4 +16,4 @@ effort: high
 
 Use `/creative-writing-skills:reader-sim`.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim. Load these skills when the task fits: /creative-writing-skills:writing-principles.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim.

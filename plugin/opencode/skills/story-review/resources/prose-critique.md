@@ -25,8 +25,9 @@ assumed when the brief didn't tell you):
     nothing.
   - *Stakes and setup/payoff:* size stakes to the style. **Setup for a
     surprise stays unnoticed until it pays; setup for suspense or a promised
-    payoff is shown.** Flag missing groundwork, abandoned promises, or
-    telegraphed twists.
+    payoff is shown.** Flag missing groundwork, abandoned promises, convenient
+    coincidences that rescue characters where the story's contract doesn't
+    invite them, or telegraphed twists.
 - **Character:** check motivation coherence against established character state
   (flag plot-convenience actions), earned arc progression (regression and flat
   arcs are valid), agency sized to the pacing style (a protagonist may be
