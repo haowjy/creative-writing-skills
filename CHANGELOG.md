@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- **README:** adds steps with screenshots for installing in the ChatGPT desktop app.
+- **README:** groups the install steps by whether the app runs agents or only skills, and adds steps with screenshots for the ChatGPT desktop app.
 
 ## [0.17.0] - 2026-12-22
 
