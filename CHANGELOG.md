@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-22
+
 - **Added `/screen-and-sound-craft` (experimental):** generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose → beats/keyframes/sound`, `video/images → prose`, `audio/music → story`, and blind visual/audio review).
 - **Added `/media-production` (experimental):** guided media-generation workflow and guardrails (mandatory pre-spend cap gate covering retries and batching, single-asset bypass vs. sequence order, Keyframe A→B pixel locking, video-as-in-betweener delta prompts, dated Dec 2026 `resources/backends.md`, and local FFmpeg timing/sync helper `scripts/impact_assemble.py`).
 - Both new skills are `model-invocable: false`, like the rest of the package: the author starts them, so screen and music vocabulary stays out of prose work.
