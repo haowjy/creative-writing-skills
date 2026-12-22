@@ -1,16 +1,18 @@
 # Structure Review
 
-Evaluate plot logic, pacing, scene necessity, stakes, and setup/payoff.
+Evaluate plot logic, pacing, scene purpose, stakes, and setup/payoff.
+
+Open `/writing-principles` `resources/pacing.md` first and work out which pacing style each stretch is using. Say in your report which you judged it by, and whether the author told you or you assumed it. A scene that doesn't advance the plot is a finding only when it also fails at what it was going for.
 
 ## Plot Logic
 
-Trace the causal chain. Each event should cause or be caused by other events: "and then" sequences (things that merely follow each other) indicate weak plot structure.
+Trace what holds the events together. In a plot-driven stretch that is cause: each event brings about or complicates the next, and an "and then" sequence is weak. Other styles connect by contrast, echo, growing familiarity, or a shared place and cast.
 
 Questions to ask:
 - Does this event follow logically from what came before?
-- Are character decisions driving the plot, or is the plot happening to the characters?
+- In a plot-driven stretch, are character decisions driving the plot, or is it happening to the characters?
 - Are coincidences doing the work that character agency should?
-- Could events be reordered without breaking the story? (If yes, the structure is a sequence, not a plot.)
+- What would the reader lose if these events came in another order? (In a plot-driven stretch, "nothing" means the plot isn't connected.)
 
 ### Skeptical Practicality
 
@@ -22,35 +24,35 @@ A flowing draft often gets a free pass from a cooperative first-time reader who 
 
 Pacing problems are felt, not measured. Read the draft and notice where your attention drifts, where you skim, where you want more.
 
-**Dragging**: scenes that run longer than their content warrants. Common causes: over-description, circular dialogue, repeated emotional beats, scenes that make one point in three pages.
+**Dragging**: scenes that go on after they have stopped giving the reader anything new. Common causes: description that repeats an impression, circular dialogue, repeated emotional beats, scenes that make one point in three pages.
 
 **Rushing**: important moments that don't get enough space. Emotional beats that should land hard are summarized instead of dramatized. Character decisions that should feel weighty happen in a sentence.
 
-**Monotone**: sustained intensity without variation, or sustained quiet without tension. Pacing needs rhythm: alternation between high and low energy. Across full chapters, also watch for `linear narrative shape` (`/writing-principles` `resources/antipatterns.md`): straight-line escalation with uniform density and no false starts, detours, or mid-scene reversals.
+**Monotone**: sustained intensity without variation, or quiet scenes that all give the same thing. Pacing needs rhythm, and a quiet story finds it in changes of mood, company, and place rather than in danger. Across full chapters, also watch for `linear narrative shape` (`/writing-principles` `resources/antipatterns.md`): straight-line escalation with uniform density and no false starts, detours, or mid-scene reversals.
 
-**Scene-level pacing**: within a scene, does the tension build or does it plateau? Does the scene start where it should (not too early with setup) and end where it should (not lingering after the point is made)?
+**Scene-level pacing**: within a scene, does what it is for (tension, warmth, anticipation, comedy) develop, or does it repeat? Does the scene start where it should (not too early with setup) and end where it should (not lingering after the point is made)?
 
-## Scene Necessity
+## Scene Purpose
 
-Every scene should change something: character knowledge, relationships, power dynamics, stakes, emotional state. The test: what would be lost if this scene were cut?
+Ask what the reader would lose if this scene were cut. The answer can be a change (in knowledge, relationships, power, stakes, emotional state), or it can be the company, mood, comedy, or rest the scene gives.
 
 Scenes that exist only to:
 - Convey information (find a scene already doing something and put the info there)
-- Show characters traveling or transitioning (cut to the destination)
+- Move characters from one place to another (cut to the destination)
 - Recap previous events (trust the reader)
-- Establish atmosphere without advancing anything (trim or cut)
+- Set a generic atmosphere that could belong to any story (make it particular to these people and this place, or cut it)
 
 ...are candidates for cutting or combining.
 
 ## Stakes
 
-What's at risk, and does the reader feel it? Stakes need to be clear, credible, and escalating.
+What does someone here stand to lose or want to keep, and does the reader feel it? The pacing style sets how large that is: a friendship can carry a cozy story, and a slice-of-life chapter may put nothing at risk. Where the story does rely on stakes:
 
 **Clear**: the reader knows what could be lost. Vague threats ("everything could change") don't create tension.
 
-**Credible**: the threat feels real. If the protagonist always wins, stakes are hollow. The story needs to demonstrate that failure is possible and sometimes deliver on that threat.
+**Credible**: the threat feels real. In a story that runs on danger, failure has to be possible and sometimes has to happen. In a progression story the protagonist can keep winning, and the effort is what has to be credible.
 
-**Escalating**: later scenes/chapters should put more at risk than earlier ones. Stakes can escalate in kind (physical → emotional → moral), not just in magnitude.
+**Escalating, where the story promises a climb**: later chapters put more at risk than earlier ones. Stakes can escalate in kind (physical → emotional → moral), not just in magnitude.
 
 ## Setup and Payoff
 

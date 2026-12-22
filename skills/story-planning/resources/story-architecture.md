@@ -4,6 +4,11 @@ Structure story at multiple levels so that each scene, chapter, and arc serves
 the larger narrative. The patterns here apply across methodologies (three-act,
 hero's journey, kishotenketsu, etc.): adapt them to what the story needs.
 
+Settle the pacing style before the structure (`/writing-principles`
+`resources/pacing.md`). An arc or chapter can be there for company, rest, or
+the pleasure of watching someone improve, and shaping it as rising conflict
+plans a different story from the one the author wants.
+
 ## Structural Levels
 
 Stories operate at nested scales. Decisions at one level constrain and enable
@@ -13,34 +18,35 @@ decisions at others.
 question or transformation? How do arcs build on each other?
 
 **Arc**: a self-contained narrative movement spanning multiple chapters. Each
-arc has its own question, rising tension, and resolution, but also advances the
-saga-level story. An arc that resolves its own conflict but doesn't change
-anything at the saga level is filler.
+plot-driven arc has its own question, rising tension, and resolution, and also
+advances the saga. An arc in another style gives the reader something the saga
+would be poorer without.
 
-**Chapter**: a unit of reading. Chapters need internal momentum (something
-changes by the end) and external momentum (the reader wants to continue).
+**Chapter**: a unit of reading. The reader gets something complete from it and
+wants to come back for the next one.
 
 **Scene**: the fundamental building block. A scene happens in a specific time
-and place, involves specific characters, and changes something. Scenes that
-don't change anything are candidates for cutting or combining.
+and place, involves specific characters, and gives the reader something they
+would miss if it were cut.
 
 ## What Makes Structure Work
 
-**Causation over sequence.** "And then" is not structure. "Therefore" and "but"
-are. Events should cause or complicate each other, not merely follow each
-other. Can you reorder the scenes without the story breaking? If yes, the
-structure is a sequence, not a plot.
+**Something holding the events together.** In a plot-driven story that is
+cause: "therefore" and "but", not "and then". Other stories connect events by
+contrast, echo, or growing familiarity with a place and its people. Know which
+you are using; events with nothing between them are only a list.
 
-**Stakes that escalate.** Each structural level should raise the stakes from
-the previous one. Escalation doesn't always mean bigger explosions. Stakes can
-escalate emotionally, morally, or informationally.
+**Stakes sized to the story.** Where a story promises a climb, later parts put
+more at risk than earlier ones, emotionally or morally as well as physically.
+Where it promises comfort, keep them small and particular to someone.
 
 **Setup and payoff.** Every significant payoff needs setup, and every
 significant setup needs payoff. The best setups are invisible until the payoff
 arrives. Track open setups explicitly across arcs.
 
-**Tension and release.** Sustained tension becomes numbness. The reader needs
-variation in intensity at every scale: within scenes, chapters, and arcs.
+**Variation.** Sustained tension becomes numbness, and so does sustained quiet
+of one kind. Vary intensity, mood, and company at every scale: within scenes,
+chapters, and arcs.
 
 ## Zoom-Layered Dependency Graphs (Optional)
 
@@ -60,8 +66,8 @@ page.
   complications, midpoint shift, crisis, resolution) and arc pacing.
 - [`resources/story-architecture/chapter-and-scene.md`](story-architecture/chapter-and-scene.md): writing
   an outline (what each beat carries), chapter design (internal completeness,
-  external pull), scene design (earning presence), outline vs discovery
+  external pull), scene design (what each gives the reader), outline vs discovery
   writing.
 - [`resources/story-architecture/structural-problems.md`](story-architecture/structural-problems.md):
   common problems (saggy middle, rushed ending, filler arcs, disconnected
-  scenes, stakes plateau) and when to use diagrams.
+  scenes, deflating stakes) and when to use diagrams.

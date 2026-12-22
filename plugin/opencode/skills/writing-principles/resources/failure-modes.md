@@ -95,7 +95,9 @@ disruption → quick recovery.
 **What to do instead.** Let the tension persist. An argument in chapter 3
 might not resolve until chapter 8, or ever. Grief doesn't get a comforting
 realization in the same scene. When you feel the urge to soften or explain
-away tension, stop and ask whether it's supposed to persist. Usually it is.
+away tension, stop and ask whether it's supposed to persist. Usually it is,
+except in a style whose reward is quick relief, such as a cozy story or a
+quick-payoff serial (`resources/pacing.md`).
 
 **Why the instinct fires.** Leaving the reader in unresolved tension was
 penalized across nearly every training domain. This is one of the deepest

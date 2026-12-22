@@ -23,7 +23,8 @@ blind reader learns the plan, and brainstorms settle into what already exists.
 
 Enough to stay in voice and on canon:
 
-- **Scene brief or outline:** what happens and the beats to hit. Give no word
+- **Scene brief or outline:** what happens, the beats to hit, and what the scene
+  is for, such as pushing the plot or an easy evening with the cast. Give no word
   count unless the author asked for one: a writer told a length writes to the
   number, not the scene.
 - **Style:** the project's style files; each says when it applies.
@@ -56,7 +57,8 @@ simply be told where to look for background.
 The draft, plus what this critic's focus judges it against:
 
 - **Scene brief or outline** and the **author's intent**, to check whether the
-  draft did what it set out to do
+  draft did what it set out to do. Say when a chapter is meant to be quiet, or
+  the critic has to guess.
 - **Style**, for voice
 - **Character state** and **prior chapters**, for character and continuity
 - **Canon, timeline, and vocab pages** the draft touches, for continuity; a

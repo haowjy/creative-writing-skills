@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- `writing-principles`: add `resources/pacing.md`, the pacing styles a scene, chapter or arc can use (plot-driven, slice of life, cozy, downtime, progression, quick payoff, episodic, slow burn, four-part turn, mosaic), what each gives the reader, and how each fails.
+- `story-review`, `story-planning`, and `creative-writing-craft`: judge, plan, and draft pace, stakes, and scene purpose by the style the story is using, instead of asking every scene to advance the plot and raise the stakes. `critic` says which style it judged by and whether it assumed it. A quiet chapter can still fail, for giving the reader nothing particular or repeating itself.
+
 ## [0.14.0] - 2026-12-22
 
 - Writers judge how long a scene should be; nobody sets a word count unless the author asks.

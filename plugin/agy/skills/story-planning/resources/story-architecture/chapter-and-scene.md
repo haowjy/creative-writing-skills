@@ -7,26 +7,28 @@ multiple scenes or one long scene. It can advance the arc's plot or develop
 character while the plot pauses. What makes it work as a chapter is internal
 completeness and external pull.
 
-**Internal completeness**: something should change within the chapter. The
-reader should feel they received something: a revelation, an emotional shift,
-a new complication, a moment of connection. Chapters that are purely
-transitional ("getting from A to B") feel like filler.
+**Internal completeness**: the reader should feel they received something: a
+revelation, an emotional shift, a new complication, a moment of connection, an
+evening in good company. Chapters that are purely transitional ("getting from A
+to B") feel like filler.
 
-**External pull**: the chapter should end with forward momentum. An unanswered
-question, a new threat, an emotional shift that demands exploration. This
-doesn't mean every chapter needs a cliffhanger: subtler forms of pull work too.
-The reader should want to know what happens next.
+**External pull**: the reader should want the next chapter. An unanswered
+question or a new threat does that, and so does wanting more time with these
+people. A quiet chapter can end at rest; a hook bolted onto it undoes the rest
+it gave.
 
 ## Scene Design
 
 A scene is the smallest structural unit: a continuous sequence in a specific
-time and place. Every scene should earn its presence.
+time and place. Settle what the scene is for before its beats: which pacing
+style it uses (`/writing-principles` `resources/pacing.md`) and what the reader
+gets from it.
 
 Questions to ask about a scene:
-- What changes? (If nothing, cut it or combine it with another scene.)
+- What would the reader miss if it were cut: a change, or the company, mood, comedy or rest it gives? (If nothing, cut it or combine it with another scene.)
 - Whose scene is it? (Which character drives the action or has the most at stake?)
 - What does the reader learn? (New information, new character depth, new tension.)
-- How does it connect to the arc? (Advance, complicate, deepen, or resolve.)
+- How does it connect to the arc? (Advance, complicate, deepen, resolve, or give rest from it.)
 
 Scenes that only exist to convey information can usually be cut: find a scene
 that's already doing something and deliver the information there.
@@ -40,9 +42,9 @@ chapters first: structure that ignores what came before creates continuity
 problems that cascade through every later draft.
 
 Each beat carries:
-- What the scene accomplishes for the larger story (why it exists)
+- What the scene is for: what it gives the reader, and its pacing style where the outline's isn't the default
 - What happens, in order, with the emotional register and its trajectory
-- Character state going in and going out (what changed)
+- Character state going in and going out (what changed, if anything)
 - Information the reader gains
 - Intended reader questions (what the scene wants a first-time reader wondering, so blind `reader-sim` can be compared against it)
 - Setup and payoff connections to other scenes

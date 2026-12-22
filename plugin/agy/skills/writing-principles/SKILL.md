@@ -74,6 +74,10 @@ Open only the domain or diagnostic resource the pass needs:
   symmetrical dialogue).
 - [`resources/nonfiction.md`](resources/nonfiction.md): nonfiction reader
   trust, evidence honesty, and the tells of AI exposition.
+- [`resources/pacing.md`](resources/pacing.md): pacing styles (plot-driven,
+  slice of life, cozy, downtime, progression, slow burn and others), what each
+  gives the reader, and how each fails. Open before planning, drafting or
+  judging the pace, stakes or purpose of a scene, chapter or arc.
 - Genre addenda (open only the genre shaping the page):
   `resources/genre/fantasy.md`, `resources/genre/horror.md`,
   `resources/genre/litfic.md`, `resources/genre/mystery.md`,

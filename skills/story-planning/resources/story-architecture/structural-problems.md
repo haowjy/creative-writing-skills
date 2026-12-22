@@ -1,5 +1,9 @@
 # Common Structural Problems
 
+Saggy middle, disconnected scenes and deflating stakes are problems of
+plot-driven arcs. For an arc in another style, check it against how that style
+fails (`/writing-principles` `resources/pacing.md`).
+
 **Saggy middle.** The arc's complications aren't actually complicating: they're
 repetitive variations of the same obstacle. Fix by adding a midpoint shift that
 changes the nature of the conflict.
@@ -7,17 +11,17 @@ changes the nature of the conflict.
 **Rushed ending.** The resolution doesn't have space to land. Fix by either
 extending the resolution or simplifying what needs resolving.
 
-**Filler arcs.** An arc that resolves internally but doesn't advance the saga.
-Every arc should change the story's permanent state: relationships, power
-dynamics, character understanding, stakes.
+**Filler arcs.** An arc the reader could skip and miss nothing: it moves no
+plot, and the company, comedy or rest it gives is what neighboring arcs already
+gave.
 
 **Disconnected scenes.** Scenes that are individually interesting but don't
 connect causally. "This happened, then this happened" instead of "this
 happened, which caused this."
 
-**Stakes plateau.** The story's stakes stop escalating. Later arcs should
-matter more than earlier ones: not necessarily bigger, but deeper. If arc 3
-feels less consequential than arc 1, the structure is deflating.
+**Deflating stakes.** In a story that promised a climb, arc 3 feels less
+consequential than arc 1. Later arcs should matter more than earlier ones: not
+necessarily bigger, but deeper.
 
 ## Diagrams
 

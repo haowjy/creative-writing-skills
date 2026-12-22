@@ -24,9 +24,13 @@ that weakens the effect you wanted. `/creative-writing-skills:writing-principles
 
 ## Fresh Draft
 
-Decide the scene's pressure before writing: what changes, what the POV
-character wants, what the reader should wonder, and what stays unsaid. Let
-the scene run as long as it needs. If the brief gives no length, don't pick
+Decide what the scene is for before writing: what it gives the reader (its
+pacing style, `/creative-writing-skills:writing-principles` `resources/pacing.md`), what the POV
+character wants, and what stays unsaid. A tense scene also needs its pressure:
+what changes, and what the reader should wonder. In a quiet one, don't bring in
+a threat or a secret the brief didn't ask for.
+
+Let the scene run as long as it needs. If the brief gives no length, don't pick
 one. If the author asked for a length and the beats can't play in real time
 within it, say so in your report instead of compressing scenes that matter
 into summary.

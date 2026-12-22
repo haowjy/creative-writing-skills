@@ -28,11 +28,11 @@ Character arcs need to be visible in the character's behavior, not just in the n
 
 ## Agency
 
-The protagonist should drive the story more than the story happens to them.
+In a plot-driven story the protagonist should drive events more than events happen to them. In a quiet, episodic, or four-part-turn story (`/writing-principles` `resources/pacing.md`) a protagonist can be carried along, and what has to be alive is how they see and respond.
 
-**Reactive protagonist**: things happen TO the protagonist and they respond. This works briefly (the inciting incident disrupts their world) but becomes a problem if sustained. At some point, the protagonist needs to start making choices that drive events.
+**Reactive protagonist in a plot-driven story**: things happen TO the protagonist and they respond. This works briefly (the inciting incident disrupts their world) but becomes a problem if sustained. At some point, the protagonist needs to start making choices that drive events.
 
-**Choice-driven scenes**: the most compelling scenes present the character with a genuine choice between competing values or consequences. Not "good vs bad" but "good vs good" or "bad vs bad."
+**Choice-driven scenes**: where a scene turns on a decision, it is strongest as a genuine choice between competing values or consequences. Not "good vs bad" but "good vs good" or "bad vs bad."
 
 ## Relationship Dynamics
 

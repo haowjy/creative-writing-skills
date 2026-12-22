@@ -20,16 +20,18 @@ fact is what makes the moment funny.
   character seriously cares about, misunderstands, or refuses to admit holds up
   under pressure; detached quips do not.
 
-## Light Scenes Still Carry Story Weight
+## Light Scenes
 
-Warmth, banter, and domestic ease do not mean the story stopped moving. A light
-scene earns its place when a live thread runs underneath it: an unresolved
-question, a status shift, an object or habit that matters later, or friction a
-character is choosing not to name yet.
+Warmth, banter, and domestic ease can be the whole reward of a scene
+(`/writing-principles` `resources/pacing.md`). They work when they are
+particular: these two people's joke, this kitchen, this way of being kind. A
+live thread underneath (an unresolved question, friction someone is choosing
+not to name) adds a second pleasure where the story wants one.
 
 Cutting passes often target jokes and warm beats first because they lift cleanly
-without breaking plot summary. Before trimming a light beat, check whether it
-carries the character's baseline humanity or makes a later loss hurt.
+without breaking plot summary. Before trimming a light beat, check what the
+reader would miss: the laugh, the company, the character's baseline humanity, or
+the ease that makes a later loss hurt.
 
 ## Unannounced Tonal Pivots
 

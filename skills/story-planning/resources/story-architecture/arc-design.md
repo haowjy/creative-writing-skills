@@ -1,6 +1,10 @@
 # Arc Design
 
-An arc is defined by a central question: something the characters (and reader)
+This is the design of a plot-driven arc. An arc built for comfort, episodes,
+progression or a slow burn is shaped by what it gives the reader instead
+(`/writing-principles` `resources/pacing.md`); take from here only what it uses.
+
+A plot-driven arc is defined by a central question: something the characters (and reader)
 need answered. The question creates tension, the arc's events explore it from
 different angles, and the resolution provides an answer (which may itself raise
 new questions for the next arc).

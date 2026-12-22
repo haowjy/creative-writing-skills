@@ -36,7 +36,7 @@ Load only the resource the pass needs:
 - `resources/scene-construction.md`: scene entry, pacing, transitions.
 - `resources/dialogue.md`: priority-driven speech, subtext, asymmetric rhythm, status and forms of address, tags and action beats.
 - `resources/withholding-and-iceberg.md`: omission, opening over-explanation, literal-sense audits, delayed naming, and foregrounded details as reader promises.
-- `resources/comedy-and-tonal-shift.md`: deadpan humor, light scenes carrying story weight, and unannounced shifts between comedy and dread.
+- `resources/comedy-and-tonal-shift.md`: deadpan humor, light scenes, and unannounced shifts between comedy and dread.
 - `resources/action-and-blocking.md`: fight and movement craft (state-changing exchanges, pressure compression, and spatial/limb/sightline staging).
 - `resources/style-analysis.md`: analyzing prose samples and producing style reference files.
 - Genre-specific reward and failure-mode addenda live in `/writing-principles`

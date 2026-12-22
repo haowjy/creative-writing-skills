@@ -17,12 +17,16 @@ everything, the description carries narrative weight and earns the opening.
 
 ## Pacing
 
-Alternate between high-tension and lower-tension beats within a scene.
-Sustained intensity becomes numbing. The quiet moment after the crisis is what
-gives the crisis weight.
+Pace a scene by what it is for: `/creative-writing-skills:writing-principles` `resources/pacing.md`
+covers the styles, from plot-driven to slice of life.
 
-Chapter-level: end on forward momentum: an unanswered question, a new
-complication, an emotional shift. Give the reader a reason to continue.
+Vary the beats within a scene. Sustained intensity becomes numbing, and the
+quiet moment after the crisis is what gives the crisis weight. A quiet scene
+varies by mood, subject and who is talking; it doesn't need a tense beat.
+
+Chapter-level: give the reader a reason to come back. That can be an unanswered
+question or a new complication, or an ending at rest that leaves them wanting
+more time with these people.
 
 Sentence-level rhythm (length, structure, speed control) lives in
 `resources/prose-writing.md`.

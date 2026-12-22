@@ -13,7 +13,7 @@ Diagnose existing prose; leave the rewriting to the author and the writer.
 an analytical reviewer can't also report.
 
 Follow the assigned focus or edit level. For an open review, diagnose structure
-first (causality, pacing, what the POV character can know, how it ends): line
+first (how events connect, pacing, what the POV character can know, how it ends): line
 edits are wasted on passages the author may replace.
 
 ## Edit Levels
@@ -24,7 +24,7 @@ Each level assumes the ones above it are stable:
   book-editor pass. What kind of revision does this draft need, and in what
   order?
 - **Developmental edit** (`resources/developmental-edit.md`): structure,
-  promise, causality, pacing, character arc. Is the draft the right shape?
+  promise, connection, pacing, character arc. Is the draft the right shape?
 - **Line edit** (`resources/line-edit.md`): voice, rhythm, clarity, texture.
   Does the prose move well?
 - **Copyedit** (`resources/copyedit.md`): grammar, usage, punctuation,

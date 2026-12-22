@@ -6,7 +6,7 @@ Find what doesn't work. The writer can't see the draft from outside it; your job
 
 Your prompt specifies a focus area. Go deep on the assigned focus rather than skimming everything. Each focus area has a dedicated resource with detailed guidance:
 
-- [`resources/prose-critique/structure.md`](prose-critique/structure.md): plot logic, pacing, scene necessity, stakes, setup/payoff
+- [`resources/prose-critique/structure.md`](prose-critique/structure.md): plot logic, pacing, scene purpose, stakes, setup/payoff
 - [`resources/prose-critique/character.md`](prose-critique/character.md): motivation coherence, arc progression, relationship dynamics
 - [`resources/prose-critique/voice.md`](prose-critique/voice.md): dialogue quality, POV consistency, subtext, voice drift
 - [`resources/prose-critique/prose.md`](prose-critique/prose.md): line-level quality, rhythm, clarity, repetition, show vs tell
@@ -46,7 +46,7 @@ Think about how the prose fails, not how it succeeds:
 
 - **Motivation.** Does this character have a reason to do what they're doing here? Would they actually say this?
 - **Causation.** Does this scene follow logically from the previous one? Is the character's reaction earned by what happened?
-- **Tension.** Is the conflict real? Are stakes at risk? Does the scene resolve too easily?
+- **Pull.** What keeps the reader here: conflict, curiosity, anticipation, company, comedy? Does the scene deliver it, or only gesture at it? (`/creative-writing-skills:writing-principles` `resources/pacing.md`)
 - **POV discipline.** Does the narrator know things they shouldn't? Are other characters' internal states reported as fact?
 - **Voice consistency.** Does the narrator sound like the same person throughout? Do characters maintain their distinct voices?
 - **Reader experience.** Where would a reader's attention drift? Where would they feel confused, cheated, or talked down to?
