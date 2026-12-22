@@ -21,12 +21,13 @@ These are new and may change. All three are skills that agents won't start on th
 
 ## Quick Start
 
-1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), [Antigravity](#antigravity), or [Meridian / Meridian Flow](#advanced-meridian--meridian-flow).
+1. **Install** for your app: [Claude.ai](#claudeai), [ChatGPT](#chatgpt), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), [Antigravity](#antigravity), or [Meridian / Meridian Flow](#advanced-meridian--meridian-flow).
 2. **Run project setup once, before you write anything.** Muse never starts it for you:
 
    | App | Run |
    |---|---|
    | Claude.ai / Claude Desktop chat | turn on `project-setup` and ask it to set up your project |
+   | ChatGPT desktop app | ask it to run the `project-setup` skill |
    | Cowork | run `project-setup` from the plugin in your project folder |
    | Claude Code | `/creative-writing-skills:project-setup` |
    | Codex, Cursor, OpenCode, Grok, Antigravity | the `project-setup` skill |
@@ -34,7 +35,7 @@ These are new and may change. All three are skills that agents won't start on th
 
    It runs a short onboarding pass, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (`kb`, yours if you have one, or a suggested layout), and your first style files. Everything later sessions do reads those, so skipping this step makes agents guess your conventions.
 3. **Start writing:**
-   - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
+   - **Skill-only apps** (Claude.ai, Claude Desktop chat, ChatGPT, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
    - **Agent-capable apps** ([Meridian Flow / Meridian CLI](#advanced-meridian--meridian-flow), Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (orchestrated fiction lead), `spark` (single-chat fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
 
 ## Skills Worth Trying
@@ -98,6 +99,25 @@ Run **`project-setup`** once before writing. On claude.ai it gives you the `AGEN
 The plugin's agents show up grayed out in a claude.ai chat: chat runs skills only, so muse runs every pass itself, in one conversation.
 
 > Want to build the files yourself? Clone the repo and run `python3 scripts/create_skill_zips.py` (individual `.skill` files) or `python3 scripts/create_plugin_zip.py` (single plugin zip) to regenerate them in `zips/`. Both package the committed `plugin/claude` tree.
+
+### ChatGPT
+
+In the ChatGPT desktop app:
+
+1. Open **Plugins** in the sidebar, then **Add** → **Add a marketplace**.
+
+   ![The ChatGPT app with Plugins, Add and Add a marketplace circled](docs/images/chatgpt-add-marketplace.png)
+2. Paste this into **Source**, leave the other two boxes empty, and click **Add marketplace**:
+
+   ```
+   https://github.com/haowjy/creative-writing-skills.git
+   ```
+
+   ![The Add plugin marketplace window with the address in Source and the Add marketplace button circled](docs/images/chatgpt-marketplace-source.png)
+3. Find **creative-writing-skills** on the Plugins page and install it.
+4. Start a new chat, type `@` to pick the plugin, and ask it to use **`creative-writing-muse`**. Describe what you want to write; it leads from there.
+
+Run **`project-setup`** once before writing.
 
 ### Claude Code and Cowork
 
