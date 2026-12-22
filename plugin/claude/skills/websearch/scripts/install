@@ -1,0 +1,461 @@
+#!/usr/bin/env bash
+# Bootstrap the websearch skill: prereqs, helper symlink, optional SearXNG & keyed engines.
+# Idempotent — safe to re-run.
+#
+# Usage: install [--check] [--start-searxng] [--searxng-url URL]
+#                [--exa-key KEY] [--brave-key KEY] [--bin-dir DIR]
+set -euo pipefail
+
+resolve_script_dir() {
+  local src="$1" dir
+  while [ -L "$src" ]; do
+    dir="$(cd -P "$(dirname "$src")" && pwd)"
+    src="$(readlink "$src")"
+    case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+  done
+  cd -P "$(dirname "$src")" && pwd
+}
+
+SKILL_DIR="$(cd "$(resolve_script_dir "$0")/.." && pwd)"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/websearch"
+CONFIG_ENV="$CONFIG_DIR/env"
+BIN_DIR="${BIN_DIR:-$HOME/.local/bin}"
+SEARXNG_CONTAINER="${SEARXNG_CONTAINER_NAME:-searxng}"
+
+SEARXNG_URL_FLAG=""
+START_SEARXNG=0
+EXA_KEY_FLAG=""
+BRAVE_KEY_FLAG=""
+CHECK_ONLY=0
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --check) CHECK_ONLY=1 ;;
+    --start-searxng) START_SEARXNG=1 ;;
+    --searxng-url) SEARXNG_URL_FLAG="${2:?--searxng-url requires a value}"; shift ;;
+    --exa-key) EXA_KEY_FLAG="${2:?--exa-key requires a value}"; shift ;;
+    --brave-key) BRAVE_KEY_FLAG="${2:?--brave-key requires a value}"; shift ;;
+    --bin-dir) BIN_DIR="${2:?--bin-dir requires a value}"; shift ;;
+    -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+    *) echo "unknown arg: $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+get_env_var() {
+  local file="$1" key="$2" k v
+  [ -f "$file" ] || return 1
+  while IFS='=' read -r k v || [ -n "$k" ]; do
+    if [ "$k" = "$key" ]; then
+      v="${v#\"}"; v="${v%\"}"
+      v="${v#\'}"; v="${v%\'}"
+      printf '%s\n' "$v"
+      return 0
+    fi
+  done < "$file"
+  return 1
+}
+
+set_env_var() {
+  local file="$1" key="$2" val="$3" dir tmp
+  dir="$(dirname "$file")"
+  mkdir -p "$dir"
+  tmp="${file}.tmp.$$"
+  (
+    umask 077
+    if [ -f "$file" ]; then
+      grep -v "^${key}=" "$file" > "$tmp" || true
+    else
+      : > "$tmp"
+    fi
+    printf '%s=%s\n' "$key" "$val" >> "$tmp"
+  )
+  chmod 600 "$tmp"
+  mv "$tmp" "$file"
+}
+
+SAVED_SEARXNG_URL="$(get_env_var "$CONFIG_ENV" SEARXNG_URL 2>/dev/null || true)"
+SEARXNG_URL="${SEARXNG_URL_FLAG:-${SEARXNG_URL:-${SAVED_SEARXNG_URL:-http://localhost:8080}}}"
+SEARXNG_URL="${SEARXNG_URL%/}"
+
+EXA_API_KEY="${EXA_KEY_FLAG:-${EXA_API_KEY:-}}"
+BRAVE_API_KEY="${BRAVE_KEY_FLAG:-${BRAVE_API_KEY:-}}"
+
+ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
+warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
+bad()  { printf '  \033[31m✗\033[0m %s\n' "$*"; }
+hdr()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
+
+hdr "1. Prerequisites"
+missing=0
+for c in curl jq; do
+  if command -v "$c" >/dev/null 2>&1; then ok "$c"; else bad "$c missing"; missing=1; fi
+done
+command -v docker >/dev/null 2>&1 \
+  && ok "docker (optional, for --start-searxng)" \
+  || warn "docker not found (optional; needed for --start-searxng)"
+[ "$missing" -eq 1 ] && { bad "install the missing required tools and re-run"; exit 1; }
+
+hdr "2. Helper command"
+src="$SKILL_DIR/scripts/search"; dst="$BIN_DIR/wsearch"
+if [ "$CHECK_ONLY" -eq 1 ]; then
+  { [ -L "$dst" ] || [ -x "$dst" ]; } && ok "$dst present" || warn "$dst missing (would link -> $src)"
+else
+  mkdir -p "$BIN_DIR"
+  chmod +x "$src"; ln -sf "$src" "$dst"; ok "$dst -> $src"
+fi
+case ":$PATH:" in
+  *":$BIN_DIR:"*) ok "$BIN_DIR on PATH" ;;
+  *) warn "$BIN_DIR is not on PATH — add it (export PATH=\"$BIN_DIR:\$PATH\")" ;;
+esac
+
+if [ -n "$SEARXNG_URL_FLAG" ]; then
+  if [ "$CHECK_ONLY" -eq 1 ]; then
+    warn "--check: would save SEARXNG_URL=$SEARXNG_URL to $CONFIG_ENV"
+  else
+    set_env_var "$CONFIG_ENV" SEARXNG_URL "$SEARXNG_URL"
+    ok "saved SEARXNG_URL=$SEARXNG_URL to $CONFIG_ENV"
+  fi
+fi
+
+hdr "3. SearXNG ($SEARXNG_URL)"
+
+find_container() {
+  command -v docker >/dev/null 2>&1 || return 1
+  docker ps --format '{{.Names}} {{.Image}}' 2>/dev/null | awk 'tolower($2) ~ /searxng/ {print $1; exit}'
+}
+
+find_settings_path() {
+  if [ -n "${SEARXNG_SETTINGS_PATH:-}" ] && [ -f "$SEARXNG_SETTINGS_PATH" ]; then
+    echo "$SEARXNG_SETTINGS_PATH"; return 0
+  fi
+  for p in "$CONFIG_DIR/searxng/settings.yml" ./core-config/settings.yml ./searxng/settings.yml ./config/settings.yml; do
+    [ -f "$p" ] && { echo "$p"; return 0; }
+  done
+  local c src
+  c="$(find_container)" || return 1
+  [ -n "$c" ] || return 1
+  src="$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/etc/searxng/settings.yml"}}{{.Source}}{{else if eq .Destination "/etc/searxng"}}{{.Source}}/settings.yml{{end}}{{end}}' "$c" 2>/dev/null)"
+  [ -n "$src" ] && { printf '%s\n' "$src"; return 0; }
+  return 1
+}
+
+searxng_up() {
+  curl -s -o /dev/null --max-time 5 "$SEARXNG_URL/healthz" 2>/dev/null
+}
+
+json_ok() {
+  [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 \
+        "$SEARXNG_URL/search?q=test&format=json" 2>/dev/null)" = "200" ]
+}
+
+gen_secret_key() {
+  if command -v openssl >/dev/null 2>&1; then
+    openssl rand -hex 32
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -c 'import secrets; print(secrets.token_hex(32))'
+  else
+    od -An -N32 -tx1 /dev/urandom | tr -d ' \n'
+  fi
+}
+
+parse_local_port() {
+  local url="$1" rest hostport host port
+  rest="${url#*://}"
+  hostport="${rest%%/*}"
+  case "$hostport" in
+    \[::1\]:*) host="::1"; port="${hostport#\[::1\]:}" ;;
+    \[::1\])   host="::1"; port="80" ;;
+    *:*)       host="${hostport%:*}"; port="${hostport##*:}" ;;
+    *)         host="$hostport"; port="80" ;;
+  esac
+  case "$host" in
+    localhost|127.0.0.1|::1) ;;
+    *) return 1 ;;
+  esac
+  case "$port" in
+    ''|*[!0-9]*) return 1 ;;
+  esac
+  printf '%s\n' "$port"
+}
+
+write_default_settings() {
+  local dir="$1" file="$1/settings.yml" secret
+  mkdir -p "$dir"
+  if [ -f "$file" ]; then
+    return 0
+  fi
+  secret="$(gen_secret_key)"
+  cat > "$file" <<EOF
+use_default_settings: true
+
+server:
+  secret_key: "$secret"
+  limiter: false
+  image_proxy: true
+
+search:
+  formats:
+    - html
+    - json
+
+engines:
+  - name: exaapi
+    engine: exaapi
+    shortcut: exa
+    api_key: ""
+    search_type: instant
+    content_mode: highlights
+    inactive: true
+
+  - name: braveapi
+    engine: braveapi
+    api_key: ""
+    inactive: true
+EOF
+  chmod 644 "$file"
+}
+
+start_searxng() {
+  if ! command -v docker >/dev/null 2>&1; then
+    bad "docker is required for --start-searxng"
+    return 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    bad "docker daemon is not running"
+    return 1
+  fi
+  local port
+  if ! port="$(parse_local_port "$SEARXNG_URL")"; then
+    bad "--start-searxng only starts a local container (got $SEARXNG_URL)"
+    return 1
+  fi
+  local cfg_dir="$CONFIG_DIR/searxng"
+  write_default_settings "$cfg_dir"
+  if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qx "$SEARXNG_CONTAINER"; then
+    docker start "$SEARXNG_CONTAINER" >/dev/null
+    ok "started existing container $SEARXNG_CONTAINER"
+  else
+    docker run -d \
+      --name "$SEARXNG_CONTAINER" \
+      --restart unless-stopped \
+      -p "127.0.0.1:${port}:8080" \
+      -v "$cfg_dir/settings.yml:/etc/searxng/settings.yml:ro" \
+      searxng/searxng:latest >/dev/null
+    ok "started container $SEARXNG_CONTAINER on 127.0.0.1:$port"
+  fi
+  local i
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    sleep 1
+    if searxng_up && json_ok; then
+      if [ -z "$SEARXNG_URL_FLAG" ] && [ "$SEARXNG_URL" != "http://localhost:8080" ]; then
+        set_env_var "$CONFIG_ENV" SEARXNG_URL "$SEARXNG_URL"
+        ok "saved SEARXNG_URL=$SEARXNG_URL to $CONFIG_ENV"
+      fi
+      ok "JSON API reachable"
+      return 0
+    fi
+  done
+  bad "SearXNG started but did not answer at $SEARXNG_URL within 20s (check: docker logs $SEARXNG_CONTAINER)"
+  return 1
+}
+
+searxng_ready=0
+if ! searxng_up; then
+  if [ "$START_SEARXNG" -eq 1 ]; then
+    if [ "$CHECK_ONLY" -eq 1 ]; then
+      warn "--check: would start local SearXNG container for $SEARXNG_URL"
+    else
+      start_searxng && searxng_ready=1 || exit 1
+    fi
+  else
+    warn "not reachable at $SEARXNG_URL"
+    echo "     start locally: ./scripts/install --start-searxng"
+    echo "     or point to one: ./scripts/install --searxng-url <url>"
+  fi
+else
+  if [ "$START_SEARXNG" -eq 1 ]; then
+    ok "already reachable at $SEARXNG_URL (not starting a new container)"
+  fi
+  if json_ok; then
+    ok "JSON API reachable"
+    searxng_ready=1
+  else
+    warn "JSON API returned non-200 (likely 403 = formats not enabled)"
+    if [ "$CHECK_ONLY" -eq 1 ]; then
+      warn "run without --check to attempt the fix"
+    else
+      c="$(find_container || true)"
+      f="$(find_settings_path || true)"
+      fixed=0
+      if [ -n "$f" ]; then
+        if grep -qE '^[[:space:]]*-[[:space:]]*json' "$f" 2>/dev/null; then
+          warn "$f already lists json — restarting the container may be all that is needed"
+          fixed=1
+        elif grep -qE '^search:' "$f" 2>/dev/null; then
+          warn "$f has a search: block — add json under search.formats manually"
+        elif [ -w "$f" ]; then
+          printf '\nsearch:\n  formats:\n    - html\n    - json\n' >> "$f"
+          ok "appended search.formats to $f"; fixed=1
+        fi
+      fi
+      if [ "$fixed" -eq 0 ] && [ -n "$c" ]; then
+        if docker exec "$c" sh -lc 'grep -qE "^[[:space:]]*-[[:space:]]*json" /etc/searxng/settings.yml 2>/dev/null'; then
+          fixed=1
+        elif docker exec "$c" sh -lc 'grep -qE "^search:" /etc/searxng/settings.yml 2>/dev/null'; then
+          warn "container settings has a search: block — add json manually"
+        else
+          docker exec "$c" sh -lc 'printf "\nsearch:\n  formats:\n    - html\n    - json\n" >> /etc/searxng/settings.yml' \
+            && ok "appended search.formats to container settings" && fixed=1
+        fi
+      fi
+      if [ "$fixed" -eq 1 ]; then
+        if [ -n "$c" ]; then
+          docker restart "$c" >/dev/null 2>&1 && ok "restarted $c"
+          for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 1; json_ok && break; done
+        fi
+        if json_ok; then
+          ok "JSON API now works"
+          searxng_ready=1
+        else
+          bad "still not working — see resources/setup.md"
+        fi
+      else
+        bad "could not locate settings.yml — see resources/setup.md"
+      fi
+    fi
+  fi
+fi
+
+hdr "4. Keyed engines (optional)"
+# A keyed engine answers from a vendor's own index instead of scraping a SERP,
+# so general search survives brave/duckduckgo being rate-limited.
+
+settings_path="$(find_settings_path 2>/dev/null || true)"
+
+key_present() {  # key_present <settings-file> <engine-name>
+  local f="${1:-}" name="${2:?}"
+  [ -n "$f" ] && [ -f "$f" ] || return 1
+  awk -v want="$name" '
+    /^  - name:/ { hit = ($0 ~ ("name: " want "$")) }
+    hit && /^    api_key: *"[^"]+"/ { found = 1 }
+    END { exit !found }' "$f"
+}
+
+# Assert the named engine produced a result. Plain output is not enough:
+# SearXNG ignores an `engines` name it does not know and quietly searches
+# everything, so a general result would look like success.
+engine_probe() {  # engine_probe <engine-name>
+  curl -sS -G "$SEARXNG_URL/search" \
+    --data-urlencode "q=test" --data-urlencode "format=json" \
+    --data-urlencode "engines=$1" 2>/dev/null \
+    | jq -e --arg e "$1" '[.results[].engines[]] | index($e)' >/dev/null 2>&1
+}
+
+# Readiness without a search: a restarted instance is ready when /config
+# answers. Probing readiness with /search would spend the quota of the very
+# engines being configured, up to ten times per install.
+api_ready() {
+  [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "$SEARXNG_URL/config" 2>/dev/null)" = "200" ]
+}
+
+write_key() {  # write_key <settings-file> <engine-name>, key on stdin
+  command -v python3 >/dev/null 2>&1 || { bad "python3 required to write API keys"; return 1; }
+  python3 -c '
+import json, re, sys
+
+path, name = sys.argv[1], sys.argv[2]
+key = sys.stdin.readline().rstrip("\n")
+quoted = json.dumps(key)
+text = open(path, encoding="utf-8").read()
+block = re.search(r"^  - name: %s\n(?:    [^\n]*\n)+" % re.escape(name), text, re.M)
+if block:
+    line = "    api_key: " + quoted
+    updated = re.sub(r"^    api_key:.*$", lambda _m: line, block.group(0), flags=re.M)
+    updated = re.sub(r"^    inactive:.*$", "    inactive: false", updated, flags=re.M)
+    out = text.replace(block.group(0), updated, 1)
+else:
+    if name == "exaapi":
+        stub = (
+            "  - name: exaapi\n"
+            "    engine: exaapi\n"
+            "    shortcut: exa\n"
+            "    api_key: " + quoted + "\n"
+            "    search_type: instant\n"
+            "    content_mode: highlights\n"
+            "    inactive: false\n"
+        )
+    elif name == "braveapi":
+        stub = (
+            "  - name: braveapi\n"
+            "    engine: braveapi\n"
+            "    api_key: " + quoted + "\n"
+            "    inactive: false\n"
+        )
+    else:
+        sys.exit("unknown engine: %s" % name)
+    if re.search(r"^engines:\s*$", text, re.M):
+        out = re.sub(r"(^engines:\s*\n)", r"\1" + stub, text, count=1, flags=re.M)
+    else:
+        sep = "\n" if text.endswith("\n") else "\n\n"
+        out = text + sep + "engines:\n" + stub
+open(path, "w", encoding="utf-8").write(out)
+' "$1" "$2"
+}
+
+written=()
+for spec in "exaapi|EXA_API_KEY|Exa|--exa-key" "braveapi|BRAVE_API_KEY|Brave|--brave-key"; do
+  IFS='|' read -r name var label flag <<< "$spec"
+  key="${!var:-}"
+  if [ -z "$key" ]; then
+    if ! key_present "$settings_path" "$name"; then
+      warn "no $label key — add with: ./scripts/install $flag <key>"
+    elif [ "$CHECK_ONLY" -eq 1 ] && [ "$searxng_ready" -eq 1 ] && ! engine_probe "$name"; then
+      bad "$label key present but $name is not answering"
+    else
+      ok "$label key configured"
+    fi
+  elif [ "$CHECK_ONLY" -eq 1 ]; then
+    warn "--check: would set the $label key in ${settings_path:-settings.yml}"
+  elif [ -z "$settings_path" ] || [ ! -f "$settings_path" ]; then
+    bad "settings.yml not found — start SearXNG first (--start-searxng) or set SEARXNG_SETTINGS_PATH"
+    break
+  elif printf '%s\n' "$key" | write_key "$settings_path" "$name"; then
+    ok "wrote $label key to $settings_path"
+    written+=("$name|$label")
+  else
+    bad "failed to write $name key to $settings_path"
+  fi
+done
+
+if [ "${#written[@]}" -gt 0 ]; then
+  c="$(find_container || true)"
+  if [ -n "$c" ]; then
+    docker restart "$c" >/dev/null 2>&1 && ok "restarted $c"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 1; api_ready && break; done
+  fi
+  for entry in "${written[@]}"; do
+    name="${entry%%|*}"; label="${entry#*|}"
+    if engine_probe "$name"; then
+      ok "$name answered a test search"
+    else
+      bad "$name did not return results — check the $label key"
+      if [ -n "$c" ]; then
+        docker logs --since 5m "$c" 2>&1 | grep -i "$name" | tail -3 | sed 's/^/        /'
+      fi
+    fi
+  done
+fi
+
+hdr "5. Smoke test"
+if [ "$CHECK_ONLY" -eq 0 ] && [ "$searxng_ready" -eq 1 ]; then
+  "$BIN_DIR/wsearch" -n 2 "searxng" 2>/dev/null | sed 's/^/    /' | head -6 || warn "wsearch failed"
+elif [ "$CHECK_ONLY" -eq 1 ]; then
+  ok "skipped (--check)"
+else
+  warn "skipped (SearXNG not reachable)"
+fi
+
+hdr "Done"
+echo "  search: wsearch \"query\""
+echo "  backends: $SKILL_DIR/resources/setup.md"

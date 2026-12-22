@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+# Query a self-hosted SearXNG JSON API and print title/url/snippet.
+#
+# Usage: search [-n N] [-c category] [-e engines] [-t day|week|month|year] [-l lang] QUERY
+#        search --list-engines | --list-categories
+# Env:   SEARXNG_URL (overrides saved config; default http://localhost:8080)
+set -euo pipefail
+
+CONFIG_ENV="${XDG_CONFIG_HOME:-$HOME/.config}/websearch/env"
+if [ -z "${SEARXNG_URL:-}" ] && [ -f "$CONFIG_ENV" ]; then
+  while IFS='=' read -r _k _v || [ -n "$_k" ]; do
+    if [ "$_k" = "SEARXNG_URL" ]; then
+      _v="${_v#\"}"; _v="${_v%\"}"
+      _v="${_v#\'}"; _v="${_v%\'}"
+      SEARXNG_URL="$_v"
+      break
+    fi
+  done < "$CONFIG_ENV"
+fi
+
+BASE="${SEARXNG_URL:-http://localhost:8080}"
+
+# Claude's Linux sandbox has its own loopback namespace and provides an HTTP
+# proxy for allowed domains. Its NO_PROXY includes localhost, so local SearXNG
+# requests must opt back into the proxy to reach the host service.
+curl_opts=()
+if [ "${SANDBOX_RUNTIME:-}" = 1 ]; then
+  case "$BASE" in
+    http://localhost|http://localhost:*|http://localhost/*|\
+    https://localhost|https://localhost:*|https://localhost/*|\
+    http://127.0.0.1|http://127.0.0.1:*|http://127.0.0.1/*|\
+    https://127.0.0.1|https://127.0.0.1:*|https://127.0.0.1/*|\
+    http://\[::1\]|http://\[::1\]:*|http://\[::1\]/*|\
+    https://\[::1\]|https://\[::1\]:*|https://\[::1\]/*)
+      curl_opts+=(--noproxy '')
+      ;;
+  esac
+fi
+
+count=8
+category=""
+engines=""
+time_range=""
+lang=""
+list=""
+
+usage() {
+  cat >&2 <<'EOF'
+usage: search [-n N] [-c category] [-e engines] [-t day|week|month|year] [-l lang] QUERY
+       search --list-engines | --list-categories
+EOF
+  exit 1
+}
+
+for arg in "$@"; do
+  case "$arg" in
+    --list-engines)    list="engines" ;;
+    --list-categories) list="categories" ;;
+  esac
+done
+
+if [ -n "$list" ]; then
+  cfg="$(curl ${curl_opts[@]+"${curl_opts[@]}"} -sS --max-time 10 "$BASE/config")"
+  jq -e . >/dev/null 2>&1 <<<"$cfg" || { echo "error: $BASE/config did not return JSON" >&2; exit 1; }
+  case "$list" in
+    categories) jq -r '.categories[]' <<<"$cfg" | sort ;;
+    engines)    jq -r '.engines[]|select(.enabled)|"\(.name)\t\(.categories|join(","))"' <<<"$cfg" | sort ;;
+  esac
+  exit 0
+fi
+
+while getopts "n:c:e:t:l:h" opt; do
+  case "$opt" in
+    n) count="$OPTARG" ;;
+    c) category="$OPTARG" ;;
+    e) engines="$OPTARG" ;;
+    t) time_range="$OPTARG" ;;
+    l) lang="$OPTARG" ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+query="$*"
+[ -n "$query" ] || usage
+
+case "$count" in
+  ''|*[!0-9]*) echo "error: -n must be an integer" >&2; exit 2 ;;
+esac
+[ "$count" -ge 1 ] || { echo "error: -n must be >= 1" >&2; exit 2; }
+
+case "$time_range" in
+  ""|day|week|month|year) ;;
+  *) echo "error: -t must be one of: day week month year (got '$time_range')" >&2; exit 2 ;;
+esac
+
+# SearXNG silently ignores unknown -c/-e names (falls back to a general search),
+# so check them against the instance's /config and warn rather than mislead.
+if [ -n "$category" ] || [ -n "$engines" ]; then
+  cfg="$(curl ${curl_opts[@]+"${curl_opts[@]}"} -sS --max-time 10 "$BASE/config" 2>/dev/null || true)"
+  if jq -e . >/dev/null 2>&1 <<<"$cfg"; then
+    if [ -n "$category" ] && ! jq -e --arg c "$category" '.categories|index($c)' >/dev/null <<<"$cfg"; then
+      echo "warning: unknown category '$category' (SearXNG ignores it) -- see: wsearch --list-categories" >&2
+    fi
+    if [ -n "$engines" ]; then
+      while IFS= read -r e; do
+        [ -z "$e" ] && continue
+        jq -e --arg e "$e" '[.engines[]|select(.enabled)|.name]|index($e)' >/dev/null <<<"$cfg" \
+          || echo "warning: engine '$e' not enabled/known -- see: wsearch --list-engines" >&2
+      done < <(tr ',' '\n' <<<"$engines")
+    fi
+  fi
+fi
+
+args=(-sS --max-time 25 -G "$BASE/search"
+      --data-urlencode "q=$query"
+      --data-urlencode "format=json")
+[ -n "$category" ]   && args+=(--data-urlencode "categories=$category")
+[ -n "$engines" ]    && args+=(--data-urlencode "engines=$engines")
+[ -n "$time_range" ] && args+=(--data-urlencode "time_range=$time_range")
+[ -n "$lang" ]       && args+=(--data-urlencode "language=$lang")
+
+if ! resp="$(curl ${curl_opts[@]+"${curl_opts[@]}"} "${args[@]}")"; then
+  echo "error: cannot reach $BASE -- is SearXNG running? (set SEARXNG_URL or run ./scripts/install --start-searxng)" >&2
+  exit 1
+fi
+
+if ! jq -e . >/dev/null 2>&1 <<<"$resp"; then
+  {
+    echo "error: $BASE/search did not return JSON."
+    echo "  body starts: $(head -c 160 <<<"$resp" | tr '\n' ' ')"
+    echo "  if this is a 403, enable JSON in settings.yml (search.formats) -- see resources/setup.md"
+  } >&2
+  exit 1
+fi
+
+# Engines that errored/timed out are why results can be missing; surface them.
+unresp="$(jq -r '[.unresponsive_engines[]? | "\(.[0]) (\(.[1]))"] | join(", ")' <<<"$resp")"
+[ -n "$unresp" ] && echo "note: unresponsive engines: $unresp" >&2
+
+jq -r --argjson n "$count" '
+  if (.results | length) == 0 then "no results"
+  else
+    .results[:$n][] |
+    "• \(.title)\n  \(.url)\n  \((.content // "") | gsub("\\s+"; " ") | .[0:300])\n"
+  end' <<<"$resp"
+
+if [ "$(jq '.results|length' <<<"$resp")" -eq 0 ]; then
+  echo "hint: no results -- widen the query or drop -c/-e/-t; list options with --list-engines / --list-categories" >&2
+fi

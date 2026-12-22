@@ -20,10 +20,10 @@ Release. Codex, OpenCode and Claude.ai users get the skills but no agents.
   caused them. CI rebuilds with the `mars-agents` version pinned in
   `.github/workflows/ci.yml` and fails on any diff, so a hand edit, a stale tree, or a
   tree built by a different Mars version fails it.
-- **Widen the dependency filters deliberately.** The `agents` and `skills` lists on
-  `[dependencies.meridian-base]` in `mars.toml` hold every meridian-base item the shipped
-  prose names, and each item they add is surface plugin users see. Keep include mode:
-  it is what keeps meridian-base's `context-autosync` hook out of the plugin.
+- **Take all of meridian-base except its hooks.** `exclude` on `[dependencies.meridian-base]`
+  in `mars.toml` names the hooks, which would act on a user's whole harness. When
+  meridian-base adds a hook, add its name there; `scripts/check_refs.py` fails if the built
+  plugin ships any hook.
 - **Destination sync and AI checking come from their own dependencies (`writing-sync`, `ai-checker`).** Don't vendor their skills here.
 - **Project setup has one interview.** `skills/project-setup` is
   `model-invocable: false` (users start it, agents never do); its resources hold one
@@ -48,10 +48,9 @@ meridian -C "$PWD" mars version patch --push --no-tag   # release: bump, rebuild
 git config core.hooksPath .githooks                # once per clone: run these checks at commit
 ```
 
-Rebuild, then run `check_refs.py`, after any edit that names a skill: it fails when
-the dependency filters drop a skill a shipped file names. It can't see agent names, which
-are plain backticked words, so when a shipped file names a new agent, add it to the
-`agents` include list in `mars.toml` yourself. The pre-commit
+Rebuild, then run `check_refs.py`, after any edit that names a skill: it fails when a
+shipped file names a skill the plugin does not ship. It can't see agent names, which are
+plain backticked words, so check by hand that a new one exists here or in meridian-base. The pre-commit
 hook skips its Mars checks when bare `mars` isn't on PATH.
 
 ## Releasing

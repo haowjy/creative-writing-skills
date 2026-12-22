@@ -1,0 +1,17 @@
+---
+name: webfetch
+description: 'Load when you need a page''s content and the harness can''t fetch it (no fetch tool, blocked, or nearly empty): `wfetch` renders JavaScript and escalates past blocks.'
+metadata:
+  type: reference
+---
+
+# Web Fetch
+
+```bash
+wfetch <url>            # markdown, JavaScript rendered
+wfetch --json <url>     # method, status, char count
+```
+
+`wfetch` escalates past blocks on its own (`resources/fetch-strategy.md`). When every method fails, try `agent-reach` for sites the user has signed in (`resources/agent-reach.md`) or an archived copy (`resources/fetch-archives.md`); otherwise report the blocker.
+
+If `wfetch` is missing, run `scripts/install` and pass the commands it prints to the user; `resources/setup.md` lists every method and service, including TinyFish (`resources/tinyfish.md`) and paid APIs (`resources/fetch-paid.md`). Without it, run a method by hand (`resources/methods.md`).

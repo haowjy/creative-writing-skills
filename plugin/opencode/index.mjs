@@ -26,6 +26,11 @@ const DATA = {
       "description": "Load to speak as a specified character from what they know, how they talk, and what they feel now: in-character conversation, voice discovery, or a relationship pressure test. Pass the character, the story moment, and their style and character-state files.\n"
     },
     {
+      "directory": "correct",
+      "name": "correct",
+      "description": "Use when the human wants a mistake agents keep making fixed. Starts from their correction or the mistake they name, finds what led the agent there, and fixes it where the cause is: the project's docs, the code, or the prompt's source; a cause in an installed prompt becomes a note for its owner."
+    },
+    {
       "directory": "creative-research",
       "name": "creative-research",
       "description": "Load when a story needs factual grounding the writer doesn't have: historical detail, cultural texture, domain accuracy, or how other authors handled similar material. Pass the question and story context; returns a sourced report the writer can draw from.\n"
@@ -46,9 +51,19 @@ const DATA = {
       "description": "Load when you investigate, plan, or recommend: account for the earlier work on the subject, and with a human waiting, share your read and ask the next question while the evidence comes in instead of going silent until it is complete."
     },
     {
+      "directory": "first-principles",
+      "name": "first-principles",
+      "description": "Use when the problem's framing is in question — inherited constraints, copied architectures or UIs, stalled attempts, or the user asks for first principles: check primary sources and references, separate verified facts from assumptions, and settle with the user which foundational issues to solve."
+    },
+    {
       "directory": "grill",
       "name": "grill",
       "description": "Use to stress-test a plan or direction with the human: zoom out to what it is for, then walk down its decision tree, each question with a recommended answer.\n"
+    },
+    {
+      "directory": "handoff",
+      "name": "handoff",
+      "description": "Use when work belongs to a new interactive lead the user will steer, or your own work needs a fresh session: writes the new session's opening brief and has the user start it."
     },
     {
       "directory": "intent-modeling",
@@ -141,6 +156,16 @@ const DATA = {
       "description": "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration too wide for a few ad-hoc spawns."
     },
     {
+      "directory": "webfetch",
+      "name": "webfetch",
+      "description": "Load when you need a page's content and the harness can't fetch it (no fetch tool, blocked, or nearly empty): `wfetch` renders JavaScript and escalates past blocks."
+    },
+    {
+      "directory": "websearch",
+      "name": "websearch",
+      "description": "Load when you need web search and the harness has none, or its results are blocked or thin: `wsearch` through SearXNG."
+    },
+    {
       "directory": "work-artifacts",
       "name": "work-artifacts",
       "description": "Load when work must survive compaction, crashes or a new session, or be shared with other agents: the work directory holds the current state, and what the work moved past is deleted."
@@ -159,6 +184,11 @@ const DATA = {
       "directory": "writing-sync",
       "name": "writing-sync",
       "description": "Load when syncing selected local files to a remote reading copy, or bringing remote edits back into those files. Google Drive/Docs only.\n"
+    },
+    {
+      "directory": "zoom-out",
+      "name": "zoom-out",
+      "description": "Use when you've lost the bigger picture or start in an area you don't know: work out what the area is for, how its parts connect and why it's shaped this way."
     }
   ],
   "agents": [
@@ -730,6 +760,30 @@ const DATA = {
         {
           "action": "question",
           "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "execute",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    {
+      "id": "creative-writing-skills:subagent",
+      "name": "subagent",
+      "description": "Spawn for a bounded task no specialist agent fits. Pass the full task and the context it needs.",
+      "mode": "subagent",
+      "system": "",
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "killall *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "pkill -f *",
           "effect": "deny"
         },
         {

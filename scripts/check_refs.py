@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Fail when the built plugin tree points at a skill it does not ship.
+"""Fail when the built plugin points at a skill it does not ship, or ships a hook.
 
-`mars build plugin` drops prose references to items a dependency's include
-filter leaves out, and neither `mars check` nor `claude plugins validate`
+`mars build plugin` drops prose references to items a dependency's filter
+leaves out, and neither `mars check` nor `claude plugins validate`
 reads them: a skill can ship telling an agent to load `/grill` while it isn't in
 the tree. This scans the lowered Claude tree for those references and lists the
 ones that do not resolve. Agents are named as plain backticked words, which
 nothing tells apart from any other code span, so a prose mention of an agent the
-plugin leaves out is not caught here: check the include list by hand when a
-shipped file names a new agent.
+plugin leaves out is not caught here: check by hand when a shipped file names a
+new agent.
+
+meridian-base's hooks act on a user's whole harness, so `mars.toml` excludes each
+by name; one added upstream would ship until it is excluded, and fails here.
 
 Usage:
     python3 scripts/check_refs.py
@@ -30,8 +33,8 @@ it is a skill. `<pkg>` must be this plugin's name, which is what Mars rewrites
 references to; other `word:word` text (DOI prefixes, CSS values) is not a
 skill reference.
 
-Exit status is 0 when every reference resolves, 1 with the dangling ones
-listed.
+Exit status is 0 when every reference resolves and no hook ships, 1 with the
+problems listed.
 """
 
 from __future__ import annotations
@@ -42,7 +45,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-TREE = REPO / "plugin" / "claude"
+PLUGIN = REPO / "plugin"
+TREE = PLUGIN / "claude"
 
 NAMESPACED = re.compile(
     r"(?<![A-Za-z0-9_-])([a-z][a-z0-9-]*):([a-z0-9][a-z0-9-]*)(?![A-Za-z0-9_-])"
@@ -54,6 +58,15 @@ def main() -> int:
     package = json.loads((TREE / ".claude-plugin" / "plugin.json").read_text())["name"]
     agents = {path.stem for path in (TREE / "agents").glob("*.md")}
     skills = {path.parent.name for path in (TREE / "skills").glob("*/SKILL.md")}
+
+    hooks = sorted(path.parent.name for path in PLUGIN.glob("*/hooks/*/hook.toml"))
+    if hooks:
+        print(
+            f"check_refs: the plugin ships hooks ({', '.join(dict.fromkeys(hooks))}). "
+            "Add them to `exclude` on meridian-base in mars.toml.",
+            file=sys.stderr,
+        )
+        return 1
 
     dangling: list[str] = []
     for path in sorted(TREE.rglob("*.md")):
@@ -81,7 +94,7 @@ def main() -> int:
             print(entry)
         print(
             f"\ncheck_refs: {len(dangling)} dangling reference(s) in {TREE.relative_to(REPO)}. "
-            "Widen the include list in mars.toml, or delete the reference.",
+            "Ship the skill, or delete the reference.",
             file=sys.stderr,
         )
         return 1

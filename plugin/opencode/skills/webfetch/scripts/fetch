@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+resolve_script_dir() {
+  local src="$1" dir
+  while [ -L "$src" ]; do
+    dir="$(cd -P "$(dirname "$src")" && pwd)"
+    src="$(readlink "$src")"
+    case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+  done
+  cd -P "$(dirname "$src")" && pwd
+}
+
+SCRIPT_DIR="$(resolve_script_dir "$0")"
+
+# Treat empty cache variables like unset ones; uv rejects an empty
+# UV_CACHE_DIR, while fetch.py otherwise treats an empty XDG_CACHE_HOME as a
+# relative path.
+[ -n "${UV_CACHE_DIR:-}" ] || unset UV_CACHE_DIR
+[ -n "${XDG_CACHE_HOME:-}" ] || unset XDG_CACHE_HOME
+
+# uv resolves and installs PEP 723 dependencies before fetch.py runs. Under a
+# read-only sandbox the normal host cache can look writable by mode bits while
+# every write returns EROFS, so probe actual file writes before falling back.
+can_write_dir() {
+  local dir="$1" probe
+  mkdir -p "$dir" 2>/dev/null || return 1
+  probe="$dir/.wfetch-write-$$-$RANDOM"
+  ( : >"$probe" ) 2>/dev/null || return 1
+  rm -f "$probe"
+}
+
+cache_root="${XDG_CACHE_HOME:-${HOME:-/tmp}/.cache}"
+if [ -z "${UV_CACHE_DIR:-}" ] && ! can_write_dir "$cache_root/uv"; then
+  uv_cache="${TMPDIR:-/tmp}/wfetch-cache-${UID:-$(id -u)}/uv"
+  mkdir -p "$uv_cache"
+  export UV_CACHE_DIR="$uv_cache"
+fi
+
+# fetch.py's own page/throttle cache uses XDG_CACHE_HOME. Move it with uv when
+# the default root is also read-only; preserve an explicitly writable XDG path.
+if [ -z "${XDG_CACHE_HOME:-}" ] && ! can_write_dir "$cache_root/webfetch"; then
+  export XDG_CACHE_HOME="${TMPDIR:-/tmp}/wfetch-cache-${UID:-$(id -u)}"
+  mkdir -p "$XDG_CACHE_HOME"
+fi
+
+exec uv run --script "$SCRIPT_DIR/fetch.py" "$@"

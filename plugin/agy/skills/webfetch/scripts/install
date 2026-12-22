@@ -1,0 +1,268 @@
+#!/usr/bin/env bash
+# Bootstrap the webfetch skill: prereqs, helper symlink, optional browser/stealth/Jina backends.
+# Idempotent — safe to re-run.
+#
+# Usage: install [--check] [--browsers] [--start-flaresolverr]
+#                [--flaresolverr-url URL] [--jina-key KEY] [--bin-dir DIR]
+set -euo pipefail
+
+resolve_script_dir() {
+  local src="$1" dir
+  while [ -L "$src" ]; do
+    dir="$(cd -P "$(dirname "$src")" && pwd)"
+    src="$(readlink "$src")"
+    case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+  done
+  cd -P "$(dirname "$src")" && pwd
+}
+
+SKILL_DIR="$(cd "$(resolve_script_dir "$0")/.." && pwd)"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/webfetch"
+CONFIG_ENV="$CONFIG_DIR/env"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/webfetch"
+PW_DIR="$DATA_DIR/playwright"
+BIN_DIR="${BIN_DIR:-$HOME/.local/bin}"
+FLARESOLVERR_CONTAINER="${FLARESOLVERR_CONTAINER_NAME:-flaresolverr}"
+
+CHECK_ONLY=0
+INSTALL_BROWSERS=0
+START_FLARESOLVERR=0
+FLARESOLVERR_URL_FLAG=""
+JINA_KEY_FLAG=""
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --check) CHECK_ONLY=1 ;;
+    --browsers) INSTALL_BROWSERS=1 ;;
+    --start-flaresolverr) START_FLARESOLVERR=1 ;;
+    --flaresolverr-url) FLARESOLVERR_URL_FLAG="${2:?--flaresolverr-url requires a value}"; shift ;;
+    --jina-key) JINA_KEY_FLAG="${2:?--jina-key requires a value}"; shift ;;
+    --bin-dir) BIN_DIR="${2:?--bin-dir requires a value}"; shift ;;
+    -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+    *) echo "unknown arg: $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+get_env_var() {
+  local file="$1" key="$2" k v
+  [ -f "$file" ] || return 1
+  while IFS='=' read -r k v || [ -n "$k" ]; do
+    if [ "$k" = "$key" ]; then
+      v="${v#\"}"; v="${v%\"}"
+      v="${v#\'}"; v="${v%\'}"
+      printf '%s\n' "$v"
+      return 0
+    fi
+  done < "$file"
+  return 1
+}
+
+set_env_var() {
+  local file="$1" key="$2" val="$3" dir tmp
+  dir="$(dirname "$file")"
+  mkdir -p "$dir"
+  tmp="${file}.tmp.$$"
+  (
+    umask 077
+    if [ -f "$file" ]; then
+      grep -v "^${key}=" "$file" > "$tmp" || true
+    else
+      : > "$tmp"
+    fi
+    printf '%s=%s\n' "$key" "$val" >> "$tmp"
+  )
+  chmod 600 "$tmp"
+  mv "$tmp" "$file"
+}
+
+SAVED_FS_URL="$(get_env_var "$CONFIG_ENV" FLARESOLVERR_URL 2>/dev/null || true)"
+FLARESOLVERR_URL="${FLARESOLVERR_URL_FLAG:-${FLARESOLVERR_URL:-${SAVED_FS_URL:-http://localhost:8191}}}"
+FLARESOLVERR_URL="${FLARESOLVERR_URL%/}"
+
+ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
+warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
+bad()  { printf '  \033[31m✗\033[0m %s\n' "$*"; }
+hdr()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
+
+parse_local_port() {
+  local url="$1" rest hostport host port
+  rest="${url#*://}"
+  hostport="${rest%%/*}"
+  case "$hostport" in
+    \[::1\]:*) host="::1"; port="${hostport#\[::1\]:}" ;;
+    \[::1\])   host="::1"; port="80" ;;
+    *:*)       host="${hostport%:*}"; port="${hostport##*:}" ;;
+    *)         host="$hostport"; port="80" ;;
+  esac
+  case "$host" in
+    localhost|127.0.0.1|::1) ;;
+    *) return 1 ;;
+  esac
+  case "$port" in
+    ''|*[!0-9]*) return 1 ;;
+  esac
+  printf '%s\n' "$port"
+}
+
+hdr "1. Prerequisites"
+missing=0
+for c in curl uv; do
+  if command -v "$c" >/dev/null 2>&1; then ok "$c"; else bad "$c missing"; missing=1; fi
+done
+command -v jq >/dev/null 2>&1 && ok "jq (optional)" || warn "jq not found (optional)"
+command -v node >/dev/null 2>&1 \
+  && ok "node (optional, for --browsers)" \
+  || warn "node not found (optional; needed for --browsers)"
+command -v docker >/dev/null 2>&1 \
+  && ok "docker (optional, for --start-flaresolverr)" \
+  || warn "docker not found (optional; needed for --start-flaresolverr)"
+[ "$missing" -eq 1 ] && { bad "install the missing required tools and re-run"; exit 1; }
+
+hdr "2. Helper command"
+src="$SKILL_DIR/scripts/fetch"; dst="$BIN_DIR/wfetch"
+if [ "$CHECK_ONLY" -eq 1 ]; then
+  { [ -L "$dst" ] || [ -x "$dst" ]; } && ok "$dst present" || warn "$dst missing (would link -> $src)"
+else
+  mkdir -p "$BIN_DIR"
+  chmod +x "$src"; ln -sf "$src" "$dst"; ok "$dst -> $src"
+fi
+case ":$PATH:" in
+  *":$BIN_DIR:"*) ok "$BIN_DIR on PATH" ;;
+  *) warn "$BIN_DIR is not on PATH — add it (export PATH=\"$BIN_DIR:\$PATH\")" ;;
+esac
+
+if [ -n "$FLARESOLVERR_URL_FLAG" ]; then
+  if [ "$CHECK_ONLY" -eq 1 ]; then
+    warn "--check: would save FLARESOLVERR_URL=$FLARESOLVERR_URL to $CONFIG_ENV"
+  else
+    set_env_var "$CONFIG_ENV" FLARESOLVERR_URL "$FLARESOLVERR_URL"
+    ok "saved FLARESOLVERR_URL=$FLARESOLVERR_URL to $CONFIG_ENV"
+  fi
+fi
+
+hdr "3. Backends (optional; http works out of the box)"
+
+# 3a. Browser (Playwright + Chromium)
+browser_ready() {
+  command -v node >/dev/null 2>&1 && node "$SKILL_DIR/scripts/render.cjs" --check >/dev/null 2>&1
+}
+
+if browser_ready; then
+  ok "browser: playwright + chromium ready"
+elif [ "$INSTALL_BROWSERS" -eq 1 ]; then
+  if [ "$CHECK_ONLY" -eq 1 ]; then
+    warn "--check: would install playwright + chromium into $PW_DIR"
+  else
+    if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+      bad "node and npm are required for --browsers"
+      exit 1
+    fi
+    mkdir -p "$PW_DIR"
+    if [ ! -x "$PW_DIR/node_modules/.bin/playwright" ]; then
+      echo "  installing playwright into $PW_DIR..."
+      npm install --prefix "$PW_DIR" --no-fund --no-audit playwright
+    fi
+    echo "  installing Chromium via Playwright..."
+    "$PW_DIR/node_modules/.bin/playwright" install chromium
+    if browser_ready; then
+      ok "browser: playwright + chromium ready"
+    else
+      bad "browser: installation completed but render.cjs --check failed"
+      exit 1
+    fi
+  fi
+else
+  warn "browser: not ready (wfetch falls back to http) — add with: ./scripts/install --browsers"
+fi
+
+# 3b. Stealth (FlareSolverr)
+flaresolverr_up() {
+  curl -s -o /dev/null --max-time 3 "$FLARESOLVERR_URL/" 2>/dev/null
+}
+
+start_flaresolverr() {
+  if ! command -v docker >/dev/null 2>&1; then
+    bad "docker is required for --start-flaresolverr"
+    return 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    bad "docker daemon is not running"
+    return 1
+  fi
+  local port
+  if ! port="$(parse_local_port "$FLARESOLVERR_URL")"; then
+    bad "--start-flaresolverr only starts a local container (got $FLARESOLVERR_URL)"
+    return 1
+  fi
+  if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qx "$FLARESOLVERR_CONTAINER"; then
+    docker start "$FLARESOLVERR_CONTAINER" >/dev/null
+    ok "started existing container $FLARESOLVERR_CONTAINER"
+  else
+    docker run -d \
+      --name "$FLARESOLVERR_CONTAINER" \
+      --restart unless-stopped \
+      -e LOG_LEVEL=info \
+      -e TZ=UTC \
+      -p "127.0.0.1:${port}:8191" \
+      flaresolverr/flaresolverr:latest >/dev/null
+    ok "started container $FLARESOLVERR_CONTAINER on 127.0.0.1:$port"
+  fi
+  local i
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    sleep 1
+    if flaresolverr_up; then
+      if [ -z "$FLARESOLVERR_URL_FLAG" ] && [ "$FLARESOLVERR_URL" != "http://localhost:8191" ]; then
+        set_env_var "$CONFIG_ENV" FLARESOLVERR_URL "$FLARESOLVERR_URL"
+        ok "saved FLARESOLVERR_URL=$FLARESOLVERR_URL to $CONFIG_ENV"
+      fi
+      ok "stealth: FlareSolverr reachable at $FLARESOLVERR_URL"
+      return 0
+    fi
+  done
+  bad "FlareSolverr started but did not answer at $FLARESOLVERR_URL within 20s (check: docker logs $FLARESOLVERR_CONTAINER)"
+  return 1
+}
+
+if flaresolverr_up; then
+  if [ "$START_FLARESOLVERR" -eq 1 ]; then
+    ok "stealth: FlareSolverr already reachable at $FLARESOLVERR_URL (not starting a new container)"
+  else
+    ok "stealth: FlareSolverr reachable at $FLARESOLVERR_URL"
+  fi
+elif [ "$START_FLARESOLVERR" -eq 1 ]; then
+  if [ "$CHECK_ONLY" -eq 1 ]; then
+    warn "--check: would start local FlareSolverr container for $FLARESOLVERR_URL"
+  else
+    start_flaresolverr || exit 1
+  fi
+else
+  warn "stealth: FlareSolverr not reachable at $FLARESOLVERR_URL — add with: ./scripts/install --start-flaresolverr"
+fi
+
+# 3c. Jina Reader
+if [ -n "$JINA_KEY_FLAG" ]; then
+  if [ "$CHECK_ONLY" -eq 1 ]; then
+    warn "--check: would save JINA_API_KEY to $CONFIG_ENV"
+  else
+    set_env_var "$CONFIG_ENV" JINA_API_KEY "$JINA_KEY_FLAG"
+    ok "jina: API key saved to $CONFIG_ENV"
+  fi
+elif [ -n "${JINA_API_KEY:-}" ]; then
+  ok "jina: API key set in environment"
+elif get_env_var "$CONFIG_ENV" JINA_API_KEY >/dev/null 2>&1; then
+  ok "jina: API key configured in $CONFIG_ENV"
+else
+  ok "jina: works without a key (rate-limited) — raise limit with: ./scripts/install --jina-key <key>"
+fi
+
+hdr "4. Smoke test"
+if [ "$CHECK_ONLY" -eq 0 ]; then
+  "$BIN_DIR/wfetch" --json --min-chars 50 https://example.com 2>/dev/null | sed 's/^/    /' || warn "wfetch failed"
+else
+  ok "skipped (--check)"
+fi
+
+hdr "Done"
+echo "  fetch: wfetch <url>"
+echo "  methods: $SKILL_DIR/resources/setup.md"

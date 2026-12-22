@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Bundles everything in meridian-base except its hooks, instead of a list of names. New here: `/first-principles`, `/zoom-out`, `/handoff`, `/correct`, `/websearch`, `/webfetch` and the `subagent` agent. `/websearch` and `/webfetch` need the `wsearch` and `wfetch` commands.
+- Projects that install this package with `mars add` now get the bundled meridian-base agents and skills, such as `cold-reader` and `kb-lead`; needs Mars 0.50.6 or newer.
+
 ## [0.13.0] - 2026-12-21
 
 - `press` and `nonfiction-writing`: add a primary nonfiction partner for articles, essays, posts, and research pieces (loading `/nonfiction-writing` and `/llm-writing`, with `explorer`, `kb-lead`, and `cold-reader` subagents) that keeps sourced research notes (with URL, print, or interview locators) separate from drafts, flags gaps, and checks argument structure before line polish.

@@ -15,32 +15,13 @@ marketplace-repository = "haowjy/creative-writing-skills"
 [dependencies.meridian-base]
 url = "https://github.com/haowjy/meridian-base"
 version = ">=0.33.0, <0.34.0"
-# The plugin ships this package's agents plus the shared skills and delegates
-# they name — not Meridian's operational surface or its
-# hooks. Include mode rather than `exclude` is what keeps the context-autosync
-# hook out. These lists hold what Mars cannot infer from frontmatter: the prose
-# mentions of an agent or skill. A `skills:` dep in a frontmatter block is
-# resolved on its own. `scripts/check_refs.py` fails CI when a shipped file
-# names a skill that is missing here; agent names it can't see, so check them
-# by hand. Widen these rather than deleting the reference.
-agents = [
-    "cold-reader",
-    "explorer",
-    "kb-lead",
-    "session-miner",
-]
-skills = [
-    "explore-and-engage",
-    "grill",
-    "intent-modeling",
-    "knowledge-layers",
-    "llm-writing",
-    "md-validation",
-    "qi-layer",
-    "qi-maintenance",
-    "research-web",
-    "shared-dao",
-    "swarm",
+# Everything in meridian-base except its hooks, which act on a user's whole harness, not on
+# their writing. A hook meridian-base adds later must be added here: `scripts/check_refs.py`
+# fails when the built plugin ships one.
+exclude = [
+    "context-autosync",
+    "deny-interactive-prompts",
+    "protect-tmux-server",
 ]
 
 [dependencies.writing-sync]

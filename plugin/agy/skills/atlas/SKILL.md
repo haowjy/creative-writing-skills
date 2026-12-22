@@ -17,7 +17,7 @@ Write a single `.html` file — no JS/CSS copied beside it:
 
 ```html
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script type="module" src="https://cdn.jsdelivr.net/gh/haowjy/meridian-base@v0.32.1/runtime/atlas/atlas.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/haowjy/meridian-base@v0.33.1/runtime/atlas/atlas.js"></script>
 <script type="text/markdown">
 ---
 title: Page Title
