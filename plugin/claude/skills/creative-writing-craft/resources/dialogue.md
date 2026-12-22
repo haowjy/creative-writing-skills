@@ -67,3 +67,6 @@ nickname) as a story event without narration having to announce it.
 - **Action beats:** earn each beat (change the exchange, contradict the line,
   show subtext, or reorient the reader). Skip mechanical choreography between
   every line.
+- **Stillness and the listener:** a character who doesn't move can hold the
+  scene. When a line matters most for what it does to the listener, show that
+  response instead of another speaker gesture.

@@ -36,6 +36,10 @@ choice after, cutting exchanges that leave the board unchanged:
 - **Pause–burst–pause:** break fast bursts of action with a brief still beat
   showing the new physical state (not a thematic comment) so the reader can
   read each stage clearly.
+- **Spacing jumps:** where the style favors impact over choreography, cut from
+  windup to consequence and let the reader supply the contact. Keep the middle
+  when technique is the pleasure or the next beat depends on it. A quiet beat
+  before the blow is one option; don't use it for every blow.
 - **Hold the spatial axis:** keep sides and orientations consistent across
   sentences (left of the wagon stays left of the wagon) unless a character
   visibly moves across the line.

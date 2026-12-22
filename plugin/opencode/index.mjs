@@ -96,6 +96,11 @@ const DATA = {
       "description": "Load after writing, moving, or linking markdown pages or Mermaid diagrams, before committing them: validates links, the KB link graph, and diagram syntax."
     },
     {
+      "directory": "media-production",
+      "name": "media-production",
+      "description": "Experimental. Load to generate images, video clips, music, SFX, or voice, or to assemble a short — guiding a human across tools or driving installed CLIs/MCPs (Higgsfield, commercial APIs, ComfyUI, FFmpeg). Pair with `/screen-and-sound-craft` for creative planning.\n"
+    },
+    {
       "directory": "nonfiction-writing",
       "name": "nonfiction-writing",
       "description": "Load when planning, researching, drafting, or revising nonfiction: articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces. Covers reader jobs, craft levers, sourced research notes, form failure modes, and structure-first revision.\n"
@@ -124,6 +129,11 @@ const DATA = {
       "directory": "research-web",
       "name": "research-web",
       "description": "Load when a question depends on external facts (docs, upstream issues, changelogs, papers, forum discussion) that may postdate training data."
+    },
+    {
+      "directory": "screen-and-sound-craft",
+      "name": "screen-and-sound-craft",
+      "description": "Experimental. Load when the source or the output is a storyboard, animation, film, video, images, sound, or music: adapting prose to screen or audio, writing prose from a clip or track, or reviewing a cut or mix. Not for prose-only work. To generate media, add `/media-production`.\n"
     },
     {
       "directory": "shared-dao",

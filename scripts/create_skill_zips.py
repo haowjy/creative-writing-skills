@@ -8,6 +8,7 @@ Sources:
 Each archive is rooted at the skill directory name and contains:
 - `SKILL.md`
 - `resources/` (if present)
+- `scripts/` (if present)
 """
 
 import shutil
@@ -38,14 +39,12 @@ def find_skill_dirs(repo_root: Path) -> list[Path]:
 
     skill_dirs = []
     if skills_root.exists():
-        # A skill that ships a CLI (`scripts/`) or requires subagents can't run on Claude.ai.
+        # Multi-agent-only skills can't run on Claude.ai, which has no subagents.
         skill_dirs.extend(
             sorted(
                 d
                 for d in skills_root.iterdir()
-                if d.is_dir()
-                and not (d / "scripts").is_dir()
-                and d.name not in EXCLUDED_SKILLS
+                if d.is_dir() and d.name not in EXCLUDED_SKILLS
             )
         )
 
@@ -53,21 +52,22 @@ def find_skill_dirs(repo_root: Path) -> list[Path]:
 
 
 def iter_skill_files(skill_dir: Path) -> list[Path]:
-    """Return files to include for one skill (SKILL.md + resources)."""
+    """Return files to include for one skill (SKILL.md + resources + scripts)."""
     files: list[Path] = []
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.is_file():
         raise FileNotFoundError(f"Missing SKILL.md in {skill_dir}")
     files.append(skill_md)
 
-    resources_dir = skill_dir / "resources"
-    if resources_dir.is_dir():
-        for file_path in sorted(resources_dir.rglob("*")):
-            if not file_path.is_file():
-                continue
-            if should_exclude(file_path.relative_to(skill_dir)):
-                continue
-            files.append(file_path)
+    for subdir_name in ("resources", "scripts"):
+        subdir = skill_dir / subdir_name
+        if subdir.is_dir():
+            for file_path in sorted(subdir.rglob("*")):
+                if not file_path.is_file():
+                    continue
+                if should_exclude(file_path.relative_to(skill_dir)):
+                    continue
+                files.append(file_path)
 
     return files
 

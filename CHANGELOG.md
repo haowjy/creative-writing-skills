@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- **Added `/screen-and-sound-craft` (experimental):** generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose → beats/keyframes/sound`, `video/images → prose`, `audio/music → story`, and blind visual/audio review).
+- **Added `/media-production` (experimental):** guided media-generation workflow and guardrails (mandatory pre-spend cap gate covering retries and batching, single-asset bypass vs. sequence order, Keyframe A→B pixel locking, video-as-in-betweener delta prompts, dated Dec 2026 `resources/backends.md`, and local FFmpeg timing/sync helper `scripts/impact_assemble.py`).
+- **Targeted prose-craft upgrades (`creative-writing-craft`, `story-planning`, `docs/research.md` § 8):** adds style-conditioned spacing jumps (`action-and-blocking.md`), stillness and listener focus (`dialogue.md`), tension-vs.-company mundane-act guidance (`pacing.md`), motivated scene endings (`scene-and-openings.md`), and motif fragmentation/transformation (`story-architecture.md`), drawn from perception, film, animation, and music research in `docs/research.md` § 8. Whether these ideas improve prose is untested.
+- **`.skill` zip packaging (`scripts/create_skill_zips.py`, `AGENTS.md`):** stops excluding skills with `scripts/` directories and packs `scripts/` alongside `resources/` in `.skill` zips. The scripts still need a shell to run.
+- **README:** lists the experimental skills near the top, and what was deprecated or removed since v0.14 with its replacement.
+
 ## [0.16.0] - 2026-12-22
 
 - Set `model-invocable: false` across all 9 remaining skills (`creative-research`, `creative-writing-craft`, `nonfiction-writing`, `story-memory`, `story-planning`, `story-review`, `story-workflow`, `worldbuilding`, `writing-principles`) so each Agent sees only the skills it declares under `load`/`available` while writers can still start any skill with `/<skill>`.

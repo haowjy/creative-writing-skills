@@ -25,8 +25,8 @@ Give the reader something of what *this story* offers from the first lines:
 ## Scene Pacing
 
 Pace each scene by what it is meant to give (`resources/pacing.md`). Vary beats
-within a scene: sustained intensity numbs, and a quiet beat after a crisis gives
-the crisis weight; a quiet scene varies by mood, subject, and who is talking
+within a scene: a brief quiet beat before a turn or after a crisis gives it
+contrast and weight; a quiet scene varies by mood, subject, and who is talking
 rather than borrowing tension it doesn't want.
 
 At the chapter end, give the reader a reason to return: an unanswered question,
@@ -39,6 +39,8 @@ Page space runs on a continuum across ellipsis, summary, live scene, expanded
 scene, and pause. Summary nests naturally inside scenes; anchoring time, place,
 and physical action grounds live scenes when bare dialogue starts to float.
 
+- **Motivated cuts:** end a scene while the reader still wants the next thing,
+  unless it is meant to close at rest.
 - **Hard scene break** (whitespace or divider): resets time and place cleanly
   when nothing important happens in between.
 - **Soft transition:** compresses routine movement or time (*"Three rainy days

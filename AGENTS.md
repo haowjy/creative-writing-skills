@@ -42,10 +42,6 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   one walkthrough per environment and `SKILL.md` loads exactly one.
   `bootstrap/project-setup/BOOTSTRAP.md`, meridian-cli's first-run document,
   only names the skill and the meridian-cli walkthrough.
-- **Core skills stay free of `scripts/` dirs.** `scripts/create_skill_zips.py`
-  excludes any skill containing a `scripts/` directory from Claude.ai `.skill`
-  zips; put shell-only helpers in a separate dependency skill (like
-  `ai-checker` or `writing-sync`) or under `resources/` when optional.
 - **`/writing-principles` Economy ends on a question on purpose** ("What's the
   reader already doing for you?"). It is an untested hypothesis on whether a
   question triggers a better self-check than a statement; keep it until a
@@ -112,3 +108,5 @@ confirm it holds reliably.
 - **Higher-agency `writer` ownership (`agents/writer.md`, `skills/creative-writing-craft/resources/prose-modes.md`).** Verify that `writer` makes bold structural fixes inside open briefs, respects surgical/line-polish briefs when asked, keeps established facts intact, and uses inline TKs + "what else needs to change" proposals when a confirmed beat breaks on the page.
 - **On-demand resources (`story-workflow`, `story-memory`).** Verify that `muse`/`spark` reliably open `skills/story-workflow/resources/review-and-stuck.md` before reviews or when stuck, `skills/story-workflow/resources/swarm-strategies.md` when swarming, and `skills/story-memory/resources/chapter-notes.md` before running the bundled `clean_read.py` / `comment.py` scripts in `skills/story-memory/resources/`.
 - **`/ai-checker` usage.** Verify agents treat `/ai-checker` hits as passages to inspect—not scores to chase until warmth and voice collapse into stiff, clipped prose—and skip cleanly when no local shell or detector is installed.
+- **Cross-medium prose craft transfers (`skills/creative-writing-craft/resources/`, `skills/story-planning/resources/story-architecture.md`).** Verify that spacing jumps, listener-first dialogue, mundane-tension guidance, motivated scene endings, and motif fragmentation improve prose drafts without introducing screenplayese or sneaking threats into quiet scenes.
+- **Experimental cross-medium & media skills (`skills/screen-and-sound-craft/`, `skills/media-production/`).** Verify routing cleanly on three real requests: a tense prose dialogue scene (neither skill should load), a single book cover/image (no sequence audio step), and a clip/track turned into prose (no screenplay jargon, honest perception disclosure). Verify `/media-production` enforces its spending cap across retries, queries live backend catalogs, and runs `scripts/impact_assemble.py` cleanly.

@@ -35,6 +35,10 @@ that serve that job.
   of one kind dulls. Vary intensity, mood, company, and scale across scenes,
   chapters, and arcs. Compression belongs to crises and transitions; aftermath
   needs enough room to land.
+- **Motif:** introduce a recurring image, phrase, or sensory thread in small
+  fragments when dialogue and plot aren't competing for attention, then
+  transform its context across the arc so the reader feels the distance
+  traveled.
 - **Countering LLM structural defaults (`/writing-principles` AI tells):** where
   the story runs on clash or long arcs, set real opposition, hard choices
   between competing values or two kinds of loss (not good vs. bad), what an

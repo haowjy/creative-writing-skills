@@ -313,11 +313,14 @@ function checkTokens(config, repo, fail) {
       else fail(name, `uses --${varName}: it paints with --map-* roles only.`);
     }
   }
-  // The scripts read roles too (Mermaid's theme).
-  for (const file of readdirSync(join(here, "js")))
-    for (const [, name] of readFileSync(join(here, "js", file), "utf8").matchAll(
-      /"--map-([\w-]+)"/g,
-    ))
+  // The scripts read roles too (Mermaid's theme); properties written by JS (e.g. --map-fit-height) are engine-owned.
+  const scripts = readdirSync(join(here, "js")).map((file) =>
+    readFileSync(join(here, "js", file), "utf8"),
+  );
+  for (const src of scripts)
+    for (const [, name] of src.matchAll(/\.setProperty\(\s*"--([\w-]+)"/g)) own.add(name);
+  for (const src of scripts)
+    for (const [, name] of src.matchAll(/"--map-([\w-]+)"/g))
       if (!own.has(`map-${name}`)) used.add(name);
   for (const role of used)
     if (!(role in mapped))

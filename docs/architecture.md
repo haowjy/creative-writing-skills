@@ -137,6 +137,27 @@ harnesses (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok,
 Antigravity), single-chat `spark`, and skill-only hosts (Codex, OpenCode,
 Claude.ai).
 
+### 7. Screen and Sound: Craft Apart from Tools *(Experimental)*
+
+- **Same package, because the storytelling is shared.** Prose, film, animation,
+  and music all depend on what the audience expects, where it looks, and what
+  changes. `screen-and-sound-craft` can therefore work from the same canon and
+  scene plan as the prose.
+- **Two skills, because they go stale at different speeds.**
+  `screen-and-sound-craft` names no generator. `media-production` holds the
+  workflow and keeps model names, prices, and licences in one dated file,
+  `resources/backends.md`, that can be replaced without touching the craft.
+- **Generators make the material; FFmpeg sets the timing.** No generator we
+  reviewed documents reliable control over the exact frame of a flash, freeze,
+  silence, or hit, so `scripts/impact_assemble.py` places those afterward.
+- **Prose-only work should load neither.** Their screen and music vocabulary
+  could leak into fiction as screenplay language. The few ideas that seemed
+  useful for prose are short additions to `creative-writing-craft` and
+  `story-planning`; whether they improve drafts is untested.
+
+The evidence and its limits are in [docs/research.md § 8](research.md#8-visualmotion-storytelling-sound-music--2026-media-pipelines).
+No media was generated for that research.
+
 ---
 
 ## Agent & Skill Architecture
@@ -197,6 +218,8 @@ on their own.
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
 | `character-sim` | POV-scoped in-character voice and relationship testing |
 | `creative-research` | Primary-source factual grounding for fiction |
+| `screen-and-sound-craft` | *(Experimental)* Generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose ↔ screen/keyframes ↔ audio/music`) |
+| `media-production` | *(Experimental)* Guided media generation workflow, pre-spend approval gate, failure-mode guardrails (audio-first, pixel-locked Keyframe A→B, video-as-in-betweener, deterministic post-assembly), dated backend reference, and local FFmpeg helper (`scripts/impact_assemble.py`) |
 | `project-setup` | User-invoked one-time onboarding (`AGENTS.md`, KB layout, initial style files) |
 
 ---

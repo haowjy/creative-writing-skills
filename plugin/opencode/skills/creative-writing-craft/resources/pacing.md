@@ -76,5 +76,9 @@ Fix the reward it was going for. Adding a threat, a secret, or a cliffhanger to
 a quiet scene replaces the author's scene with a different one; what it usually
 needs is more particular people, places, and wants.
 
+**When an ordinary act is meant to carry tension,** use a stake the story has
+already given the reader, or give the act physical weight and time. Don't
+invent a stake for a scene meant as company or rest.
+
 Length follows the style and the scene. A long quiet scene is too long when it
 starts repeating itself, not when the plot has waited a while.

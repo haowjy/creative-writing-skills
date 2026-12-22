@@ -11,6 +11,14 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
 - **Catch your own mistakes**: structured critique, continuity checks, and simulated reader reactions
 - **Keep everything in sync**: a knowledge base of characters, canon and timeline that updates as your story evolves
 
+## Experimental
+
+These are new and may change. All three are skills; ask for them by name.
+
+- **`screen-and-sound-craft`**: move a story between media. Turn a scene into storyboard beats, key images and a sound plan; write prose from a video, images or a piece of music; or get a review of a cut or mix. New for v0.17.0, and not yet tried on a real project.
+- **`media-production`**: make the images, video clips, music, sound effects and voices. It uses the generators you have connected, or gives you the prompts and steps to run yourself, and asks you to approve a spending limit before any paid job. Its timing and sound-placement script needs a shell, Python 3 and FFmpeg. New for v0.17.0, and not yet tried on a real project.
+- **`arc-loop`**: plan and draft a whole multi-chapter arc or book quickly. It researches and questions the plan with you first, then stops for your call on a Chapter 1 voice pilot. After that it drafts forward without going back to polish, with regular checkpoints and a review of the whole arc at the end.
+
 ## Quick Start
 
 1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), [Antigravity](#antigravity), or [Meridian / Meridian Flow](#advanced-meridian--meridian-flow).
@@ -34,7 +42,6 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
 Muse draws on most skills on its own, but a few are worth asking for by name:
 
 - **`writing-loop`** — hand off a chapter whose beats you already know so you don't have to babysit draft 1's continuity, logic, or clarity bugs: agree on the plan once, step away while `muse` drafts and stress-tests it against a blind reader and critic, and come back to a cleaner draft where the calls left are taste, voice, and direction.
-- **`arc-loop`** *(experimental)* — plan and zero-draft a whole multi-chapter arc or book after an upfront pre-production swarm and `/grill`, pausing for your call on a Chapter 1 voice pilot before drafting Chapters 2 onward forward fast (logging continuity retcons forward rather than stopping to polish early chapters) with checkpoints and a whole-arc audit.
 - **`worldbuilding`** — agree upfront on how much world mechanics to explain and whether attitudes stay period-true or modern, ground cultures and classes in concrete daily realities instead of vague labels, track who knows what in `common-knowledge.md`, test consequences, and sketch offstage faction moves.
 - **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
 - **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
@@ -43,6 +50,12 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 - **`reader-sim`** — drop a clean draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
 - **`creative-research`** — ground a scene in primary sources, historical detail, cultural texture, or how other authors handled similar material.
 
+## New for v0.17.0
+
+- **Two experimental skills for screen and sound:** `screen-and-sound-craft` and `media-production`, described under [Experimental](#experimental).
+- **Small additions to the fiction craft guides:** skipping from windup to consequence in a fight, showing the listener when a line lands, giving an ordinary act tension without inventing a threat, ending a scene while the reader still wants more, and building a motif from fragments. They come from film, animation and music, and whether they improve prose is untested.
+- **More skills as single downloads:** `.skill` files now include skills that come with scripts, such as `ai-checker` and `writing-sync`. The scripts still need a shell to run.
+
 ## What's New in v0.15
 
 - **Proactive cowriter by default, autonomous loops on opt-in:** `muse` drafts and revises with you draft by draft, raises continuity or logic problems unasked, and runs a check only when it can name a specific concern (at most one blind `reader-sim` or `critic` per scene or draft by default). Invoke `/writing-loop` for autonomous single-chapter polish or `/arc-loop` *(experimental)* for a multi-chapter zero-draft sprint. When a scene stalls (repeat rejections, confirmed blind-reader misreads, or tweaking words without fixing the scene), `/story-workflow` proposes rethinking the scene's premise or beats—or cold-redrafting in a fresh context—instead of polishing in circles.
@@ -50,6 +63,19 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 - **Standalone `/worldbuilding` and first-principles structure:** `/worldbuilding` separates established, withheld (with observable clues), and open world facts, replaces bare class/cultural labels with concrete daily beliefs and constraints, and tracks who knows what in `common-knowledge.md` without leaking secrets to limited-POV drafters. `story-planning` flattens architecture into two guides (`story-architecture.md` and `outlining.md`) focused on what the reader came for, structural levers, and symptom diagnosis rather than fixed templates.
 - **Nonfiction beyond thesis-first articles:** `press` and `nonfiction-writing` now work across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces—adapting structure, proof, pacing, and stance to what the reader came to do, with form-specific failure checks and empirical nonfiction AI tells.
 - **Cleaner reviews, chapter notes, and packaging:** `reader-sim` stays purely experiential (no craft/AI-tell skills, no prior review scores or verdicts anchoring fresh reads), `story-memory` supports inline drafting notes, `.context/` working notes, and margin comments (shipping `clean_read.py` to strip drafting notes for review and `comment.py` for margin threads), `web-researcher` handles web research, and releases now include a single uploadable `creative-writing-skills-plugin.zip` alongside individual `.skill` files. See [CHANGELOG.md](CHANGELOG.md) for details.
+
+## Deprecated and Removed
+
+Changes since v0.14 that may affect an older setup. The deprecated agents still work if you name them, but models won't start them on their own. If your `AGENTS.md` or your own agents mention anything here, switch to the replacement.
+
+| Name | Status | Use instead |
+|---|---|---|
+| `brainstormer` agent | Deprecated in v0.14 | `subagent` with `/story-planning` |
+| `outliner` agent | Deprecated in v0.14 | `subagent` with `/story-planning` |
+| `continuity-checker` agent | Deprecated in v0.14 | `critic`, asked for a continuity pass, with `/shared-dao` |
+| `style-creator` agent | Deprecated in v0.14 | `muse` directly, or `subagent`, with `/creative-writing-craft` |
+| `creative-researcher` agent | Deprecated in v0.15 | `web-researcher` with `/creative-research` |
+| `writing-staffing` skill | Removed in v0.14 | Nothing to load: each agent's description says how to brief it, and `/story-memory` covers what each one may know |
 
 ## Installation
 
@@ -200,7 +226,7 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 
 Four general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow, and `subagent` takes a bounded task none of the others fit.
 
-*(Five legacy specialist profiles—`continuity-checker`, `creative-researcher`, `style-creator`, `brainstormer`, and `outliner`—remain installed for backward compatibility so older setups don't break, configured so the model won't start them on its own.)*
+Five older agents also still ship for existing setups; see [Deprecated and Removed](#deprecated-and-removed).
 
 ## Skills
 
@@ -222,9 +248,11 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **project-setup** | One-time guided setup (you start it): interviews you, then creates `AGENTS.md`, the kb layout, and style files |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
 | **nonfiction-writing** | Nonfiction craft across forms (articles, essays, profiles, speeches, explainers, tutorials, reviews, research): reader jobs, five craft levers, sourced research notes, form failure modes, and structure-first revision |
+| **screen-and-sound-craft** | *(Experimental)* Visual, animation, film, sound, and music storytelling craft plus cross-medium translation (prose → beats/keyframes/sound, video/images → prose, audio/music → story) |
+| **media-production** | *(Experimental)* Guided media generation workflow and guardrails (pre-spend approval gate, audio-first timing, Keyframe A→B locking, video-as-in-betweener, deterministic FFmpeg post-assembly, and backend references) |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
-The plugin also ships general skills that `muse` loads automatically when needed (you don't need to memorize them): `intent-modeling`, `explore-and-engage`, `grill`, `research-web`, `swarm`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell, so neither is in the claude.ai uploads.
+The plugin also ships general skills. `muse` loads `intent-modeling`, `grill`, `swarm` and `md-validation` when it needs them. Start the others yourself with `/<name>`: `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships), `explore-and-engage`, `research-web`, `knowledge-layers`, and `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell to run their scripts.
 
 ## Suggested Project Layout
 
