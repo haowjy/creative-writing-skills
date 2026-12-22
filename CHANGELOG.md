@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-22
+
 - Writers judge how long a scene should be; nobody sets a word count unless the author asks.
 - `creative-writing-craft` `prose-modes.md`: when to leave a brief inline `<!-- ... -->` note on a line's intent (a planted setup, a deliberate withholding, a beat that looks cuttable), so a later reviser doesn't cut it; projects that keep rationale in companion files say so in `AGENTS.md`. Meridian Flow strips these notes for `reader-sim` and `critic`.
 - `writer` model list: adds `hy4` (new package alias in `mars.toml`) and `glm-flash` as cheap alternate takes, and its `when:` notes name known failure modes (Fable may refuse some dark briefs; GLM drifts toward reassuring endings; `glm-flash` may sidestep explicit scenes; `hy4-flash` is untested on fiction benchmarks). Based on EQ-Bench and other December 2026 writing benchmarks; other agents' lists are unchanged for lack of evidence.
