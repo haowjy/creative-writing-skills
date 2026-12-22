@@ -2,7 +2,7 @@
 
 This is the design of a plot-driven arc. An arc built for comfort, episodes,
 progression or a slow burn is shaped by what it gives the reader instead
-(`/writing-principles` `resources/pacing.md`); take from here only what it uses.
+(`/creative-writing-craft` `resources/pacing.md`); take from here only what it uses.
 
 A plot-driven arc is defined by a central question: something the characters (and reader)
 need answered. The question creates tension, the arc's events explore it from
@@ -32,7 +32,9 @@ bad, but between competing values or between two kinds of loss.
 
 **Resolution**: the aftermath of the crisis. Not just "what happened" but "what
 changed." The resolution of one arc's question should set up the next arc's
-question.
+question. Counter model defaults here (`/writing-principles`
+`resources/ai-tells.md`): decide what the ending costs, what stays unjudged, and
+whether competing threads run across the arc.
 
 ## Arc Pacing
 

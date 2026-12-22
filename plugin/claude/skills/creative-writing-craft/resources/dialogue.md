@@ -1,63 +1,69 @@
 # Dialogue
 
-Dialogue does more than pass information. A strong exchange advances the scene
-and exposes who the speakers are: what they want, what they are hiding, and how
-they hold power over each other. Single-purpose exchanges ("As you know, the
-reactor is on the third floor") read flat because real conversation is rarely
-purely transactional.
+Dialogue does more than pass information: it exposes what speakers want, what
+they protect, and how power moves between them. Single-purpose lines (*"As you
+know, the reactor is on the third floor"*) go flat because neither speaker has
+a stake in saying them.
 
-## Priority-Driven Speech and Subtext
+Follow the project's style files and accepted pages for emotional volume,
+candor, and tags. Where silent, default to restrained realist dialogue below
+without treating other traditions as errors.
 
-Distinguish speakers by their priorities, worldview, what authorities they cite,
-and what kinds of talk they reach for (bargaining, commanding, deflecting,
-confessing) rather than verbal tics or catchphrases. Two characters in the same
-room care about different things; let that difference shape what each notices,
-ignores, and refuses to answer.
+## Four Tests That Hold in Every Style
 
-- **Oblique answers and legible subtext:** subtext fires when a speaker blatantly
-  flouts an expected answer, which only works if the locally expected answer is
-  clear in context. Distinguish deliberate evasion from lying, refusing to
-  answer, or speaking plainly when candor itself carries real cost.
-- **Avoid on-the-nose summaries:** when a character states their exact emotion
-  or the scene's theme aloud where evasion or face-saving was plausible, the
-  reader loses the pleasure of reading between the lines.
+1. **Belongs to this character:** distinct priorities, worldview, authorities
+   cited, and kinds of talk (bargaining, commanding, deflecting, confessing)
+   rather than catchphrases.
+2. **Gives the reader something:** changes what someone knows, believes, feels,
+   or must do next, or gives the company, comedy, or mood the scene is for.
+3. **Free of stock phrasing:** no canned gestures or clichés.
+4. **Dynamic range:** peaks stay louder than quiet moments.
 
-## Asymmetric Rhythm and Interruptions
+## Subtext vs. Direct Declaration
 
-Real talk is uneven. Guard against `symmetrical echo-parry dialogue`
-(`/creative-writing-skills:writing-principles` `resources/antipatterns.md`), where two speakers trade
-clipped lines of matching length and syntax like scripted ping-pong.
+- **Realist close default (subtext and understated speech):** subtext fires
+  when a speaker noticeably dodges an expected answer, so the expected answer
+  must be clear in context. When stakes are high, keeping the spoken line plain
+  while close narration, action, or silence carries the weight lets the reader
+  feel what's held back.
+- **Direct declaration and vows:** plain confessions (making a feeling common
+  knowledge that can't be taken back) and public vows (shonen, progression,
+  heroic) work when the moment is earned, costs something, and the plot
+  collects on it. Fails when costless, premature, or repeated without test.
+- **Melodrama:** feeling spoken, named, and gestured at full size works when
+  the volume is established early and framed by quieter beats. Stacking alone
+  isn't a fault; unearned or nonstop maximum pitch is.
+- **Formal or period speech:** full sentences, titles, and polite restraint
+  with pressure underneath work when a consistent social code makes small
+  breaches meaningful. Fails when everyone is equally stiff or modern therapy
+  language leaks into old syntax.
+- **Banter:** quick turns, callbacks, and mirroring work when each turn tops,
+  twists, or concedes, not when nobody is trying to get anything.
 
-- Vary turn length: let one speaker ramble or stall while another answers with a
-  single word or silence.
-- Let physical tasks, interruptions, and unfinished sentences break the rhythm
-  of an exchange so dialogue stays embedded in the room.
+## Rhythm and Mirroring
+
+Real speakers often reuse each other's words and structures (conversational
+resonance), so mirrored phrasing isn't automatically wrong. The fault is
+**empty ping-pong**: clipped lines trading matching length and syntax with no
+shift in power, information, or intent. Vary turn length, let one speaker stall
+or ramble while another stays quiet, and weave physical tasks or interruptions
+so talk stays in the room.
 
 ## Status and Forms of Address
 
-How characters name each other (titles, ranks, surnames, nicknames, kinship
-terms, or avoiding a name altogether) tracks intimacy, deference, and power. Follow
-the project style and vocabulary files for established forms of address.
-
-Treat any change in address as a story event: dropping a title, using a formal
-name in anger, or adopting a nickname shifts the relationship without narration
-having to announce it.
-
-## Speech Small, Interior Large
-
-When the stakes are high, keep the spoken line plain and understated while close
-narration, gesture, or silence carries the emotional weight. Understated speech
-lets the reader feel what the character is holding back.
+Titles, ranks, surnames, nicknames, kinship terms, or avoiding a name track
+intimacy and power. Follow the project's style and vocab files, and treat any
+change in address (dropping a title, using a full name in anger, adopting a
+nickname) as a story event without narration having to announce it.
 
 ## Tags and Action Beats
 
-- **Keep `"said"` invisible:** default to `"said"` or untagged lines whenever
-  speaker priority and context make attribution clear.
-- **Cut loud tags and adverbs:** verbs like *"retorted," "hissed," "snorted
-  coldly,"* or *"whispered dangerously"* put the writer between the reader and
-  the speaker. Let the line and context carry the tone.
-- **Earn every action beat:** insert a physical beat when it changes the
-  exchange, contradicts the spoken line, reveals subtext, or reorients the
-  reader. Don't add beats as mechanical choreography between every line of talk.
-
-Sources and craft references: `/creative-writing-skills:writing-principles` `resources/research.md`.
+- **Default:** `"said"` or untagged lines whenever speaker priority and context
+  keep attribution clear; cut loud or adverbial tags (*"hissed," "snorted
+  coldly"*) that double what the line already says.
+- **Audible narrators:** expressive or characterizing speech verbs are a valid
+  choice when consistent with the manuscript's narrator and adding what the
+  line alone doesn't carry.
+- **Action beats:** earn each beat (change the exchange, contradict the line,
+  show subtext, or reorient the reader). Skip mechanical choreography between
+  every line.

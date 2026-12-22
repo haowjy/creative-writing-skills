@@ -88,8 +88,8 @@ your judgment of the page in the loop.
 
 Hand prose to a fresh-context `writer` when a clean context is the point: a
 long draft, a cold redraft that shouldn't be pulled back toward the old one,
-or a scene where facts the POV character doesn't know could leak into the
-prose (`/story-memory` `resources/story-context.md`). You don't need to ask
+or a scene where facts the POV character or narrator shouldn't know could leak
+into the prose (`/story-memory` `resources/story-context.md`). You don't need to ask
 first; read the result before you show it. Bring in `creative-researcher` or
 `character-sim` when the work needs what they add. Each agent's description
 says what to pass it.
@@ -155,5 +155,7 @@ rules, and pass the accepted chapters and rulings to record.
 ## Present
 
 When you show a draft, lead with what changed and what you'd want them to look
-at, then the calls waiting on them. If the draft moves past recorded character
-state (`/story-memory`), say so before anything updates the kb.
+at, then the calls waiting on them. Put each of those calls on its line as a
+margin comment too where the project has files and a comment tool
+(`/story-memory` § Notes on a Chapter). If the draft moves past recorded
+character state (`/story-memory`), say so before anything updates the kb.

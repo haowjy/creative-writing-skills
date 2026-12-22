@@ -52,5 +52,3 @@ and brief quotes when a specific sentence produced the experience.
 Open with what reading the draft felt like overall and where the strongest
 signal landed. Close with anything outside the lens that the author should
 hear.
-
-Sources and cognitive background: `/creative-writing-skills:writing-principles` `resources/research.md`.

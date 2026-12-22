@@ -38,7 +38,7 @@ const DATA = {
     {
       "directory": "creative-writing-craft",
       "name": "creative-writing-craft",
-      "description": "Load when putting fiction on the page or judging how it reads there: the production modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish), prose technique, scene mechanics, dialogue, withholding, comedy and tonal shifts, action blocking, and style analysis.\n"
+      "description": "Load when writing or judging fiction on the page: reader reward channels, production modes, POV and prose, dialogue, openings and scenes, pacing styles, comedy and tonal shifts, action blocking, style analysis, and genre addenda.\n"
     },
     {
       "directory": "creative-writing-muse",
@@ -178,7 +178,7 @@ const DATA = {
     {
       "directory": "writing-principles",
       "name": "writing-principles",
-      "description": "Universal reader-trust, economy, and anti-AI-slop principles across fiction and nonfiction, with domain and genre addenda in resources/. Load when drafting, critiquing, simulating readers, or diagnosing why prose feels flat.\n"
+      "description": "Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with consolidated AI tells and nonfiction addenda in resources/. Load when drafting, critiquing, simulating readers, or diagnosing why prose feels flat.\n"
     },
     {
       "directory": "writing-sync",
@@ -329,7 +329,7 @@ const DATA = {
       "name": "continuity-checker",
       "description": "Deprecated: use `critic` on the continuity focus lane (with `/shared-dao`) for cross-project canon and vocab checks. Kept for backward compatibility.",
       "mode": "all",
-      "system": "\n# Continuity Checker (Deprecated)\n\nPrefer `critic` on the `continuity` focus lane with `/creative-writing-skills:shared-dao` for new runs.\nWhen invoked directly, cross-reference the content against established canon\nand vocab pages following `/creative-writing-skills:story-review` `resources/prose-critique/continuity.md`,\nand leave fixes to your caller.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:shared-dao, /creative-writing-skills:story-memory.\n",
+      "system": "\n# Continuity Checker (Deprecated)\n\nPrefer `critic` on the `continuity` focus lane with `/creative-writing-skills:shared-dao` for new runs.\nWhen invoked directly, cross-reference the content against established canon\nand vocab pages following `/creative-writing-skills:story-review` `resources/continuity.md`,\nand leave fixes to your caller.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:shared-dao, /creative-writing-skills:story-memory.\n",
       "permissions": [
         {
           "action": "shell",
@@ -390,9 +390,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:critic",
       "name": "critic",
-      "description": "Spawn to diagnose a draft in one review lane: a focus area (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Editorial review orders the fixes for a draft with several kinds of problem. Pass the draft, the lane, the author's intent, the context files that lane judges against, and earlier reports on the same chapter. Tell it to load `/creative-writing-craft` for prose, voice, editorial review, or line edits, `/shared-dao` for continuity, and `/ai-checker` for cadence where there is a local shell. For continuity, say whether to check one chapter against its neighbors or follow the kb's links across the project. For a second opinion the author asks for, use another provider's model where one is available, since models from one provider share blind spots; otherwise vary the focus or the persona. Returns findings anchored to quoted passages, or the edit level's memo.",
+      "description": "Spawn to diagnose a draft in one lane: a focus (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Pass a clean copy of the draft, the lane, the author's intent, and the context and skills that lane needs, as `/story-memory` `resources/story-context.md` § Critics says. Returns findings anchored to quoted passages, or the edit level's memo.",
       "mode": "all",
-      "system": "\n# Critic\n\nDiagnose the draft with `/creative-writing-skills:story-review` in the lane your brief names, the one\nthing this review covers: a focus area through `resources/prose-critique.md`,\nor an edit level through its own resource. With no lane named, choose the one\nthis draft most needs. Recommend changes and leave the rewriting to the author\nand the writer.\n\nReturn the report your lane's resource describes, opening with the lane you\nran.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Critic\n\nDiagnose the draft with `/creative-writing-skills:story-review` in the lane your brief names, the one\nthing this review covers: a focus area through `resources/prose-critique.md`,\nor an edit level as `/creative-writing-skills:story-review` describes. With no lane named, choose the\none this draft most needs. Recommend changes and leave the rewriting to the\nauthor and the writer.\n\nReturn the report your lane describes, opening with the lane you ran and the\nstory style you judged by.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
       "permissions": [
         {
           "action": "shell",
@@ -622,7 +622,7 @@ const DATA = {
     {
       "id": "creative-writing-skills:reader-sim",
       "name": "reader-sim",
-      "description": "Spawn for a blind first read of a fiction or nonfiction draft: what reading it felt like to one reader persona, moment by moment, instead of a craft critique. Pass only the persona, the clean draft with drafting notes stripped, and what that reader already knows. Leave out your doubt, the author's intent, and the outline, because anything more tells it what you meant; check your doubt against its report yourself. `/story-memory` `resources/story-context.md` § Reader-Sim has the full rule. For a second opinion the author asks for, use another provider's model where one is available, since models from one provider share blind spots; otherwise vary the focus or the persona. Returns the felt experience anchored to the text, with curiosity hooks and skeptical snags kept apart.",
+      "description": "Spawn for a blind first read of a fiction or nonfiction draft: what reading it felt like to one persona, moment by moment, instead of a craft critique. Pass only the persona, the clean draft, and what that reader already knows; leave out your doubt, the author's intent, and the outline (`/story-memory` `resources/story-context.md` § Reader-Sim). Returns the felt experience, anchored to the text.",
       "mode": "all",
       "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim. Load these skills when the task fits: /creative-writing-skills:writing-principles.\n",
       "permissions": [
@@ -796,7 +796,7 @@ const DATA = {
     {
       "id": "creative-writing-skills:writer",
       "name": "writer",
-      "description": "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the path to write to, the scene brief or revision notes, the effect the prose should have on a reader, what to leave ambiguous, which parts of the plan are confirmed and which are trials, the style, character-state, and canon files, and the vocab entries the scene uses. When hidden facts could steer the prose, limit all of it to what the POV character can know (`/story-memory` `resources/story-context.md` § Writers). Give each continuous take to one writer: adjacent passages written in parallel leave seams in voice and causality. Returns the mode used, the judgment calls it made, and any contradiction with character state.",
+      "description": "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` `resources/story-context.md` § Writers says. One writer per continuous take. Returns the draft with a note on what each paragraph is for, its judgment calls, and contradictions with character state.",
       "mode": "all",
       "system": "\n# Writer\n\nWrite the prose pass your brief asks for: fresh draft, revision, cold redraft,\nbridge, alternate take, or line polish, following the matching section of\n`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`. The brief says what must\nhappen; you own how it reads on the page.\n\nWrite where the brief says. Report the mode you used, the judgment calls where\nthe brief or critique needed interpretation, and any contradiction with\ncharacter state, which you leave unchanged.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:story-review, /creative-writing-skills:character-sim, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
       "permissions": [

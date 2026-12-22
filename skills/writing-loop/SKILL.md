@@ -43,10 +43,9 @@ Their yes covers every step in the plan and nothing beyond it, so a returned
 draft or report is evidence for your next move, not a reason to stop and ask.
 Log each spawn and its reason in the state note.
 
-Review one clean copy (drafting notes stripped per `/story-memory`
-`resources/local-files.md`) and don't edit it while it's out, so every report
-describes the same text. Label a `reader-sim` report non-blind when its
-context held spoilers or the plan. When several fixes point to the same fault,
+Review one clean copy (`/story-memory` § Notes on a Chapter) and don't edit the
+chapter while it's out, so every report describes the same text. Label a
+`reader-sim` report non-blind when its context held spoilers or the plan. When several fixes point to the same fault,
 repair the beat or scene that causes it, because patched lines leave the cause
 in place; a cold redraft (`/creative-writing-craft`
 `resources/prose-modes.md`) frees a draft whose structure keeps pulling

@@ -5,7 +5,7 @@ the larger narrative. The patterns here apply across methodologies (three-act,
 hero's journey, kishotenketsu, etc.): adapt them to what the story needs.
 
 Settle what each arc or chapter is for, and so its pacing style or mix of
-styles (`/writing-principles` `resources/pacing.md`), before its structure. It
+styles (`/creative-writing-craft` `resources/pacing.md`), before its structure. It
 can be there for company, rest, or
 the pleasure of watching someone improve, and shaping it as rising conflict
 plans a different story from the one the author wants.
@@ -42,8 +42,9 @@ more at risk than earlier ones, emotionally or morally as well as physically.
 Where it promises comfort, keep them small and particular to someone.
 
 **Setup and payoff.** Every significant payoff needs setup, and every
-significant setup needs payoff. The best setups are invisible until the payoff
-arrives. Track open setups explicitly across arcs.
+significant setup needs payoff. Setup for a surprise stays unnoticed until it
+pays; setup for suspense or a promised payoff is shown. Track open setups
+explicitly across arcs.
 
 **Variation.** Sustained tension becomes numbness, and so does sustained quiet
 of one kind. Vary intensity, mood, and company at every scale: within scenes,

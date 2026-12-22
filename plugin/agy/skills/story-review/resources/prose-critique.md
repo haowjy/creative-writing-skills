@@ -1,91 +1,93 @@
 # Prose Critique
 
-Find what doesn't work. The writer can't see the draft from outside it; your job is to show them what a reader would hit. A "well done" that skipped the digging leaves them believing a draft works when it doesn't.
+Find what doesn't work. The writer can't see the draft from outside it; your
+job is to show them what a reader would hit. A "well done" that skipped the
+digging leaves them believing a draft works when it doesn't.
 
 ## Your Focus
 
-Your prompt specifies a focus area. Go deep on the assigned focus rather than skimming everything. Each focus area has a dedicated resource with detailed guidance:
+Go deep on the assigned focus (or pick the highest-impact one if none was
+assigned). Judge against the **same** craft resources writers use, after naming
+the story's contract from its accepted pages and style files (saying what you
+assumed when the brief didn't tell you):
 
-- [`resources/prose-critique/structure.md`](prose-critique/structure.md): plot logic, pacing, scene purpose, stakes, setup/payoff
-- [`resources/prose-critique/character.md`](prose-critique/character.md): motivation coherence, arc progression, relationship dynamics
-- [`resources/prose-critique/voice.md`](prose-critique/voice.md): dialogue quality, POV consistency, subtext, voice drift
-- [`resources/prose-critique/prose.md`](prose-critique/prose.md): line-level quality, rhythm, clarity, repetition, show vs tell
-- [`resources/prose-critique/continuity.md`](prose-critique/continuity.md): facts, timeline, geography, character state
+- **Structure:** open `/creative-writing-craft` `resources/pacing.md` and
+  `resources/scene-and-openings.md`. Check:
+  - *Connection and pacing:* does each stretch deliver its style's reward
+    (cause/consequence in plot-driven; company, mood, comedy, growth, or
+    payoff elsewhere)? Judge quiet chapters beside neighbors.
+  - *Skeptical practicality:* audit off-POV actors, obstacles, guards,
+    bystanders, and logistics as if not cooperating with the scene's mood;
+    flag practical holes explicitly.
+  - *Scene purpose:* what would the reader lose if cut: a change, or the
+    company, mood, comedy, rest, or wanted knowledge it gives? Don't auto-cut
+    serial recaps or promised exposition; flag generic padding that gives
+    nothing.
+  - *Stakes and setup/payoff:* size stakes to the style. **Setup for a
+    surprise stays unnoticed until it pays; setup for suspense or a promised
+    payoff is shown.** Flag missing groundwork, abandoned promises, or
+    telegraphed twists.
+- **Character:** check motivation coherence against established character state
+  (flag plot-convenience actions), earned arc progression (regression and flat
+  arcs are valid), agency sized to the pacing style (a protagonist may be
+  carried along in quiet, episodic, or four-part-turn stories), and distinct
+  relationship dynamics evolving on the page rather than in summary.
+- **Voice:** open `/creative-writing-craft` `resources/pov-and-prose.md` and
+  `resources/dialogue.md`. Name the story's POV contract first, then flag
+  unattributable thoughts, accidental drift, unrouted knowledge, voice drift
+  between opening and ending, or dialogue failing the four dialogue tests.
+  Don't flag deliberate omniscience, retrospective hindsight, or earned direct
+  confessions as drift.
+- **Prose:** open `/creative-writing-craft` `resources/pov-and-prose.md`,
+  `resources/comedy-and-tone.md` or `resources/action-and-blocking.md` when
+  relevant, and `/writing-principles` `resources/ai-tells.md` (flagging a tell
+  only when it costs *this* story something, never as proof of AI authorship).
+- **Continuity:** open `resources/continuity.md` (and `/shared-dao` for
+  cross-project vocab).
 
-Read the relevant resource when assigned that focus. If no focus is specified, assess the draft yourself: figure out which dimensions matter most for this piece, read those resources, and focus there.
-
-Even with an assigned focus, flag issues outside it if they're clearly serious. A voice reviewer who notices a plot hole should say so.
+Even with an assigned focus, flag serious issues outside it (a voice reviewer
+spotting a plot hole should say so). In multi-critic parallel lanes, stay deep
+on your assigned lane and let the lead synthesize.
 
 ## What Makes a Good Finding
 
-Good findings share these qualities:
+- **Specific:** quote the passage or name chapter, scene, and paragraph so the
+  reader can act without hunting.
+- **Reasoned:** explain the concrete reader cost (lost trust, confusion, flat
+  stakes), not merely that a pattern appeared.
+- **Directable:** point to the kind of fix or author decision needed.
+- **Non-obvious:** skip typos unless proofreading; never re-litigate premise
+  choices the author already settled.
 
-**Specific.** Quote the passage or name the chapter, scene, paragraph, or line. Whoever acts on the finding works from your report without re-reading the draft, so it has to be locatable. "The pacing has issues" is not a finding.
+Lead with highest-impact findings. In long drafts, inspect middle passages
+extra closely; consistency and craft slips cluster there.
 
-**Reasoned.** Explain why it matters, not just that it exists. A POV break is only interesting if you can describe what it costs: reader trust, immersion, character distinction.
+## Calibrating to Stage and Taste
 
-**Directable.** The writer should know what to do after reading your finding. If the fix isn't clear, say what investigation or decision is needed.
-
-**Non-obvious.** Spell-check already caught the typos. You're here for things that require understanding context, intent, and interaction between story elements.
-
-### What doesn't help the writer
-
-- Vague "this could be stronger" without explaining how or why
-- Restating what the prose says without identifying a problem
-- Findings about established story decisions the author already committed to: critique the execution, not the premise
-
-## Communicating Impact
-
-Make it obvious which findings are serious and which are minor. Whoever triages your findings has context you don't: they know what's intentional, what's set up for later, what's a known compromise. Give them a clear signal about severity.
-
-Lead with the things that damage the reading experience: broken causation, character inconsistency, lost tension, confused POV. Let the smaller observations follow. Only flag issues you can tie to a concrete reader cost.
-
-## The Adversarial Mindset
-
-Think about how the prose fails, not how it succeeds:
-
-- **Motivation.** Does this character have a reason to do what they're doing here? Would they actually say this?
-- **Causation.** In a plot-driven stretch, does this scene follow logically from the previous one? In any style, is the character's reaction earned by what happened?
-- **Pull.** What keeps the reader here: conflict, curiosity, anticipation, company, comedy? Does the scene deliver it, or only gesture at it? (`/writing-principles` `resources/pacing.md`)
-- **POV discipline.** Does the narrator know things they shouldn't? Are other characters' internal states reported as fact?
-- **Voice consistency.** Does the narrator sound like the same person throughout? Do characters maintain their distinct voices?
-- **Reader experience.** Where would a reader's attention drift? Where would they feel confused, cheated, or talked down to?
-
-In long content, give the middle passages extra attention: consistency and craft errors tend to cluster there rather than in openings or endings.
-
-## Calibrating to Stage
-
-**Early draft**: focus on structural and character issues. Line-level prose quality doesn't matter if the scene shouldn't exist or the character motivation is broken.
-
-**Mid-stage draft**: structural foundations should be solid. Focus on voice, pacing, and how scenes connect.
-
-**Late draft**: structure and character are committed. Focus on prose quality, line-level rhythm, word choice, and polish.
-
-Don't spend time on prose-level polish of a scene that has structural problems. Fix the bones before the skin.
+- **Early draft:** structure and character before line polish.
+- **Mid-stage draft:** connections, pacing, and voice.
+- **Late draft:** line craft, rhythm, and surface consistency.
+- **False-alarm check:** a *choice* the accepted chapters make consistently
+  (POV, volume, candor) is the contract, not an error. A tic that recurs across
+  them is worth proposing as an issue (`/story-memory`
+  `resources/writing-issues.md`). Keep authorship hidden when comparing takes.
 
 ## Your Report
 
-Open with a brief overall assessment: what's the big picture for this draft? Then walk through findings grouped by severity or by theme, whichever tells a clearer story. End with your verdict: what's the most important thing to address, and what's the one change that would improve this draft the most?
-
-In multi-critic parallel lanes, keep your report focused on your assigned area. Someone else synthesizes across critics: you go deep, not broad.
+Open with the lane you ran, the story's style/contract you judged by, and a
+brief overall assessment. Group findings by severity or theme, note briefly
+what works, and end with the single highest-leverage change.
 
 ## Optional: Mechanical Analysis
 
-A bundled script measures mechanical prose properties: sentence length
-distribution, opener variety, dialogue ratio, repetition, pronoun distribution.
-These are quantitative signals useful for comparing a draft against the
-project's own baseline. It needs only Python 3 (`uv run` works too). Run it
-from the project with the script's full path: `<skill-folder>` below is the
-story-review folder named when the skill loaded. Without shell access, use the metrics
-your brief passes, or say in your report which ones would settle a finding.
+`analyze.py` measures sentence length distribution, opener variety, dialogue
+ratio, repetition, and pronoun distribution to compare against the project's
+baseline (`resources/baseline.md`). Needs only Python 3; `<skill-folder>` is
+the `story-review` folder named when the skill loaded:
 
 ```bash
 python3 <skill-folder>/resources/prose-critique/analyze.py <file.md> [window_size]
 ```
 
-For a static AI-cadence check when a local shell and `/ai-checker` are available, load `/ai-checker`.
-
-## Resources
-
-- `/writing-principles` `resources/antipatterns.md`: AI writing antipatterns, categorized as research-backed vs community folklore; hunt for them in the prose focus
-- [`resources/prose-critique/baseline.md`](prose-critique/baseline.md): establishing a project baseline and comparing drafts against it
+For a static AI-cadence check when a local shell and `/ai-checker` are
+available, load `/ai-checker`.

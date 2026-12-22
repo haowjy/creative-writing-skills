@@ -5,10 +5,10 @@ Every mode works from the brief, the voice evidence (style files, samples,
 nearby chapters), and the state of each character who appears
 (`/creative-writing-skills:story-memory`).
 
-**A brief limited to what the POV character knows is limited on purpose.** Work
-strictly from the files passed to you. Reading the full arc outline or another
-character's file puts secrets in your head that leak into the prose. Flag a
-missing fact in your report instead of inventing one.
+**A brief limited to what the POV character or narrator knows is limited on
+purpose.** Work strictly from the files passed to you. Reading the full arc
+outline or another character's file puts secrets in your head that leak into
+the prose. Flag a missing fact in your report instead of inventing one.
 
 **Established character state holds.** A request can contradict it by accident,
 and the page would then break continuity without anyone choosing to. A change
@@ -20,15 +20,38 @@ without closing off the alternatives, and report how they played.
 
 Before you hand prose back, reread it for default phrasing and for explanation
 that weakens the effect you wanted. `/creative-writing-skills:writing-principles`
-`resources/antipatterns.md` helps diagnose a problem that keeps recurring.
+`resources/ai-tells.md` helps diagnose a problem that keeps recurring.
+
+**Leave inline notes where a passage's job isn't obvious.** Use `<!-- ... -->`
+(or `%% ... %%`) in the draft for TKs, cut prose, guards on fragile lines, or
+the thinking behind a non-obvious beat, setup, or wording choice:
+
+```markdown
+"Being Champion isn't easy, is it?" Oak asked, grinning.
+<!--
+Lets Oak test how [Lance](../kb/characters/lance.md) is carrying the office
+while it sounds like small talk. Plants the resignation.
+-->
+```
+
+Say what the lines do to a reader who doesn't know your plan, what they plant
+or pay off, or why this wording over the obvious one; rest, tempo, and company
+are jobs too. Skip beats whose job is already plain on the page, and never
+write a note that merely retells the line or defends the theme ("this shows his
+grief"). Link an entity's page on first mention, written as it will resolve
+from the chapter's final folder. Notes stay in the chapter after acceptance: in
+a revision, update notes on lines you change, delete notes of lines you cut,
+and keep the rest so later revisers see why a line is there before smoothing it
+away. `/creative-writing-skills:story-memory` § Notes on a Chapter covers working notes, margin
+comments, and clean copies.
 
 ## Fresh Draft
 
 Decide what the scene is for before writing: what it gives the reader (its
-pacing style, `/creative-writing-skills:writing-principles` `resources/pacing.md`), what the POV
-character wants, and what stays unsaid. A tense scene also needs its pressure:
-what changes, and what the reader should wonder. In a quiet one, don't bring in
-a threat or a secret the brief didn't ask for.
+pacing style, `resources/pacing.md`), what the POV character wants, and what
+stays unsaid. A tense scene also needs its pressure: what changes, and what the
+reader should wonder. In a quiet one, don't bring in a threat or a secret the
+brief didn't ask for.
 
 Let the scene run as long as it needs. If the brief gives no length, don't pick
 one. If the author asked for a length and the beats can't play in real time
@@ -39,23 +62,10 @@ Write the full beat before judging line polish: discovery and surface polish
 pull against each other, and scoring an early stretch on finish chokes genuine
 turns. Reread the previous beat to carry its voice into the next.
 
-`resources/prose-writing.md` covers immersion, rhythm, psychic distance, and
-interiority; `resources/scene-construction.md` covers entry, pacing, and
-transitions. `resources/dialogue.md`, `resources/withholding-and-iceberg.md`,
-`resources/comedy-and-tonal-shift.md`, and
+`resources/pov-and-prose.md` covers POV, rhythm, exposition, description, and
+emotional volume; `resources/scene-and-openings.md` covers openings and
+transitions; `resources/dialogue.md`, `resources/comedy-and-tone.md`, and
 `resources/action-and-blocking.md` are for scenes that lean on those skills.
-
-Leave a brief inline note (`<!-- ... -->`) where a line's job isn't visible
-on the page: a planted setup or callback, a deliberate withholding, a beat that
-looks cuttable but carries something a later scene needs, a direction you found
-while drafting. A reviser, human or agent, who can't see why a line is there
-will cut or smooth it. In a sentence, say what the line does to a reader who
-doesn't know your plan; a note that defends the theme ("this shows his grief")
-stiffens the prose and hides a weak line. Skip the note where the page already
-shows the job. When the project keeps this rationale in companion files
-instead, its `AGENTS.md` says where; write it there. Blind reads never see
-notes: in Meridian Flow, `reader-sim` and `critic` read with them stripped;
-elsewhere, strip them first (`/creative-writing-skills:story-memory` `resources/local-files.md`).
 
 Then cut the defaults you did not choose: generic phrases, explanatory
 smoothing, and vague language that avoids a sharper choice. Ambiguity, silence,
@@ -90,7 +100,7 @@ assumptions more cleanly than another local edit.
 Read before redrafting:
 - The scene mission, confirmed constraints, and what the prior draft failed to
   land
-- Style, character state, and the canon the POV character can know
+- Style, character state, and the canon the POV character or narrator can know
 - The specific images, lines, or beats worth saving, without the full old
   draft: its phrasing pulls the rewrite back into the same groove
 
@@ -104,7 +114,8 @@ dropped.
 
 Connect scenes, compress time, change emotional register, or carry a small
 character moment. The bridge should feel like the same story at a lower
-pressure, not a full scene pretending to be a transition.
+pressure, not a full scene pretending to be a transition. (Travel or season
+passages meant as the scene's own reward aren't bridges.)
 
 Read before bridging:
 - The scene or chapter before and after
@@ -137,5 +148,3 @@ Do not polish away the point. Keep awkwardness, repetition, fragments,
 withholding, or rough rhythm when those choices express POV, pressure, or the
 scene's intended effect. `/creative-writing-skills:ai-checker` can flag synthetic cadence to reread
 where there is a local shell.
-
-Sources and writing-process studies: `/creative-writing-skills:writing-principles` `resources/research.md`.

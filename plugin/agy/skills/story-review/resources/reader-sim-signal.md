@@ -21,14 +21,14 @@ when a passage worked for the reader but the critic calls it broken, go back to
 the page before overriding the reader's experience.
 
 **Trace the feeling to the craft.** A fiction report covers five kinds of reader
-reward (`/writing-principles` `resources/fiction.md`):
+reward (`/creative-writing-craft`):
 
 - Transportation breaks → check POV consistency, sensory grounding, world
   logic, narrative progression
 - Aesthetic flatness → check sentence rhythm, word choice, variety, whether
   style is doing work or just being competent
 - Social simulation gaps → check motivation, distinct voices, access to
-  interiority, whether emotions are shown or labeled
+  interiority, and whether emotional expression fits the story
 - Curiosity loss → check whether the reader is holding questions, and whether
   gaps close too early, too late, or never
 - Flow breaks → check pacing, clarity, difficulty, scene-level momentum
@@ -53,8 +53,8 @@ things:
   simply not have mentioned it. Check the clue on the page before making it
   louder.
 
-Test the logistics yourself too (`resources/prose-critique/structure.md`
-§ Skeptical Practicality): a reader carried along by the scene may grant an
+Test the logistics yourself too (`resources/prose-critique.md`
+§ Your Focus, Structure): a reader carried along by the scene may grant an
 implausible premise.
 
 ## What a Report Can't Tell You
@@ -63,5 +63,3 @@ It can't say whether a passage works for a different persona or a re-reader, or
 show problems visible only across the full arc. It also can't separate "this
 passage failed" from "the setup before it failed," because the reader knows
 what they felt, not what caused it.
-
-Sources: `/writing-principles` `resources/research.md`.

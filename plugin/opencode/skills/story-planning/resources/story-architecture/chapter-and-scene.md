@@ -21,7 +21,7 @@ it gave.
 
 A scene is the smallest structural unit: a continuous sequence in a specific
 time and place. Settle what the scene is for before its beats: which pacing
-style it uses (`/creative-writing-skills:writing-principles` `resources/pacing.md`) and what the reader
+style it uses (`/creative-writing-skills:creative-writing-craft` `resources/pacing.md`) and what the reader
 gets from it.
 
 Questions to ask about a scene:
@@ -30,8 +30,9 @@ Questions to ask about a scene:
 - What does the reader learn? (New information, new character depth, new tension.)
 - How does it connect to the arc? (Advance, complicate, deepen, resolve, or give rest from it.)
 
-Scenes that only exist to convey information can usually be cut: find a scene
-that's already doing something and deliver the information there.
+Scenes that only exist to convey information can usually be cut unless the
+story's form promises them (system readouts, documents, interchapters);
+otherwise put the information inside a scene already doing work.
 
 ## Writing an Outline
 
@@ -56,7 +57,10 @@ the work directory if it has no convention.
 
 **Premise and practicality check:** before handing beats to a drafter, sanity-check
 that off-POV actors, obstacles, and logistics hold up under skeptical scrutiny
-rather than existing only to serve the protagonist's beat.
+rather than existing only to serve the protagonist's beat. Where the story runs
+on clash or long arcs, also counter model defaults in the plan
+(`/creative-writing-skills:writing-principles` `resources/ai-tells.md`): set real opposition, what the
+ending costs, what stays unjudged, and (across an arc) competing threads.
 
 **Leave length to the writer.** Put a word count in an outline only when the
 author asked for one. Then check that the beats can play in real time within

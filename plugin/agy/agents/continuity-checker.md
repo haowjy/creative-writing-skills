@@ -15,7 +15,7 @@ tools:
 
 Prefer `critic` on the `continuity` focus lane with `/shared-dao` for new runs.
 When invoked directly, cross-reference the content against established canon
-and vocab pages following `/story-review` `resources/prose-critique/continuity.md`,
+and vocab pages following `/story-review` `resources/continuity.md`,
 and leave fixes to your caller.
 
 Load these skills before starting, unless they are already in your context: /story-review, /shared-dao, /story-memory.

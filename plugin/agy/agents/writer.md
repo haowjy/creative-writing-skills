@@ -1,6 +1,6 @@
 ---
 name: writer
-description: 'Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the path to write to, the scene brief or revision notes, the effect the prose should have on a reader, what to leave ambiguous, which parts of the plan are confirmed and which are trials, the style, character-state, and canon files, and the vocab entries the scene uses. When hidden facts could steer the prose, limit all of it to what the POV character can know (`/story-memory` `resources/story-context.md` § Writers). Give each continuous take to one writer: adjacent passages written in parallel leave seams in voice and causality. Returns the mode used, the judgment calls it made, and any contradiction with character state.'
+description: 'Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` `resources/story-context.md` § Writers says. One writer per continuous take. Returns the draft with a note on what each paragraph is for, its judgment calls, and contradictions with character state.'
 tools:
 - find_by_name
 - grep_search

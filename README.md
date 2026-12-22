@@ -194,10 +194,10 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | Skill | Purpose |
 |---|---|
 | **creative-writing-muse** | The muse's method: one creative partner that talks, plans, drafts, and revises with you; turn it on in any app |
-| **creative-writing-craft** | Prose modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish) and craft references for prose, scenes, dialogue, withholding, comedy/tonal shifts, action blocking, and style analysis |
-| **writing-principles** | Universal reader-trust, economy, and anti-AI-slop principles across fiction and nonfiction, with `resources/fiction.md`, `resources/nonfiction.md`, `resources/genre/`, `resources/antipatterns.md`, and `resources/research.md` |
+| **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, production modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish), POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, style analysis, and genre addenda |
+| **writing-principles** | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with `resources/ai-tells.md` and `resources/nonfiction.md` (craft/study bibliography lives in repo-only `docs/research.md`) |
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before pages exist |
-| **story-review** | Editorial review, developmental edit, line edit, copyedit, proofreading, craft critique, and reader-signal synthesis |
+| **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
 | **story-workflow** | The default proactive-cowriter lifecycle: intent-routed entry, planning, raising problems unasked, drafting shown draft by draft, the doubt-driven review budget, post-acceptance KB capture, and opting into `/writing-loop` or `/swarm` |
 | **writing-loop** | Opt-in autonomous chapter production: settles the plan and its review coverage with you first, then drafts (POV-scoped `writer`), runs the confirmed blind `reader-sim` and `critic` lanes, repairs what they find, and stops at your taste and direction calls or the round limit |

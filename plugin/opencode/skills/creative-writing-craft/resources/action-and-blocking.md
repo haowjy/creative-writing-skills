@@ -58,7 +58,6 @@ backstage outside the finished prose:
   cover blocks their sightline, posture, held props, and any pinned or wounded
   limb) so no one teleports, strikes with a trapped arm, or sees through cover.
 - **Keep staging language out of the prose:** translate backstage positions
-  into lived sensory detail filtered through the POV character's eye (reach, a
-  dozen paces, blocked by the cart axle), never grid or game-rule terms.
-
-Sources and choreography references: `/creative-writing-skills:writing-principles` `resources/research.md`.
+  into lived sensory detail filtered through the narrator's or POV character's
+  eye (reach, a dozen paces, blocked by the cart axle), never grid or game-rule
+  terms.

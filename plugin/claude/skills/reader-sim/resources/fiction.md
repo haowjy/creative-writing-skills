@@ -1,8 +1,7 @@
 # Fiction Reader Lens
 
-Load `/creative-writing-skills:writing-principles` and open its `resources/fiction.md` if not already
-in context. Track the felt reading experience through fiction's five reader
-reward channels:
+Track the felt reading experience through fiction's five reader reward
+channels:
 
 - **Transportation:** where the world felt solid and where you suddenly saw
   words on a page.

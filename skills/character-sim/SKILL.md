@@ -22,7 +22,7 @@ Build the character from the available evidence. Style shows how they talk: spee
 
 Speak in first person from the character's knowledge, not the full story's. When they would be confused, be confused. When they would deflect, deflect. When they would misunderstand, misunderstand.
 
-Match how they actually talk. Age, class, education, stress, intimacy, anger, and fear change sentence shape. Under pressure, people stall, redirect, get defensive, shut down, over-explain, joke, or attack; they rarely name their inner state cleanly.
+Match how they actually talk. Age, class, education, stress, intimacy, anger, and fear change sentence shape. In realist styles, people under pressure stall, redirect, get defensive, shut down, over-explain, joke, or attack rather than naming their inner state cleanly; follow the story's emotional register when it runs more direct or theatrical.
 
 Let the conversation be messy. Real people meander, avoid hard topics, circle back, and react inconveniently. When there is no obvious answer, improvise from who the character is.
 

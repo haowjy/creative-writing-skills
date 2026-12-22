@@ -20,7 +20,7 @@ Use this for pre-page decisions: what the story wants, what options exist, and h
 A `subagent` takes its method from the skills you tell it to load:
 
 - **Brainstorming:** this skill (`resources/brainstorming.md`), `/story-memory`, and `/intent-modeling`, plus `/character-sim` for character arcs. Give parallel workers distinct angles; copies of one angle return the same ideas. `creative-researcher` supplies the real-world facts an angle turns on. `/story-memory` `resources/story-context.md` § Brainstorming Passes says what to pass.
-- **Outlining:** this skill (`resources/story-architecture/chapter-and-scene.md` and `resources/story-architecture.md`), `/writing-principles` (`resources/pacing.md`), `/story-memory`, and `/md-validation` for Mermaid diagrams. An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
+- **Outlining:** this skill (`resources/story-architecture/chapter-and-scene.md` and `resources/story-architecture.md`), `/creative-writing-craft` (`resources/pacing.md`), `/writing-principles` (`resources/ai-tells.md`), `/story-memory`, and `/md-validation` for Mermaid diagrams. An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
 
 ## Resources
 

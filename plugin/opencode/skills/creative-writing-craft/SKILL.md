@@ -1,39 +1,69 @@
 ---
 name: creative-writing-craft
 description: |
-  Load when putting fiction on the page or judging how it reads there: the production modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish), prose technique, scene mechanics, dialogue, withholding, comedy and tonal shifts, action blocking, and style analysis.
+  Load when writing or judging fiction on the page: reader reward channels, production modes, POV and prose, dialogue, openings and scenes, pacing styles, comedy and tonal shifts, action blocking, style analysis, and genre addenda.
 metadata:
   type: reference
 ---
 
 # Creative Writing Craft
 
-How fiction works on the page. `/creative-writing-skills:writing-principles` carries the reader-reward
-model and failure-mode diagnostics; this skill carries the execution.
+How fiction works on the page, shared by writers and critics. Take the story's
+contract (POV, exposition, emotional volume, description, comedy, pacing) from
+the author, the project's style files, and the story's own accepted pages
+first. Where they don't specify a mode, these resources default to restrained,
+close third person without treating other traditions as errors.
 
-## Craft Defaults
+## Fiction Reader-Reward Channels
 
-- Follow the project style file's time handling, paragraph breaks, and naming
-  conventions.
-- See `resources/style-analysis.md` when reading writer samples to build a
-  concise, sample-cited style reference (including what not to imitate). To hand
-  that to a `subagent`, tell it to load this skill (naming that resource),
-  `/creative-writing-skills:writing-principles`, and `/creative-writing-skills:llm-writing`, and pass the prose samples or voice
-  goals and the project's styles directory.
+Readers enjoy fiction through overlapping channels; optimizing one at the
+expense of the others breaks the page:
+
+- **Transportation:** entering the story world, protected by coherent
+  progression, a consistent POV contract, and concrete sensory grounding.
+- **Aesthetic:** sentence-level pleasure, protected by rhythm, word choice,
+  sentence shape, and voice. Style is a reward channel, not decoration.
+- **Social simulation:** modeling characters as minds, protected by behavior,
+  interiority, distinct voices, and legible stakes.
+- **Flow:** smooth comprehension matched to pacing, with sentences and
+  structure that carry the reader without turning trivial or opaque.
+- **Curiosity and prediction:** wanting to know what happens, what a clue
+  means, or how a rule plays out, protected by information gaps, setup/payoff,
+  **and** rules the reader knows well enough to reason with.
+
+## Style Analysis
+
+Use `resources/style-analysis.md` when reading writer samples to build concise,
+sample-cited style files (including what not to imitate). To hand that to a
+`subagent`, tell it to load this skill (naming that resource),
+`/creative-writing-skills:writing-principles`, and `/creative-writing-skills:llm-writing`, and pass the prose samples or voice
+goals and the project's styles directory.
 
 ## Resources
 
 Load only the resource the pass needs:
 
-- `resources/prose-modes.md`: writing prose (fresh draft, revision, cold
-  redraft, bridge, alternate take, line polish). Read the section for your pass
-  before writing.
-- `resources/prose-writing.md`: psychic distance, free indirect discourse, rhythm, sensory grounding, interiority, POV, paragraph focus.
-- `resources/scene-construction.md`: scene entry, pacing, transitions.
-- `resources/dialogue.md`: priority-driven speech, subtext, asymmetric rhythm, status and forms of address, tags and action beats.
-- `resources/withholding-and-iceberg.md`: omission, opening over-explanation, literal-sense audits, delayed naming, and foregrounded details as reader promises.
-- `resources/comedy-and-tonal-shift.md`: deadpan humor, light scenes, and unannounced shifts between comedy and dread.
-- `resources/action-and-blocking.md`: fight and movement craft (state-changing exchanges, pressure compression, and spatial/limb/sightline staging).
-- `resources/style-analysis.md`: analyzing prose samples and producing style reference files.
-- Genre-specific reward and failure-mode addenda live in `/creative-writing-skills:writing-principles`
-  `resources/genre/`.
+- `resources/prose-modes.md`: production modes (fresh draft, revision, cold
+  redraft, bridge, alternate take, line polish) and inline drafting notes. Read
+  the section for your pass before writing.
+- `resources/pov-and-prose.md`: POV contracts (limited, multi-focal,
+  omniscient, retrospective), psychic distance, exposition and withholding,
+  description and reader promises, emotional volume, rhythm, literal-sense
+  audits, and paragraph focus.
+- `resources/dialogue.md`: priority-driven speech, subtext vs. direct
+  declaration, rhythm, status and forms of address, tags and action beats.
+- `resources/scene-and-openings.md`: story and serial openings, transitions,
+  and narrative proportion.
+- `resources/pacing.md`: pacing styles (plot-driven, slice of life, cozy,
+  downtime, progression, quick payoff, episodic, mystery, slow burn, four-part
+  turn, mosaic), what each gives the reader, and how each fails.
+- `resources/comedy-and-tone.md`: deadpan, knowing narrators and explicit
+  retorts, farce/misunderstanding/parody/callbacks, light scenes, and tonal
+  shifts.
+- `resources/action-and-blocking.md`: fight and movement craft (ground before
+  blow, state-changing exchanges, spatial/limb/sightline staging).
+- `resources/style-analysis.md`: analyzing prose samples into style files.
+- Genre addenda (open only the genre shaping the page):
+  `resources/genre/fantasy.md`, `resources/genre/horror.md`,
+  `resources/genre/litfic.md`, `resources/genre/mystery.md`,
+  `resources/genre/romance.md`, `resources/genre/thriller.md`.

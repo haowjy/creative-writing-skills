@@ -29,9 +29,12 @@ the same regardless of POV is its own file.
 ## What to Analyze
 
 These dimensions are worth investigating, though the text determines which
-matter. Back each pattern you record with a brief sample citation. The first four are often
-missed when reading samples:
+matter. Back each pattern you record with a brief sample citation. The first
+five are often missed when reading samples:
 
+- **POV contract** *(often missed)*: limited third/first, multi-focal,
+  omniscient/storyteller (loud or quiet), or retrospective first person, and
+  how shifts or hindsight are marked.
 - **Time handling and scene proximity** *(often missed)*: real-time scenes
   versus summary or montage (for example, whether the author plays scenes in
   real time with hard breaks rather than summary bridges).
@@ -43,7 +46,8 @@ missed when reading samples:
 - **Emotional temperature and forms of address** *(often missed)*: baseline
   warmth, domestic humor, nicknames, and forms of address, so restraint in one
   sample isn't misread as coldness everywhere.
-
+- **Exposition style**: immersive use-before-explanation, explicit rule
+  systems/stat readouts, or voiced/essayistic telling.
 - **Sentence patterns**: length distribution, rhythm, how it shifts with
   emotional intensity. Fragment usage, compound tendencies.
 - **Interiority**: depth of internal monologue. Direct thought, indirect
@@ -51,29 +55,29 @@ missed when reading samples:
 - **Vocabulary and register**: recurring word choices, domain language,
   register shifts.
 - **Dialogue patterns**: how characters sound distinct. Tag frequency, action
-  beats, subtext delivery.
-- **Humor mechanics**: techniques, timing, what's played for laughs vs what's
-  sacred.
-- **Emotional approach**: physical manifestation vs named emotions, how much
-  space emotional moments get.
-- **Sensory detail**: privileged senses, how density shifts by scene type.
+  beats, subtext vs. direct declaration and vows.
+- **Humor mechanics**: deadpan, knowing narrator, explicit retorts, farce,
+  what's played for laughs vs. what's sacred.
+- **Emotional volume**: named emotions, character-specific behavior, physical
+  manifestation, or melodrama, and how much space emotional beats get.
+- **Sensory detail and ornament**: privileged senses, spare vs. lush density,
+  how density shifts by scene type.
 - **Pacing and paragraph rhythm**: how paragraph length and whitespace shift
   between scene types.
 
 ## File Structure
 
-Each style file teaches a voice through principles, not catalogs:
+Samples alone rarely install a distant voice, and rules alone stay abstract.
+Pair plain-word descriptions of the observed moves with varied quoted passages:
 
-- **Principle**: the core insight in a few sentences. What's the pattern? Why
-  does it work?
-- **Representative examples**: one or two with chapter citations showing the
-  principle in action.
-- **Don't imitate**: a short note on tics, unintended habits, or tones to avoid
-  so drafters don't reproduce noise or overcorrect into the wrong register.
-- **Chapter pointers**: where to see more of the pattern in context.
-
-A writer who internalizes the principle produces natural variation. A writer
-following an exhaustive checklist produces something mechanical.
+- **Principle:** the core move in a few sentences: what the pattern is and
+  when it applies.
+- **Representative passages:** a few varied, chapter-cited excerpts showing the
+  move across different topics/moods.
+- **Don't imitate / don't copy:** tics, unintended habits, or tones to avoid,
+  plus concrete elements from the quotes not to copy (names, events, signature
+  lines).
+- **Chapter pointers:** where to see more of the pattern in context.
 
 Each file should be self-describing: a caller reading it should understand
 what it covers and when to load it.

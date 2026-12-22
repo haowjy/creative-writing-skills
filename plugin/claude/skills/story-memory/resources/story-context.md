@@ -27,6 +27,10 @@ Enough to stay in voice and on canon:
   is for, such as pushing the plot or an easy evening with the cast. Give no word
   count unless the author asked for one: a writer told a length writes to the
   number, not the scene.
+- **Effect and open calls:** what the prose should do to a reader, what to leave
+  ambiguous, and which parts of the plan are still trials.
+- **Inline notes:** ask for them, and for a revision pass the noted chapter, not
+  the clean copy. "Clean prose, no comments" in a brief loses every reason.
 - **Style:** the project's style files; each says when it applies.
 - **Character state** for whoever appears.
 - **Continuity anchors:** the chapter or scene just before, plus the specific
@@ -36,12 +40,15 @@ Enough to stay in voice and on canon:
   to `/creative-writing-skills:shared-dao`, whose lookups can reach terms the POV character hasn't
   learned.
 
-**Limit the brief to what the POV character can know** when hidden facts could
-steer the prose. A writer told a secret and told not to reveal it still writes
-toward it, so leave out-of-POV secrets, unrevealed plans, and future twists out
-of the brief and every attached file. Pass excerpts, not pointers to a full
-outline or another character's page. Keep what the character can observe, even
-when its cause is secret. Supply any missing fact the writer flags.
+**Limit the brief to what the POV character or narrator can know** when hidden
+facts could steer the prose. A writer told a secret and told not to reveal it
+still writes toward it, so in limited POV leave out-of-POV secrets, unrevealed
+plans, and future twists out of the brief and every attached file (pass
+excerpts, not pointers to a full outline or another character's page). In
+omniscient or retrospective narration, include what the narrator knows and may
+foreshadow while still holding back anything the writer shouldn't prematurely
+give away. Keep what the character can observe, even when its cause is secret.
+Supply any missing fact the writer flags.
 
 A writer limited this way works from the voice evidence you pass. Don't tell it
 to load `/creative-writing-skills:character-sim`, whose lookup rules can send it into the character
@@ -54,7 +61,7 @@ simply be told where to look for background.
 
 ### Critics
 
-The draft, plus what this critic's focus judges it against:
+A clean copy of the draft, plus what this critic's focus judges it against:
 
 - **Scene brief or outline** and the **author's intent**, to check whether the
   draft did what it set out to do. Say when a chapter is meant to be quiet, or
@@ -68,9 +75,17 @@ The draft, plus what this critic's focus judges it against:
 - **Known issues** and earlier critique, so it can tell recurring problems from
   new ones
 
+Name the skills the lane needs: `/creative-writing-skills:creative-writing-craft` for structure,
+prose, voice, editorial review, developmental, or line edits; `/creative-writing-skills:shared-dao` for
+continuity; `/creative-writing-skills:ai-checker` for cadence where there is a local shell. For
+continuity, say whether to check one chapter against its neighbors or follow
+the kb's links across the project. Hide authorship labels when asking a critic
+to compare takes.
+
 ### Reader-Sim
 
-Pass three things: the clean draft with inline notes stripped, the reader
+Pass three things: a clean copy of the draft (`/creative-writing-skills:story-memory` § Notes on a
+Chapter), the reader
 persona, and what this reader already knows (earlier chapters or context).
 Outlines, beat sheets, author intent, and writer rationales stay out, and so
 does the doubt that made you run it: a reader told what to look for is no
@@ -104,6 +119,12 @@ conservative ideas that fit neatly into existing patterns.
 - **Mining past sessions:** the prior run where your runtime can carry it, or
   the saved notes and transcripts, plus the kb paths where findings belong
 
+## Second Opinions
+
+When the author asks for a second `critic` or `reader-sim`, use another
+provider's model where one is available, since models from one provider share
+blind spots; otherwise vary the focus or the persona.
+
 ## Between Passes
 
 Carry forward what the last pass learned: the files it made, and the reasoning
@@ -112,11 +133,3 @@ behind them. A writer revising needs what the prior draft discovered.
 Settle names before handing off. When the author chooses or corrects a term,
 record the canonical name, its meaning, aliases still in use, and what it
 doesn't cover; a worker with two names in front of it will use both.
-
-## Raw Markdown on Disk
-
-`resources/local-files.md` covers stripping inline comments before a review.
-Hosts with a built-in clean reader, such as Meridian Flow, do it for you.
-
-Sources for limiting POV knowledge and keeping readers blind:
-`/creative-writing-skills:writing-principles` `resources/research.md`.

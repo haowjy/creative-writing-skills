@@ -37,8 +37,8 @@ leave audible seams and drifting facts.
 ## What Changes From a Code Swarm
 
 - **Every worker gets a limited view on purpose.** Each `writer` gets only what
-  the POV character can know, and each blind `reader-sim` only the clean draft,
-  the persona, and what that reader knows (`/story-memory`
+  the POV character or narrator can know, and each blind `reader-sim` only the
+  clean draft, the persona, and what that reader knows (`/story-memory`
   `resources/story-context.md`). Critics are briefed on the author's intent.
 - **Reviewers can't write files.** `critic` and `reader-sim` have no write
   access, so collect their returned reports into the ledger yourself.
@@ -51,5 +51,3 @@ leave audible seams and drifting facts.
   `creative-researcher` for a research synthesis and a fresh `critic` for
   claims about the story, with `/shared-dao` for canon and vocabulary. Work
   too small to need this check is better run as ordinary parallel agents.
-
-Sources: `/writing-principles` `resources/research.md`.
