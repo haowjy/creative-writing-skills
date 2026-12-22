@@ -16,3 +16,4 @@ mars.lock
 
 # Local maintainer notes; may hold private paths and session details
 /.context/
+/meridian.local.toml

@@ -29,6 +29,27 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
    - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
    - **Agent-capable apps** (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (orchestrated fiction lead), `spark` (single-chat fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
 
+## Skills Worth Trying
+
+Muse draws on most skills on its own, but a few are worth asking for by name:
+
+- **`writing-loop`** — hand off a chapter whose beats you already know so you don't have to babysit draft 1's continuity, logic, or clarity bugs: agree on the plan once, step away while `muse` drafts and stress-tests it against a blind reader and critic, and come back to a cleaner draft where the calls left are taste, voice, and direction.
+- **`worldbuilding`** — set explication and values contracts, concrete cultural and socioeconomic priors, a `common-knowledge.md` who-knows-what matrix, consequence tests, and offstage faction moves.
+- **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
+- **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
+- **`grill`** — stress-test a premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through open decisions one by one.
+- **`character-sim`** — talk directly to a character in voice to discover how they speak or pressure-test a relationship before writing the scene.
+- **`reader-sim`** — drop a clean draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
+- **`creative-research`** — ground a scene in primary sources, historical detail, cultural texture, or how other authors handled similar material.
+
+## What's New in v0.15
+
+- **Proactive cowriter by default, autonomous loop on opt-in:** `muse` drafts and revises with you draft by draft, raises continuity or logic problems unasked, and checks its own prose within a small doubt-driven review budget (one blind `reader-sim` or `critic` per stretch of work). Turn on `/writing-loop` for autonomous end-to-end chapter production. When a scene stalls (repeat rejections, confirmed blind-reader misreads, same-axis spinning), `/story-workflow` proposes stepping up a level or cold-redrafting instead of polishing in circles.
+- **Wider fiction craft, pacing styles, and evidence-backed AI tells:** `creative-writing-craft` is now one shared craft guide for `writer` and `critic`, supporting quiet, cozy, slice-of-life, progression/building, mystery, slow-burn, episodic, kishōtenketsu, and mosaic pacing alongside plot-driven arcs—plus wider POV, exposition, dialogue volume, comedy, and linked `.context/<chapter>-blocking.md` spatial staging. `writing-principles/resources/ai-tells.md` replaces folklore bans (like "never name emotions") with measured LLM story and prose defaults, and lets your accepted pages override generic rules.
+- **Standalone `/worldbuilding` and first-principles structure:** `/worldbuilding` tracks established, withheld (with observable traces), and open world facts, concrete cultural/socioeconomic priors over bare labels, and a `common-knowledge.md` boundary matrix (keeping full secrets out of POV-limited writer briefs). `story-planning` flattens architecture into two first-principles guides (`story-architecture.md` and `outlining.md`) focused on reader jobs, structural levers, and symptom diagnosis rather than fixed templates.
+- **Nonfiction beyond thesis-first articles:** `press` and `nonfiction-writing` now work across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces through reader jobs, five craft levers, form-specific failure checks, and empirical nonfiction AI tells.
+- **Cleaner reviews, chapter notes, and packaging:** `reader-sim` stays purely experiential (no craft/AI-tell skills, no prior review scores or verdicts anchoring fresh reads), `story-memory` aligns with Meridian Flow's inline comments, multiple `.context/` notes, and margin comments (shipping `clean_read.py` and `comment.py`), `web-researcher` replaces `creative-researcher`, and releases now include a single uploadable `creative-writing-skills-plugin.zip` alongside individual `.skill` files. See [CHANGELOG.md](CHANGELOG.md) for details.
+
 ## Installation
 
 ### Claude.ai
@@ -158,17 +179,7 @@ flowchart TB
 
 **Knowledge:** when you accept a chapter or revision or make a ruling, muse updates the kb itself (or through `kb-lead` when you ask for a large pass), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
 
-## Skills Worth Trying
-
-Muse draws on most skills on its own, but a few are worth asking for by name:
-
-- **`writing-loop`** — turn on when you want `muse` to shift from cowriter into an autonomous multi-agent drafting, blind-reader, and critique loop; it settles the chapter plan with you first, then runs through to your taste and direction boundary.
-- **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
-- **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
-- **`grill`** — stress-test a premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through the open decisions one by one.
-- **`character-sim`** — talk directly to a character in voice to discover how they speak or pressure-test a relationship before writing the scene.
-- **`reader-sim`** — drop a draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
-- **`creative-research`** — ground a scene in primary sources, historical detail, cultural texture, or how other authors handled similar material.
+For the cognitive-science, publishing, and empirical-LLM rationale behind these roles, firewalls, and workflows, see [docs/architecture.md](docs/architecture.md) and [docs/research.md](docs/research.md).
 
 ## Agents
 

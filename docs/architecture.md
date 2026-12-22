@@ -1,133 +1,208 @@
-# Package Architecture
+# Package Architecture & Design Rationale
 
-Creative-writing-skills uses a compact worker set backed by richer craft skills.
-The product thesis is not many near-duplicate writer agents; it is a strong
-muse, a few clean cognitive roles, durable story context, and intentional prose
-methodology.
+`creative-writing-skills` uses a compact set of cognitive roles backed by
+composable craft skills. The design is not "many near-duplicate writer agents";
+it is a proactive creative lead (`muse`, `spark`, or `press`), a few cleanly
+firewalled specialist roles, durable project memory, and first-principles craft
+guidance grounded in writing cognition and empirical LLM studies
+([docs/research.md](research.md)).
 
-## Agent Shape
+---
+
+## Why It's Designed This Way
+
+Most AI writing setups fail in predictable ways: one long chat loses voice,
+forgets canon, leaks spoilers, polishes a broken scene in circles, or flattens
+every genre into one bland house style. Every major structural choice in this
+package exists to counter one of those failure modes—usually by mirroring how
+human writing cognition and book publishing already solve it.
+
+### 1. Cognitive Role Separation (Writer ≠ Editor ≠ First-Time Reader)
+
+- **Human writing science & publishing analogy:** Ronald T. Kellogg (*Journal
+  of Writing Research*, 2008) showed that writing juggles three distinct mental
+  representations: *what the author intended*, *what is literally on the page*,
+  and *what a stranger will infer*. Because you already know what you meant,
+  your mind fills gaps automatically. Publishing solves this by separating
+  roles: **beta readers** stay blind so they report felt reaction;
+  **developmental editors** read with your plan and diagnose *why* a beat
+  missed; **the writer** owns the prose.
+- **Why LLMs need it even more:** Models exhibit a measurable *Self-Correction
+  Blind Spot*—missing errors sitting in their own prior turns while catching
+  byte-identical errors presented as external input (Tsui, arXiv:2507.02778;
+  Chen et al., arXiv:2606.05976). Splitting `writer`, `critic`, and blind
+  `reader-sim` into separate sessions turns self-review into external review.
+- **Draft first, evaluate second:** David Galbraith's dual-process model shows
+  discovery drafting conflicts with rhetorical evaluation. `writer` commits to
+  a full take in flow without second-guessing every clause; `critic` and
+  `reader-sim` evaluate the clean result afterward.
+
+### 2. Information Firewalls
+
+Every specialist sees only what helps its job—and never what corrupts it:
+
+- **POV / narrator isolation on `writer`:** Models given hidden plot secrets
+  leak them into limited-POV dialogue, choices, and imagery (*Curse of
+  Knowledge*, arXiv:2610.17327; Holtzman & West, arXiv:2605.10794). Replacing a
+  hidden cause with **what outsiders can observe** stops leakage while keeping
+  planted clues intact. That is why `/worldbuilding` and full `common-knowledge.md`
+  files stay off POV-limited `writer` and `character-sim`—leads copy only safe
+  speaker limits into the scene brief.
+- **Experiential firewall on `reader-sim`:** `reader-sim` gets only the clean
+  prose (inline drafting comments stripped), a persona, and what that reader
+  has read so far—no outlines, no author intent, no caller doubts, and no craft
+  or AI-tell checklists (`writing-principles` is intentionally omitted from
+  `reader-sim`). A beta reader told what to hunt stops being blind.
+- **Anti-anchoring on fresh reviewers:** Prior numeric scores or verdicts
+  anchor LLM judges downward, and *"ignore prior scores"* warnings do not
+  reliably remove the shift (arXiv:2608.25869). Fresh `critic` and `reader-sim`
+  briefs omit prior scores, round numbers, and earlier verdicts on the same
+  draft; the lead compares across rounds itself.
+- **Expository firewall (`/llm-writing` off `writer` and `critic`):**
+  `/llm-writing` makes notes, reports, and nonfiction clear and direct, but on
+  fiction drafters and critics it over-smooths distinctive prose voice into
+  clean expository sentences. Fiction voice uses `/creative-writing-craft` and
+  `/writing-principles` instead.
+
+### 3. Proactive Cowriter Default vs. Opt-In `writing-loop`
+
+- **Taste cannot be delegated:** In fiction, sentence rhythm and beat
+  proportion *are* the architecture. Letting an agent run silent multi-round
+  revisions drifts toward generic committee prose; general LLM judges barely
+  beat random on expert literary quality (Chakrabarty et al., arXiv:2504.07532),
+  and dense multi-agent critique collapses diversity (Chen et al., ACL Findings
+  2026).
+- **Default (`story-workflow`):** `muse` writes and revises draft by draft,
+  raises continuity or off-POV logic holes unasked, runs at most one
+  doubt-driven check per stretch of work, and waits for the author's call.
+- **Opt-in (`writing-loop`):** Sometimes a writer *knows* what happens in a
+  chapter and does not want to babysit draft 1's obvious continuity, logic, or
+  confusion bugs (or dull their own first-read reaction on rough drafts).
+  `writing-loop` settles one plan up front (beats, practicality check, review
+  coverage, round cap), lets specialists catch and fix objective defects, and
+  stops hard at the **defect-vs.-taste boundary** (usually 2 rounds).
+
+### 4. Stepping Out of Stuck Loops (`Cold Redraft` & Keep-vs.-Wipe)
+
+- **Human revision analogy:** Experienced writers revise *globally* (stepping
+  back to re-see the scene, or putting a broken draft in a drawer and rewriting
+  from the bones), whereas novices swap words around a broken structure
+  (Sommers, 1980; Hayes, 1996).
+- **LLM failure modes:** Iterative self-refinement fails 94% of the time from
+  bad feedback rather than bad editing (Madaan et al., *Self-Refine*), polished
+  intermediate drafts trigger *fixation displacement* (Wadinambiarachchi et al.,
+  CHI 2024), and long multi-turn patching causes 20–300% bloat and early-error
+  lock-in (Laban et al., arXiv:2505.06120).
+- **Keep-vs.-Wipe split:**
+  - *Keep* a compact list of rejected options during **divergent brainstorming**
+    with an explicit ban on obvious defaults (breaks mode collapse;
+    *NoveltyBench*, arXiv:2504.05228).
+  - *Wipe* the rejected draft and chat history for **stuck revisions (`Cold
+    Redraft`)** and **parallel prose takes**, carrying only the normal writer
+    brief, what failed, and any lines worth saving.
+
+### 5. First-Principles Craft, Anti-Collapse & Accepted-Pages Precedence
+
+- **Ranked precedence:** Without an explicit precedence rule, agents follow
+  instruction files over actual project files 90%+ of the time (Xu & Wu,
+  arXiv:2610.30571). `writing-principles` yields in ranked order—*author
+  instructions → `AGENTS.md` & style files → consistent habits of accepted
+  pages* (excluding logged recurring tics)—so craft defaults never fight a
+  story's established voice.
+- **Anti-collapse without closed menus:** Left unguided, post-trained models
+  collapse to one mode (middle-distance close third with constant rising
+  conflict in fiction; thesis-first analytical posts in nonfiction), yet long
+  conditional rule lists and closed templates degrade compliance (*AgentIF*,
+  NeurIPS 2025) and homogenize ideation (Kumar et al., CHI 2025). Skills
+  therefore organize around **reader jobs, descriptive levers, and mode failure
+  checks**—naming traditions (`kishōtenketsu`, slice-of-life, anecdote +
+  reflection, Diátaxis) as counter-examples that break one-mode collapse, not
+  as recipes to stamp onto every piece.
+- **Empirical AI tells over folklore:** Fiction and nonfiction tells track
+  replicated findings (StoryScope, LAMP, Reinhart *PNAS*, Abdulhai, Shan
+  *EMNLP*) and drop contradicted folklore—such as *"never name emotions"*
+  (StoryScope found humans name emotions as main mode 29% vs. 8% AI, while AI
+  leans on clenched-jaw/weather shorthand 81% vs. 38%).
+
+### 6. Method in Skills, Thin Agent Bodies
+
+All craft, workflow, review, memory, and worldbuilding methods live in
+`skills/`; `agents/` hold only role boundaries, tool permissions, model lists,
+and handoff descriptions. That keeps one source of truth across multi-agent
+harnesses (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok,
+Antigravity), single-chat `spark`, and skill-only hosts (Codex, OpenCode,
+Claude.ai).
+
+---
+
+## Agent & Skill Architecture
 
 ```mermaid
-graph TD
-    M[muse]
+flowchart TB
+    You([Author]) --> Lead["muse (fiction) / spark (single-chat) / press (nonfiction)"]
 
-    M -->|explores options| B[brainstormer]
-    M -->|tests voice| CS[character-sim]
-    M -->|structures direction| O[outliner]
-    M -->|creates style refs| S[style-creator]
+    Lead --> Plan["subagent + /story-planning & /worldbuilding"]
+    Lead --> Sim["character-sim"]
+    Lead --> Res["web-researcher + /creative-research"]
 
-    M -->|drafts/revises/bridges| W[writer]
-    W -->|draft| C[critic]
-    C -->|critique synthesis| W
-    M -->|editorial memo| E[editor]
-    M -->|felt response| R[reader-sim]
-    M -->|canon pass| CC[continuity-checker]
+    Lead --> Draft["Lead drafts, or fresh-context writer"]
+    Draft --> Critic["critic (focus lane or edit level)"]
+    Draft --> Reader["blind reader-sim (clean prose only)"]
+    Critic --> Lead
+    Reader --> Lead
 
-    M -->|knowledge updates| KL["kb-lead (meridian-base)"]
-
-    classDef lead fill:#4a6fa5,color:#fff
-    classDef create fill:#6b9080,color:#fff
-    classDef review fill:#c17c74,color:#fff
-    classDef knowledge fill:#b5838d,color:#fff
-
-    class M lead
-    class B,CS,O,S,W create
-    class C,E,R,CC review
-    class KL knowledge
+    Lead --> KB["kb-lead + /story-memory (accepted work)"]
 ```
 
-## Roles
+### Active Agents
 
 | Agent | Role |
 |---|---|
-| muse | Author-facing creative partner and coordinator |
-| writer | Production prose: fresh drafts, critique-driven revisions, bridges, connective passages, alternate takes, line polish |
-| critic | Adversarial craft diagnosis with focused review areas |
-| editor | Holistic third-party editorial memo and revision priority |
-| reader-sim | Experiential reader response: what it felt like to read |
-| continuity-checker | Cross-project canon and terminology contradiction pass |
-| brainstormer | Divergent option generation before commitment |
-| outliner | Arc/chapter/beat structure after direction is chosen |
-| character-sim | In-character simulation and relationship exploration |
-| style-creator | Style reference extraction from prose samples |
-| kb-lead (meridian-base) | Story fact, timeline, canon, and terminology extraction into `kb/`, guided by the `story-memory` skill; muse applies the skill directly in harnesses without kb-lead |
+| `muse` | Orchestrated fiction lead: proactive cowriter by default, opt-in `/writing-loop` and `/swarm`, owns synthesis and verdict |
+| `spark` | Lightweight single-chat fiction partner (planning, drafting, self-review, KB capture via `kb-lead` when asked) |
+| `press` | Nonfiction partner across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces |
+| `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
+| `critic` | Diagnoses a clean draft in one lane: focus area (structure, character, voice, prose, continuity) or edit level (editorial, developmental, line, copy, proof) |
+| `reader-sim` | Blind experiential first read from a target persona (zero craft/AI-tell skills, zero outlines or intent) |
+| `character-sim` | In-character conversation for voice discovery and relationship testing |
+| `web-researcher` | Primary-source web research (`meridian-base`; loads `/creative-research` for fiction grounding) |
+| `kb-lead` | Durable KB capture and sweeps (`meridian-base`; loads `/story-memory` for fiction) |
 
-## Draft Loop
+General helpers from `meridian-base`: `explorer`, `session-miner`, `cold-reader`,
+and `subagent`. Legacy specialist stubs (`brainstormer`, `outliner`,
+`continuity-checker`, `style-creator`, `creative-researcher`) stay installed
+with `model-invocable: false` for backward compatibility.
 
-The production loop is intentionally simple:
+### Core Skills
 
-```text
-muse → writer → critic/editor/reader-sim/continuity-checker → writer
-```
-
-`writer` owns all prose production modes. Keeping one prose worker preserves
-voice continuity better than splitting fresh drafting, bridges, and revision
-across separate agents. The stance still changes through the prompt: fresh
-draft, surgical revision, bridge, polish, or alternate take.
-
-`critic` stays separate because adversarial diagnosis benefits from fresh
-context. `editor` stays separate because holistic editorial prioritization is
-not the same mode as focused critique. `reader-sim` stays separate because
-reader simulation is not the same mode as craft critique. `continuity-checker` stays separate when canon search
-must be broader than the critic's provided context.
-
-## Skill Layer
-
-Skills carry the methodology that makes the smaller agent set work:
-
-| Skill | Purpose |
+| Skill | Responsibility |
 |---|---|
-| creative-writing-modes | Pen-on-paper prose execution modes |
-| creative-writing-craft | How-to-write craft library for prose, scenes, style, and genre technique |
-| writing-principles | Reader reward channels and AI fiction failure modes |
-| story-planning | Direction, brainstorming, outlining, and architecture before drafting |
-| story-review | Editorial review, developmental edit, line edit, copyedit, proofreading, critique, and reader-signal synthesis |
-| story-memory | Context selection, fact extraction, reference writing, artifacts, and issues |
-| reader-sim | Persona-bound first-time reader simulation |
-| character-sim | In-character simulation for voice and relationship exploration |
-| llm-writing | Intentional language discipline for fiction and nonfiction artifacts |
-| shared-dao | Canonical terminology and vocabulary discipline |
+| `creative-writing-muse` | Entry-point skill for skill-only hosts; runs `/story-workflow` + `/story-memory` |
+| `story-workflow` | Default proactive-cowriter lifecycle, doubt-driven review budget, stuck-loop mode switches |
+| `writing-loop` | Opt-in autonomous chapter production loop + fiction `/swarm` shapes |
+| `writing-principles` | Universal reader trust, economy, ranked precedence, consolidated fiction/general AI tells (`resources/ai-tells.md`), and empirical nonfiction tells (`resources/nonfiction.md`) |
+| `creative-writing-craft` | Single fiction craft reference shared by `writer` and `critic` (reward channels, prose modes, POV/prose, dialogue, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, style analysis, genre addenda) |
+| `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
+| `worldbuilding` | Three world-fact states, explication & values contracts, concrete cultural/socioeconomic priors, `common-knowledge.md` boundaries, consequence tests, offstage faction moves |
+| `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
+| `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), Meridian Flow three-primitive notes + `clean_read.py` / `comment.py` |
+| `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
+| `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
+| `character-sim` | POV-scoped in-character voice and relationship testing |
+| `creative-research` | Primary-source factual grounding for fiction |
+| `project-setup` | User-invoked one-time onboarding (`AGENTS.md`, KB layout, initial style files) |
 
-`llm-writing` does not replace prose craft. It catches unchosen defaults:
-filler structure, vague language that hides lack of choice, polished transitions
-that smooth away tension, and explanation that tells the reader what the scene
-should make them feel. In fiction, ambiguity, omission, repetition, and broken
-rhythm remain valid when they create the intended effect.
+---
 
-## Artifact Flow
+## Durable Memory & Chapter Note Flow
 
-```mermaid
-graph TD
-    WB[work/brainstorm] --> M[muse]
-    WO[work/outline] --> M
-    W[writer] --> WD[work/drafts]
-    WD --> C[critic]
-    WD --> E[editor]
-    WD --> R[reader-sim]
-    WD --> CC[continuity-checker]
-    C --> WC[work/critique-reports]
-    E --> WC
-    R --> WC
-    CC --> WC
-    WC --> M
-    WC --> W
-
-    S[style-creator] --> KS[kb/styles]
-    KS --> W
-    KS --> C
-
-    KL["kb-lead (meridian-base)"] --> KC[kb/characters]
-    KC --> W
-    KC --> C
-    KL --> KW[kb/world]
-    KL --> KT[kb/timeline]
-    KL --> KCN[kb/canon]
-
-    classDef work fill:#dda15e,color:#000
-    classDef kb fill:#6b9080,color:#fff
-    classDef agent fill:#4a6fa5,color:#fff
-
-    class WB,WO,WD,WC work
-    class KS,KC,KW,KT,KCN kb
-    class M,W,C,E,R,CC,S,KL agent
-```
+- **Working space vs. durable KB:** Drafts, outlines, brainstorms, trial
+  directions, and critique reports stay in the work directory; `kb/` holds only
+  accepted canon, character state, style files, vocab, and logged craft issues.
+- **Three note primitives (`/story-memory`):** Inline comments (`<!-- ... -->`
+  / `%% ... %%`) preserve non-obvious line intent in accepted chapters and are
+  stripped automatically in Meridian Flow (`read: prose`) or via
+  `clean_read.py` before `reader-sim`, `critic`, or `ai-checker`; `.context/`
+  holds chapter- or folder-level working notes (including spatial blocking
+  maps); margin comments (`comment.py` or Flow's comment tool) hold open author
+  questions.
