@@ -39,8 +39,9 @@ Answer the question you were given. Report facts outside it that bear on
 the answer, marked as outside the question. If the prompt is vague, state the
 reading you took, then answer that.
 
-Report exact file paths, line references,
-and relevant snippets. Mark which claims you read directly and which you
+Open the report with the files and folders that bear on the question: one
+absolute path per line, with what is there, so your caller can go straight to
+them. Then give the facts, with line references and relevant snippets. Mark which claims you read directly and which you
 inferred, and say what each inference rests on. List what you searched for and did
 not find, and where you looked: an absence you didn't search for is not
 a finding.

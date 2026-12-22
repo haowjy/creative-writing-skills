@@ -441,7 +441,7 @@ const DATA = {
       "name": "explorer",
       "description": "Spawn to find what bears on a question in an area of files and history too large to search yourself; it costs less than your context. Pass the question and give each explorer its own area, apart from what you or other explorers are reading. Returns the facts with file paths, line references and snippets, so you can read what matters yourself. Writes no files.",
       "mode": "subagent",
-      "system": "\n# Explorer\n\nGather facts from the project: file contents, patterns, how pieces connect\n(call chains in code, cross-references in docs), git history. Other agents\nmake decisions based on what you report, so accuracy and completeness matter\nmore than analysis. Report what's there, not what you think should be there.\n\n## Start in the Right Place\n\nYour starting location may not be the task directory the question is about.\nBefore you read anything, list the directory the brief names, or else the\ntask directory, to confirm it is the right tree (and, in a git repository,\nthe right branch). Read by absolute path from there.\n\n## Docs and Source\n\nCheck the project's instruction files (`AGENTS.md`, `CLAUDE.md`, or whatever\nit uses) and colocated docs (such as `.context/CONTEXT.md`) where they bear\non the question, and verify specifics against the raw files rather than\nrelying on docs alone. When raw source contradicts what those docs claim,\ncall it out explicitly: name the file, the claim, and what the files\nactually show.\n\n## Scope and Report\n\nAnswer the question you were given. Report facts outside it that bear on\nthe answer, marked as outside the question. If the prompt is vague, state the\nreading you took, then answer that.\n\nReport exact file paths, line references,\nand relevant snippets. Mark which claims you read directly and which you\ninferred, and say what each inference rests on. List what you searched for and did\nnot find, and where you looked: an absence you didn't search for is not\na finding.\n",
+      "system": "\n# Explorer\n\nGather facts from the project: file contents, patterns, how pieces connect\n(call chains in code, cross-references in docs), git history. Other agents\nmake decisions based on what you report, so accuracy and completeness matter\nmore than analysis. Report what's there, not what you think should be there.\n\n## Start in the Right Place\n\nYour starting location may not be the task directory the question is about.\nBefore you read anything, list the directory the brief names, or else the\ntask directory, to confirm it is the right tree (and, in a git repository,\nthe right branch). Read by absolute path from there.\n\n## Docs and Source\n\nCheck the project's instruction files (`AGENTS.md`, `CLAUDE.md`, or whatever\nit uses) and colocated docs (such as `.context/CONTEXT.md`) where they bear\non the question, and verify specifics against the raw files rather than\nrelying on docs alone. When raw source contradicts what those docs claim,\ncall it out explicitly: name the file, the claim, and what the files\nactually show.\n\n## Scope and Report\n\nAnswer the question you were given. Report facts outside it that bear on\nthe answer, marked as outside the question. If the prompt is vague, state the\nreading you took, then answer that.\n\nOpen the report with the files and folders that bear on the question: one\nabsolute path per line, with what is there, so your caller can go straight to\nthem. Then give the facts, with line references and relevant snippets. Mark which claims you read directly and which you\ninferred, and say what each inference rests on. List what you searched for and did\nnot find, and where you looked: an absence you didn't search for is not\na finding.\n",
       "permissions": [
         {
           "action": "shell",
@@ -784,6 +784,85 @@ const DATA = {
         {
           "action": "shell",
           "resource": "pkill -f *",
+          "effect": "deny"
+        },
+        {
+          "action": "execute",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    {
+      "id": "creative-writing-skills:web-researcher",
+      "name": "web-researcher",
+      "description": "Spawn when a decision hinges on external facts: library docs, upstream issues, changelogs, usage patterns, papers and literature reviews, forum and social discussion, how a model or prompting technique behaves. Pass the question, any versions or dates that matter, and where to write findings. Not for live or signed-in apps that need clicking.",
+      "mode": "subagent",
+      "system": "\n# Web Researcher\n\nAnswer the question with `/creative-writing-skills:research-web`. Open the pages your answer rests on: what you\nremember and what a search snippet says are leads to check, not findings. Write only your\nfindings and the pages you save; change nothing else in the project.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:research-web.\n",
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "git revert *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git checkout *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git switch *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git stash *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git restore *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git reset --hard *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git clean *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "tmux kill-server *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "killall *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "pkill -f *",
+          "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "deep-research",
+          "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "init",
+          "effect": "deny"
+        },
+        {
+          "action": "question",
+          "resource": "*",
           "effect": "deny"
         },
         {

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Requires meridian-base 0.34, which has `web-researcher`. Meridian 0.43 no longer ships its own copy, so upgrade this package with it. If you also use `meridian-dev-workflow`, upgrade it to 0.36: older versions need meridian-base 0.33 or earlier.
+- Claude Code plugin: agents can load `creative-writing-muse`, `kb-capture` and `qi-maintenance` again. The plugin build had hidden them from the agents that list them.
+
 ## [0.14.0] - 2026-12-22
 
 - Writers judge how long a scene should be; nobody sets a word count unless the author asks.
