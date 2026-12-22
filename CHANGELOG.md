@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-22
+
 - Set `model-invocable: false` across all 9 remaining skills (`creative-research`, `creative-writing-craft`, `nonfiction-writing`, `story-memory`, `story-planning`, `story-review`, `story-workflow`, `worldbuilding`, `writing-principles`) so each Agent sees only the skills it declares under `load`/`available` while writers can still start any skill with `/<skill>`.
 - Removed `atlas` from `spark`, `muse`, and `press`'s `skills.available` so writers start `/atlas` explicitly instead of agents picking it up unasked.
 - Completed `skills.available` after `meridian-base`'s `model-invocable: false` flip: added `webfetch`/`websearch` to `creative-researcher` and `press`, `intent-modeling`/`grill`/`md-validation` to `spark`, and `md-validation` to `muse`.
