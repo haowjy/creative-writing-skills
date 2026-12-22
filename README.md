@@ -21,12 +21,13 @@ These are new and may change. All three are skills that agents won't start on th
 
 ## Quick Start
 
-1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), [Antigravity](#antigravity), or [Meridian / Meridian Flow](#advanced-meridian--meridian-flow).
+1. **Install** for your app: [Skills and agents](#skills-and-agents) (Claude Code, Cowork, Cursor, Grok, Antigravity, Meridian Flow) or [skills only](#skills-only) (Claude.ai, ChatGPT desktop, Codex, OpenCode).
 2. **Run project setup once, before you write anything.** Muse never starts it for you:
 
    | App | Run |
    |---|---|
    | Claude.ai / Claude Desktop chat | turn on `project-setup` and ask it to set up your project |
+   | ChatGPT desktop | ask it to run the `project-setup` skill |
    | Cowork | run `project-setup` from the plugin in your project folder |
    | Claude Code | `/creative-writing-skills:project-setup` |
    | Codex, Cursor, OpenCode, Grok, Antigravity | the `project-setup` skill |
@@ -34,7 +35,7 @@ These are new and may change. All three are skills that agents won't start on th
 
    It runs a short onboarding pass, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (`kb`, yours if you have one, or a suggested layout), and your first style files. Everything later sessions do reads those, so skipping this step makes agents guess your conventions.
 3. **Start writing:**
-   - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
+   - **Skill-only apps** (Claude.ai, Claude Desktop chat, ChatGPT desktop, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
    - **Agent-capable apps** ([Meridian Flow / Meridian CLI](#advanced-meridian--meridian-flow), Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (orchestrated fiction lead), `spark` (single-chat fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
 
 ## Skills Worth Trying
@@ -79,27 +80,18 @@ Changes since v0.14 that may affect an older setup. The deprecated agents still 
 
 ## Installation
 
-### Claude.ai
+The apps differ in one way that matters: whether they run the **agents** as well as the **skills**. With agents, muse can send a draft to a critic or a first-time reader that starts fresh. With skills only, muse does each pass itself, in one chat.
 
-`creative-writing-muse` turns an ordinary Claude chat into a creative writing partner. Turn it on, tell it what you're working on, and it carries you from first idea to finished draft in one conversation: talking through ideas, drafting scenes in your voice, flagging what isn't working, and revising. The other skills (prose, scene craft, critique, structure) are the craft knowledge it draws on; you don't have to invoke them yourself.
+| Skills and agents | Skills only |
+|---|---|
+| [Claude Code and Cowork](#claude-code-and-cowork) | [Claude.ai and Claude Desktop chat](#claudeai) |
+| [Cursor and Grok](#cursor-and-grok) | [ChatGPT desktop](#chatgpt-desktop) |
+| [Antigravity](#antigravity) | [Codex and OpenCode](#codex-and-opencode) |
+| [Meridian and Meridian Flow](#advanced-meridian--meridian-flow) | |
 
-First, add the skills to claude.ai. Pick one:
+### Skills and agents
 
-- **Add the marketplace (easiest):** in the sidebar, **Customize** → **Personal plugins** → **+** → **Create plugins** → **Add marketplace** → **Add from repository**, enter `haowjy/creative-writing-skills`, and click **Sync**.
-
-  ![Adding the marketplace in claude.ai: the plugins icon and + in the sidebar, with the repository entered in the Add marketplace dialog](docs/images/claudeai-add-marketplace.png)
-- **Upload one plugin zip:** download `creative-writing-skills-plugin.zip` from the [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest), then **Customize** → **Personal plugins** → **"+"** → **Upload plugin**.
-- **Upload individual skills:** download the `.skill` files from the same release, then **Customize** → **Skills** → **"+"** → **Upload skill** for each one.
-
-Then start a chat, turn on **`creative-writing-muse`**, and describe what you want to write; it leads from there. Adding skills one at a time instead? Start with **creative-writing-muse** and **story-workflow**, which holds muse's method, then **writing-principles**, **creative-writing-craft**, **story-planning**, **worldbuilding**, **story-review**, and **story-memory**.
-
-Run **`project-setup`** once before writing. On claude.ai it gives you the `AGENTS.md`, kb layout, and style guidance as text to save in your project.
-
-The plugin's agents show up grayed out in a claude.ai chat: chat runs skills only, so muse runs every pass itself, in one conversation.
-
-> Want to build the files yourself? Clone the repo and run `python3 scripts/create_skill_zips.py` (individual `.skill` files) or `python3 scripts/create_plugin_zip.py` (single plugin zip) to regenerate them in `zips/`. Both package the committed `plugin/claude` tree.
-
-### Claude Code and Cowork
+#### Claude Code and Cowork
 
 Claude Code and Cowork use the same plugin, and both run the agents.
 
@@ -128,29 +120,18 @@ claude --agent creative-writing-skills:muse
 
 **Cowork**: turn on **creative-writing-muse** and describe the project; muse hands work to the other agents from there.
 
-### Codex, Cursor, OpenCode and Grok
-
-The plugin builds for these too. Codex and OpenCode load the skills but not the agents, so turn on `creative-writing-muse` and work in one session; Cursor and Grok load both.
-
-Limitations in OpenCode (compared to Meridian): the model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
+#### Cursor and Grok
 
 ```bash
-# Codex
-codex plugin marketplace add haowjy/creative-writing-skills
-codex plugin add creative-writing-skills@creative-writing-skills
-
 # Cursor: then install the plugin from Cursor's Customize UI
 agent plugin marketplace add https://github.com/haowjy/creative-writing-skills
-
-# OpenCode
-opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
 
 # Grok
 grok plugin marketplace add https://github.com/haowjy/creative-writing-skills
 grok plugin install creative-writing-skills --trust
 ```
 
-### Antigravity
+#### Antigravity
 
 Antigravity loads both the skills and the agents:
 
@@ -163,6 +144,62 @@ Limitations in Antigravity (compared to Meridian):
 - **Models and effort.** Agents run on your session's model and effort: Antigravity agent files only take the tiers `pro`, `flash` and `flash_lite`, which map to fixed models ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496)).
 - **User-only skills.** The model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
 - **Blocks on risky shell commands** such as `git reset --hard`.
+
+### Skills only
+
+#### Claude.ai
+
+`creative-writing-muse` turns an ordinary Claude chat into a creative writing partner. Turn it on, tell it what you're working on, and it carries you from first idea to finished draft in one conversation: talking through ideas, drafting scenes in your voice, flagging what isn't working, and revising. The other skills (prose, scene craft, critique, structure) are the craft knowledge it draws on; you don't have to invoke them yourself.
+
+First, add the skills to claude.ai. Pick one:
+
+- **Add the marketplace (easiest):** in the sidebar, **Customize** → **Personal plugins** → **+** → **Create plugins** → **Add marketplace** → **Add from repository**, enter `haowjy/creative-writing-skills`, and click **Sync**.
+
+  ![Adding the marketplace in claude.ai: the plugins icon and + in the sidebar, with the repository entered in the Add marketplace dialog](docs/images/claudeai-add-marketplace.png)
+- **Upload one plugin zip:** download `creative-writing-skills-plugin.zip` from the [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest), then **Customize** → **Personal plugins** → **"+"** → **Upload plugin**.
+- **Upload individual skills:** download the `.skill` files from the same release, then **Customize** → **Skills** → **"+"** → **Upload skill** for each one.
+
+Then start a chat, turn on **`creative-writing-muse`**, and describe what you want to write; it leads from there. Adding skills one at a time instead? Start with **creative-writing-muse** and **story-workflow**, which holds muse's method, then **writing-principles**, **creative-writing-craft**, **story-planning**, **worldbuilding**, **story-review**, and **story-memory**.
+
+Run **`project-setup`** once before writing. On claude.ai it gives you the `AGENTS.md`, kb layout, and style guidance as text to save in your project.
+
+The plugin's agents show up grayed out in a claude.ai chat: chat runs skills only, so muse runs every pass itself, in one conversation.
+
+> Want to build the files yourself? Clone the repo and run `python3 scripts/create_skill_zips.py` (individual `.skill` files) or `python3 scripts/create_plugin_zip.py` (single plugin zip) to regenerate them in `zips/`. Both package the committed `plugin/claude` tree.
+
+#### ChatGPT desktop
+
+1. Open **Plugins** in the sidebar, then **Add** → **Add a marketplace**.
+
+   ![The ChatGPT app with Plugins, Add and Add a marketplace circled](docs/images/chatgpt-add-marketplace.png)
+2. Paste this into **Source**, leave the other two boxes empty, and click **Add marketplace**:
+
+   ```
+   https://github.com/haowjy/creative-writing-skills.git
+   ```
+
+   ![The Add plugin marketplace window with the address in Source and the Add marketplace button circled](docs/images/chatgpt-marketplace-source.png)
+3. Find **creative-writing-skills** on the Plugins page and install it.
+4. Start a new chat, type `@` to pick the plugin, and ask it to use **`creative-writing-muse`**. Describe what you want to write; it leads from there.
+
+Run **`project-setup`** once before writing.
+
+ChatGPT plugins can't include agents yet ([openai/codex#18988](https://github.com/openai/codex/issues/18988)), so muse runs every pass itself.
+
+#### Codex and OpenCode
+
+Turn on `creative-writing-muse` and work in one session.
+
+Limitations in OpenCode (compared to Meridian): the model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
+
+```bash
+# Codex
+codex plugin marketplace add haowjy/creative-writing-skills
+codex plugin add creative-writing-skills@creative-writing-skills
+
+# OpenCode
+opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
+```
 
 ## How It Works
 
@@ -282,13 +319,13 @@ my-story/
 
 ## Compatibility
 
-| Feature | Claude.ai / Desktop chat | Claude Code / Cowork | Cursor / Grok / Antigravity | Codex / OpenCode | Meridian CLI / Flow |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Skills | Marketplace or upload | Yes | Yes | Yes | Yes |
-| Agents | No (grayed out in chat) | Yes | Yes | No | Yes |
-| Specialist passes on another provider's model | No | No | No | No | Yes |
-| Auto-stripped drafting notes on review & managed scratch | No | No | No | No | Flow (scratch in CLI too) |
-| Project setup | Text to save | Writes files | Writes files | Writes files | Writes files (UI onboarding in Flow) |
+| Feature | Claude.ai / Desktop chat | Claude Code / Cowork | Cursor / Grok / Antigravity | ChatGPT desktop | Codex / OpenCode | Meridian CLI / Flow |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Skills | Marketplace or upload | Yes | Yes | Yes | Yes | Yes |
+| Agents | No (grayed out in chat) | Yes | Yes | No | No | Yes |
+| Specialist passes on another provider's model | No | No | No | No | No | Yes |
+| Auto-stripped drafting notes on review & managed scratch | No | No | No | No | No | Flow (scratch in CLI too) |
+| Project setup | Text to save | Writes files | Writes files | Writes files if the chat can reach them | Writes files | Writes files (UI onboarding in Flow) |
 
 ## Advanced: Meridian & Meridian Flow
 

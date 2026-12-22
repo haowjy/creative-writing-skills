@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **README:** groups the install steps by whether the app runs agents or only skills, and adds steps with screenshots for the ChatGPT desktop app.
+
 ## [0.17.0] - 2026-12-22
 
 - **Added `/screen-and-sound-craft` (experimental):** generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose → beats/keyframes/sound`, `video/images → prose`, `audio/music → story`, and blind visual/audio review).
