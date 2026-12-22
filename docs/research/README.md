@@ -1,11 +1,10 @@
 # Research Notes
 
-Deeper topic notes preserved from earlier design passes. For the full
-decision-to-evidence bibliography covering v0.14–v0.15 craft, pacing,
-worldbuilding, nonfiction, and stuck-loop research, start at
-[docs/research.md](../research.md).
+Background topic notes supporting the package design. For the main
+decision-to-evidence bibliography across craft, pacing, worldbuilding,
+nonfiction, and iteration research, start at [docs/research.md](../research.md).
 
 - [Craft research: how credible sources describe writing well and structuring story](craft-how-to-write-structure.md)
-- [Reader interest, immersion, and reward: second-pass evidence](reader-interest-second-pass.md)
+- [Reader interest, immersion, and reward](reader-interest-second-pass.md)
 - [Book editor research: editing levels and good editor behavior](book-editor-research.md)
-- [Early citations log](citations.md)
+- [Additional AI-tell and writing citations](citations.md) (older surface-signal studies not repeated in `docs/research.md`)

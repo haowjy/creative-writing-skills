@@ -13,7 +13,7 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
 
 ## Quick Start
 
-1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), or [Antigravity](#antigravity).
+1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), [Antigravity](#antigravity), or [Meridian / Meridian Flow](#advanced-meridian--meridian-flow).
 2. **Run project setup once, before you write anything.** Muse never starts it for you:
 
    | App | Run |
@@ -22,20 +22,20 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
    | Cowork | run `project-setup` from the plugin in your project folder |
    | Claude Code | `/creative-writing-skills:project-setup` |
    | Codex, Cursor, OpenCode, Grok, Antigravity | the `project-setup` skill |
-   | Meridian Flow | built-in Space onboarding runs automatically (run `project-setup` later to add `kb/styles/` or conventions) |
+   | [Meridian Flow](#advanced-meridian--meridian-flow) | built-in workspace onboarding runs automatically (run `project-setup` later to add `kb/styles/` or conventions) |
 
-   It runs a short onboarding pass, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (yours if you have one, or a suggested layout) and your first style files. Everything later sessions do reads those, so skipping this step makes agents guess your conventions.
+   It runs a short onboarding pass, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (`kb`, yours if you have one, or a suggested layout), and your first style files. Everything later sessions do reads those, so skipping this step makes agents guess your conventions.
 3. **Start writing:**
    - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
-   - **Agent-capable apps** (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (orchestrated fiction lead), `spark` (single-chat fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
+   - **Agent-capable apps** ([Meridian Flow / Meridian CLI](#advanced-meridian--meridian-flow), Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (orchestrated fiction lead), `spark` (single-chat fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
 
 ## Skills Worth Trying
 
 Muse draws on most skills on its own, but a few are worth asking for by name:
 
 - **`writing-loop`** — hand off a chapter whose beats you already know so you don't have to babysit draft 1's continuity, logic, or clarity bugs: agree on the plan once, step away while `muse` drafts and stress-tests it against a blind reader and critic, and come back to a cleaner draft where the calls left are taste, voice, and direction.
-- **`arc-loop`** *(experimental)* — plan and zero-draft a whole multi-chapter arc or book after an upfront pre-production swarm and `/grill`, pausing for your call on a Chapter 1 voice pilot before drafting Chapters 2 onward forward fast (logging retcons forward rather than polishing early chapters) with checkpoints and a whole-arc audit.
-- **`worldbuilding`** — set explication and values contracts, concrete cultural and socioeconomic priors, a `common-knowledge.md` who-knows-what matrix, consequence tests, and offstage faction moves.
+- **`arc-loop`** *(experimental)* — plan and zero-draft a whole multi-chapter arc or book after an upfront pre-production swarm and `/grill`, pausing for your call on a Chapter 1 voice pilot before drafting Chapters 2 onward forward fast (logging continuity retcons forward rather than stopping to polish early chapters) with checkpoints and a whole-arc audit.
+- **`worldbuilding`** — agree upfront on how much world mechanics to explain and whether attitudes stay period-true or modern, ground cultures and classes in concrete daily realities instead of vague labels, track who knows what in `common-knowledge.md`, test consequences, and sketch offstage faction moves.
 - **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
 - **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
 - **`grill`** — stress-test a premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through open decisions one by one.
@@ -45,11 +45,11 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 
 ## What's New in v0.15
 
-- **Proactive cowriter by default, autonomous loop on opt-in:** `muse` drafts and revises with you draft by draft, raises continuity or logic problems unasked, and checks its own prose within a small doubt-driven review budget (one blind `reader-sim` or `critic` per stretch of work). Turn on `/writing-loop` for autonomous end-to-end chapter production. When a scene stalls (repeat rejections, confirmed blind-reader misreads, same-axis spinning), `/story-workflow` proposes stepping up a level or cold-redrafting instead of polishing in circles.
-- **Wider fiction craft, pacing styles, and evidence-backed AI tells:** `creative-writing-craft` is now one shared craft guide for `writer` and `critic`, supporting quiet, cozy, slice-of-life, progression/building, mystery, slow-burn, episodic, kishōtenketsu, and mosaic pacing alongside plot-driven arcs—plus wider POV, exposition, dialogue volume, comedy, and linked `.context/<chapter>-blocking.md` spatial staging. `writing-principles/resources/ai-tells.md` replaces folklore bans (like "never name emotions") with measured LLM story and prose defaults, and lets your accepted pages override generic rules.
-- **Standalone `/worldbuilding` and first-principles structure:** `/worldbuilding` tracks established, withheld (with observable traces), and open world facts, concrete cultural/socioeconomic priors over bare labels, and a `common-knowledge.md` boundary matrix (keeping full secrets out of POV-limited writer briefs). `story-planning` flattens architecture into two first-principles guides (`story-architecture.md` and `outlining.md`) focused on reader jobs, structural levers, and symptom diagnosis rather than fixed templates.
-- **Nonfiction beyond thesis-first articles:** `press` and `nonfiction-writing` now work across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces through reader jobs, five craft levers, form-specific failure checks, and empirical nonfiction AI tells.
-- **Cleaner reviews, chapter notes, and packaging:** `reader-sim` stays purely experiential (no craft/AI-tell skills, no prior review scores or verdicts anchoring fresh reads), `story-memory` aligns with Meridian Flow's inline comments, multiple `.context/` notes, and margin comments (shipping `clean_read.py` and `comment.py`), `web-researcher` replaces `creative-researcher`, and releases now include a single uploadable `creative-writing-skills-plugin.zip` alongside individual `.skill` files. See [CHANGELOG.md](CHANGELOG.md) for details.
+- **Proactive cowriter by default, autonomous loops on opt-in:** `muse` drafts and revises with you draft by draft, raises continuity or logic problems unasked, and runs a check only when it can name a specific concern (at most one blind `reader-sim` or `critic` per scene or draft by default). Invoke `/writing-loop` for autonomous single-chapter polish or `/arc-loop` *(experimental)* for a multi-chapter zero-draft sprint. When a scene stalls (repeat rejections, confirmed blind-reader misreads, or tweaking words without fixing the scene), `/story-workflow` proposes rethinking the scene's premise or beats—or cold-redrafting in a fresh context—instead of polishing in circles.
+- **Wider fiction craft, pacing styles, and evidence-backed AI tells:** `creative-writing-craft` is now one shared craft guide for `writer` and `critic`, supporting quiet, cozy, slice-of-life, progression/building, mystery, slow-burn, episodic, four-part (*kishōtenketsu*), and mosaic pacing alongside plot-driven arcs—plus wider POV, exposition, emotional directness in dialogue, comedy, and linked `.context/<chapter>-blocking.md` spatial notes tracking where characters stand and move. `writing-principles/resources/ai-tells.md` replaces folklore bans (like "never name emotions") with measured LLM story and prose defaults, and lets your accepted pages override generic rules.
+- **Standalone `/worldbuilding` and first-principles structure:** `/worldbuilding` separates established, withheld (with observable clues), and open world facts, replaces bare class/cultural labels with concrete daily beliefs and constraints, and tracks who knows what in `common-knowledge.md` without leaking secrets to limited-POV drafters. `story-planning` flattens architecture into two guides (`story-architecture.md` and `outlining.md`) focused on what the reader came for, structural levers, and symptom diagnosis rather than fixed templates.
+- **Nonfiction beyond thesis-first articles:** `press` and `nonfiction-writing` now work across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces—adapting structure, proof, pacing, and stance to what the reader came to do, with form-specific failure checks and empirical nonfiction AI tells.
+- **Cleaner reviews, chapter notes, and packaging:** `reader-sim` stays purely experiential (no craft/AI-tell skills, no prior review scores or verdicts anchoring fresh reads), `story-memory` supports inline drafting notes, `.context/` working notes, and margin comments (shipping `clean_read.py` to strip drafting notes for review and `comment.py` for margin threads), `web-researcher` handles web research, and releases now include a single uploadable `creative-writing-skills-plugin.zip` alongside individual `.skill` files. See [CHANGELOG.md](CHANGELOG.md) for details.
 
 ## Installation
 
@@ -77,7 +77,7 @@ The plugin's agents show up grayed out in a claude.ai chat: chat runs skills onl
 
 Claude Code and Cowork use the same plugin, and both run the agents.
 
-Not carried over: the agents' blocks on risky shell commands such as `git reset --hard`.
+Limitations in Claude Code (compared to Meridian): agents do not inherit blocks on risky shell commands such as `git reset --hard`.
 
 **Claude Code**: add the marketplace and install:
 
@@ -106,7 +106,7 @@ claude --agent creative-writing-skills:muse
 
 The plugin builds for these too. Codex and OpenCode load the skills but not the agents, so turn on `creative-writing-muse` and work in one session; Cursor and Grok load both.
 
-Not carried over: in OpenCode, the model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
+Limitations in OpenCode (compared to Meridian): the model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
 
 ```bash
 # Codex
@@ -132,7 +132,7 @@ Antigravity loads both the skills and the agents:
 agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy
 ```
 
-Not carried over:
+Limitations in Antigravity (compared to Meridian):
 
 - **Models and effort.** Agents run on your session's model and effort: Antigravity agent files only take the tiers `pro`, `flash` and `flash_lite`, which map to fixed models ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496)).
 - **User-only skills.** The model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
@@ -180,7 +180,7 @@ flowchart TB
 
 **Knowledge:** when you accept a chapter or revision or make a ruling, muse updates the kb itself (or through `kb-lead` when you ask for a large pass), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
 
-For the cognitive-science, publishing, and empirical-LLM rationale behind these roles, firewalls, and workflows, see [docs/architecture.md](docs/architecture.md) and [docs/research.md](docs/research.md).
+For the cognitive-science, publishing, and empirical-LLM rationale behind these roles, information boundaries (such as keeping plot secrets away from limited-POV drafters), and workflows, see [docs/architecture.md](docs/architecture.md) and [docs/research.md](docs/research.md).
 
 ## Agents
 
@@ -189,10 +189,10 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 | Agent | Role |
 |---|---|
 | **muse** | Author-facing creative partner for all story work: talks, plans, and drafts with you, hands off critique and knowledge capture, and owns the verdict |
-| **spark** | Lighter creative partner: plans, matches your voice, drafts, reviews and keeps your story notes in one conversation, without critique or research lanes |
+| **spark** | Lighter creative partner: plans, matches your voice, drafts, reviews and keeps your story notes in one conversation, without separate critique or research passes ("lanes") |
 | **press** | Author-facing nonfiction partner for articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces: matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
 | **writer** | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) for passes that need their own session |
-| **critic** | Diagnoses a draft in one lane: a focus area (structure, character, voice, prose, or cross-project continuity with `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
+| **critic** | Diagnoses a draft in one focused pass ("lane"): a focus area (structure, character, voice, prose, or cross-chapter continuity with shared vocabulary `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
 | **reader-sim** | Blind experiential reader response to a fiction or nonfiction draft, moment by moment |
 | **character-sim** | In-character conversation for voice discovery and relationship testing |
 | **web-researcher** | Web research for primary sources, domain accuracy, and cultural detail (tell it to load `/creative-research` for fiction grounding) |
@@ -200,7 +200,7 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 
 Four general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow, and `subagent` takes a bounded task none of the others fit.
 
-*(Five legacy specialist profiles—`continuity-checker`, `creative-researcher`, `style-creator`, `brainstormer`, and `outliner`—remain installed with `model-invocable: false` for backward compatibility, pointing to `critic`, `web-researcher`, or `subagent`.)*
+*(Five legacy specialist profiles—`continuity-checker`, `creative-researcher`, `style-creator`, `brainstormer`, and `outliner`—remain installed for backward compatibility so older setups don't break, configured so the model won't start them on its own.)*
 
 ## Skills
 
@@ -213,9 +213,9 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **worldbuilding** | World design, cultural and socioeconomic prior assumptions, explication and values contracts, who-knows-what boundaries (`resources/common-knowledge.md`), consequence tests, and offstage faction moves |
 | **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
-| **story-workflow** | The default proactive-cowriter lifecycle: intent-routed entry, planning, raising problems unasked, drafting shown draft by draft, the doubt-driven review budget, post-acceptance KB capture, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
-| **writing-loop** | Human-invoked autonomous chapter production: settles the plan and its review coverage with you first, then drafts (POV-scoped `writer`), runs the confirmed blind `reader-sim` and `critic` lanes, repairs what they find, and stops at your taste and direction calls or the round limit |
-| **arc-loop** | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: parallel pre-production `/swarm` + deep `/grill`, mandatory Chapter 1 voice pilot, one `writer` pass per chapter with retcons logged forward, checkpoints every 3 to 5 chapters, and a whole-arc audit |
+| **story-workflow** | The default proactive-cowriter lifecycle: matching what you asked for, planning, raising problems unasked, showing each draft for your call, running reviews only on specific concerns, updating the kb after you accept a draft, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
+| **writing-loop** | Human-invoked autonomous chapter production: settles the plan and its review coverage with you first, then drafts with a `writer` scoped to what the viewpoint character knows, runs the confirmed blind `reader-sim` and `critic` passes, repairs what they find, and stops at your taste and direction calls or the round limit |
+| **arc-loop** | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: parallel planning and research (`/swarm`) + deep `/grill`, mandatory Chapter 1 voice pilot, one `writer` pass per chapter (noting later continuity retcons in a log instead of stopping to rewrite earlier chapters), checkpoints every 3 to 5 chapters, and a whole-arc audit |
 | **reader-sim** | Blind first-time reader simulation from a specified persona (`resources/fiction.md` and `resources/nonfiction.md`) |
 | **character-sim** | In-character conversation for voice and relationship testing |
 | **creative-research** | Research for factual grounding: historical detail, cultural texture, domain accuracy, how other authors handled similar material |
@@ -224,7 +224,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **nonfiction-writing** | Nonfiction craft across forms (articles, essays, profiles, speeches, explainers, tutorials, reviews, research): reader jobs, five craft levers, sourced research notes, form failure modes, and structure-first revision |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
-The plugin also ships general skills these load, for keeping the project's notes and knowledge base in order: `intent-modeling`, `explore-and-engage`, `grill`, `research-web`, `swarm`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell, so neither is in the claude.ai uploads.
+The plugin also ships general skills that `muse` loads automatically when needed (you don't need to memorize them): `intent-modeling`, `explore-and-engage`, `grill`, `research-web`, `swarm`, `knowledge-layers`, `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`), `md-validation`, and `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell, so neither is in the claude.ai uploads.
 
 ## Suggested Project Layout
 
@@ -258,8 +258,8 @@ my-story/
 |---|:---:|:---:|:---:|:---:|:---:|
 | Skills | Marketplace or upload | Yes | Yes | Yes | Yes |
 | Agents | No (grayed out in chat) | Yes | Yes | No | Yes |
-| Lanes on another provider's model | No | No | No | No | Yes |
-| Auto prose-only review reads & managed scratch | No | No | No | No | Flow (scratch in CLI too) |
+| Specialist passes on another provider's model | No | No | No | No | Yes |
+| Auto-stripped drafting notes on review & managed scratch | No | No | No | No | Flow (scratch in CLI too) |
 | Project setup | Text to save | Writes files | Writes files | Writes files | Writes files (UI onboarding in Flow) |
 
 ## Advanced: Meridian & Meridian Flow
@@ -271,11 +271,11 @@ meridian mars add haowjy/creative-writing-skills
 meridian mars sync
 ```
 
-Then run `meridian` in the project directory: the session runs as `muse` (or `meridian -a spark` / `meridian -a press`), and a new project runs setup on first launch (`meridian bootstrap` runs it again). Note that `writer` defaults to Opus at high effort for prose quality—override it in `mars.toml` if you prefer a lighter default model.
+Then run `meridian` in the project directory: the session runs as `muse` (or `meridian -a spark` / `meridian -a press`), and a new project runs setup on first launch (`meridian bootstrap` runs it again). Note that `writer` defaults to Opus at high effort for prose quality—override it in your project's `mars.toml` (the Mars package config) if you prefer a lighter default model.
 
 ## Development
 
-`plugin/`, the marketplace catalogs and the root `package.json` are generated by Mars from `agents/`, `skills/`, `bootstrap/` and the dependency graph, and CI fails when they are stale. The commands, release steps and rules for changing this package are in [AGENTS.md](AGENTS.md).
+`plugin/`, the marketplace catalogs and the root `package.json` are generated by Mars (Meridian's package and plugin build manager) from `agents/`, `skills/`, `bootstrap/` and the dependency graph, and CI fails when they are stale. The commands, release steps and rules for changing this package are in [AGENTS.md](AGENTS.md).
 
 ## License
 

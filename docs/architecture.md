@@ -46,8 +46,8 @@ Every specialist sees only what helps its job—and never what corrupts it:
   Knowledge*, arXiv:2610.17327; Holtzman & West, arXiv:2605.10794). Replacing a
   hidden cause with **what outsiders can observe** stops leakage while keeping
   planted clues intact. That is why `/worldbuilding` and full `common-knowledge.md`
-  files stay off POV-limited `writer` and `character-sim`—leads copy only safe
-  speaker limits into the scene brief.
+  files stay off POV-limited `writer` and `character-sim`—`muse` and `spark`
+  copy only what the scene's speakers are allowed to know into the scene brief.
 - **Experiential firewall on `reader-sim`:** `reader-sim` gets only the clean
   prose (inline drafting comments stripped), a persona, and what that reader
   has read so far—no outlines, no author intent, no caller doubts, and no craft
@@ -90,8 +90,9 @@ Every specialist sees only what helps its job—and never what corrupts it:
   (Sommers, 1980; Hayes, 1996).
 - **LLM failure modes:** Iterative self-refinement fails 94% of the time from
   bad feedback rather than bad editing (Madaan et al., *Self-Refine*), polished
-  intermediate drafts trigger *fixation displacement* (Wadinambiarachchi et al.,
-  CHI 2024), and long multi-turn patching causes 20–300% bloat and early-error
+  intermediate drafts trigger *fixation displacement*—locking onto an AI draft's
+  wording and struggling to imagine alternatives (Wadinambiarachchi et al., CHI
+  2024)—and long multi-turn patching causes 20–300% bloat and early-error
   lock-in (Laban et al., arXiv:2505.06120).
 - **Keep-vs.-Wipe split:**
   - *Keep* a compact list of rejected options during **divergent brainstorming**
@@ -104,10 +105,10 @@ Every specialist sees only what helps its job—and never what corrupts it:
 ### 5. First-Principles Craft, Anti-Collapse & Accepted-Pages Precedence
 
 - **Ranked precedence:** Without an explicit precedence rule, agents follow
-  instruction files over actual project files 90%+ of the time (Xu & Wu,
-  arXiv:2610.30571). `writing-principles` yields in ranked order—*author
+  generic instruction files over actual project files 90%+ of the time (Xu & Wu,
+  arXiv:2610.30571). `writing-principles` therefore yields in ranked order—*author
   instructions → `AGENTS.md` & style files → consistent habits of accepted
-  pages* (excluding logged recurring tics)—so craft defaults never fight a
+  pages* (excluding logged recurring tics)—so generic craft defaults never fight a
   story's established voice.
 - **Anti-collapse without closed menus:** Left unguided, post-trained models
   collapse to one mode (middle-distance close third with constant rising
@@ -115,14 +116,17 @@ Every specialist sees only what helps its job—and never what corrupts it:
   conditional rule lists and closed templates degrade compliance (*AgentIF*,
   NeurIPS 2025) and homogenize ideation (Kumar et al., CHI 2025). Skills
   therefore organize around **reader jobs, descriptive levers, and mode failure
-  checks**—naming traditions (`kishōtenketsu`, slice-of-life, anecdote +
-  reflection, Diátaxis) as counter-examples that break one-mode collapse, not
-  as recipes to stamp onto every piece.
+  checks**—naming traditions (*kishōtenketsu* four-part East Asian structure,
+  slice-of-life, anecdote + reflection, *Diátaxis* technical docs framework) as
+  counter-examples that break one-mode collapse, not as recipes to stamp onto
+  every piece.
 - **Empirical AI tells over folklore:** Fiction and nonfiction tells track
-  replicated findings (StoryScope, LAMP, Reinhart *PNAS*, Abdulhai, Shan
-  *EMNLP*) and drop contradicted folklore—such as *"never name emotions"*
-  (StoryScope found humans name emotions as main mode 29% vs. 8% AI, while AI
-  leans on clenched-jaw/weather shorthand 81% vs. 38%).
+  replicated studies comparing AI and human prose (StoryScope, LAMP, Reinhart
+  *PNAS*, Abdulhai, Shan *EMNLP*; details in [docs/research.md](research.md))
+  and drop contradicted folklore—such as *"never name emotions"* (StoryScope
+  found humans use explicit emotion labels as main mode 29% vs. 8% AI, while AI
+  leans on embodied/metaphor shorthand 68–87% vs. 39% and mood-mirroring
+  imagery/weather 81–92% vs. 50%).
 
 ### 6. Method in Skills, Thin Agent Bodies
 
@@ -165,28 +169,30 @@ flowchart TB
 | `critic` | Diagnoses a clean draft in one lane: focus area (structure, character, voice, prose, continuity) or edit level (editorial, developmental, line, copy, proof) |
 | `reader-sim` | Blind experiential first read from a target persona (zero craft/AI-tell skills, zero outlines or intent) |
 | `character-sim` | In-character conversation for voice discovery and relationship testing |
-| `web-researcher` | Primary-source web research (`meridian-base`; loads `/creative-research` for fiction grounding) |
-| `kb-lead` | Durable KB capture and sweeps (`meridian-base`; loads `/story-memory` for fiction) |
+| `web-researcher` | Primary-source web research (shared base agent; loads `/creative-research` for fiction grounding) |
+| `kb-lead` | Durable KB capture and sweeps (shared base agent; loads `/story-memory` for fiction) |
 
-General helpers from `meridian-base`: `explorer`, `session-miner`, `cold-reader`,
-and `subagent`. Legacy specialist stubs (`brainstormer`, `outliner`,
-`continuity-checker`, `style-creator`, `creative-researcher`) stay installed
-with `model-invocable: false` for backward compatibility.
+General helpers come from the shared `meridian-base` dependency: `explorer`,
+`session-miner`, `cold-reader`, and `subagent`. Legacy specialist stubs
+(`brainstormer`, `outliner`, `continuity-checker`, `style-creator`,
+`creative-researcher`) stay installed for backward compatibility so older setups
+don't break, configured (`model-invocable: false`) so models cannot invoke them
+on their own.
 
 ### Core Skills
 
 | Skill | Responsibility |
 |---|---|
 | `creative-writing-muse` | Entry-point skill for skill-only hosts; runs `/story-workflow` + `/story-memory` |
-| `story-workflow` | Default proactive-cowriter lifecycle, doubt-driven review budget (`resources/review-and-stuck.md`), and fiction `/swarm` shapes (`resources/swarm-strategies.md`) |
+| `story-workflow` | Default proactive-cowriter lifecycle, doubt-driven review budget (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
 | `writing-loop` | Human-invoked autonomous single-chapter polish loop (plan, draft, blind reader/critic, revise, stop at taste) |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
 | `writing-principles` | Universal reader trust, economy, ranked precedence, consolidated fiction/general AI tells (`resources/ai-tells.md`), and empirical nonfiction tells (`resources/nonfiction.md`) |
 | `creative-writing-craft` | Single fiction craft reference shared by `writer` and `critic` (reward channels, prose modes, POV/prose, dialogue, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, style analysis, genre addenda) |
 | `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
-| `worldbuilding` | Three world-fact states, explication & values contracts, concrete cultural/socioeconomic priors, `common-knowledge.md` boundaries, consequence tests, offstage faction moves |
+| `worldbuilding` | Three world-fact states (established, withheld, open), explication & values contracts, concrete cultural/socioeconomic beliefs over bare labels, `common-knowledge.md` boundaries, consequence tests, offstage faction moves, and linked working placeholder names |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
-| `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), Meridian Flow three-primitive notes + `clean_read.py` / `comment.py` (`resources/chapter-notes.md`) |
+| `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), and [three-primitive chapter notes](#durable-memory--chapter-note-flow) + `clean_read.py` / `comment.py` (`resources/chapter-notes.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
 | `character-sim` | POV-scoped in-character voice and relationship testing |
