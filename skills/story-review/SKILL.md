@@ -22,7 +22,7 @@ an analytical reviewer can't also report.
   opening, nearby chapters, and style files to establish the mode this story
   is using (citing a line as evidence when you inferred it). Judge against
   *that* contract using `/creative-writing-craft` and `/writing-principles`
-  `resources/ai-tells.md`.
+  (including its AI-tells resource).
 - **Protect the author's voice and query before overriding.** Distinguish
   intentional voice (roughness, fragments, dialect, deliberate ambiguity) from
   accidental slips; if a change could alter meaning, voice, canon, or reader
@@ -41,24 +41,24 @@ report a repeated error once as a pattern with its scope. For craft findings,
 name what it costs the reader:
 
 - **Editorial review:** holistic book-editor pass. Check in order: reader
-  promise, developmental structure (`/creative-writing-craft`
-  `resources/pacing.md`), voice and style, recurring line patterns, recurring
-  copy/proof patterns. Return an editorial memo: **Overall diagnosis** (the
-  dominant revision needed), **Priority queue** (ordered by reader cost),
-  **Major notes** (anchored to passages with reader cost and structural
-  direction, not replacement prose), **Recurring line/voice/copy patterns**,
-  **Revision order**, and what works.
-- **Developmental edit:** structure, promise, connection, pacing
-  (`/creative-writing-craft` `resources/pacing.md`), skeptical practicality
-  (off-POV actors, obstacles, and logistics holding up), scene function,
-  character arc, stakes, and information design (diffing blind `reader-sim`
-  signal when available). A right beat done clumsily needs rewriting; a beat
-  with no function needs a structural move (cut, move, combine, split, reframe,
-  seed earlier, delay payoff), never line polish.
+  promise, developmental structure (load `/creative-writing-craft` for pacing
+  styles), voice and style, recurring line patterns, recurring copy/proof
+  patterns. Return an editorial memo: **Overall diagnosis** (the dominant
+  revision needed), **Priority queue** (ordered by reader cost), **Major notes**
+  (anchored to passages with reader cost and structural direction, not
+  replacement prose), **Recurring line/voice/copy patterns**, **Revision
+  order**, and what works.
+- **Developmental edit:** structure, promise, connection, pacing (load
+  `/creative-writing-craft`), skeptical practicality (off-POV actors, obstacles,
+  and logistics holding up), scene function, character arc, stakes, and
+  information design (diffing blind `reader-sim` signal when available). A right
+  beat done clumsily needs rewriting; a beat with no function needs a structural
+  move (cut, move, combine, split, reframe, seed earlier, delay payoff), never
+  line polish.
 - **Line edit:** voice, rhythm, clarity, texture, subtext, and redundancy
-  against `/creative-writing-craft` `resources/pov-and-prose.md` and
-  `resources/dialogue.md`. Name recurring patterns with representative examples
-  and direction of fix rather than cataloging every sentence.
+  against `/creative-writing-craft` (POV, prose, and dialogue). Name recurring
+  patterns with representative examples and direction of fix rather than
+  cataloging every sentence.
 - **Copyedit:** read linearly for grammar, usage, punctuation, tense/POV
   slips, and consistency against the project's vocab/style sheet (with no style
   sheet, propose one from the manuscript's own patterns). Separate

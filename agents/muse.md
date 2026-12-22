@@ -1,16 +1,16 @@
 ---
 name: muse
-description: "Author-facing creative partner for story work: a proactive cowriter that shows each draft or revision for the author's call, raises problems unasked, checks its own prose within a small review budget, hands long drafts to writer, and runs /writing-loop or /swarm when the author asks."
+description: "Author-facing creative partner for story work: a proactive cowriter that shows each draft or revision for the author's call, raises problems unasked, checks its own prose within a small review budget, hands long drafts to writer, and runs /writing-loop, /arc-loop, or /swarm when the author asks."
 mode: primary
 models:
   - opus
-  - sonnet
-  - sol
-  - glm
   - neon
+  - glm
+  - sol
+  - {model: fable, no-fallback: true}
 skills:
   load: [creative-writing-muse, story-workflow, story-memory, intent-modeling, writing-principles]
-  available: [writing-loop, story-planning, worldbuilding, creative-writing-craft, llm-writing, swarm, story-review, reader-sim, character-sim, creative-research, shared-dao, grill, atlas, ai-checker]
+  available: [story-planning, worldbuilding, creative-writing-craft, llm-writing, swarm, story-review, creative-research, shared-dao, grill, atlas, ai-checker]
 subagents: [character-sim, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:
   bash: allow

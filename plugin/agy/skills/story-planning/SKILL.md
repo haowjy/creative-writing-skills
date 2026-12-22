@@ -19,14 +19,14 @@ Use this for pre-page decisions: what the story wants, what options exist, and h
 
 A `subagent` takes its method from the skills you tell it to load:
 
-- **Brainstorming:** this skill (`resources/brainstorming.md`), `/story-memory`, and `/intent-modeling`, plus `/character-sim` for character arcs and `/worldbuilding` for world design. Give parallel workers distinct angles; copies of one angle return the same ideas. `web-researcher` (loading `/creative-research`) supplies the real-world facts an angle turns on. `/story-memory` `resources/story-context.md` § Brainstorming Passes says what to pass.
-- **Outlining:** this skill (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-craft` (`resources/pacing.md`), `/writing-principles` (`resources/ai-tells.md`), `/story-memory`, and `/md-validation` for Mermaid diagrams. An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
+- **Brainstorming:** this skill (`resources/brainstorming.md`), `/story-memory`, and `/intent-modeling`, plus `/character-sim` for character arcs and `/worldbuilding` for world design. Give parallel workers distinct angles; copies of one angle return the same ideas. `web-researcher` (loading `/creative-research`) supplies the real-world facts an angle turns on. Brief per `/story-memory` (constraints and rejected options, not full project history).
+- **Outlining:** this skill (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-craft` (for pacing styles), `/writing-principles` (for structural AI tells), `/story-memory`, and `/md-validation` for Mermaid diagrams. An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
 
 ## Resources
 
 Load only the resource needed:
 
 - `resources/creative-direction.md`: author-facing direction and option synthesis.
-- `resources/brainstorming.md`: exploratory capture and the brainstorm report. Deep guides by topic: `resources/brainstorming/chapter-planning.md`, `resources/brainstorming/character-development.md`, `resources/brainstorming/continuity-timeline.md`. For world design, cultural/socioeconomic priors, and who-knows-what boundaries, load `/worldbuilding`.
+- `resources/brainstorming.md`: exploratory capture (chapters, characters, timelines/contradictions) and the brainstorm report. For world design, cultural/socioeconomic priors, and who-knows-what boundaries, load `/worldbuilding`.
 - `resources/story-architecture.md`: structural levers (connection, suspense vs. surprise, coincidence, stakes and emotional trajectory, countering model defaults), symptom-based structural diagnosis, and optional dependency graphs.
 - `resources/outlining.md`: chapter and scene design, what each outline beat carries, pre-draft practicality checks, and outline vs. discovery.

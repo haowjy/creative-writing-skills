@@ -6,7 +6,7 @@ description = "Composable agents and skills for creative writing projects. The m
 authors = ["Jimmy Yao <dev.jimm.py@gmail.com>"]
 homepage = "https://github.com/haowjy/creative-writing-skills"
 license = "Apache-2.0"
-requires-mars = ">=0.42.0"
+requires-mars = ">=0.51.0"
 requires-meridian = ">=0.30.0"
 
 [plugin]
@@ -42,9 +42,3 @@ targets = [
 ]
 models_cache_ttl_hours = 24
 agent_emission = "always"
-
-# Package alias: meridian-base defines hy4-flash but not the full hy4.
-[models.hy4]
-description = "Open-weight; rates well on short-story writing in one LLM-judged benchmark. Long work and critique untested."
-default_effort = "high"
-model = "hy4"

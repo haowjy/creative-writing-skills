@@ -1,13 +1,14 @@
 ---
 name: critic
-description: "Spawn to diagnose a draft in one lane: a focus (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Pass a clean copy of the draft, the lane, the author's intent, and the context and skills that lane needs, as `/story-memory` `resources/story-context.md` § Critics says. Returns findings anchored to quoted passages, or the edit level's memo."
+description: "Spawn to diagnose a draft in one lane: a focus (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Pass a clean copy of the draft, the lane, the author's intent, and the context and skills that lane needs, as `/story-memory` describes for critics. Returns findings anchored to quoted passages, or the edit level's memo."
 models:
-  - {model: opus, when: "Editorial review, taste, developmental judgment, and wide continuity audits (Anthropic)."}
-  - {model: sonnet, when: "Routine focused critique passes (Anthropic)."}
-  - {model: sol, when: "Cross-family structural and deep logic critique (OpenAI)."}
-  - {model: glm, when: "Cross-family critique lane (open-weight)."}
-  - {model: neon, when: "Cross-family literal line, continuity, and practicality critique (Google)."}
-effort: high
+  - {model: opus, when: "Editorial taste, voice fit, and developmental judgment; watch safeguard refusals on dark scenes (Anthropic)."}
+  - {model: neon, when: "Continuity, literal-sense, practicality, and step-back structural audits; holds ground without Opus refusals (Google)."}
+  - {model: astra, no-fallback: true, when: "Adversarial plot-hole, timeline, mystery, and magic-rule stress tests; highest pushback spine, high cost (OpenAI)."}
+  - {model: glm, when: "Blunt open-weight cross-family critique; verify external factual claims (open-weight)."}
+  - {model: fable, no-fallback: true, when: "Deepest whole-arc and premise gut check (strongest anti-flattery and pushback spine); slow and expensive, watch dark-scene refusals (Anthropic)."}
+  - {model: grok, no-fallback: true, when: "Bluntest anti-flattery first-pass editorial read; don't argue back on valid notes, as it folds more under pushback (xAI)."}
+effort: medium
 skills:
   load: [story-review, writing-principles]
   available: [story-memory, creative-writing-craft, worldbuilding, shared-dao, ai-checker]

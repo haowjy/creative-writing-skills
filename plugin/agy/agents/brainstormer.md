@@ -20,4 +20,4 @@ Prefer `subagent` loading `/story-planning` `resources/brainstorming.md`. When
 invoked directly, generate distinct options and tradeoffs on the scoped
 question or angle and leave convergence to the author.
 
-Load these skills before starting, unless they are already in your context: /story-planning, /story-memory, /intent-modeling, /llm-writing. Load these skills when the task fits: /character-sim, /worldbuilding.
+Load these skills before starting, unless they are already in your context: /story-planning, /story-memory, /intent-modeling, /llm-writing. Load these skills when the task fits: /worldbuilding.

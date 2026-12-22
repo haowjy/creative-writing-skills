@@ -58,14 +58,14 @@ Match the layout to what they are making, or adopt the project's existing
 folders when already underway:
 
 - **Book (novel, web serial, short stories):** prose in `manuscript/` (or the
-  author's existing `chapters/`/`story/`), durable story notes in `kb/` (using
-  the subset of `/story-memory` `resources/kb-layout.md` that fits the scale),
-  and `/worldbuilding` when the story's setting needs explicit contracts or a
+  author's existing `chapters/`/`story/`), durable story notes in `kb/` (load
+  `/story-memory` for a starting KB layout that fits the scale), and
+  `/worldbuilding` when the story's setting needs explicit contracts or a
   `common-knowledge.md` boundary table.
   - *Bringing writing samples or existing chapters:* read them, save samples
-    under `kb/samples/` (or the project's samples folder), analyze voice with
-    `/creative-writing-craft` `resources/style-analysis.md` into `kb/styles/`,
-    and share a quick voice read (*what stood out and what not to imitate*).
+    under `kb/samples/` (or the project's samples folder), analyze voice into
+    `kb/styles/` (load `/creative-writing-craft` for style analysis), and share
+    a quick voice read (*what stood out and what not to imitate*).
   - *Starting fresh (no samples yet):* capture rough voice feel (POV, tense,
     register, touchstones) and plan a short early voice-calibration scene so
     `kb/styles/` grows from real prose rather than abstract adjectives.
@@ -90,11 +90,12 @@ project-specific conventions:
 
 - **About the writer** (skip if already stored in a personal/user `AGENTS.md`,
   as in Meridian Flow): experience, working style, and where they want help.
-- **About this project (spoiler-free):** kind of work, stage, and a brief
-  premise/scope. Keep `AGENTS.md` free of late-book plot twists and hidden
-  antagonist secrets, because every agent (including blind `reader-sim` and
-  POV-scoped writers) may receive it automatically. Store hidden plot secrets in
-  dedicated KB or work files instead.
+- **About this project (spoiler-free):** kind of work, stage, and at most a
+  back-cover blurb. Keep `AGENTS.md` free of arc summaries, late-book plot
+  twists, and hidden antagonist secrets, because every agent (including blind
+  `reader-sim` and POV-scoped writers) receives it automatically even from an
+  empty working folder. Store plot overviews and hidden secrets in dedicated KB
+  or work files instead.
 - **Layout, write boundary, style & vocab:** where prose and notes/KB live,
   whether agents may edit the prose folder directly, active style files
   (`kb/styles/`) or voice goals, naming/POV conventions, and early canonical

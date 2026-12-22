@@ -9,10 +9,10 @@ metadata:
 # Nonfiction Writing
 
 For articles, essays, profiles, speeches, explainers, tutorials, reviews, and
-research pieces. Pairs with `/writing-principles` (`resources/nonfiction.md`)
-for reader trust and empirical AI tells, and `/llm-writing` for reader framing
-and plain word choice. Start from what the writer brought (research, framing,
-lived material, or a draft to write or review) and stop when it's done.
+research pieces. Pairs with `/writing-principles` (its nonfiction resource for
+reader trust and empirical AI tells) and `/llm-writing` for reader framing and
+plain word choice. Start from what the writer brought (research, framing, lived
+material, or a draft to write or review) and stop when it's done.
 
 ## Reader Job and Levers
 
@@ -45,8 +45,7 @@ templates):
 - **Stance and voice:** guide, peer thinking aloud, witness, advocate, or
   critic, and how exposed or certain the writer is. Match the writer's register
   and cadence from their existing pieces or style notes, and protect their
-  stance and pronouns when revising (`/writing-principles`
-  `resources/nonfiction.md`).
+  stance and pronouns when revising (`/writing-principles` nonfiction guide).
 
 ## Sources and Research Notes
 
@@ -96,10 +95,9 @@ two outside reads answer different questions, and each costs the writer time
 and tokens:
 
 - `cold-reader` finds where a stranger stops following, and wording that only
-  makes sense inside your conversation (`/llm-writing`
-  `resources/cold-read.md`).
+  makes sense inside your conversation (`/llm-writing` cold-read guide).
 - A blind `reader-sim` reports how a particular target reader experiences the
-  piece (`/reader-sim` `resources/nonfiction.md`).
+  piece (using its nonfiction lens).
 
-Without subagents, check comprehension against `/llm-writing` in a separate
-pass, or offer the writer a clean draft to test in a fresh chat.
+Without subagents, check comprehension yourself in a separate pass, or offer a
+clean draft for a fresh chat.

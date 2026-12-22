@@ -1,9 +1,9 @@
 # Comedy and Tonal Shifts
 
 Humor and tonal contrast keep a story's range alive and counter the model habit
-of turning every narrator solemn (`/writing-principles` `resources/ai-tells.md`).
-Take the story's comic contract from its accepted pages and style files first;
-the patterns below are common engines, not a closed list.
+of turning every narrator solemn (`/writing-principles` AI tells). Take the
+story's comic contract from its accepted pages and style files first; the
+patterns below are common engines, not a closed list.
 
 ## Comic Modes
 

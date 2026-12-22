@@ -1,12 +1,12 @@
 ---
 name: reader-sim
-description: "Spawn for a blind first read of a fiction or nonfiction draft: what reading it felt like to one persona, moment by moment, instead of a craft critique. Pass only the persona, the clean draft, and what that reader already knows; leave out your doubt, the author's intent, and the outline (`/story-memory` `resources/story-context.md` § Reader-Sim). Returns the felt experience, anchored to the text."
+description: "Spawn for a blind first read of a fiction or nonfiction draft: what reading it felt like to one persona, moment by moment, instead of a craft critique. Pass only the persona, the clean draft, and what that reader already knows; leave out your doubt, the author's intent, and the outline (`/story-memory`). Returns the felt experience, anchored to the text."
 models:
-  - {model: opus, when: "Default high-judgment blind read (Anthropic)."}
-  - {model: sonnet, when: "Routine blind read (Anthropic)."}
-  - {model: sol, when: "Cross-family blind read (OpenAI)."}
-  - {model: glm, when: "Cross-family blind read (open-weight)."}
-  - {model: neon, when: "Cross-family blind read and literal snag catching (Google)."}
+  - {model: opus, when: "Default blind read for voice and emotional feel; watch safeguard refusals on dark scenes (Anthropic)."}
+  - {model: neon, when: "Fast cross-family blind read and literal snag catching (Google)."}
+  - {model: glm, when: "Open-weight cross-family blind read; stronger on plot and noir than subtle unspoken subtext (open-weight)."}
+  - {model: astra, no-fallback: true, when: "High-stakes plot, logic, and literal-rule snag read; expensive, weaker on unspoken emotional subtext (OpenAI)."}
+  - {model: fable, no-fallback: true, when: "Strong frame-holding and emotional subtext blind read; expensive, watch analytical drift into critique (Anthropic)."}
 skills:
   load: [reader-sim]
 tools:

@@ -15,3 +15,8 @@ A project with neither recorded conventions nor a story knowledge base hasn't
 been set up yet: suggest the author run the `project-setup` skill once before
 the first chapter. It interviews them and sets up the conventions, kb layout,
 and style files that later sessions read.
+
+On single-chat hosts without subagents or files, `/creative-writing-skills:writing-loop`, `/creative-writing-skills:arc-loop`,
+and `/creative-writing-skills:swarm` aren't available: run checks yourself as separate passes (offering
+a clean draft for a fresh chat when the author wants a truly blind read) and
+return note or kb updates in chat for the author to save.

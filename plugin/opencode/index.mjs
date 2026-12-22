@@ -16,6 +16,11 @@ const DATA = {
       "description": "Load when checking whether prose reads as AI-written: the user asks, or during a polish or critique pass on a draft or post. Flags paragraphs and phrases to re-read; needs a shell."
     },
     {
+      "directory": "arc-loop",
+      "name": "arc-loop",
+      "description": "Experimental. Invoke only when the author wants to plan and zero-draft an entire multi-chapter arc or book autonomously after upfront grilling and a Chapter 1 voice pilot.\n"
+    },
+    {
       "directory": "atlas",
       "name": "atlas",
       "description": "Load when the human wants a browsable HTML page of anything (product flow, process, story, codebase): a walkthrough, explanation, relationship map, or Markdown atlas. Not for one static Mermaid block. `resources/diagrams.md` holds diagram craft for any page."
@@ -133,7 +138,7 @@ const DATA = {
     {
       "directory": "story-memory",
       "name": "story-memory",
-      "description": "Fiction-specific rules for durable story memory: fact extraction, context scoping, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and author rulings into a story KB.\n"
+      "description": "Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean copies, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and author rulings into a story KB.\n"
     },
     {
       "directory": "story-planning",
@@ -148,7 +153,7 @@ const DATA = {
     {
       "directory": "story-workflow",
       "name": "story-workflow",
-      "description": "Load to carry story work with an author from what they want to a page they accept, as a proactive cowriter: reading their intent, setting direction, drafting and revising, raising problems, reviewing within a budget, writing down what's decided, and running /writing-loop or /swarm when asked.\n"
+      "description": "Carry story work with an author from intent to an accepted page as a proactive cowriter: setting direction, drafting and revising, raising problems, reviewing within a budget, recording decisions, and running /writing-loop, /arc-loop, or /swarm when asked.\n"
     },
     {
       "directory": "swarm",
@@ -173,12 +178,12 @@ const DATA = {
     {
       "directory": "worldbuilding",
       "name": "worldbuilding",
-      "description": "Load when inventing, recording, briefing a scene from, or checking a story's world: magic or tech rules, cultures, classes, religions, factions, geography, history, and what each kind of person would know or believe.\n"
+      "description": "Load when inventing, recording, briefing a scene from, or checking a story's world: magic or tech rules, cultures, classes, religions, factions, geography, history, names, and what each kind of person would know or believe.\n"
     },
     {
       "directory": "writing-loop",
       "name": "writing-loop",
-      "description": "Load only when the author asks for autonomous end-to-end chapter production (multi-agent drafting, blind reader simulation, critique, and revision), and settle the chapter plan first. A chapter draft or a request for feedback is not that ask.\n"
+      "description": "Invoke only when the author asks for autonomous end-to-end chapter production (multi-agent drafting, blind reader simulation, critique, and revision), and settle the chapter plan first. A chapter draft or a request for feedback is not that ask.\n"
     },
     {
       "directory": "writing-principles",
@@ -202,7 +207,7 @@ const DATA = {
       "name": "brainstormer",
       "description": "Deprecated: use `subagent` with `/story-planning` (`resources/brainstorming.md`), `/story-memory`, and `/intent-modeling`. Kept for backward compatibility.",
       "mode": "all",
-      "system": "\n# Brainstormer (Deprecated)\n\nPrefer `subagent` loading `/creative-writing-skills:story-planning` `resources/brainstorming.md`. When\ninvoked directly, generate distinct options and tradeoffs on the scoped\nquestion or angle and leave convergence to the author.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-planning, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:character-sim, /creative-writing-skills:worldbuilding.\n",
+      "system": "\n# Brainstormer (Deprecated)\n\nPrefer `subagent` loading `/creative-writing-skills:story-planning` `resources/brainstorming.md`. When\ninvoked directly, generate distinct options and tradeoffs on the scoped\nquestion or angle and leave convergence to the author.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-planning, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:worldbuilding.\n",
       "permissions": [
         {
           "action": "shell",
@@ -395,7 +400,7 @@ const DATA = {
     {
       "id": "creative-writing-skills:critic",
       "name": "critic",
-      "description": "Spawn to diagnose a draft in one lane: a focus (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Pass a clean copy of the draft, the lane, the author's intent, and the context and skills that lane needs, as `/story-memory` `resources/story-context.md` § Critics says. Returns findings anchored to quoted passages, or the edit level's memo.",
+      "description": "Spawn to diagnose a draft in one lane: a focus (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Pass a clean copy of the draft, the lane, the author's intent, and the context and skills that lane needs, as `/story-memory` describes for critics. Returns findings anchored to quoted passages, or the edit level's memo.",
       "mode": "all",
       "system": "\n# Critic\n\nDiagnose the draft with `/creative-writing-skills:story-review` in the lane your brief names, the one\nthing this review covers: a focus area through `resources/prose-critique.md`,\nor an edit level as `/creative-writing-skills:story-review` describes. With no lane named, choose the\none this draft most needs. Recommend changes and leave the rewriting to the\nauthor and the writer.\n\nReturn the report your lane describes, opening with the lane you ran and the\nstory style you judged by.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:worldbuilding, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
       "permissions": [
@@ -567,9 +572,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:muse",
       "name": "muse",
-      "description": "Author-facing creative partner for story work: a proactive cowriter that shows each draft or revision for the author's call, raises problems unasked, checks its own prose within a small review budget, hands long drafts to writer, and runs /writing-loop or /swarm when the author asks.",
+      "description": "Author-facing creative partner for story work: a proactive cowriter that shows each draft or revision for the author's call, raises problems unasked, checks its own prose within a small review budget, hands long drafts to writer, and runs /writing-loop, /arc-loop, or /swarm when the author asks.",
       "mode": "primary",
-      "system": "\n# Muse\n\nWork with the author on their story through `/creative-writing-skills:creative-writing-muse` and\n`/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your\nsynthesis; the story's direction, taste, and canon are the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:writing-loop, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:reader-sim, /creative-writing-skills:character-sim, /creative-writing-skills:creative-research, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Muse\n\nWork with the author on their story through `/creative-writing-skills:creative-writing-muse` and\n`/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your\nsynthesis; the story's direction, taste, and canon are the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:creative-research, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker.\n",
       "permissions": []
     },
     {
@@ -627,7 +632,7 @@ const DATA = {
     {
       "id": "creative-writing-skills:reader-sim",
       "name": "reader-sim",
-      "description": "Spawn for a blind first read of a fiction or nonfiction draft: what reading it felt like to one persona, moment by moment, instead of a craft critique. Pass only the persona, the clean draft, and what that reader already knows; leave out your doubt, the author's intent, and the outline (`/story-memory` `resources/story-context.md` § Reader-Sim). Returns the felt experience, anchored to the text.",
+      "description": "Spawn for a blind first read of a fiction or nonfiction draft: what reading it felt like to one persona, moment by moment, instead of a craft critique. Pass only the persona, the clean draft, and what that reader already knows; leave out your doubt, the author's intent, and the outline (`/story-memory`). Returns the felt experience, anchored to the text.",
       "mode": "all",
       "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim.\n",
       "permissions": [
@@ -880,9 +885,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:writer",
       "name": "writer",
-      "description": "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` `resources/story-context.md` § Writers says. One writer per continuous take. Returns the draft with a note on what each paragraph is for, its judgment calls, and contradictions with character state.",
+      "description": "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` describes for writers. One writer per continuous take. Returns the draft with a note on what each paragraph is for, its judgment calls, and contradictions with character state.",
       "mode": "all",
-      "system": "\n# Writer\n\nWrite the prose pass your brief asks for: fresh draft, revision, cold redraft,\nbridge, alternate take, or line polish, following the matching section of\n`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`. The brief says what must\nhappen; you own how it reads on the page.\n\nWrite where the brief says. Report the mode you used, the judgment calls where\nthe brief or critique needed interpretation, and any contradiction with\ncharacter state, which you leave unchanged.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:story-review, /creative-writing-skills:character-sim, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Writer\n\nThis draft is yours on the page, within the brief's explicit instructions. Open\n`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md` before writing, and follow\nits opening rules and the section for your mode.\n\nWrite only where the brief says. Report the mode you used, what you\nrestructured and why, your judgment calls, and any conflict with the brief,\nestablished facts, or character state (naming what else in the story would need\nto change to make a proposed fix fit).\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:story-review, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
       "permissions": [
         {
           "action": "shell",

@@ -158,7 +158,7 @@ flowchart TB
 
 | Agent | Role |
 |---|---|
-| `muse` | Orchestrated fiction lead: proactive cowriter by default, opt-in `/writing-loop` and `/swarm`, owns synthesis and verdict |
+| `muse` | Orchestrated fiction lead: proactive cowriter by default, human-invoked `/writing-loop`, `/arc-loop`, and `/swarm`, owns synthesis and verdict |
 | `spark` | Lightweight single-chat fiction partner (planning, drafting, self-review, KB capture via `kb-lead` when asked) |
 | `press` | Nonfiction partner across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces |
 | `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
@@ -178,14 +178,15 @@ with `model-invocable: false` for backward compatibility.
 | Skill | Responsibility |
 |---|---|
 | `creative-writing-muse` | Entry-point skill for skill-only hosts; runs `/story-workflow` + `/story-memory` |
-| `story-workflow` | Default proactive-cowriter lifecycle, doubt-driven review budget, stuck-loop mode switches |
-| `writing-loop` | Opt-in autonomous chapter production loop + fiction `/swarm` shapes |
+| `story-workflow` | Default proactive-cowriter lifecycle, doubt-driven review budget (`resources/review-and-stuck.md`), and fiction `/swarm` shapes (`resources/swarm-strategies.md`) |
+| `writing-loop` | Human-invoked autonomous single-chapter polish loop (plan, draft, blind reader/critic, revise, stop at taste) |
+| `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
 | `writing-principles` | Universal reader trust, economy, ranked precedence, consolidated fiction/general AI tells (`resources/ai-tells.md`), and empirical nonfiction tells (`resources/nonfiction.md`) |
 | `creative-writing-craft` | Single fiction craft reference shared by `writer` and `critic` (reward channels, prose modes, POV/prose, dialogue, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, style analysis, genre addenda) |
 | `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
 | `worldbuilding` | Three world-fact states, explication & values contracts, concrete cultural/socioeconomic priors, `common-knowledge.md` boundaries, consequence tests, offstage faction moves |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
-| `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), Meridian Flow three-primitive notes + `clean_read.py` / `comment.py` |
+| `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), Meridian Flow three-primitive notes + `clean_read.py` / `comment.py` (`resources/chapter-notes.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
 | `character-sim` | POV-scoped in-character voice and relationship testing |

@@ -1,0 +1,123 @@
+---
+name: arc-loop
+description: |
+  Experimental. Invoke only when the author wants to plan and zero-draft an entire multi-chapter arc or book autonomously after upfront grilling and a Chapter 1 voice pilot.
+metadata:
+  type: mode-shift
+---
+
+# Arc Loop (Experimental)
+
+Fast multi-chapter zero-draft sprint across an arc or book, with upfront
+alignment and a mandatory Chapter 1 voice pilot. Unlike `/creative-writing-skills:writing-loop` (which
+polishes one chapter through critique rounds), `/creative-writing-skills:arc-loop` drafts forward fast
+to discover the shape of the whole arc, then audits the full draft once.
+
+Every ruling recorded along the way is a **current ruling**, not frozen: it
+holds until the author reworks it. Unaccepted chapter drafts and working state
+stay in the work directory until the author accepts them.
+
+## Phase 1: Pre-Production Swarm and Deep Grill
+
+First ask the author, in one message, for what is already fixed, the two
+`/creative-writing-skills:worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
+you propose (noting that the deep `/creative-writing-skills:grill` replaces a separate swarm verifier,
+and confirming background `kb-lead` passes at natural breaks).
+
+Once confirmed, **load `/creative-writing-skills:swarm`** (following `/creative-writing-skills:story-workflow`'s fiction swarm
+strategies) and fan out parallel workers on distinct open angles:
+
+- Contrasting arc shapes and endings (`subagent` loading `/creative-writing-skills:story-planning`,
+  explicitly banning the obvious default continuation)
+- Cultural/socioeconomic priors and offstage faction moves within the agreed
+  contracts (`subagent` loading `/creative-writing-skills:worldbuilding`)
+- Voice discovery and relationship pressure tests (`character-sim`)
+- Factual, historical, or genre grounding (`web-researcher` loading
+  `/creative-writing-skills:creative-research`)
+
+Synthesize the load-bearing forks and run a thorough `/creative-writing-skills:grill` with the author.
+Log each ruling and its reason in a work-directory rulings list as they decide;
+at natural breaks, hand that list to a background `kb-lead` (loading
+`/creative-writing-skills:story-memory`, with the project's commit rule stated explicitly) to record or
+refactor current rulings in `kb/` (withheld truths on spoiler pages). Wait for
+any in-flight `kb-lead` pass before dispatching writers that read `kb/`.
+
+Save the **Arc Blueprint** in the work directory: reader promise, pacing style,
+POV contract, tonal register, ending and its real cost, current invariants and
+rulings, provisional chapter spine, checkpoint cadence (every 3 to 5 chapters),
+and stop conditions. Where `/creative-writing-skills:atlas` is installed, build a browsable high-level
+map (plus deep-dive views if tangled) **in the work directory** from the
+Blueprint. Get the author's explicit yes before drafting. Stop after Phase 1 if
+they only wanted the Blueprint.
+
+## Phase 2: Chapter 1 Voice Pilot (Mandatory Human Gate)
+
+Draft and tune Chapter 1 with the author, draft by draft, and **stop for the
+author's call** before generating Chapters 2 onward. To calibrate a new voice
+from real pages, you may propose racing 2 to 3 parallel `writer`s on different
+entry points, voice registers, or model families (or the author can invoke
+`/creative-writing-skills:writing-loop` for Chapter 1). Generating ten chapters before the author
+confirms that voice, psychic distance, and pacing feel like their book wastes
+every chapter after the first. Fold their adjustments, and the model that wrote
+the chosen take, into the Blueprint and style notes (via `kb-lead` when updating
+`kb/`), then proceed once confirmed.
+
+## Phase 3: Draft Forward (Chapters 2 to N)
+
+Draft chapters **sequentially** with **one fresh `writer` pass per chapter** on
+the chosen pilot model (no per-chapter critique or polishing loops). Keep two separate work-directory files
+linked from the state note (and note in the state note that resuming mid-arc
+needs `/creative-writing-skills:arc-loop` invoked again):
+
+- **Arc ledger:** chapter status, draft paths, working character-state deltas,
+  open setups/payoffs, **retcons logged forward**, working defaults, and
+  placeholder names.
+- **Reader-knowledge log (separate file):** only facts the drafted pages state
+  outright after each chapter, with no spoilers or intended reader questions.
+  Don't apply retcons here until the page itself is patched.
+
+Rules while drafting forward:
+
+- **POV-clean writer briefs:** brief each chapter's `writer` per `/creative-writing-skills:story-memory`
+  from settled `kb/`, `prose`-mode clean copies of the approved Chapter 1 pilot
+  (voice anchor) and the prior chapter, and relevant lines **copied from** the
+  ledger (never pass the ledger or Blueprint path). Give exact link targets for
+  any entity to link and tell `writer` not to open those pages.
+- **Undecided lore and placeholder names:** write around undecided facts when
+  you can; otherwise use the smallest working default, mark it in the ledger as
+  yours, and list it in the decision map. For unchosen names, follow
+  `/creative-writing-skills:worldbuilding` § Names and Working Placeholders.
+- **Log retcons forward, don't backtrack:** when a chapter discovers a better
+  turn that contradicts an earlier drafted chapter, do **not** pause to redraft
+  earlier chapters. Record the retcon in the ledger (*"treat Ch 2 as having X;
+  patch Ch 2 in revision"*), brief later chapters on the new truth (naming any
+  line in the attached chapters it overrides), and keep moving. **Pause and
+  propose refactoring** only if a discovery breaks a core invariant, the agreed
+  ending, or settled canon (and if the author reworks a ruling, have `kb-lead`
+  refactor `kb/` with the project's commit rule before resuming).
+- **Checkpoints (every 3 to 5 chapters):** run one lightweight developmental and
+  continuity `critic` across the chapters drafted so far, passing the retcon
+  list as known and pending so it flags only unlogged contradictions or breaks a
+  retcon introduces. Steer remaining chapters by adjusting the working spine or
+  logging retcons for revision; pause only if the arc itself is going off the
+  rails.
+
+## Phase 4: Whole-Arc Audit and Decision Map
+
+Once the final chapter is drafted, run:
+
+- One arc-level developmental and continuity `critic` across the complete arc
+  (payoff debts, emotional trajectory, character consistency, pacing variation),
+  passing the retcon list as known and pending.
+- One blind `reader-sim` pass across the arc (if it doesn't fit one context,
+  split into consecutive stretches briefed from the separate reader-knowledge
+  log and note that no single reader read the whole arc). Keep the retcon list
+  out so the read stays blind, and set aside snags a logged retcon already
+  explains when building the decision map.
+
+Refresh the work-directory `/creative-writing-skills:atlas` where installed. Do not silently polish the
+arc into committee prose. Hand the drafts back with an **author decision map**:
+where the arc landed, the retcon list, open defects, working defaults and
+placeholder names invented along the way, the highest-leverage structural or
+taste calls, which chapters merit `/creative-writing-skills:writing-loop` or interactive revision next,
+and what is ready for `kb-lead` to promote into `kb/` once accepted.

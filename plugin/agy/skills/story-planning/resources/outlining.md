@@ -2,7 +2,7 @@
 
 How structural choices become chapter plans and scene beats a writer can draft
 from. Pairs with `resources/story-architecture.md` for structural levers and
-`/creative-writing-craft` `resources/pacing.md` for pacing styles.
+`/creative-writing-craft` for pacing styles.
 
 ## Chapter Design
 
@@ -63,8 +63,8 @@ has no convention.
 off-POV actors, obstacles, and logistics hold up under skeptical scrutiny
 rather than cooperating with the protagonist's beat. Where the story runs on
 clash or long arcs, counter model defaults in the plan (`/writing-principles`
-`resources/ai-tells.md`): real opposition, what the ending costs, what stays
-unjudged, and competing threads.
+AI tells): real opposition, what the ending costs, what stays unjudged, and
+competing threads.
 
 **Leave length to the writer.** Put a word count in an outline only when the
 author asked for one. Then check that the beats can play in real time within

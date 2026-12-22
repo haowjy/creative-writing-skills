@@ -1,7 +1,7 @@
 ---
 name: worldbuilding
 description: |
-  Load when inventing, recording, briefing a scene from, or checking a story's world: magic or tech rules, cultures, classes, religions, factions, geography, history, and what each kind of person would know or believe.
+  Load when inventing, recording, briefing a scene from, or checking a story's world: magic or tech rules, cultures, classes, religions, factions, geography, history, names, and what each kind of person would know or believe.
 metadata:
   type: reference
 ---
@@ -92,6 +92,30 @@ unplanned mystery. Build just ahead of the scenes:
   default, not canon until it hits the page or the author confirms it), and
   *the sign or rumor an ordinary person would notice*. Feed offstage changes
   into scenes as filtered rumor or consequence rather than omniscient updates.
+
+## Names and Working Placeholders
+
+Names signal culture, era, and class immediately (and prime model assumptions),
+and characters sharing scenes need distinct sounds and silhouettes. Avoid LLM
+default favorites (`/creative-writing-skills:writing-principles` AI tells).
+
+Never silently harden an invented name into permanent canon when the author
+hasn't chosen one:
+
+- **Planning and outlines:** use role placeholders (`[the ferryman]`,
+  `[Southern Sect]`) so nobody mistakes them for settled names.
+- **Prose drafting:** brackets break dialogue and rhythm, so pick a grounded,
+  distinct **working name** and flag it as a working placeholder in the
+  project's `vocab.md` or entity list (wherever the project tracks names). Link
+  first mentions to a stable page named for the role readers already see (never
+  a spoiler filename like `the-traitor.md`). If the entity has no page yet,
+  create a stub holding only its visible role and `"working name, not chosen by
+  the author"`; anything else the draft invents about it stays in the work
+  directory until accepted.
+- **Renaming later:** the links find every chapter and note that uses the
+  entity; when the author picks the real name, replace every mention in those
+  files (including unlinked, possessive, and shortened forms), update the
+  entity list and stub, and search the project for the old working name.
 
 ## When Reviewing a Draft
 

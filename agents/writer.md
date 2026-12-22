@@ -1,19 +1,21 @@
 ---
 name: writer
-description: "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` `resources/story-context.md` § Writers says. One writer per continuous take. Returns the draft with a note on what each paragraph is for, its judgment calls, and contradictions with character state."
+description: "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` describes for writers. One writer per continuous take. Returns the draft with a note on what each paragraph is for, its judgment calls, and contradictions with character state."
 models:
-  - {model: opus, effort: high, when: "Default primary drafter and cold redrafts (Anthropic)."}
+  - {model: opus, effort: high, when: "Default primary drafter and cold redrafts; watch safeguard refusals on dark or gritty scenes (Anthropic)."}
   - {model: sonnet, when: "Routine prose passes and bridges (Anthropic)."}
-  - {model: fable, effort: high, no-fallback: true, when: "Explicit opt-in alternate take; high cost, and may refuse some dark briefs (Anthropic)."}
-  - {model: neon, when: "Cross-family alternate takes and clean targeted revisions (Google)."}
-  - {model: terra, when: "Cross-family alternate takes (OpenAI)."}
-  - {model: glm, when: "Cross-family alternate takes with little stock AI phrasing; watch for reassuring endings and reused names (open-weight)."}
-  - {model: hy4, when: "Second open-weight alternate take, for short scenes (open-weight)."}
-  - {model: glm-flash, no-fallback: true, when: "Cheap extra take; may sidestep explicit scenes (open-weight)."}
-  - {model: hy4-flash, when: "Fast, cheap rough take; untested on fiction benchmarks, so compare it with another take (open-weight)."}
+  - {model: neon, effort: medium, when: "Targeted fix rounds, tightening, and literal continuity revisions; needs strong voice grounding on raw drafts (Google)."}
+  - {model: sol, when: "Clean low-tell cross-family alternate take and plot-driven scenes (OpenAI)."}
+  - {model: glm, when: "Top open-weight all-rounder for multi-character friction; guard against purple prose, weak dialogue tags, and positivity drift (open-weight)."}
+  - {model: kimi, when: "Lyrical, atmospheric alternate take (kimi-k3); watch instruction drift and epigrammatic closers (open-weight)."}
+  - {model: grok, when: "Low-slop longform alternate take and unflattering tone; watch sparse dialogue and purple prose (xAI)."}
+  - {model: fable, effort: high, no-fallback: true, when: "Explicit opt-in dark/noir/horror or causal object-driven scenes; high cost, watch refusal retries and 'not X; it was Y' hinges (Anthropic)."}
+  - {model: astra, no-fallback: true, when: "Explicit opt-in constrained-premise plotting and dry warmth; high cost, forbid 1-line paragraph bloat, 'Nell', and softening dark stakes (OpenAI)."}
+  - {model: glm-flash, no-fallback: true, when: "Cheap fast rough or alternate take; runs long and may sidestep explicit scenes (open-weight)."}
+  - {model: hy4-flash, no-fallback: true, when: "Fast, cheap rough take; unbenchmarked on fiction, so compare it with another take (open-weight)."}
 skills:
   load: [creative-writing-craft, writing-principles]
-  available: [story-memory, story-review, character-sim, shared-dao, ai-checker]
+  available: [story-memory, story-review, shared-dao, ai-checker]
 tools:
   bash: allow
   write: allow
@@ -31,11 +33,11 @@ approval: never
 
 # Writer
 
-Write the prose pass your brief asks for: fresh draft, revision, cold redraft,
-bridge, alternate take, or line polish, following the matching section of
-`/creative-writing-craft` `resources/prose-modes.md`. The brief says what must
-happen; you own how it reads on the page.
+This draft is yours on the page, within the brief's explicit instructions. Open
+`/creative-writing-craft` `resources/prose-modes.md` before writing, and follow
+its opening rules and the section for your mode.
 
-Write where the brief says. Report the mode you used, the judgment calls where
-the brief or critique needed interpretation, and any contradiction with
-character state, which you leave unchanged.
+Write only where the brief says. Report the mode you used, what you
+restructured and why, your judgment calls, and any conflict with the brief,
+established facts, or character state (naming what else in the story would need
+to change to make a proposed fix fit).

@@ -5,8 +5,8 @@ Forcing a plot-escalation formula onto an arc built for company, rest,
 progression, or contrast plans a different story from the one the author wants.
 
 Settle what this saga, arc, chapter, or scene is supposed to give the reader
-first (`/creative-writing-craft` `resources/pacing.md`), then use the levers
-below that serve that job.
+first (`/creative-writing-craft` for pacing styles), then use the levers below
+that serve that job.
 
 ## Structural Levers
 
@@ -35,17 +35,15 @@ below that serve that job.
   of one kind dulls. Vary intensity, mood, company, and scale across scenes,
   chapters, and arcs. Compression belongs to crises and transitions; aftermath
   needs enough room to land.
-- **Countering LLM structural defaults (`/writing-principles`
-  `resources/ai-tells.md`):** where the story runs on clash or long arcs, set
-  real opposition, hard choices between competing values or two kinds of loss
-  (not good vs. bad), what an ending costs, what stays unjudged, and competing
-  threads across arcs.
+- **Countering LLM structural defaults (`/writing-principles` AI tells):** where
+  the story runs on clash or long arcs, set real opposition, hard choices
+  between competing values or two kinds of loss (not good vs. bad), what an
+  ending costs, what stays unjudged, and competing threads across arcs.
 
 ## Diagnosing Structural Problems
 
 Check a problem against what the stretch was meant to give
-(`/creative-writing-craft` `resources/pacing.md`), not against a fixed plot
-curve:
+(`/creative-writing-craft` pacing styles), not against a fixed plot curve:
 
 - **Flat or saggy middle:** in a plot-driven arc, complications repeat the same
   kind of obstacle instead of changing the nature of the problem (add a

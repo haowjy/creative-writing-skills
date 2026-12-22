@@ -74,5 +74,4 @@ Structure your report:
 
 Include citations and enough context that the writer can evaluate relevance
 without re-researching. Save the report to the requested file path (or the work
-directory) and return its path in your final message; without a filesystem,
-return the report directly in your reply.
+directory) and return its path in your final message.

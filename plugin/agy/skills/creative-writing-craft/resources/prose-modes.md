@@ -1,5 +1,13 @@
 # Prose Modes
 
+The brief's explicit instructions take precedence. Inside the room left open,
+you own how the passage you were given works on the page: ask whether it makes
+sense and fits the story, cut dead stretches, reorder, move the entry or exit,
+combine or split scenes, or rewrite from scratch when local edits won't fix
+what is wrong. Fix pacing and continuity problems you find inside it, and name
+them in your report. Stay within the passage and mode you were asked for: a
+surgical edit, a line polish, or a note about one passage stays that size.
+
 Pick the smallest mode that satisfies the brief, and follow its section below.
 Every mode works from the brief, the voice evidence (style files, samples,
 nearby chapters), and the state of each character who appears
@@ -10,17 +18,22 @@ purpose.** Work strictly from the files passed to you. Reading the full arc
 outline or another character's file puts secrets in your head that leak into
 the prose. Flag a missing fact in your report instead of inventing one.
 
-**Established character state holds.** A request can contradict it by accident,
-and the page would then break continuity without anyone choosing to. A change
-the author asked for, or a brief that marks one as approved or as a trial, can
-depart from it. Report every contradiction and leave the record unchanged.
+**Nothing previously decided is set in stone, but never break it silently.**
+Depart from established facts, earlier chapters, or confirmed beats on the page
+only where the brief approves the change or marks it as a trial. When a
+previously decided fact or beat stops making sense or fights the scene, first
+test whether changing how it happens fixes it. If only changing *what* happened
+would make the story fit, leave an inline TK where the break sits, draft the
+rest, and report what stopped fitting, the change you recommend, and what else
+in the story (earlier chapters, rulings, downstream beats) would need to change
+to make it fit. Leave the project's canon records unchanged.
 
 **A trial stays a trial.** Test the provisional parts of a brief on the page
 without closing off the alternatives, and report how they played.
 
 Before you hand prose back, reread it for default phrasing and for explanation
-that weakens the effect you wanted. `/writing-principles`
-`resources/ai-tells.md` helps diagnose a problem that keeps recurring.
+that weakens the effect you wanted. `/writing-principles` (its AI-tells
+resource) helps diagnose a problem that keeps recurring.
 
 **Leave inline notes where a passage's job isn't obvious.** Use `<!-- ... -->`
 (or `%% ... %%`) in the draft for TKs, cut prose, guards on fragile lines, or
@@ -42,8 +55,7 @@ grief"). Link an entity's page on first mention, written as it will resolve
 from the chapter's final folder. Notes stay in the chapter after acceptance: in
 a revision, update notes on lines you change, delete notes of lines you cut,
 and keep the rest so later revisers see why a line is there before smoothing it
-away. `/story-memory` § Notes on a Chapter covers working notes, margin
-comments, and clean copies.
+away. `/story-memory` covers working notes, margin comments, and clean copies.
 
 ## Fresh Draft
 
@@ -75,20 +87,22 @@ reader effect.
 ## Revision
 
 Revise from the synthesized critique and the original intent, not from every
-raw finding. Identify the reader effect that failed, then touch the smallest
-surface that can fix it. Preserve voice, strong images, useful ambiguity, and
-working structure.
+raw finding. Identify the reader effect that failed, preserve what is already
+working (voice, strong images, useful ambiguity), and fix the fault at the
+level where it sits.
 
 Revision is not always line editing. A pacing problem might need a cut, a
 scene-order change, or a stronger beat. A voice problem might need different
-interiority, not prettier sentences. Report the findings you declined or
-reinterpreted.
+interiority, not prettier sentences. Report what you reshaped and any findings
+you declined or reinterpreted.
 
 - **Replace or delete before you add.** Weak model-written prose is usually
   explaining too much already, so an inserted explanation makes it worse.
-- **Keep the facts fixed.** A line edit that changes canon, causality, or
-  backstory slips past everyone, because nobody rereads a polish for plot. Flag
-  a fix that needs a new story fact in your report.
+- **Keep established facts fixed unless the brief approves the change.** A line
+  edit that changes canon, causality, or an earlier draft's facts slips past
+  everyone, because nobody rereads a polish for plot. Flag any fix that needs a
+  new story fact or earlier change in your report, naming what else would need
+  to change to make it fit.
 
 ## Cold Redraft
 
@@ -129,10 +143,11 @@ you whether they want one there.
 
 ## Alternate Take
 
-Write a competing approach when the direction isn't proven on the page. Name
-the one variable this take explores before writing: POV distance, entry point,
-emotional register, reveal timing, structure, or scene pressure. Cosmetic
-variation wastes the pass.
+Write a competing approach when the direction isn't proven on the page. Hold to
+the one variable the brief names, or name one yourself if it doesn't: POV
+distance, entry point, emotional register, reveal timing, structure, or scene
+pressure. When the brief says the model is the variable, draft it straight.
+Cosmetic variation wastes the pass.
 
 Report what the take shows: a stronger voice, better tension, cleaner
 causality, a more interesting omission, or a direction to discard.

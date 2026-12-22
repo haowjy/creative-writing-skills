@@ -5,7 +5,7 @@ description: >
   reader persona and report what reading it felt like, moment by moment,
   instead of a craft critique. Pass the persona, the draft, and what this
   reader already knows.
-model-invocable: true
+model-invocable: false
 metadata:
   type: mode-shift
 ---

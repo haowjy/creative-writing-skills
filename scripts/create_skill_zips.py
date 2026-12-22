@@ -18,7 +18,7 @@ from pathlib import Path
 EXCLUDED_PARTS = {".DS_Store", "__pycache__", ".git"}
 EXCLUDED_SUFFIXES = {".pyc"}
 # Multi-agent-only skills can't run on Claude.ai, which has no subagents.
-EXCLUDED_SKILLS = {"writing-loop", "swarm", "handoff", "shared-workspace"}
+EXCLUDED_SKILLS = {"writing-loop", "arc-loop", "swarm", "handoff", "shared-workspace"}
 
 
 def should_exclude(path: Path) -> bool:

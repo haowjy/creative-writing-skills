@@ -34,6 +34,7 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
 Muse draws on most skills on its own, but a few are worth asking for by name:
 
 - **`writing-loop`** — hand off a chapter whose beats you already know so you don't have to babysit draft 1's continuity, logic, or clarity bugs: agree on the plan once, step away while `muse` drafts and stress-tests it against a blind reader and critic, and come back to a cleaner draft where the calls left are taste, voice, and direction.
+- **`arc-loop`** *(experimental)* — plan and zero-draft a whole multi-chapter arc or book after an upfront pre-production swarm and `/grill`, pausing for your call on a Chapter 1 voice pilot before drafting Chapters 2 onward forward fast (logging retcons forward rather than polishing early chapters) with checkpoints and a whole-arc audit.
 - **`worldbuilding`** — set explication and values contracts, concrete cultural and socioeconomic priors, a `common-knowledge.md` who-knows-what matrix, consequence tests, and offstage faction moves.
 - **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
 - **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
@@ -105,7 +106,7 @@ claude --agent creative-writing-skills:muse
 
 The plugin builds for these too. Codex and OpenCode load the skills but not the agents, so turn on `creative-writing-muse` and work in one session; Cursor and Grok load both.
 
-Not carried over: in OpenCode, the model can start `project-setup` or `creative-writing-muse` on its own.
+Not carried over: in OpenCode, the model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
 
 ```bash
 # Codex
@@ -134,7 +135,7 @@ agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/p
 Not carried over:
 
 - **Models and effort.** Agents run on your session's model and effort: Antigravity agent files only take the tiers `pro`, `flash` and `flash_lite`, which map to fixed models ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496)).
-- **User-only skills.** The model can start `project-setup` or `creative-writing-muse` on its own.
+- **User-only skills.** The model can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` on its own.
 - **Blocks on risky shell commands** such as `git reset --hard`.
 
 ## How It Works
@@ -212,8 +213,9 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **worldbuilding** | World design, cultural and socioeconomic prior assumptions, explication and values contracts, who-knows-what boundaries (`resources/common-knowledge.md`), consequence tests, and offstage faction moves |
 | **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
-| **story-workflow** | The default proactive-cowriter lifecycle: intent-routed entry, planning, raising problems unasked, drafting shown draft by draft, the doubt-driven review budget, post-acceptance KB capture, and opting into `/writing-loop` or `/swarm` |
-| **writing-loop** | Opt-in autonomous chapter production: settles the plan and its review coverage with you first, then drafts (POV-scoped `writer`), runs the confirmed blind `reader-sim` and `critic` lanes, repairs what they find, and stops at your taste and direction calls or the round limit |
+| **story-workflow** | The default proactive-cowriter lifecycle: intent-routed entry, planning, raising problems unasked, drafting shown draft by draft, the doubt-driven review budget, post-acceptance KB capture, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
+| **writing-loop** | Human-invoked autonomous chapter production: settles the plan and its review coverage with you first, then drafts (POV-scoped `writer`), runs the confirmed blind `reader-sim` and `critic` lanes, repairs what they find, and stops at your taste and direction calls or the round limit |
+| **arc-loop** | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: parallel pre-production `/swarm` + deep `/grill`, mandatory Chapter 1 voice pilot, one `writer` pass per chapter with retcons logged forward, checkpoints every 3 to 5 chapters, and a whole-arc audit |
 | **reader-sim** | Blind first-time reader simulation from a specified persona (`resources/fiction.md` and `resources/nonfiction.md`) |
 | **character-sim** | In-character conversation for voice and relationship testing |
 | **creative-research** | Research for factual grounding: historical detail, cultural texture, domain accuracy, how other authors handled similar material |

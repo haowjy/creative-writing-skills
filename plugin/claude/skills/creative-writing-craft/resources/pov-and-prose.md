@@ -101,7 +101,7 @@ the body, or the gap left unsaid. Follow the story's style:
   than repeating what the action just showed.
 - **Never fix a named feeling by swapping in a generic body part or matching
   weather** (*clenched jaw, tightening chest, failing light*; see
-  `/creative-writing-skills:writing-principles` `resources/ai-tells.md`).
+  `/creative-writing-skills:writing-principles` AI tells).
 
 ## Sentence Rhythm, Clarity, and Audits
 

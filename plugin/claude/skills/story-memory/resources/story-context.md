@@ -23,10 +23,10 @@ blind reader learns the plan, and brainstorms settle into what already exists.
 
 Enough to stay in voice and on canon:
 
-- **Scene brief or outline:** what happens, the beats to hit, and what the scene
-  is for, such as pushing the plot or an easy evening with the cast. Give no word
-  count unless the author asked for one: a writer told a length writes to the
-  number, not the scene.
+- **Scene brief or outline:** what happens, the beats to hit (marking which
+  ones the author confirmed), and what the scene is for, such as pushing the
+  plot or an easy evening with the cast. Give no word count unless the author
+  asked for one: a writer told a length writes to the number, not the scene.
 - **Effect and open calls:** what the prose should do to a reader, what to leave
   ambiguous, and which parts of the plan are still trials.
 - **Inline notes:** ask for them, and for a revision pass the noted chapter, not
@@ -59,9 +59,12 @@ to load `/creative-writing-skills:character-sim` or `/creative-writing-skills:wo
 into files you left out on purpose.
 
 Check what else the agent will see: inherited history, project instructions
-that load by themselves (`AGENTS.md`), and memory. Use an isolated context when
-those hold spoilers, or label the draft **not POV-isolated**. Other drafts can
-simply be told where to look for background.
+that load by themselves (`AGENTS.md`), and memory. Moving to an empty working
+folder does **not** stop most harnesses from injecting the project's
+`AGENTS.md`, so keeping plot summaries, twists, and hidden facts out of
+`AGENTS.md` is required for POV-isolated drafting inside a repo; otherwise run
+the pass outside the project or label the draft **not POV-isolated**. Other
+drafts can simply be told where to look for background.
 
 ### Critics
 
@@ -91,18 +94,20 @@ when asking a critic to compare takes.
 
 ### Reader-Sim
 
-Pass three things: a clean copy of the draft (`/creative-writing-skills:story-memory` § Notes on a
-Chapter), the reader
-persona, and what this reader already knows (earlier chapters or context).
-Outlines, beat sheets, author intent, writer rationales, and prior review
-scores, round numbers, or verdicts stay out, and so does the doubt that made
-you run it: a reader told what to look for is no longer blind. The value of the read is the gap between what you meant and what
-a stranger found, and a reader who knows the plan closes that gap for you.
-Check the doubt against its report yourself (`/creative-writing-skills:story-review`
-`resources/reader-sim-signal.md`).
+Pass three things: a clean copy of the draft (`resources/chapter-notes.md`),
+the reader persona, and what this reader already knows (earlier chapters or
+context). Outlines, beat sheets, author intent, writer rationales, and prior
+review scores, round numbers, or verdicts stay out, and so does the doubt that
+made you run it: a reader told what to look for is no longer blind. The value of
+the read is the gap between what you meant and what a stranger found, and a
+reader who knows the plan closes that gap for you. Check the doubt against its
+report yourself (load `/creative-writing-skills:story-review` for weighing `reader-sim` signal).
 
-Check what else it will see, as for writers. Run it in an isolated context when
-that holds spoilers, or label the read **non-blind** and leave it out of
+Check what else it will see, as for writers. Because harnesses still inject the
+repo's `AGENTS.md` even from an empty working folder, any premise summary or
+plot spoiler in `AGENTS.md` breaks blindness inside the project: keep
+`AGENTS.md` spoiler-free (moving plot overviews into `kb/`), run the blind
+read outside the project, or label the read **non-blind** and leave it out of
 question comparisons.
 
 ### Brainstorming Passes
@@ -140,6 +145,7 @@ discovered. For a cold redraft, give the normal writer brief (§ Writers), plus
 what the prior draft failed to land and any lines worth saving. Leave out the
 rejected draft and the chat history.
 
-Settle names before handing off. When the author chooses or corrects a term,
+Settle names, or pick the working name (`/creative-writing-skills:worldbuilding` § Names and Working
+Placeholders), before handing off. When the author chooses or corrects a term,
 record the canonical name, its meaning, aliases still in use, and what it
 doesn't cover; a worker with two names in front of it will use both.

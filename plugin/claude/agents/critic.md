@@ -1,6 +1,6 @@
 ---
 name: critic
-description: 'Spawn to diagnose a draft in one lane: a focus (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Pass a clean copy of the draft, the lane, the author''s intent, and the context and skills that lane needs, as `/story-memory` `resources/story-context.md` § Critics says. Returns findings anchored to quoted passages, or the edit level''s memo.'
+description: 'Spawn to diagnose a draft in one lane: a focus (structure, character, voice, prose, or continuity) or an edit level (editorial review, developmental, line edit, copyedit, proofreading). Pass a clean copy of the draft, the lane, the author''s intent, and the context and skills that lane needs, as `/story-memory` describes for critics. Returns findings anchored to quoted passages, or the edit level''s memo.'
 model: opus
 skills:
 - creative-writing-skills:story-review
@@ -10,7 +10,7 @@ disallowedTools:
 - Edit
 - NotebookEdit
 - AskUserQuestion
-effort: high
+effort: medium
 ---
 
 # Critic

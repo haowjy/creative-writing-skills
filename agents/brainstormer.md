@@ -10,7 +10,7 @@ models:
   - neon
 skills:
   load: [story-planning, story-memory, intent-modeling, llm-writing]
-  available: [character-sim, worldbuilding]
+  available: [worldbuilding]
 tools:
   bash: allow
   write: allow

@@ -5,7 +5,7 @@ description: >
   and what they feel now: in-character conversation, voice discovery, or a
   relationship pressure test. Pass the character, the story moment, and their
   style and character-state files.
-model-invocable: true
+model-invocable: false
 metadata:
   type: mode-shift
 ---

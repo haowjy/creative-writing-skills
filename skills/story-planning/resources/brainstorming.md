@@ -18,6 +18,25 @@ them. The success check is the author saying "yes, that's what I said."
 - **Use whatever layout fits:** bullets, topic sections, timelines, or question
   lists.
 
+## Capture Boundaries by Topic
+
+- **Chapters and beats:** capture at the level of detail the author gave
+  ("fight scene" stays "fight scene"; don't invent dialogue, blocking, or a
+  three-act template when they said "I'll figure it out when I write"). Keep
+  competing opening, ending, and pacing ideas side by side.
+- **Characters:** record stated motivations, endpoints, tensions, voice traits,
+  and competing backstory versions without filling in unasked clinical
+  psychology, attachment theory, or bridge beats. Multiple contradictory
+  character versions can coexist until the author picks.
+- **Continuity and timeline:** keep undecided durations skeletal and track
+  event order, parallel threads, and who knows what when as established. When
+  you spot a contradiction, show both versions side by side, label it as a
+  contradiction, and leave resolution to the author; when the author reorders
+  events, note downstream questions without auto-rewriting earlier notes.
+- **World and factions:** load `/worldbuilding` for world contracts,
+  cultural/socioeconomic priors, who-knows-what boundaries, consequence tests,
+  and offstage faction moves.
+
 ## Brainstorm Report
 
 For a standalone document answering one question or angle, cover:
@@ -30,16 +49,7 @@ For a standalone document answering one question or angle, cover:
 - **Connections:** how the options touch existing story threads.
 - **Open questions:** decisions that would reframe the choice.
 
-## Topic Guides
-
-Read the one the brainstorm focuses on:
-
-- [`resources/brainstorming/chapter-planning.md`](brainstorming/chapter-planning.md): beat and scene exploration, pacing, chapter structure
-- [`resources/brainstorming/character-development.md`](brainstorming/character-development.md): motivations, arcs, relationships, voice
-- `/worldbuilding`: world contracts, cultural/socioeconomic priors, who-knows-what boundaries, consequence tests, and offstage faction moves
-- [`resources/brainstorming/continuity-timeline.md`](brainstorming/continuity-timeline.md): chronology, contradictions, who knows what when
-
 ## File Placement
 
-Save notes where the project keeps brainstorms; `/story-memory`
-`resources/kb-layout.md` has the default layout and what reaches the kb.
+Save notes where the project keeps brainstorms; `/story-memory` has the default
+kb layout and what reaches the kb.

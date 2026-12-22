@@ -11,8 +11,8 @@ assigned). Judge against the **same** craft resources writers use, after naming
 the story's contract from its accepted pages and style files (saying what you
 assumed when the brief didn't tell you):
 
-- **Structure:** open `/creative-writing-skills:creative-writing-craft` `resources/pacing.md` and
-  `resources/scene-and-openings.md`. Check:
+- **Structure:** load `/creative-writing-skills:creative-writing-craft` (for pacing, openings, and
+  scenes). Check:
   - *Connection and pacing:* does each stretch deliver its style's reward
     (cause/consequence in plot-driven; company, mood, comedy, growth, or
     payoff elsewhere)? Judge quiet chapters beside neighbors.
@@ -33,16 +33,15 @@ assumed when the brief didn't tell you):
   arcs are valid), agency sized to the pacing style (a protagonist may be
   carried along in quiet, episodic, or four-part-turn stories), and distinct
   relationship dynamics evolving on the page rather than in summary.
-- **Voice:** open `/creative-writing-skills:creative-writing-craft` `resources/pov-and-prose.md` and
-  `resources/dialogue.md`. Name the story's POV contract first, then flag
-  unattributable thoughts, accidental drift, unrouted knowledge, voice drift
-  between opening and ending, or dialogue failing the four dialogue tests.
-  Don't flag deliberate omniscience, retrospective hindsight, or earned direct
-  confessions as drift.
-- **Prose:** open `/creative-writing-skills:creative-writing-craft` `resources/pov-and-prose.md`,
-  `resources/comedy-and-tone.md` or `resources/action-and-blocking.md` when
-  relevant, and `/creative-writing-skills:writing-principles` `resources/ai-tells.md` (flagging a tell
-  only when it costs *this* story something, never as proof of AI authorship).
+- **Voice:** load `/creative-writing-skills:creative-writing-craft` (for POV, prose, and dialogue).
+  Name the story's POV contract first, then flag unattributable thoughts,
+  accidental drift, unrouted knowledge, voice drift between opening and ending,
+  or dialogue failing the four dialogue tests. Don't flag deliberate omniscience,
+  retrospective hindsight, or earned direct confessions as drift.
+- **Prose:** load `/creative-writing-skills:creative-writing-craft` (for POV, prose, comedy/tone, or
+  action blocking when relevant) and `/creative-writing-skills:writing-principles` (for AI tells,
+  flagging a tell only when it costs *this* story something, never as proof of
+  AI authorship).
 - **Continuity:** open `resources/continuity.md` (and `/creative-writing-skills:shared-dao` for
   cross-project vocab, plus `/creative-writing-skills:worldbuilding` when checking who-knows-what
   boundaries, social/cultural priors, or deliberately open blanks).
@@ -71,8 +70,8 @@ extra closely; consistency and craft slips cluster there.
 - **Late draft:** line craft, rhythm, and surface consistency.
 - **False-alarm check:** a *choice* the accepted chapters make consistently
   (POV, volume, candor) is the contract, not an error. A tic that recurs across
-  them is worth proposing as an issue (`/creative-writing-skills:story-memory`
-  `resources/writing-issues.md`). Keep authorship hidden when comparing takes.
+  them is worth proposing as a persistent writing issue (`/creative-writing-skills:story-memory`). Keep
+  authorship hidden when comparing takes.
 
 ## Your Report
 
