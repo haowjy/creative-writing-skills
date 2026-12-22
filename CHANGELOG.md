@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-22
+
 - Bundles everything in meridian-base except its hooks, instead of a list of names. New here: `/first-principles`, `/zoom-out`, `/handoff`, `/correct`, `/websearch`, `/webfetch` and the `subagent` agent. `/websearch` and `/webfetch` need the `wsearch` and `wfetch` commands.
 - Projects that install this package with `mars add` now get the bundled meridian-base agents and skills, such as `cold-reader` and `kb-lead`; needs Mars 0.50.6 or newer.
 
