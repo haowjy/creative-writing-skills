@@ -12,7 +12,8 @@ Guided execution workflow and failure-mode guardrails for generating and
 assembling visual and audio media.
 
 For a sequence, load `/screen-and-sound-craft` first and settle its beats,
-keyframes, and sound plan. For a single image, voice take, or sound, go from
+keyframes, and sound plan. If you can't load it yourself, ask the author to
+start it. For a single image, voice take, or sound, go from
 the pre-spend gate straight to the step that covers it. When no generator CLI
 or MCP is installed, walk the author through each step with exact prompts,
 reference manifests, and commands they can run themselves.

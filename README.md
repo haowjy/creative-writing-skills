@@ -13,7 +13,7 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
 
 ## Experimental
 
-These are new and may change. All three are skills; ask for them by name.
+These are new and may change. All three are skills that agents won't start on their own: type `/` and the name, or turn the skill on in a chat app.
 
 - **`screen-and-sound-craft`**: move a story between media. Turn a scene into storyboard beats, key images and a sound plan; write prose from a video, images or a piece of music; or get a review of a cut or mix. New for v0.17.0, and not yet tried on a real project.
 - **`media-production`**: make the images, video clips, music, sound effects and voices. It uses the generators you have connected, or gives you the prompts and steps to run yourself, and asks you to approve a spending limit before any paid job. Its timing and sound-placement script needs a shell, Python 3 and FFmpeg. New for v0.17.0, and not yet tried on a real project.

@@ -5,7 +5,7 @@ description: >
   film, video, images, sound, or music: adapting prose to screen or audio,
   writing prose from a clip or track, or reviewing a cut or mix. Not for
   prose-only work. To generate media, add `/media-production`.
-model-invocable: true
+model-invocable: false
 metadata:
   type: reference
 ---
@@ -20,7 +20,7 @@ Only the physical levers of each medium differ.
 
 Keep this skill generator-agnostic. For tool selection, model guardrails,
 API/CLI execution, and deterministic FFmpeg/audio assembly, load
-`/media-production`.
+`/media-production`, or ask the author to start it if you can't.
 
 ## Pick the Entry Mode
 

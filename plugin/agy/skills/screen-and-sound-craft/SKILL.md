@@ -16,7 +16,7 @@ Only the physical levers of each medium differ.
 
 Keep this skill generator-agnostic. For tool selection, model guardrails,
 API/CLI execution, and deterministic FFmpeg/audio assembly, load
-`/media-production`.
+`/media-production`, or ask the author to start it if you can't.
 
 ## Pick the Entry Mode
 

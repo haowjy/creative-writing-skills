@@ -150,7 +150,7 @@ Claude.ai).
 - **Generators make the material; FFmpeg sets the timing.** No generator we
   reviewed documents reliable control over the exact frame of a flash, freeze,
   silence, or hit, so `scripts/impact_assemble.py` places those afterward.
-- **Prose-only work should load neither.** Their screen and music vocabulary
+- **The author starts them; agents don't** (`model-invocable: false`). Their screen and music vocabulary
   could leak into fiction as screenplay language. The few ideas that seemed
   useful for prose are short additions to `creative-writing-craft` and
   `story-planning`; whether they improve drafts is untested.
