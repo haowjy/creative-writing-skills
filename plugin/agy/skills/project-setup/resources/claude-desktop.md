@@ -11,9 +11,12 @@ Add the marketplace from the repository: **Customize** → **Personal plugins**
 enter `haowjy/creative-writing-skills`, then sync and install the
 **creative-writing-skills** plugin.
 
-To load skills one at a time instead, download the `.skill` files from the
+To install from a single download instead of connecting GitHub, download
+`creative-writing-skills-plugin.zip` from the
 [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest)
-and use **Customize** → **Skills** → **+** → **Upload skill**.
+and use **Customize** → **Personal plugins** → **+** → **Upload plugin**. To
+load individual skills one at a time, download the `.skill` files from the same
+release and use **Customize** → **Skills** → **+** → **Upload skill**.
 
 ## First Session
 

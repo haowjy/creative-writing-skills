@@ -127,7 +127,8 @@ automatically.
   other. Run the project's link check (`/md-validation`) once the editing pass
   is done. A fact recorded on one page and contradicted on three others
   misleads the next session more than no record at all.
-- **Send help for searches too big to do yourself:** an `explorer` for a topic
+- **Send help for searches too big to do yourself (where you have subagents):**
+  an `explorer` for a topic
   spread across a large lore bible or under several names, a `session-miner`
   for what the author said in an earlier conversation that nobody wrote down.
   Record what you settle from its findings with the conversation it came from,

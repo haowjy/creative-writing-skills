@@ -67,5 +67,7 @@ jobs:
           done
           exit $error
 
-      - name: Build Claude.ai skill packages
-        run: python3 scripts/create_skill_zips.py
+      - name: Build Claude.ai skill and plugin packages
+        run: |
+          python3 scripts/create_skill_zips.py
+          python3 scripts/create_plugin_zip.py

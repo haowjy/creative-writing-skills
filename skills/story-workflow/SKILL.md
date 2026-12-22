@@ -24,8 +24,9 @@ can drift from what they wanted in a way no reviewer will catch, and the
 longer it runs, the more they have to unpick. So show each draft or revision
 and wait for their call before the next one.
 
-`/writing-loop` (autonomous chapter production) and `/swarm` (wide parallel
-coverage) are how the author hands you more than one step at a time. Settle
+Where your host runs subagents, `/writing-loop` (autonomous chapter production)
+and `/swarm` (wide parallel coverage) are how the author hands you more than
+one step at a time. Settle
 the plan with them first: `/writing-loop` says what its plan covers, and for a
 swarm, propose the lanes (each worker's one job) from `/writing-loop`
 `resources/swarm-strategies.md`. Once they confirm, the plan is their call, and

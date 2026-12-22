@@ -17,6 +17,8 @@ from pathlib import Path
 
 EXCLUDED_PARTS = {".DS_Store", "__pycache__", ".git"}
 EXCLUDED_SUFFIXES = {".pyc"}
+# Multi-agent-only skills can't run on Claude.ai, which has no subagents.
+EXCLUDED_SKILLS = {"writing-loop", "swarm", "handoff", "shared-workspace"}
 
 
 def should_exclude(path: Path) -> bool:
@@ -36,9 +38,15 @@ def find_skill_dirs(repo_root: Path) -> list[Path]:
 
     skill_dirs = []
     if skills_root.exists():
-        # A skill that ships a CLI (`scripts/`) can't run on Claude.ai, which has no shell.
+        # A skill that ships a CLI (`scripts/`) or requires subagents can't run on Claude.ai.
         skill_dirs.extend(
-            sorted(d for d in skills_root.iterdir() if d.is_dir() and not (d / "scripts").is_dir())
+            sorted(
+                d
+                for d in skills_root.iterdir()
+                if d.is_dir()
+                and not (d / "scripts").is_dir()
+                and d.name not in EXCLUDED_SKILLS
+            )
         )
 
     return skill_dirs
