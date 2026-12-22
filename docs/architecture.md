@@ -158,8 +158,9 @@ Claude.ai).
 - **Mocking a scene is its own skill.** `scene-blocking` answers questions about
   prose scenes too, with nothing generated, so it doesn't sit inside
   `media-production`. It starts from the cheapest level: a text map
-  is enough for one or two people, so 3D is for groups, sightlines, cameras and
-  timing.
+  is enough for one or two people, and a flat drawing for a single question about
+  sight or reach. 3D is for groups, cameras, timing, and sight that depends on
+  height and position together.
 - **The kit is code, not instructions.** The first mock took about 18 KB of
   script, mostly figures and animation. With those in `scripts/blockout.js`, a
   scene file is about 2 KB, and the kit checks framing, reach and sightlines that
@@ -230,7 +231,7 @@ on their own.
 | `creative-research` | Primary-source factual grounding for fiction |
 | `screen-and-sound-craft` | *(Experimental)* Generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose ↔ screen/keyframes ↔ audio/music`) |
 | `media-production` | *(Experimental)* Guided media generation workflow, pre-spend approval gate, failure-mode guardrails (audio-first, pixel-locked Keyframe A→B, video-as-in-betweener, deterministic post-assembly), dated backend reference, and local FFmpeg helper (`scripts/impact_assemble.py`) |
-| `scene-blocking` | *(Experimental)* Grey 3D mocks in Baku (headless Blender), as stills or short video, with sightline, reach and framing checks (`scripts/blockout.js`) |
+| `scene-blocking` | *(Experimental)* Flat drawings with sight and reach checks (`scripts/flat.mjs`), and grey 3D mocks in Baku (headless Blender), as stills or short video (`scripts/blockout.js`) |
 | `project-setup` | User-invoked one-time onboarding (`AGENTS.md`, KB layout, initial style files) |
 
 ---

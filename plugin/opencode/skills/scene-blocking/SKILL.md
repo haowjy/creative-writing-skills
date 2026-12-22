@@ -1,7 +1,7 @@
 ---
 name: scene-blocking
 description: |
-  Experimental. Load to mock a scene with grey 3D figures in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays from different cameras.
+  Experimental. Load to mock a scene as a flat drawing, or with grey 3D figures in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays from different cameras.
 metadata:
   type: reference
 ---
@@ -17,15 +17,21 @@ and a finished look hides it.
 1. **Text map:** one or two people, or a simple room. Write zones, facing and
    cover in a note (`/creative-writing-skills:creative-writing-craft`,
    `resources/action-and-blocking.md`). Stop here if it settles the question.
-2. **Stills:** where a group stands, who can see or reach whom, what a camera
-   would show. Pick the moments that matter, with a labelled plan from above and a
-   few views.
-3. **Moving mock:** order, cause, timing, or how the shots cut together.
+2. **Flat drawing:** one question about sight, reach or distance that a view from
+   above or from the side can hold. Use the side view for height: under a wagon,
+   over a wall, up on a balcony. List the positions and let
+   `node <skill-folder>/scripts/flat.mjs scene.json drawing.svg` test the lines and
+   draw them; `--help` gives the format. Trust what it prints over your reading of
+   the picture. It needs only Node, not Baku.
+3. **3D stills:** sight that depends on height and position at once, where a group
+   stands, or what a camera would show. Pick the moments that matter, with a
+   labelled plan from above and a few views.
+4. **Moving mock:** order, cause, timing, or how the shots cut together.
    Usually 10–30 seconds: mock the turn, not the whole scene.
 
 ## Make the Mock
 
-**Build on Astra (OpenAI; `astra` in Meridian) if you can.** It is the model
+**Build 3D on Astra (OpenAI; `astra` in Meridian) if you can.** It is the model
 people report the best Blender results from. If you're running on something else,
 spawn the build on Astra where your app lets you choose a subagent's model, or
 suggest the author switch before you start. If neither is possible, carry on.
@@ -42,7 +48,7 @@ each revision compare every shot with the last sheet, not only the one you chang
    the kind of scene you have.
 4. **Give each shot one job.** Put a cause and its result, or a threat and its
    target, in the same frame when the viewer has to connect them.
-5. **Build, check, look.** Open `resources/baku.md`. Clear or explain every
+5. **Build, check, look.** For 3D, open `resources/baku.md`. Clear or explain every
    problem the kit reports, then look at a contact sheet with the start, turn and
    end of every shot.
 6. **Get a cold look when the mock carries a decision.** Give someone who hasn't

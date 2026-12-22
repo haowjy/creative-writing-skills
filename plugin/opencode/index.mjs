@@ -133,7 +133,7 @@ const DATA = {
     {
       "directory": "scene-blocking",
       "name": "scene-blocking",
-      "description": "Experimental. Load to mock a scene with grey 3D figures in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays from different cameras.\n"
+      "description": "Experimental. Load to mock a scene as a flat drawing, or with grey 3D figures in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays from different cameras.\n"
     },
     {
       "directory": "screen-and-sound-craft",

@@ -17,7 +17,7 @@ These are new and may change. All four are skills that agents won't start on the
 
 - **`screen-and-sound-craft`**: move a story between media. Turn a scene into storyboard beats, key images and a sound plan; write prose from a video, images or a piece of music; or get a review of a cut or mix. New for v0.17.0, and not yet tried on a real project.
 - **`media-production`**: make the images, video clips, music, sound effects and voices. It uses the generators you have connected, or gives you the prompts and steps to run yourself, and asks you to approve a spending limit before any paid job. Its timing and sound-placement script needs a shell, Python 3 and FFmpeg. New for v0.17.0, and not yet tried on a real project.
-- **`scene-blocking`**: mock a scene with plain 3D figures, as stills or a short video. See where everyone stands, check who can see or reach what, and try a fight, chase or conversation from different cameras. It needs a shell and [Baku](https://github.com/anomalyco/baku), a free tool that runs Blender for agents. New for v0.17.1. Tried on two parts of one fight scene so far.
+- **`scene-blocking`**: mock a scene as a flat drawing, or with plain 3D figures as stills or a short video. See where everyone stands, check who can see or reach what, and try a fight, chase or conversation from different cameras. It needs a shell with Node; the 3D part also needs [Baku](https://github.com/anomalyco/baku), a free tool that runs Blender for agents. New for v0.17.1. Tried on two parts of one fight scene so far.
 - **`arc-loop`**: plan and draft a whole multi-chapter arc or book quickly. It researches and questions the plan with you first, then stops for your call on a Chapter 1 voice pilot. After that it drafts forward without going back to polish, with regular checkpoints and a review of the whole arc at the end.
 
 ## Quick Start
@@ -53,7 +53,7 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 
 ## New for v0.17
 
-- **Mock a scene in 3D (v0.17.1):** `scene-blocking`, described under [Experimental](#experimental).
+- **Mock a scene (v0.17.1, flat drawings added in v0.17.2):** `scene-blocking`, described under [Experimental](#experimental).
 - **Two experimental skills for screen and sound:** `screen-and-sound-craft` and `media-production`, described under [Experimental](#experimental).
 - **Small additions to the fiction craft guides:** skipping from windup to consequence in a fight, showing the listener when a line lands, giving an ordinary act tension without inventing a threat, ending a scene while the reader still wants more, and building a motif from fragments. They come from film, animation and music, and whether they improve prose is untested.
 - **More skills as single downloads:** `.skill` files now include skills that come with scripts, such as `ai-checker` and `writing-sync`. The scripts still need a shell to run.
@@ -252,7 +252,7 @@ Five older agents also still ship for existing setups; see [Deprecated and Remov
 | **nonfiction-writing** | Nonfiction craft across forms (articles, essays, profiles, speeches, explainers, tutorials, reviews, research): reader jobs, five craft levers, sourced research notes, form failure modes, and structure-first revision |
 | **screen-and-sound-craft** | *(Experimental)* Visual, animation, film, sound, and music storytelling craft plus cross-medium translation (prose → beats/keyframes/sound, video/images → prose, audio/music → story) |
 | **media-production** | *(Experimental)* Guided media generation workflow and guardrails (pre-spend approval gate, audio-first timing, Keyframe A→B locking, video-as-in-betweener, deterministic FFmpeg post-assembly, and backend references) |
-| **scene-blocking** | *(Experimental)* Grey 3D mocks of a scene in Baku (headless Blender), as stills or short video: positions, sightlines, reach, camera angles and timing |
+| **scene-blocking** | *(Experimental)* Mocks of a scene, as a flat drawing or in grey 3D with Baku (headless Blender): positions, sightlines, reach, camera angles and timing |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
 The plugin also ships general skills. `muse` loads `intent-modeling`, `grill`, `swarm` and `md-validation` when it needs them. Start the others yourself with `/<name>`: `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships), `explore-and-engage`, `research-web`, `knowledge-layers`, and `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell to run their scripts.
