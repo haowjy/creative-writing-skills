@@ -24,6 +24,11 @@ differ.
   rulings. Drafts and trials never land there as fact.
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the
   project's planning notes, marked as proposals, or in the work directory.
+- **External research and inspiration** (real-world history, primary sources,
+  legends, domain mechanics, comparable works) live durably in the project's
+  research folder (`research/` inside the story-notes folder, `kb/research/` in
+  the default layout, or a root `research/` folder), marked as reference
+  material — never canon until adopted (`/creative-research`).
 - **Character state** comes from accepted chapters and rulings, never drafts.
   Earlier events are content, not stale history: grow a character's page chapter
   by chapter and keep earlier states when facts change over story time.

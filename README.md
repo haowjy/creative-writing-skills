@@ -50,7 +50,7 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 - **`grill`** — stress-test a chosen premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through open decisions one by one.
 - **`character-sim`** — talk directly to a character in voice to discover how they speak or pressure-test a relationship before writing the scene.
 - **`reader-sim`** — drop a clean draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
-- **`creative-research`** — ground a scene in primary sources, historical detail, cultural texture, or how other authors handled similar material.
+- **`creative-research`** — shift into grounding and inspiration research: check prior project research, mine real-world events, primary sources, legends, domain mechanics, and other books/media (directly or via parallel `web-researcher`s), synthesize what to borrow/avoid/drop, and save durably apart from canon.
 
 ## New for v0.17
 
@@ -244,7 +244,7 @@ Four older agents also still ship for existing setups; see [Deprecated and Remov
 | **arc-loop** | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: parallel planning and research (`/swarm`) + deep `/grill`, mandatory Chapter 1 voice pilot, one `writer` pass per chapter (noting later continuity retcons in a log instead of stopping to rewrite earlier chapters), checkpoints every 3 to 5 chapters, and a whole-arc audit |
 | **reader-sim** | Blind first-time reader simulation from a specified persona (`resources/fiction.md` and `resources/nonfiction.md`) |
 | **character-sim** | In-character conversation for voice and relationship testing |
-| **creative-research** | Research for factual grounding: historical detail, cultural texture, domain accuracy, how other authors handled similar material |
+| **creative-research** | Mode-shift for grounding and inspiration research: checks prior research first, mines real-world events, primary sources, legends, domain mechanics, and other books/media (directly or via parallel `web-researcher`s), synthesizes borrow/don't-copy/done-to-death + contradictions, and files durably apart from canon |
 | **project-setup** | One-time guided setup (you start it): interviews you, then creates `AGENTS.md`, the kb layout, and style files |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
 | **nonfiction-writing** | Nonfiction craft across forms (articles, essays, profiles, speeches, explainers, tutorials, reviews, research): reader jobs, five craft levers, sourced research notes, form failure modes, and structure-first revision |

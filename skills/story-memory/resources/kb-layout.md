@@ -27,6 +27,10 @@ beside the domain they govern, such as `world/vocab.md`.
 **Issues**: tracked writing problems that span multiple chapters (recurring
 tics, pacing patterns, continuity errors). See `resources/writing-issues.md`.
 
+**Research**: durable external grounding and inspiration — real-world history,
+primary sources, legends, domain mechanics, and other books/media (`/creative-research`).
+Raw material, **never canon** until the author adopts a detail into the story.
+
 ## Page Conventions
 
 ### One Concept Per Document
@@ -63,6 +67,9 @@ kb/
     <sample-name>.md       # author prose samples for style analysis
   issues/
     <issue-name>.md        # tracked writing problems
+  research/
+    <topic>.md             # durable external grounding & inspiration (not canon)
+    sources/               # saved source snapshots/excerpts linked from topic notes
   atlas/
     <map-name>.html        # browsable story maps (/atlas), linking by relative path (e.g. ../characters/amber.md)
 ```
@@ -134,11 +141,14 @@ question.
 ## What Belongs in KB vs Work
 
 The kb records accepted prose and the author's rulings: what holds now,
-updated or removed whenever the author changes course. Draft iterations and
-critique reports stay in the work directory. Brainstorm options, proposals,
-and trials go where the project keeps planning notes, marked as proposals,
-or in the work directory when it has none. Extract
-the facts an accepted chapter establishes with `resources/fact-extraction.md`.
+updated or removed whenever the author changes course. Durable external
+grounding and inspiration research lives in `kb/research/` (or the project's
+research folder), marked clearly as non-canon reference material so later
+chapters and sessions can reuse it. Draft iterations and critique reports stay
+in the work directory. Brainstorm options, proposals, and trials go where the
+project keeps planning notes, marked as proposals, or in the work directory
+when it has none. Extract the facts an accepted chapter establishes with
+`resources/fact-extraction.md`.
 
 The work directory is the project's own work location if it has one, else the
 session's work directory if your runtime provides one, else `work/` in the

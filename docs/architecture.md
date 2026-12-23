@@ -236,7 +236,7 @@ installed for backward compatibility so older setups don't break, configured
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
 | `character-sim` | POV-scoped in-character voice and relationship testing |
-| `creative-research` | Primary-source factual grounding for fiction |
+| `creative-research` | Grounding and inspiration mode-shift (prior research, real-world events, primary sources, legends, domain mechanics, and other works, saved durably apart from canon) |
 | `screen-and-sound-craft` | *(Experimental)* Generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose ↔ screen/keyframes ↔ audio/music`) |
 | `media-production` | *(Experimental)* Guided media generation workflow, pre-spend approval gate, failure-mode guardrails (audio-first, pixel-locked Keyframe A→B, video-as-in-betweener, deterministic post-assembly), dated backend reference, and local FFmpeg helper (`scripts/impact_assemble.py`) |
 | `scene-blocking` | *(Experimental)* Flat drawings with sight and reach checks (`scripts/flat.mjs`), and grey 3D mocks in Baku (headless Blender), as stills or short video (`scripts/blockout.js`) |

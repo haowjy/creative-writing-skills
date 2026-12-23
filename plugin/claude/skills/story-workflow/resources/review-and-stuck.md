@@ -24,10 +24,11 @@ spots before they cost chapters of drafting.
     continuity.
   - `character-sim` for in-character voice, motive, and relationship pressure
     tests before outlining or drafting a confrontation.
-  - `explorer` (existing durable docs, KB, prior decisions) and `web-researcher`
-    (loading `/creative-writing-skills:creative-research` for real-world texture and contradictions
-    with the pitch's assumptions) before locking a premise that rests on canon
-    or real-world mechanics.
+  - `explorer` (existing durable docs, KB, canon, prior decisions, and saved
+    research) and `/creative-writing-skills:creative-research` (directly or via `web-researcher`s) when
+    the premise rests on real-world mechanics, history, or living culture, may
+    sit close to a known work, or needs fresh inspiration — asking for
+    contradictions with the pitch's assumptions.
 - **Tell, don't ask — and don't silently loop:** say in a line what you ran and
   fold your synthesis into what you present; the author gets your read, not a
   raw dump of reports. Do not chain silent multi-round rewrite-and-recheck
@@ -80,6 +81,8 @@ Tell the author what you think is actually wrong and propose one of these:
   cold-redraft mode).
 - **Break same-axis brainstorming:** load `/creative-writing-skills:brainstorm` to ban the shared
   default assumption and change a real structural variable, spawn 2 to 3
-  `brainstormer`s on distinct angles with that assumption banned, or, when the
-  question is how it reads on the page, run 2 to 3 blind contrasting `writer`
-  takes. Put the fork to the author instead of guessing again.
+  `brainstormer`s on distinct angles with that assumption banned, load
+  `/creative-writing-skills:creative-research` to pull real-world cases, legends, primary sources, and
+  comparable works for fresh grounding, or, when the question is how it reads on
+  the page, run 2 to 3 blind contrasting `writer` takes. Put the fork to the
+  author instead of guessing again.

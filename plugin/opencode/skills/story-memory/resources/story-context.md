@@ -51,6 +51,8 @@ Enough to stay in voice and on canon:
   relationship labels the scene uses. Pass them rather than sending the writer
   to `/creative-writing-skills:shared-dao`, whose lookups can reach terms the POV character hasn't
   learned.
+- **Research facts:** pass the usable facts from research, not the research note
+  itself, when the note discusses unrevealed plans or future twists.
 
 **Limit the brief to what the POV character or narrator can know** when hidden
 facts could steer the prose. A writer told a secret and told not to reveal it
@@ -136,6 +138,21 @@ Constraints, not answers:
 
 Leave out the full project history: workers who receive it tend to return
 conservative ideas that fit neatly into existing patterns.
+
+### Researchers
+
+For `web-researcher` loading `/creative-writing-skills:creative-research` (and `/creative-writing-skills:research-web`):
+
+- **Territory and question:** one concrete, non-overlapping scope (real-world
+  events/primary sources/legends, domain mechanics, or comparable works and
+  reader reception)
+- **Story stakes and constraints:** what the story is trying to make a reader
+  feel, hard constraints, and current assumptions to pressure-test for
+  contradictions
+- **What you already have:** relevant prior research paths so it builds on them
+  instead of repeating them
+- **Output path:** exact file path for the report (and its sibling `sources/`),
+  leaving shared indexes and `AGENTS.md` to the caller
 
 ### Knowledge Maintenance
 

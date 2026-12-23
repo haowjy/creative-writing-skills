@@ -56,12 +56,13 @@ Organize and outline direction with `/story-planning`, keeping confirmed
 decisions apart from trials (`/story-memory`). Before locking a major premise,
 chapter plan, or beat sheet, ground it on both sides:
 
-- **Durable docs and real-world mechanics:** spawn `explorer` when the project
-  has existing KB pages, canon, prior decisions, or saved references that bear
-  on the premise, and `web-researcher` (loading `/creative-research`) whenever
-  the pitch rests on physical, geographic, historical, or domain mechanics —
-  asking specifically for concrete real-world texture and **contradictions with
-  what the pitch assumes**.
+- **Durable docs:** check the KB pages, canon, prior decisions, and saved
+  research that bear on the premise (spawn `explorer` when that is wide).
+- **Real world and prior works:** load `/creative-research` when the premise
+  rests on real-world mechanics, history, or living culture, when it may sit
+  close to a known work, or when the author wants fresh inspiration — asking for
+  **contradictions with what the pitch assumes** and filing findings durably
+  apart from canon.
 - **Premise test:** check reality and internal coherence within the story's own
   rules (off-POV actors, incentives, physics, geography, logistics, and what
   the reader should leave feeling or wondering). Proactively spawn a blind
@@ -99,9 +100,10 @@ real variable or model family, into separate files), read them, and show the
 author the takes with your pick. A wider race is a `/swarm`. Proactively spawn
 `character-sim` when a character move feels plot-forced, when discovering voice
 or motive before outlining a confrontation, or when testing whether a
-relationship has real friction; spawn `web-researcher` (loading
-`/creative-research`) whenever a premise or scene turns on real-world facts,
-history, or domain mechanics.
+relationship has real friction; load `/creative-research` (or spawn
+`web-researcher` with it) whenever a premise or scene turns on real-world facts,
+history, or domain mechanics, or the author wants source material or comparable
+works.
 
 ## Independent Checks and Stuck Loops
 

@@ -43,7 +43,7 @@ const DATA = {
     {
       "directory": "creative-research",
       "name": "creative-research",
-      "description": "Load when a story needs factual grounding the writer doesn't have: historical detail, cultural texture, domain accuracy, or how other authors handled similar material. Pass the question and story context; returns a sourced report the writer can draw from.\n"
+      "description": "Load when a story needs real-world grounding or fresh inspiration: history, primary sources, legends, how a trade works, or how other books and media handled similar material and how readers took it. Checks the project's saved research first; returns sourced finds, kept apart from canon.\n"
     },
     {
       "directory": "creative-writing-craft",

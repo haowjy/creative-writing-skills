@@ -16,8 +16,8 @@ Spawn what needs a context of its own: `explorer` (grounding in existing
 durable docs, KB, and saved references), blind `reader-sim` (on bare premises,
 stripped outlines/beat sheets, or clean drafts), independent `critic`
 (structure, causality, practicality, voice, or continuity), `character-sim`
-(voice or motive tests), `web-researcher` (real-world grounding and
-contradictions with `/creative-research`), optional parallel `brainstormer`s
+(voice or motive tests), `web-researcher` (real-world events, primary sources,
+legends, comparable works, and contradictions with `/creative-research`), optional parallel `brainstormer`s
 (distinct unanchored angles when widening a space or breaking same-axis
 spinning), `kb-lead` (multi-page accepted-work KB passes), and `writer` when a
 fresh context is the point (cold redrafts, POV-isolated scenes where hidden
