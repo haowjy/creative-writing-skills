@@ -54,18 +54,13 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 
 ## New for v0.17
 
+- **`muse` / `spark` split, proactive specialist spawns, and `/brainstorm` (v0.17.3–v0.17.4):** `muse` now delegates drafting, redrafting, and parallel takes to `writer` by default (keeping line edits and short examples inline), while `spark` drafts inline via `/spark` and spawns clean-context checks (`explorer`, `reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) preferring lighter models, with direct `web` access. Removed the 1-review-per-stretch cap and prose-only review gate so both proactively check bare pitches, stripped outlines/beat sheets, and substantial drafts (without chaining silent rewrite loops). Added `/brainstorm` (from `meridian-base` `v0.35.4`), dual pre-draft grounding (`explorer` on durable docs + `web-researcher` for real-world texture and contradictions), and `creative-writing-craft/resources/psychology-and-minds.md` (behavioral human psychology and non-human Umwelt/killjoy grounding).
 - **Mock a scene (v0.17.1, flat drawings added in v0.17.2):** `scene-blocking`, described under [Experimental](#experimental).
 - **Two experimental skills for screen and sound:** `screen-and-sound-craft` and `media-production`, described under [Experimental](#experimental).
 - **Small additions to the fiction craft guides:** skipping from windup to consequence in a fight, showing the listener when a line lands, giving an ordinary act tension without inventing a threat, ending a scene while the reader still wants more, and building a motif from fragments. They come from film, animation and music, and whether they improve prose is untested.
 - **More skills as single downloads:** `.skill` files now include skills that come with scripts, such as `ai-checker` and `writing-sync`. The scripts still need a shell to run.
 
-## What's New in v0.15
-
-- **Proactive cowriter by default, autonomous loops on opt-in:** `muse` drafts and revises with you draft by draft, raises continuity or logic problems unasked, and runs a check only when it can name a specific concern (at most one blind `reader-sim` or `critic` per scene or draft by default). Invoke `/writing-loop` for autonomous single-chapter polish or `/arc-loop` *(experimental)* for a multi-chapter zero-draft sprint. When a scene stalls (repeat rejections, confirmed blind-reader misreads, or tweaking words without fixing the scene), `/story-workflow` proposes rethinking the scene's premise or beats—or cold-redrafting in a fresh context—instead of polishing in circles.
-- **Wider fiction craft, pacing styles, and evidence-backed AI tells:** `creative-writing-craft` is now one shared craft guide for `writer` and `critic`, supporting quiet, cozy, slice-of-life, progression/building, mystery, slow-burn, episodic, four-part (*kishōtenketsu*), and mosaic pacing alongside plot-driven arcs—plus wider POV, exposition, emotional directness in dialogue, comedy, and linked `.context/<chapter>-blocking.md` spatial notes tracking where characters stand and move. `writing-principles/resources/ai-tells.md` replaces folklore bans (like "never name emotions") with measured LLM story and prose defaults, and lets your accepted pages override generic rules.
-- **Standalone `/worldbuilding` and first-principles structure:** `/worldbuilding` separates established, withheld (with observable clues), and open world facts, replaces bare class/cultural labels with concrete daily beliefs and constraints, and tracks who knows what in `common-knowledge.md` without leaking secrets to limited-POV drafters. `story-planning` flattens architecture into two guides (`story-architecture.md` and `outlining.md`) focused on what the reader came for, structural levers, and symptom diagnosis rather than fixed templates.
-- **Nonfiction beyond thesis-first articles:** `press` and `nonfiction-writing` now work across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces—adapting structure, proof, pacing, and stance to what the reader came to do, with form-specific failure checks and empirical nonfiction AI tells.
-- **Cleaner reviews, chapter notes, and packaging:** `reader-sim` stays purely experiential (no craft/AI-tell skills, no prior review scores or verdicts anchoring fresh reads), `story-memory` supports inline drafting notes, `.context/` working notes, and margin comments (shipping `clean_read.py` to strip drafting notes for review and `comment.py` for margin threads), `web-researcher` handles web research, and releases now include a single uploadable `creative-writing-skills-plugin.zip` alongside individual `.skill` files. See [CHANGELOG.md](CHANGELOG.md) for details.
+For earlier releases (`v0.16`, `v0.15`, and before), see [CHANGELOG.md](CHANGELOG.md).
 
 ## Deprecated and Removed
 
@@ -73,7 +68,7 @@ Changes since v0.14 that may affect an older setup. The deprecated agents still 
 
 | Name | Status | Use instead |
 |---|---|---|
-| `brainstormer` agent | Deprecated in v0.14 | `subagent` with `/story-planning` |
+| `brainstormer` agent | Deprecated in v0.14 | `subagent` with `/brainstorm` and `/story-planning` |
 | `outliner` agent | Deprecated in v0.14 | `subagent` with `/story-planning` |
 | `continuity-checker` agent | Deprecated in v0.14 | `critic`, asked for a continuity pass, with `/shared-dao` |
 | `style-creator` agent | Deprecated in v0.14 | `muse` directly, or `subagent`, with `/creative-writing-craft` |
