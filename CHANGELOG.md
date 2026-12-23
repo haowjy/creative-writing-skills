@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.8] - 2026-12-23
+
 - Added `/rethink-spine` (`skills/rethink-spine/SKILL.md`, `metadata.type: mode-shift`), a dual-mode whole-stack story spine teardown skill (lead/author mode and spawned `critic` mode) for when a story stays flat after revision, patches and lore excuses keep piling up, or the author wants to destroy to create: inspects draft, outlines, KB, plans, and author sparks through four foundation lenses, pairs a fresh high-level `critic` with a blind `reader-sim` (plus optional `/creative-research`), separates author bedrock from inherited scaffolding, and presents 2–3 genuinely distinct foundations (including simplify-in-place and destroy-to-create) before any rewrite. Wired `rethink-spine` into `muse`, `spark`, `critic`, `review-and-stuck.md`, and `story-context.md`, added `first-principles` to `muse`, `spark`, and `press`'s `available:` lists, and tightened `/creative-research`'s frontmatter description.
 
 ## [0.17.7] - 2026-12-23
