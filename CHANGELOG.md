@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.14] - 2026-12-23
+
 - `writer`, `brainstormer`: `glm-flash` is now a backup above `kimi`.
 - `character-sim`: `deepseek` is a new backup above `kimi`.
 
