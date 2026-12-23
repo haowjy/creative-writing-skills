@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.5] - 2026-12-23
+
 - Restored `brainstormer` as an optional subagent for parallel, fresh-context brainstorming angles without chat anchoring (pre-loaded with `/brainstorm`, `/story-planning`, `/story-memory`, and `/intent-modeling`, with `/worldbuilding`, web search `web: allow`, and creative cross-family `models:`), wired into `muse`, `spark`, `/story-workflow`, `/story-planning`, `/arc-loop`, and `swarm-strategies.md`.
 
 ## [0.17.4] - 2026-12-23
