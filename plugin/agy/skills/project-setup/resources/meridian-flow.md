@@ -27,9 +27,7 @@ When `project-setup` is run inside an existing Flow Space:
   `kb/vocab.md` terms. Merge updates into the starter `AGENTS.md` without
   overwriting Flow's structure.
 - **Do not create `work/` or `scratch/` folders:** Flow auto-manages
-  `.meridian/scratch/` and strips inline comments (`<!-- ... -->`, `%% ... %%`)
-  automatically on review reads, so no local work folder or comment-stripping
-  scripts are needed.
+  `.meridian/scratch/`, and review reads leave inline comments out.
 
 ## First Creative Step
 

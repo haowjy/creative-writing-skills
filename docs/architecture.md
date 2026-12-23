@@ -152,7 +152,7 @@ Claude.ai).
   scene plan as the prose.
 - **Two skills, because they go stale at different speeds.**
   `screen-and-sound-craft` names no generator. `media-production` holds the
-  workflow and keeps model names, prices, and licences in one dated file,
+  workflow and keeps model names, prices, and licenses in one dated file,
   `resources/backends.md`, that can be replaced without touching the craft.
 - **Generators make the material; FFmpeg sets the timing.** No generator we
   reviewed documents reliable control over the exact frame of a flash, freeze,
@@ -207,7 +207,7 @@ flowchart TB
 | `spark` | Solo-drafting fiction partner: drafts and revises prose inline via `/spark` while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) |
 | `press` | Nonfiction partner across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces |
 | `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
-| `critic` | Reviews a clean draft, premise, outline, or beat sheet exhaustively, one topic at a time (structure, character, voice, prose, continuity, facts), writing notes and margin comments as it goes; a brief can narrow it to one topic or edit level |
+| `critic` | Reviews a clean draft, premise, outline, or beat sheet, one topic at a time (structure, character, voice, prose, continuity, facts), writing notes and margin comments as it goes; a brief can narrow it to one topic or edit level |
 | `reader-sim` | Blind critic strictly from the reader's point of view: first read of a draft, bare pitch, or stripped outline as a target persona (zero craft/AI-tell skills, zero intent or doubts) |
 | `character-sim` | In-character conversation for voice discovery and relationship testing |
 | `brainstormer` | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning` + `/worldbuilding`, web search enabled) |
@@ -241,7 +241,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 | `creative-research` | Grounding and inspiration mode-shift (prior research, real-world events, primary sources, legends, domain mechanics, and other works, saved durably apart from canon) |
 | `screen-and-sound-craft` | *(Experimental)* Generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose ↔ screen/keyframes ↔ audio/music`) |
 | `media-production` | *(Experimental)* Guided media generation workflow, pre-spend approval gate, failure-mode guardrails (audio-first, pixel-locked Keyframe A→B, video-as-in-betweener, deterministic post-assembly), dated backend reference, and local FFmpeg helper (`scripts/impact_assemble.py`) |
-| `scene-blocking` | *(Experimental)* Flat drawings with sight and reach checks (`scripts/flat.mjs`), and grey 3D mocks in Baku (headless Blender), as stills or short video (`scripts/blockout.js`) |
+| `scene-blocking` | *(Experimental)* Flat drawings with sight and reach checks (`scripts/flat.mjs`), and gray 3D mocks in Baku (headless Blender), as stills or short video (`scripts/blockout.js`) |
 | `project-setup` | User-invoked one-time onboarding (`AGENTS.md`, KB layout, initial style files) |
 
 ---

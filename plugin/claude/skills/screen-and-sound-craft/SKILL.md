@@ -15,7 +15,7 @@ layer: prose, animation, cinema, and music all turn on arrested expectation,
 contrast after a controlled hold, clear attention, and motif transformation.
 Only the physical levers of each medium differ.
 
-Keep this skill generator-agnostic. For tool selection, model guardrails,
+For tool selection, model guardrails,
 API/CLI execution, and deterministic FFmpeg/audio assembly, load
 `/creative-writing-skills:media-production`, or ask the author to start it if you can't. To see a
 sequence in rough 3D before anything is drawn or generated, use

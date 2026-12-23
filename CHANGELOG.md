@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Removed sentences that defended the setup, argued with nobody, or came from one past project, across the agents and skills. Model notes say what each model is good at and what to watch for, without benchmark names.
+- `/writing-principles`: American English spelling by default; the author's own spelling wins.
+- `/scene-blocking`: the default figure color is `gray`; `grey` still works.
+- `project-setup` in Meridian Flow no longer points to the wrong section for who the story is for.
+
 ## [0.17.16] - 2026-12-23
 
 - `critic` is exhaustive by default: one critic covers structure, character, voice, prose, continuity, and facts, one topic at a time. It keeps a notes file and leaves margin comments on the passages it's about, so it now has write and edit access; the draft stays unchanged. A brief can still narrow it to one topic or edit level.

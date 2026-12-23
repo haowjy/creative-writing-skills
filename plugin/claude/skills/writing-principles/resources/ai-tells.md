@@ -70,7 +70,7 @@ check across an arc, never inside one chapter.
 Unconstrained prompts converge on the same handful of names and roles (Elias,
 Mara, Elara; lighthouse keeper, clockmaker, librarian). One such name means
 nothing. Draw names and trades from a grounded candidate set built for the
-setting; ban lists alone just displace models to their next favorites.
+setting.
 
 ## Prose-Level Tells
 
@@ -94,9 +94,8 @@ setting; ban lists alone just displace models to their next favorites.
   burden, light/dark for knowledge, or water/drowning for overwhelm. The tell
   is frequency and predictability, not a single use.
 
-## Not Reliable: Word-Level "Slop Lists"
+## Single Words
 
 Lists of individual words (*delve, tapestry, testament, nuanced*) are not
-reliable AI detection signals: they shift every model version, flip with
-prompting, and confound genre. Use them honestly as editorial taste preferences
-(*"not for this voice"*), never as evidence of authorship.
+evidence of AI authorship. Flag one only as a taste note
+(*"not for this voice"*).

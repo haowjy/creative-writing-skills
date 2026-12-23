@@ -128,8 +128,8 @@ hasn't chosen one:
 
 ## When Reviewing a Draft
 
-- Does a speaker know a fact or use a word they had no way to get? An
-  articulate villager isn't an error.
+- Does a speaker know a fact or use a word they had no way to get? Judge what
+  they know, not how well they speak.
 - Across the story so far, does a group the reader spends time with speak with
   one mind? One scene doesn't need a dissenter.
 - In a rigorous world, do the stated departures change what characters risk,

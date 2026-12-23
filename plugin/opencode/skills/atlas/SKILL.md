@@ -78,14 +78,14 @@ export async function runJob(job: Job) { return job.execute(); }
 - **Kinds:** `primary`, `accent`, `teal`, `amber`, `rose`, `violet`, `slate`, `neutral` (default).
 - **Node presets** (combinable attributes): `img="path"`, `video="path"` (outside Flow only), `code="lang"` (renders first fenced block from `## id`), `href="https://..."`, `file="path:line"` (repo-relative display label, not checked on disk), `card="Badge"` (badge + default-collapsed 1-line bullet preview from `## id`), `opens="child-graph-id"` (or another `.html` file; either `opens=` on the node or `- Opens:` in `## id` suffices).
 - **Edges:** `a -> b : "label"` (solid), `a -.-> b : "label"` (dashed), `a ==> b : "label"` (thick accent). An endpoint is a node declared in this graph or any item defined elsewhere on the page (a card, milestone, or another graph's node), which the graph then shows with that item's title, kind, and details. Inline declarations on edges (`a["Label"]:::teal -> b["Label"]`) are also supported.
-- **Group shorthand:** `group pallet "Pallet Household" : amber ditto oak` places existing nodes or page items in a group on one line, with no `end`.
+- **Group shorthand:** `group harbor "Harbor Household" : nadia ilya tobin` places existing nodes or page items in a group on one line, with no `end`.
 - **Details:** `## <node-id>` (or `### <node-id>`) at the bottom of the graph block holds full Markdown, including fenced code blocks, `- Opens: <target>`, `- Link: <url>`, and `- File: <path>`.
 
 ### Visual Blocks
 
-Every `::: <directive>` block closes with a bare `:::` line (directives do not nest). Open `resources/blocks.md` only if you need copyable recipes beyond these summaries. Heavy renderers load only when present on the page:
+Every `::: <directive>` block closes with a bare `:::` line (directives do not nest). Open `resources/blocks.md` only if you need copyable recipes beyond these summaries.
 
-- **Cards (`::: cards [id] "Title" [cols=2|3|4]`):** Responsive filterable card grid (`cols` accepts only `2`, `3`, or `4` — omit for default, never `cols=1`) with `### Card Title {#id .kind} [Tag]` headings, 3-line clamped Markdown prose (full body opens in the inspector or full-page view), `- Key: Value` footer facts, an `Open <target> ↘` button when `- Opens:` is set, and tag filter chips.
+- **Cards (`::: cards [id] "Title" [cols=2|3|4]`):** Responsive filterable card grid (`cols` accepts only `2`, `3`, or `4` — omit for default) with `### Card Title {#id .kind} [Tag]` headings, 3-line clamped Markdown prose (full body opens in the inspector or full-page view), `- Key: Value` footer facts, an `Open <target> ↘` button when `- Opens:` is set, and tag filter chips.
 - **Timeline (`::: timeline [id] "Title"`):** Chronological roadmap with `## Era` groups, `- [Status] **Milestone** — Summary` rows, automatic status filter chips, and collapsible indented sub-bullets.
 - **Stats (`::: stats ["Title"]`):** Headline KPI strip with `- **Value** Label (optional delta)` items (also accepts `- **Value** — Label` or `- Value | Label | Delta`).
 - **Chart (`::: chart "Title" height=340`):** Raw Apache ECharts `option` JSON object (bar, line, scatter, Sankey, treemap, heatmap).
@@ -101,20 +101,20 @@ Define a thing once and point at it everywhere else. Shared IDs populate inspect
 
 ```markdown
 ::: cards cast "Cast"
-### Amber {#amber .primary} [Pallet]
-Cloned psychic raised in Pallet Town.
+### Nadia {#nadia .primary} [Harbor]
+Shipwright raised in the harbor town.
 :::
 
 ::: graph relations "Relationships"
-oak["Professor Oak"]:::slate
-group pallet "Pallet Household" : amber oak
-amber -> oak : "mentored by"
+tobin["Master Tobin"]:::slate
+group harbor "Harbor Household" : nadia tobin
+nadia -> tobin : "mentored by"
 :::
 ```
 
 - **Views:** a graph's first token is its ID. Other visual blocks take an explicit ID as the first bare token *before a quoted title or option* (`::: cards cast "Cast Roster"`, ```` ```mermaid lifecycle "Spawn Lifecycle" ````); give an explicit ID to any view targeted by `focus:`, `Opens:`, or `#id`, because derived IDs append `-2` if a heading already uses the same title.
-- **Items:** add `{#id .kind}` to a card heading (`### Amber (Ambertwo) {#amber .primary} [Pallet]`), a timeline milestone (`- [Published] **Arc 00** {#arc00} — Lab escape`), or a shot region label (`region: 10,20,30,40 | Header {#shot-header} | Note`). Without `{#id}`, the ID is derived from the title. A labeled graph node (`oak["Professor Oak"]`) defines an item too; a bare `oak` line or edge endpoint only points at one.
-- **References:** a graph edge or group member names any item; a timeline row `- @arc00` (or `- [Published] @arc00`, with no trailing text — it pulls the item's title and first paragraph automatically) repeats an item; a prose link `[Amber](#amber)` targets any item, view, or heading; `Opens:` targets a view, an item, or another `.html` file.
+- **Items:** add `{#id .kind}` to a card heading (`### Nadia {#nadia .primary} [Harbor]`), a timeline milestone (`- [Published] **Arc 00** {#arc00} — The storm`), or a shot region label (`region: 10,20,30,40 | Header {#shot-header} | Note`). Without `{#id}`, the ID is derived from the title. A labeled graph node (`tobin["Master Tobin"]`) defines an item too; a bare `tobin` line or edge endpoint only points at one.
+- **References:** a graph edge or group member names any item; a timeline row `- @arc00` (or `- [Published] @arc00`, with no trailing text — it pulls the item's title and first paragraph automatically) repeats an item; a prose link `[Nadia](#nadia)` targets any item, view, or heading; `Opens:` targets a view, an item, or another `.html` file.
 - **Fields:** `- Opens:`, `- File:`, and `- Link:` lines set the same fields in graph `## id` details, cards, and timeline sub-bullets; any other `- Key: Value` line is a fact row.
 
 ## Validate and Deliver

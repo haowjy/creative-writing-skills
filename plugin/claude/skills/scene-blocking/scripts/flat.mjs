@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const HELP = `node flat.mjs scene.json drawing.svg
 
-Checks who can see or reach what, prints the answers, and draws them to scale. Metres throughout.
+Checks who can see or reach what, prints the answers, and draws them to scale. Meters throughout.
 
 view    "top" (x right, y up the page) or "side" (x right, y is height; the ground is y = 0)
 solids  things that block sight. Give each a name and one of:
@@ -15,7 +15,7 @@ people  top:  { "name", "at": [x, y], "face": degrees }   0 faces right, 90 face
         "color" is optional
 points  other things to look at or reach: { "saber tip": [x, y] }
 sight   [["Guard", "saber tip"], ...]        can the first see the second?
-reach   [["Guard", "saber tip", 0.8], ...]   is it within this many metres?
+reach   [["Guard", "saber tip", 0.8], ...]   is it within this many meters?
 sweep   [{ "from": [x0, y0, x1, y1], "to": "saber tip" }]   from how much of this area can it be seen?
 
 Example:
@@ -83,7 +83,7 @@ for (const [a, b] of sight) {
   rays.push({ p, q, c: by.length ? '#c22222' : notes.length ? '#c77700' : '#2a8a3a' });
 }
 for (const [a, b, r] of reach) {
-  if (!Number.isFinite(r)) fail(`reach ["${a}", "${b}"] needs a distance in metres`);
+  if (!Number.isFinite(r)) fail(`reach ["${a}", "${b}"] needs a distance in meters`);
   const p = find(a), q = find(b), d = dist(p, q);
   out.push(`reach  ${a} -> ${b}: ${d <= r ? 'yes' : 'no, short by ' + (d - r).toFixed(2) + ' m'} (${d.toFixed(2)} m, reach ${r} m)`);
 }

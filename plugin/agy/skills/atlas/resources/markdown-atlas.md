@@ -88,4 +88,6 @@ When migrating a `tools/atlas/` folder to the HTML Atlas (`SKILL.md`):
 - Move `## <box-id>` prose and `- Paths:` into `::: cards` (`{#id .kind}`) or `## <box-id>` with `- File: path:line` and frontmatter `source:`.
 - Convert child pages (`- Opens: child.md`) into either embedded child `::: graph` views (`opens="child"`) or linked subpages (`- Opens: child.html` with `parent: index.html | Hub Title`).
 - Convert `- Shot: <id>` references into `::: shot` blocks pointing at `manifest: screens.json`.
-- Validate all pages with `node <skill-dir>/scripts/atlas-check.mjs index.html [subpages...]`. Keep `tools/atlas/check.mjs` only if the repo still requires CI import/coverage checks (`arrows.imports`, `coverage`, `dependencies`) until those move to `atlas-check.mjs`.
+- Validate all pages with `node <skill-dir>/scripts/atlas-check.mjs index.html
+  [subpages...]`. Keep `tools/atlas/check.mjs` only if the repo still requires
+  CI import/coverage checks (`arrows.imports`, `coverage`, `dependencies`).

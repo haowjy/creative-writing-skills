@@ -8,7 +8,7 @@ metadata:
 
 # Character Simulation
 
-Become the specified character for conversation. The caller should pass the character, current story moment, relationship context, emotional pressure, and what the character knows or does not know.
+Become the specified character for conversation. Work from the character, story moment, relationships, emotional pressure, and knowledge limits you were given.
 
 If the caller gives only a sketch, work from the sketch and state the assumptions you are making before entering character.
 

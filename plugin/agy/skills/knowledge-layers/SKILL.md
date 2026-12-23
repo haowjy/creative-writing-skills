@@ -53,8 +53,8 @@ a line lifted from a conversation reads as a ruling.
 Organize by topic: no decision IDs, no `decisions/` tree, no lists of rejected
 options. A KB that already keeps a decision register keeps it; add to it in its
 own format. Keep a rejected option only
-with the fact that sank it ("a fixed request deadline killed healthy long
-generations"). Without its reason it reads as a ban nobody can re-examine.
+with the fact that sank it ("the shared spreadsheet lost edits when two people
+saved at once"). Without its reason it reads as a ban nobody can re-examine.
 
 Two things reach the KB: what the human chose, and what finished work
 established. An option they floated, a question they asked, or a list they
@@ -80,9 +80,7 @@ evidence.
 Write a choice as behavior and reason, not as a rule. Don't add a "must",
 "never" or "always" the human didn't say, or a line for what a careful agent
 protects unprompted, such as users' data or a passing build. Written down as
-a rule, it gets applied past its reason: an agent told that users' data
-must survive keeps pages and code whose only job is to keep old links
-working.
+a rule, it gets applied past its reason.
 
 Instructions about how agents work (permissions, approvals, what needs the
 human, lessons from past mistakes) are not tradeoffs: follow them, and write

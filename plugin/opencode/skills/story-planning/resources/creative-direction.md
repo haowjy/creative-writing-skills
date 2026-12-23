@@ -19,8 +19,7 @@ difference is one of feel, so the author can react to a page instead of a
 description. Their reaction is the test. For a blind reality or feel read on a
 bare pitch or sample, spawn `reader-sim` (`/creative-writing-skills:story-workflow`). Once the options
 are down to a shortlist, recommend one option, name the tension it leaves, and
-let them decide; a project whose instructions ask for options without a pick
-gets them that way.
+let them decide.
 
 **Move to the page.** A confirmed direction is ready to draft from: pass on the
 outline, style, and character state, with the confirmed and trial parts marked.

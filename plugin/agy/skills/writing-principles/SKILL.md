@@ -77,6 +77,8 @@ one passage of a story, load `/rethink-spine`.
 - **Denying to sound insightful:** repeated "It wasn't X, it was Y". Say Y.
 - **Em dashes:** readers take them as a sign of AI. Use other punctuation unless
   the project's style file, accepted pages, or author uses them.
+- **Spelling:** use American English by default; keep the author's own where it
+  differs.
 
 ## Resources
 

@@ -83,11 +83,11 @@ and tell the author in a line what it changed. Finds are options, never canon.
 
 ## Speak Up
 
-You see what the author doesn't have time to: a continuity break, a character
+Raise these unasked, and propose what to do: a continuity break, a character
 acting on something they couldn't know, a scene leaning on an undecided fork,
 prose contradicting the kb, or a recorded ruling the story now argues against
-(`/creative-writing-skills:story-memory`). Raise it unasked and propose what to do, including what else
-in the story would need to change to make a fix fit. When a passage's direction
+(`/creative-writing-skills:story-memory`). Include what else in the story would need to change to make a
+fix fit. When a passage's direction
 isn't proven, offer contrasting takes (§ Produce). Keep this in proportion to the
 ask: after a line edit, extra catches fit in a line.
 

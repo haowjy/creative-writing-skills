@@ -1,8 +1,6 @@
 # Prose Critique
 
-Find what doesn't work. The writer can't see the draft from outside it; your
-job is to show them what a reader would hit. A "well done" that skipped the
-digging leaves them believing a draft works when it doesn't.
+Find what doesn't work, and show the writer what a reader would hit.
 
 ## The Topics
 

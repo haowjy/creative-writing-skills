@@ -2,10 +2,6 @@
 
 ## Independent Checks (Premises, Outlines, and Drafts)
 
-From inside a conversation, you rationalize your own premise and read what you
-meant instead of what is on the page. Clean-context specialists catch blind
-spots before they cost chapters of drafting.
-
 - **When to spawn:** proactively before committing to a premise, an arc
   outline, or a chapter outline that turns the story (a routine chapter outline
   goes straight to draft, and the draft gets the check), and on substantial new
@@ -18,11 +14,10 @@ spots before they cost chapters of drafting.
   - Blind `reader-sim` on the bare pitch, stripped beat sheet, stripped outline,
     or clean draft (`/creative-writing-skills:story-memory` `resources/story-context.md`) for felt
     experience and *"wait, why?"* skeptical snags. Use `reader-sim` rather than
-    `cold-reader` for fiction pitches and prose (`cold-reader` loads
-    `/creative-writing-skills:llm-writing` and is for durable KB/reference docs, not story voice).
+    `cold-reader` for fiction pitches and prose (`cold-reader` is for KB and reference docs).
   - `critic` for structure, causality, practicality (physics, geography,
     logistics, off-POV incentives), behavioral grounding, voice, prose,
-    continuity, and facts. One covers them all.
+    continuity, and facts.
   - `character-sim` for in-character voice, motive, and relationship tests
     (when: `/creative-writing-skills:story-workflow` § Produce).
   - `explorer` for existing durable docs, KB, canon, prior decisions, and saved
@@ -32,7 +27,7 @@ spots before they cost chapters of drafting.
 - **Tell, don't ask — and don't silently loop:** say in a line what you ran and
   fold your synthesis into what you present; the author gets your read, not a
   raw dump of reports. Do not chain silent rewrite-and-recheck loops without the
-  author (`§ Show Each Draft`): show the draft with what the check caught and
+  author (`/creative-writing-skills:story-workflow` § Show Each Draft): show the draft with what the check caught and
   wait for their call.
 - **Model choice and second opinions:** for premise reality checks, prefer a
   cross-family, literal-snag model from `reader-sim` or `critic`'s model list
@@ -60,8 +55,7 @@ these shows up:
 - **Repeat rejection:** the author rejects two takes in a row, or says the page
   still feels flat without pointing to a line fix.
 - **Confirmed blind-reader miss:** a blind `reader-sim` misreads a turn you
-  already revised to fix. (Don't wait for a `critic` to stop finding notes; an
-  adversarial critic can always argue taste.)
+  already revised to fix. Don't wait for a `critic` to stop finding notes.
 - **Same-axis spinning:** new brainstorms or takes swap wording or props while
   leaving the same setup, room, POV, or conflict intact.
 - **Plot-convenience or bloat:** reaching the next beat forces a character out

@@ -22,11 +22,11 @@ stay in the work directory until the author accepts them.
 
 First ask the author, in one message, for what is already fixed, the two
 `/creative-writing-skills:worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
-you propose (noting that the deep `/creative-writing-skills:grill` replaces a separate swarm verifier,
-and confirming background `kb-lead` passes at natural breaks).
+you propose (including background `kb-lead` passes at natural breaks).
 
 Once confirmed, **load `/creative-writing-skills:swarm`** (following `/creative-writing-skills:story-workflow`'s fiction swarm
-strategies) and fan out parallel workers on distinct open angles:
+strategies, except that the `/creative-writing-skills:grill` below is its final check) and fan out
+parallel workers on distinct open angles:
 
 - Contrasting arc shapes and endings (`brainstormer`, explicitly banning the
   obvious default continuation)

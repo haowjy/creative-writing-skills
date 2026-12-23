@@ -10,7 +10,7 @@ neighbors: put a short name on the connection and the sentence in a table under 
 each state.
 
 Mermaid expresses standard diagrams compactly. HTML or SVG allows precise custom composition, and
-Atlas `::: graph` blocks (powered by React Flow) support interactive node cards, collapsible groups,
+Atlas `::: graph` blocks support interactive node cards, collapsible groups,
 and selection coordinated with surrounding prose.
 
 For large diagrams, frame the relevant region initially. Group or separate

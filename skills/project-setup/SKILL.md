@@ -13,8 +13,7 @@ metadata:
 # Project Setup & Onboarding
 
 Onboard the author smoothly from an empty workspace (or an already-scaffolded
-project) to their first real writing step. Keep setup light and conversational
-rather than running a heavy configuration form.
+project) to their first real writing step. Keep setup light and conversational.
 
 ## First: Inspect Silently & Load One Environment Walkthrough
 
@@ -38,7 +37,7 @@ Do not load the others.
 ## 1. Lightweight Onboarding Intake
 
 Ask only what is not already recorded in the workspace (in Meridian Flow, the
-UI onboarding has captured all but who it's for; ask that in § 2). Keep it to
+UI onboarding has captured all but who it's for; ask that). Keep it to
 one brief conversational pass covering these onboarding signals:
 
 - **What you're working on:** a novel, web serial, or short stories (`book`);

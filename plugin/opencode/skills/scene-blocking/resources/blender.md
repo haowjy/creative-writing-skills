@@ -1,7 +1,7 @@
 # Blender Around a Mock
 
-Open this when the author wants to work on a mock by hand, or grey figures aren't
-enough. None of these steps has been tried with the kit yet.
+Open this when the author wants to work on a mock by hand, or gray figures aren't
+enough. These steps are untested with the kit, so check each result before you rely on it.
 
 - **Open a mock in Blender.** Save it from the scene file with
   `await ba.session.save({ path: '/absolute/mock.blend' })` after `S.finish()`,
@@ -19,4 +19,4 @@ enough. None of these steps has been tried with the kit yet.
   [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html)
   are rigged, CC0, and come as glTF and FBX. `ba asset.import` reads glTF. The kit
   poses only its own figures, so an imported one needs its own animation. Do this
-  after the grey version works, and only if the author wants the look.
+  after the gray version works, and only if the author wants the look.

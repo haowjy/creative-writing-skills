@@ -42,13 +42,12 @@ anything**:
   the artifact is itself an outline or premise, skip it: the first review round
   does this job.
 - **Review coverage and round cap:** name each agent you are running by its real
-  name (`reader-sim`, not "a fresh reader"), with its question and model (using
+  name (such as `reader-sim`), with its question and model (using
   cross-family models where distinct perspectives help), and the round cap (what
   the author asked for, the project's limit, or **2 rounds** by default—the
   second round checks whether repairs actually worked). For chapters, each round
-  is one blind `reader-sim` and one `critic` on an editorial review, which covers
-  story, prose, continuity, and facts together. Add another only for a risk you
-  can name that these two would miss.
+  is one blind `reader-sim` and one `critic` on an editorial review. Add another
+  only for a risk you can name that these two would miss.
 
 Pause before launching **only** if the target artifact or direction itself is
 missing or contradictory; pause after pre-flight **only** if it found a hole
@@ -95,8 +94,7 @@ go to the author.
 
 ## Stop and Hand It Back
 
-Polishing past objective defects starts making the author's decisions, because
-in writing the words, proportion, and framing *are* the architecture. Stop at
+Polishing past objective defects starts making the author's decisions. Stop at
 whichever comes first:
 
 - What remains is a question of taste, emphasis, how much stays unsaid,

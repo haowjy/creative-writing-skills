@@ -1,6 +1,6 @@
 # Establishing a Project Baseline
 
-Prose metrics are meaningless in isolation. "Average sentence length: 14.2 words" tells you nothing without knowing what's normal for this project, this author, this genre. The baseline is the project's own published chapters: the prose the author has already approved as representative of their voice.
+The baseline is the project's own published chapters: the prose the author has already approved as representative of their voice.
 
 ## Building the Baseline
 
@@ -34,14 +34,12 @@ Run the same script against the draft, then compare section by section against t
 
 ## What the Baseline Can't Tell You
 
-The baseline captures mechanical patterns, not quality. A draft that matches every metric perfectly can still be lifeless prose. A draft that deviates dramatically might be the best chapter in the project. The baseline helps you ask "is this consistent with the project's voice?" The answer to "is this good?" requires human judgment.
+The baseline captures mechanical patterns, not quality. A draft that matches every metric perfectly can still be lifeless prose. A draft that deviates dramatically might be the best chapter in the project. The baseline helps you ask "is this consistent with the project's voice?" Judge whether it is good from the page.
 
 ## Updating the Baseline
 
 When new chapters are accepted, include updated baseline numbers in your
 report so the session lead or `kb-lead` can update the project's baseline
-record. The baseline should represent the project as it currently stands, not
-a frozen snapshot from chapter 1. Author voice evolves: the baseline should
-track that evolution.
+record.
 
 If the project has distinct voices (different POV characters, different narrative modes), maintain separate baselines per voice/mode. Comparing a third-person chapter against first-person chapters will produce misleading deviations.

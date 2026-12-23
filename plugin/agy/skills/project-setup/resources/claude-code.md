@@ -26,8 +26,7 @@ Any of them can own a session when you want to work on one thing: `claude
 ## First Session
 
 1. In a normal Claude Code session in the project, run
-   `/creative-writing-skills:project-setup`. This skill is user-invoked only:
-   agents do not call it. It creates `AGENTS.md`, the kb layout, and style
+   `/creative-writing-skills:project-setup`. It creates `AGENTS.md`, the kb layout, and style
    files when you have samples.
 2. Start `claude --agent creative-writing-skills:muse` (or `spark` for
    solo-drafting fiction, or `press` for nonfiction) and describe the

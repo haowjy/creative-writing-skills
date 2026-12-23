@@ -1,8 +1,6 @@
 # Kinds of Scene
 
-What a grey mock can test in each kind of scene. These come from stage, film and
-fight craft and one tested fight, so treat them as things to try, not
-rules.
+What a gray mock can test in each kind of scene. Treat these as things to try, not rules.
 
 ## Fight or Struggle
 

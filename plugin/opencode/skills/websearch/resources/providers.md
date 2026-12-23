@@ -37,5 +37,4 @@ curl -sS https://google.serper.dev/search -H "X-API-KEY: $SERPER_API_KEY" \
   -H 'Content-Type: application/json' -d '{"q":"QUERY"}' | jq -r '.organic[] | "\(.title)\n\(.link)\n"'
 ```
 
-Without a key, don't query a provider's website instead: that is the scraping the key replaces,
-and it gets the IP blocked.
+Without a key, don't scrape a provider's website: it gets the IP blocked.

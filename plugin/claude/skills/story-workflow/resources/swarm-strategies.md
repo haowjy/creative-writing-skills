@@ -32,7 +32,7 @@ leave audible seams and drifting facts.
   distinct story angles (on different model families where available), before
   committing to an outline.
 
-## What Changes From a Code Swarm
+## Briefs, Files, and the Final Check
 
 - **Every worker gets a limited view on purpose.** Each `writer` gets only what
   the POV character or narrator can know, and each blind `reader-sim` only the

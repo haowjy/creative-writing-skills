@@ -21,7 +21,7 @@ instruction tuning flattens nonfiction prose. Pairs with `/creative-writing-skil
 - **Honest boundaries of evidence:** state what was checked, what conflicts,
   and what stays unknown rather than smoothing gaps behind authoritative tone.
 
-## Empirical Nonfiction AI Prose Tells
+## AI Tells in Nonfiction
 
 Flag a pattern when it costs *this* reader specificity, clarity, or voice, not
 as proof of AI authorship:

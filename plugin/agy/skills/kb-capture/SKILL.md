@@ -52,8 +52,7 @@ its reason (`/knowledge-layers`). If the work's own docs already say it, add
 nothing. Check each claim against its source, not the brief. Leave out counts
 that ordinary work changes, such as how many pages, scenes or tests exist. Put
 each fact on the one page its readers look for, and link to it from the
-others: a number copied into several pages drifts, and the copies end up
-contradicting each other.
+others.
 
 Reorganize what you touched: merge pages on one topic, split pages that hold
 several, move or rename pages that no longer fit, and fix every link.
@@ -70,8 +69,7 @@ the KB's recurring-mistakes log, and once it keeps recurring, offer a fix
 ## Check Before Committing
 
 Review each changed page with `/llm-writing` for its reader, then commission a
-cold read per `/llm-writing` `resources/cold-read.md`: your own check misses the work's
-labels and shorthand, because you know them. Check the links and formats
+cold read per `/llm-writing` `resources/cold-read.md`. Check the links and formats
 the project's docs use (`/md-validation` for Markdown), then commit where the
 tree is version-controlled. The capture is done when no page you found still
 contradicts the project's files or docs, and a `cold-reader` has read every

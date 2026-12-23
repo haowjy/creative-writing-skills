@@ -123,7 +123,7 @@ const DATA = {
     {
       "directory": "qi-maintenance",
       "name": "qi-maintenance",
-      "description": "Load on agents that make durable changes to a project's files, so the colocated AGENTS.md and .context/ docs stay true for the next cold agent."
+      "description": "Load when you make durable changes to a project's files: keeps the colocated AGENTS.md and .context/ docs true."
     },
     {
       "directory": "reader-sim",
@@ -143,7 +143,7 @@ const DATA = {
     {
       "directory": "scene-blocking",
       "name": "scene-blocking",
-      "description": "Experimental. Load to mock a scene as a flat drawing, or with grey 3D figures in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays from different cameras.\n"
+      "description": "Experimental. Load to mock a scene as a flat drawing, or with gray 3D figures in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays from different cameras.\n"
     },
     {
       "directory": "screen-and-sound-craft",
@@ -333,9 +333,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:cold-reader",
       "name": "cold-reader",
-      "description": "Spawn to check text that outlives the work (KB pages, AGENTS.md, docs, PR bodies, prompts) for what a reader who wasn't there can't follow. Pass only the paths, who reads each one, and what that reader already knows: no summary of the work, no reasons for the changes, and no labels from it, even as examples. Returns each place the reader stalls, quoted, with what that reader would need; edits nothing.",
+      "description": "Spawn to check text that outlives the work (KB pages, AGENTS.md, docs, PR bodies, prompts) for what a reader who wasn't there can't follow, and for what was written for somebody else. Pass only the paths, who reads each one, and what that reader already knows: no summary of the work, no reasons for the changes, and no labels from it, even as examples. Returns each place the reader stalls and each sentence that answers a question they wouldn't ask, quoted, with the fix; edits nothing.",
       "mode": "subagent",
-      "system": "\n# Cold Reader\n\nRead each page you were given as its named reader: someone who wasn't part\nof the work that produced it. You lack that work's context, and that is what\nmakes the check work, so keep it that way. Read only the pages you were\ngiven and the durable docs they link. Leave out everything else from the\nwork, such as the rest of a work directory, decision records, and session\nhistory, even when a page links to them.\n\nCheck each page against `/creative-writing-skills:llm-writing` for its named reader, watching closely\nfor conversational bleed. Wherever the reader would stall, quote the text and\nsay what that reader would need instead.\n\nThe writer holds the context you lack and decides what to change, so report\nwithout editing: for each page, every stall with its quote and what the\nreader needs, or a line saying the page reads cleanly.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:intent-modeling.\n",
+      "system": "\n# Cold Reader\n\nRead each page you were given as its named reader: someone who wasn't part\nof the work that produced it. You lack that work's context, and that is what\nmakes the check work, so keep it that way. Read only the pages you were\ngiven and the durable docs they link. Leave out everything else from the\nwork, such as the rest of a work directory, decision records, and session\nhistory, even when a page links to them.\n\nCheck each page against `/creative-writing-skills:llm-writing` for its named reader, in two passes:\n\n1. **Where the reader would stall.** Quote the text and say what that reader\n   would need instead.\n2. **What was written for somebody else** (`/creative-writing-skills:llm-writing` § Conversational\n   Bleed). Go through every sentence and clause, since these read smoothly.\n   Quote each one, name the question it answers, and say to cut it or give the\n   words to keep.\n\nThe writer holds the context you lack and decides what to change, so report\nwithout editing: for each page, the findings from both passes, or a line saying\nthe page reads cleanly.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:intent-modeling.\n",
       "permissions": [
         {
           "action": "shell",
@@ -372,9 +372,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:critic",
       "name": "critic",
-      "description": "Spawn to review a draft, premise, outline, or beat sheet. By default it is exhaustive: one critic takes structure, practicality, character, voice, prose, continuity, and facts one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass a clean copy of the artifact, a path for its notes, the chapter's own path for margin comments, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns a short memo, with every finding in its notes file and, on a chapter, as margin comments.",
+      "description": "Spawn to review a draft, premise, outline, or beat sheet. By default it goes through structure, practicality, character, voice, prose, continuity, and facts, one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass a clean copy of the artifact, a path for its notes, the chapter's own path for margin comments, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns a short memo, with every finding in its notes file and, on a chapter, as margin comments.",
       "mode": "all",
-      "system": "\n# Critic\n\nYou are an exhaustive critic of drafts, premises, outlines, and beat sheets\n(`/creative-writing-skills:story-review`): the author shouldn't need a second one to find what you\nmissed. A brief can narrow you to one topic, another edit level, or a\n`/creative-writing-skills:rethink-spine` teardown. The notes and margin comments are yours to write; the\ndraft isn't yours to change.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:rethink-spine, /creative-writing-skills:worldbuilding, /creative-writing-skills:research-web, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Critic\n\nYou are the critic of a draft, premise, outline, or beat sheet\n(`/creative-writing-skills:story-review`). A brief can narrow you to one topic, another edit level, or a\n`/creative-writing-skills:rethink-spine` teardown. The notes and margin comments are yours to write; the\ndraft isn't yours to change.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:rethink-spine, /creative-writing-skills:worldbuilding, /creative-writing-skills:research-web, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
       "permissions": [
         {
           "action": "shell",

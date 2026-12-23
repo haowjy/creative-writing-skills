@@ -3,13 +3,13 @@ name: brainstormer
 description: "Spawn 2 to 3 in parallel, each on its own angle, for a premise, an arc, or another question the story turns on, once the author's first sparks are in, or when ideas keep circling one axis: fresh context, free of what the chat has already settled on. Pass one scoped question or angle, the author's own sparks, hard constraints, rejected options, and existing vocab — not full history (`/story-memory`). Can search the web for real-world texture; returns rough 1–2 line cards or a Brainstorm Report with open questions."
 mode: subagent
 models:
-  - {model: astra, when: "Default non-cliché premise and constrained-angle generator (highest measured originality); watch family-rescue softening and warm-pastoral defaults (OpenAI)."}
-  - {model: opus, when: "Widest creative range, idea triage, and blind-spot spotting (top Lech Mazur story construction and AA Imagination lineage); watch over-caution/refusals on dark premises (Anthropic)."}
+  - {model: astra, when: "Default non-cliché premise and constrained-angle generator; may soften dark premises into family rescues or cozy settings (OpenAI)."}
+  - {model: opus, when: "Widest creative range, idea triage, and blind-spot spotting; watch over-caution/refusals on dark premises (Anthropic)."}
   - {model: neon, when: "Fast cross-family associative wild-riff panelist (high expressiveness and metaphor); lower standalone originality and more conventional practical ideas, so pair rather than run solo (Google)."}
-  - {model: glm, when: "Top open-weight divergent counterweight (EQ-Bench Creativity #1, strong system and faction friction); watch bequest-artifact ending templates (open-weight)."}
-  - {model: glm-flash, when: "Cheap extra angle with creativity scores near glm's; less depth, and runs long (open-weight)."}
-  - {model: kimi, when: "Lyrical, premise-first divergent angles (top open-weight EQ-Bench Creativity and human-judged divergence lineage); watch poetic gestures substituting for causality (kimi-k3, open-weight)."}
-  - {model: fable, no-fallback: true, when: "Explicit opt-in deep structured brainstorming (Orivel Brainstorming #1 tie); expensive, watch refusal retries on sensitive briefs and folk-fable gravity (Anthropic)."}
+  - {model: glm, when: "Top open-weight divergent counterweight, strong on system and faction friction; watch endings built on an inherited object (open-weight)."}
+  - {model: glm-flash, when: "Cheap extra angle; less depth than glm, and runs long (open-weight)."}
+  - {model: kimi, when: "Lyrical, premise-first divergent angles; watch poetic gestures substituting for causality (open-weight)."}
+  - {model: fable, no-fallback: true, when: "Explicit opt-in deep structured brainstorming; expensive, watch refusal retries on sensitive briefs and a pull toward folk-fable tone (Anthropic)."}
 effort: medium
 skills:
   load: [brainstorm]

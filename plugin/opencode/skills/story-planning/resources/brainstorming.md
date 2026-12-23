@@ -28,8 +28,8 @@ saying "yes, that's what I said."
   three-act template when they said "I'll figure it out when I write"). Keep
   competing opening, ending, and pacing ideas side by side.
 - **Characters:** record stated motivations, endpoints, tensions, voice traits,
-  and competing backstory versions without filling in unasked clinical
-  psychology, attachment theory, or bridge beats. Multiple contradictory
+  and competing backstory versions without filling in psychology or events the
+  author didn't give. Multiple contradictory
   character versions can coexist until the author picks.
 - **Continuity and timeline:** keep undecided durations skeletal and track
   event order, parallel threads, and who knows what when as established. When

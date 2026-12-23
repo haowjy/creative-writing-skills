@@ -37,10 +37,10 @@ building on it.
 
 With a user in the loop, explore and engage at once: share your read,
 marking what is still unchecked, and ask the next question while the
-evidence comes in. Each track redirects the other, and neither waits.
+evidence comes in.
 Where your runtime has you wait for spawns before you reply, send your read
-first, then wait. A check you can run now starts in this turn; "next" is for
-work that waits on something, and you say what.
+first, then wait. A check you can run now starts in this turn; if work has to
+wait, say what it waits on.
 
 ## Asking the Human
 

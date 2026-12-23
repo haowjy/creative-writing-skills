@@ -6,7 +6,7 @@ call is billed to the user's TinyFish account. Use it only where `tinyfish auth 
 key.
 
 ```bash
-tinyfish search query "chip export rules 2026" --pretty          # 10 results: title, URL, snippet
+tinyfish search query "your query" --pretty                     # 10 results: title, URL, snippet
 tinyfish search query "..." --include-domains arxiv.org --page 1  # restrict domains, next page
 tinyfish fetch content get <url> --format markdown               # a page as markdown (JSON envelope)
 tinyfish fetch content get <url> --highlights "question"         # only the snippets that answer it

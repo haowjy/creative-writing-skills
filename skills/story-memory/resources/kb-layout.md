@@ -3,9 +3,7 @@
 Follow the KB's own conventions when it has them; the layout below is a
 starting suggestion for a story KB that has none.
 
-The knowledge base is the project's durable memory: `kb/` here, or whatever
-folder the project already keeps its story notes in. Every agent reads from it
-for context. This resource covers how to maintain it well.
+`kb/` here means whatever folder the project already keeps its story notes in.
 
 ## Layers
 
@@ -71,7 +69,7 @@ kb/
     <topic>.md             # durable external grounding & inspiration (not canon)
     sources/               # saved source snapshots/excerpts linked from topic notes
   atlas/
-    <map-name>.html        # browsable story maps (/atlas), linking by relative path (e.g. ../characters/amber.md)
+    <map-name>.html        # browsable story maps (/atlas), linking by relative path (e.g. ../characters/<name>.md)
 ```
 
 ### Linking
@@ -87,15 +85,13 @@ The kb has two front pages, one per reader:
   don't show ("what a villager would know: `world/common-knowledge.md`")
   (`/qi-layer`). Harnesses load it at the start or when an agent begins work
   in the folder, so an agent has it without searching; it loads every time,
-  so it carries routes, not a list of every page. Repository overviews in
-  these files cost tokens without helping coding agents, and a kb's file
-  names and folders already show most of its layout.
+  so it carries routes, not a list of every page.
 - **`README.md`, for the author:** the full browsable index, each page linked
   with a line on what it covers. Update it, and any route in `AGENTS.md`,
   when you add, rename, or remove a page.
 Browsable story maps built with `/atlas` live at `kb/atlas/*.html` (unless the
 project keeps atlases elsewhere) and link to story docs by relative path (for
-example `../characters/amber.md`).
+example `../characters/<name>.md`).
 
 ### Readability
 

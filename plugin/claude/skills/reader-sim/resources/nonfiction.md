@@ -17,6 +17,5 @@ specified target reader, not as a copyeditor or peer reviewer:
   or able to do, and whether the closing landed or felt like a tacked-on
   summary.
 
-Distinct from `cold-reader` (which hunts comprehension stalls and
-conversational bleed), focus on whether the piece holds this persona's interest
+Focus on whether the piece holds this persona's interest
 and earns their trust.

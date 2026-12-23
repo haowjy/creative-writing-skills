@@ -89,8 +89,7 @@ catch blind spots you can no longer see from inside the thread.
 
 **Scrap over patch:** judge by the work's own rules and constraints. When a
 reality objection breaks a core premise, flag what broke and propose discarding
-the broken assumption to re-derive from the real constraint, rather than
-bolting on a Rube Goldberg excuse to save a clever image or symmetry.
+the broken assumption to re-derive from the real constraint.
 
 ## 4. Two-Stage Selection and Exit
 

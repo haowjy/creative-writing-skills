@@ -34,7 +34,7 @@ function loadMermaid() {
 }
 
 /**
- * A CSS color as "rgb(r, g, b)", which Mermaid's color maths parses (it can't read oklch or
+ * A CSS color as "rgb(r, g, b)", which Mermaid's color math parses (it can't read oklch or
  * color-mix), laid over `ground` so a translucent color comes out as it shows on the page.
  */
 function toRgb(css, ground) {

@@ -1,9 +1,9 @@
-// Grey blockout kit for Baku (headless Blender). Import it from a scene file:
+// Gray blockout kit for Baku (headless Blender). Import it from a scene file:
 //   import { stage } from './blockout.js';
 //   const S = stage({ seconds: 8 });
 //   ...set, actors, shots...
 //   return S.finish();
-// Metres, Z up, degrees, seconds. How to use it: baku.md in the skill's resources
+// Meters, Z up, degrees, seconds. How to use it: baku.md in the skill's resources
 import bpy from 'bpy';
 const D = bpy.data;
 
@@ -36,7 +36,7 @@ const POSTURE = {
   prone:  { z:.14, lean:86,  f0:[-.82,.12,.02], f1:[-.82,-.12,.02], h0:[.78,.3,.05], h1:[.78,-.3,.05], back:1 },
   supine: { z:.12, lean:88,  f0:[-.82,.12,.02], f1:[-.82,-.12,.02], h0:[.05,.3,.06], h1:[.05,-.3,.06], back:-1 } };
 const PALETTE = { blue:[.10,.28,.75], yellow:[.90,.62,.08], red:[.70,.07,.05], green:[.10,.48,.18], purple:[.42,.14,.60], orange:[.85,.33,.05], teal:[.05,.50,.52], pink:[.85,.35,.50],
-  grey:[.40,.39,.38], light:[.60,.59,.57], dark:[.20,.17,.15], ground:[.27,.27,.27], fire:[1,.45,.08], rope:[.92,.88,.74], steel:[.85,.90,.95], skin:[.80,.66,.55], white:[1,1,1], black:[0,0,0] };
+  gray:[.40,.39,.38], grey:[.40,.39,.38], light:[.60,.59,.57], dark:[.20,.17,.15], ground:[.27,.27,.27], fire:[1,.45,.08], rope:[.92,.88,.74], steel:[.85,.90,.95], skin:[.80,.66,.55], white:[1,1,1], black:[0,0,0] };
 
 export function stage({ seconds = 0, fps = 24, size = [1280, 720] } = {}) {
   for (const o of Array.from(D.objects)) D.objects.remove(o, { do_unlink: true });
@@ -52,7 +52,7 @@ export function stage({ seconds = 0, fps = 24, size = [1280, 720] } = {}) {
   for (let r = 1; r < R; r++) for (const i of ids) { const p = -Math.PI/2+Math.PI*r/R; sv.push([Math.cos(p)*ring(i)[0], Math.cos(p)*ring(i)[1], Math.sin(p)]); }
   sv.push([0,0,1]); for (const i of ids) { sf.push([0,sid(1,i+1),sid(1,i)], [sid(R-1,i),sid(R-1,i+1),sv.length-1]); for (let r = 1; r < R-1; r++) sf.push([sid(r,i),sid(r,i+1),sid(r+1,i+1),sid(r+1,i)]); }
   const SPH = make('sph', sv, sf, true), CUBE = make('cube', [[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]], [[3,2,1,0],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);
-  function mat(c) { const key = String(c); if (mats[key]) return mats[key]; const rgb = Array.isArray(c) ? c : PALETTE[c]; if (!rgb) throw new Error(`unknown colour "${c}"; use ${Object.keys(PALETTE).join(', ')} or [r,g,b]`);
+  function mat(c) { const key = String(c); if (mats[key]) return mats[key]; const rgb = Array.isArray(c) ? c : PALETTE[c]; if (!rgb) throw new Error(`unknown color "${c}"; use ${Object.keys(PALETTE).join(', ')} or [r,g,b]`);
     const m = D.materials.new('c_'+key); m.diffuse_color = [...rgb, 1]; return mats[key] = m; }
   function put(name, me, c) { const o = D.objects.new(name, me.copy()); o.data.materials.append(mat(c)); sc.collection.objects.link(o); o.rotation_mode = 'QUATERNION'; return o; }
   function part(name, me, c) { const t = { o: put(name, me, c), d: [] }; tracks.push(t); return (loc, q, s) => t.d.push([...loc, ...q, ...s]); }
@@ -62,9 +62,9 @@ export function stage({ seconds = 0, fps = 24, size = [1280, 720] } = {}) {
   const place = p => { const c = Math.cos(rad(turn)), s = Math.sin(rad(turn)); return [origin[0]+p[0]*c-p[1]*s, origin[1]+p[0]*s+p[1]*c, origin[2]+(p[2]||0)]; };
   const S = {
     within(at, deg, fn) { const o = origin, t = turn; origin = place(at); turn += deg; fn(); origin = o; turn = t; },
-    box(name, centre, dims, { color = 'grey', turn: d = 0 } = {}) { const o = put(name, CUBE, color), a = rad(turn+d)/2; o.location = place(centre); o.scale = dims; o.rotation_quaternion = [Math.cos(a),0,0,Math.sin(a)]; },
-    rod(name, a, b, r = .04, { color = 'grey' } = {}) { a = place(a); b = place(b); const o = put(name, CYL, color); o.location = a; o.rotation_quaternion = alongZ(sub(b, a)); o.scale = [r, r, len(sub(b, a))]; },
-    ball(name, c, r, { color = 'grey' } = {}) { const o = put(name, SPH, color); o.location = place(c); o.scale = Array.isArray(r) ? r : [r,r,r]; },
+    box(name, center, dims, { color = 'gray', turn: d = 0 } = {}) { const o = put(name, CUBE, color), a = rad(turn+d)/2; o.location = place(center); o.scale = dims; o.rotation_quaternion = [Math.cos(a),0,0,Math.sin(a)]; },
+    rod(name, a, b, r = .04, { color = 'gray' } = {}) { a = place(a); b = place(b); const o = put(name, CYL, color); o.location = a; o.rotation_quaternion = alongZ(sub(b, a)); o.scale = [r, r, len(sub(b, a))]; },
+    ball(name, c, r, { color = 'gray' } = {}) { const o = put(name, SPH, color); o.location = place(c); o.scale = Array.isArray(r) ? r : [r,r,r]; },
     ground([x0,x1], [y0,y1], z = 0) { S.box('Ground'+x0+'_'+y0+'_'+z, [(x0+x1)/2,(y0+y1)/2,z-.05], [x1-x0,y1-y0,.1], { color: 'ground' }); },
     wheel(name, c, r) { S.rod(name+'_hub', add(c,[0,-.07,0]), add(c,[0,.07,0]), .1); const p = (i, n, k) => [c[0]+k*Math.cos(2*Math.PI*i/n), c[1], c[2]+k*Math.sin(2*Math.PI*i/n)];
       for (let i = 0; i < 10; i++) S.rod(name+'_sp'+i, c, p(i,10,r-.05), .02); for (let i = 0; i < 18; i++) S.rod(name+'_rim'+i, p(i,18,r-.03), p(i+1,18,r-.03), .035); },
@@ -86,7 +86,7 @@ export function stage({ seconds = 0, fps = 24, size = [1280, 720] } = {}) {
       actors[k] = { s, P, held, full, dist: 0, last: null }; },
     beast(name, { height = 1.3, color = 'dark', keys }) { const P = {}; for (const n of ['body','chest','head']) P[n] = part(name+'|'+n, SPH, color); for (const n of ['neck','ear0','ear1','l0','l1','l2','l3','tail']) P[n] = part(name+'|'+n, CYL, color);
       let prev = { at:[0,0], face:0, lift:0 }; beasts[name] = { s: height/1.3, P, full: keys.map(([t, p, e]) => { prev = { ...prev, ...p }; return { t, ...prev, ease: e || 'smooth' }; }) }; },
-    // ends are points or anchors such as 'Boy.rh'; sag is metres, or keys [[t, metres], ...]
+    // ends are points or anchors such as 'Boy.rh'; sag is meters, or keys [[t, meters], ...]
     rope(name, from, to, { sag = .05, n = 8 } = {}) { const seg = [...Array(n)].map((_, i) => part(name+'|'+i, CYL, 'rope')), sg = Array.isArray(sag) ? track(sag) : () => sag;
       props.push(t => { const a = at(from), b = at(to), pt = u => add(mix(a, b, u), [0,0,-4*sg(t)*u*(1-u)]); seg.forEach((q, i) => limb(q, pt(i/n), pt((i+1)/n), .014)); }); },
     thing(name, { dims = [.1,.1,.1], color = 'light', keys }) { const q = part(name, CUBE, color), ps = keys.map(([t, p, e]) => ({ t, p, ease: e || 'smooth' }));

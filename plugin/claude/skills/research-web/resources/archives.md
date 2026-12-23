@@ -16,8 +16,8 @@ this. Send a descriptive User-Agent with contact details where an archive asks f
 | BnF (Gallica, data.bnf.fr) | French books, periodicals, maps | SPARQL at `data.bnf.fr/sparql`; IIIF for images | Gallica's website sits behind Cloudflare |
 | Old Bailey Online | London criminal trials, 1674–1913 | `dhi.ac.uk/api/data/oldbailey_record`; XML dump | CC BY-NC; searches stop at 10,000 hits |
 | DPLA | US libraries' and archives' catalogs | `api.dp.la/v2` with a free key | |
-| UK National Archives Discovery | UK government catalogue | API; register your IP by email first | 3,000 calls a day, 1 a second; terms forbid storing results, so cite without saving |
-| Wikidata, Wikimedia Commons | Dates, places, people; images | SPARQL at `query.wikidata.org/sparql`; MediaWiki API | Descriptive User-Agent; each Commons file carries its own licence |
+| UK National Archives Discovery | UK government catalog | API; register your IP by email first | 3,000 calls a day, 1 a second; terms forbid storing results, so cite without saving |
+| Wikidata, Wikimedia Commons | Dates, places, people; images | SPARQL at `query.wikidata.org/sparql`; MediaWiki API | Descriptive User-Agent; each Commons file carries its own license |
 
 Keys for Europeana, Trove and DPLA are the user's to create; without one, mark the source
 `blocked`. Commercial archives (Ancestry, Newspapers.com, British Newspaper Archive) need the

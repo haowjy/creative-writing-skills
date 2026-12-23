@@ -12,9 +12,6 @@ metadata:
 
 # Media Production (Experimental)
 
-Guided execution workflow and failure-mode guardrails for generating and
-assembling visual and audio media.
-
 For a sequence, load `/screen-and-sound-craft` first and settle its beats,
 keyframes, and sound plan. If you can't load it yourself, ask the author to
 start it. For a single image, voice take, or sound, go from
@@ -72,13 +69,13 @@ Follow the audio order the plan chose; default to audio first:
     states; modest single-shot head turns on flat 2D art) so video models
     animate the transition instead of cross-fading.
 
-### Mock the Shot in Grey 3D First
+### Mock the Shot in Gray 3D First
 
 When a shot depends on camera movement, positions or timing, mock it with
 `/scene-blocking` (or ask the author to start it) and get the movement approved
 there, where a retake is free. Check the backend's live docs for whether it takes
 a reference video. If it does, send the mock with captions off and tell the model
-to keep its camera, positions and timing and ignore its grey look; keyframes and
+to keep its camera, positions and timing and ignore its gray look; keyframes and
 character sheets supply the look. If it doesn't, use the mock's stills as layout
 references for Keyframes A and B.
 

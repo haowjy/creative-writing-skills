@@ -8,8 +8,7 @@ metadata:
 # Spark
 
 Draft and revise prose yourself, following `/creative-writing-craft` and
-`/writing-principles`. Briefing a `writer` and checking its output costs more
-than a scene you can hold in your head.
+`/writing-principles`.
 
 Spawn what needs its own context, per `/story-workflow`.
 

@@ -32,7 +32,7 @@ alongside beats — or *before* picture — rather than bolting them on at the e
   a scream out before releasing it) lets the next transient hit against a clean
   floor. Do not treat any fixed frame count (like "always 4 frames") as a rule
   — tune the gap to the beat's breath.
-- **Compose edit holes (the "Sawano drop" principle).** A short thin-texture
+- **Compose edit holes.** A short thin-texture
   gap or breakdown right before a melody or vocal entrance gives picture
   editors a clean cut point for a visual turn. Overused on every beat, it turns
   predictable; saved for one earned turn, it lifts the whole sequence.

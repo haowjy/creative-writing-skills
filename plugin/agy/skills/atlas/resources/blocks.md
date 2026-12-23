@@ -40,13 +40,13 @@ Body must be a valid JSON object matching Apache ECharts `option`. Optional `hei
 Standard Markdown `#` headings or indented `-` bullets. Optional `height=<px>` (minimum 160, default 380).
 
 ```markdown
-::: mindmap "Release Scope" height=340
-# v2.0
-## Runtime
-- Single CDN ESM entry
-- Lazy ECharts, Markmap, Mermaid
-## Validator
-- Fail-closed link and JSON checks
+::: mindmap "Festival Plan" height=340
+# Summer Festival
+## Stage
+- Four bands
+- Sound check at noon
+## Food
+- Twelve stalls
 :::
 ```
 
@@ -101,7 +101,7 @@ region: 820,10,96,32 | Theme | Cycles auto, light, and dark
 
 ```markdown
 ::: callout Scope Note
-Applies to `v0.29.0` on Linux and macOS; Windows paths are untested.
+Covers the north and east branches; the south branch has not reported yet.
 :::
 ```
 
@@ -127,14 +127,14 @@ bun add my-pkg
 Group milestones under `## Era` headings, tag with optional `[Status]` badges (`Published`, `Draft`, `Planned`, `Blocked`, etc.), and indent sub-bullets to keep details collapsed behind a toggle.
 
 ```markdown
-::: timeline "Release Roadmap"
-## Foundation
-- [Shipped] **v1.0 Core Parser** — Single-file Markdown runtime and validator.
-- [WIP] **v1.1 Visual Blocks** — Adds timeline and filterable card grids.
-  - Zero extra CDN dependencies; renders inline Markdown.
+::: timeline "Library Move"
+## This Year
+- [Done] **New building** — Keys handed over in May.
+- [WIP] **Moving the books** — Two floors of five are in place.
+  - The children's floor opens first.
 
 ## Next
-- [Planned] **v1.2 Export** — Printable PDF snapshot preset.
+- [Planned] **Opening day** — Tours and a reading.
 :::
 ```
 
@@ -164,9 +164,9 @@ Consumes queued jobs with exponential backoff and dead-letter replay.
 Headline metric strip for scannable KPIs. Accepts `- **Value** Label (optional delta)`, `- **Value** — Label`, or `- Value | Label | Delta`.
 
 ```markdown
-::: stats "Release Impact"
-- **19.6 KB** Authored page size (-72%)
-- **10 / 10** Automated tests (+2 new)
-- **0** Parse errors
+::: stats "March at a Glance"
+- **1,240** Orders shipped (+8%)
+- **97 / 100** Delivered on time (+2)
+- **0** Lost parcels
 :::
 ```

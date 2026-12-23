@@ -33,8 +33,8 @@ Enough to stay in voice and on canon:
   ambiguous, and which parts of the plan are still trials.
 - **Inline comments and links:** follow `/creative-writing-craft`
   `resources/prose-modes.md` and `resources/chapter-notes.md`. For a revision,
-  pass the noted chapter, not the clean copy—"Clean prose, no comments" in a
-  brief loses every reason. When passing excerpts instead of full project files,
+  pass the noted chapter, not the clean copy, so the writer sees the reasons in
+  its comments. When passing excerpts instead of full project files,
   list exact relative link targets for entities, notes, or safe outline beats,
   and tell a POV-limited writer (on drafts and revisions alike) not to open
   unpassed linked pages.
@@ -75,8 +75,7 @@ folder does **not** stop most harnesses from injecting the project's
 `AGENTS.md`, so keeping plot summaries, twists, and hidden facts out of
 `AGENTS.md` is required for both POV-isolated drafting and blind `reader-sim`
 inside a repo; otherwise run the pass outside the project or label the output
-**not POV-isolated** / **non-blind** (excluding non-blind reads from question
-comparisons). Other drafts can simply be told where to look for background.
+**not POV-isolated** / **non-blind**. Other drafts can simply be told where to look for background.
 
 ### Critics
 

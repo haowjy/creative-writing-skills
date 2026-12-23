@@ -90,18 +90,18 @@ resource) helps diagnose a problem that keeps recurring.
 # The Hallway Test
 <!--
 Plan: [01-outline](.context/01-outline.md) · Notes: [hallway research](.context/01-research.md)
-POV: [Oak](../kb/characters/oak.md) · Setting: [Indigo Hall](../kb/world/indigo-hall.md) · Style: [court voice](../kb/styles/court.md)
-Chapter job: show Oak testing Lance's stamina without tipping his hand.
+POV: [Tobin](../kb/characters/tobin.md) · Setting: [Harbor Office](../kb/world/harbor-office.md) · Style: [dockside voice](../kb/styles/dockside.md)
+Chapter job: show Tobin testing Maren's stamina without tipping his hand.
 -->
 
 <!--
-[The hallway test](.context/01-outline.md#the-hallway-test): Oak probes [Lance](../kb/characters/lance.md) without tipping his hand; reader wonders if Lance notices.
-Small talk hides the check on how Lance is carrying the office; Lance's flat reply confirms the strain. Sets up [the council ledger](.context/01-outline.md#the-council-ledger).
-Guard: keep "grinning" plain — a sharper cue gives away that Oak already knows.
+[The hallway test](.context/01-outline.md#the-hallway-test): Tobin probes [Maren](../kb/characters/maren.md) without tipping his hand; reader wonders if Maren notices.
+Small talk hides the check on how Maren is carrying the office; Maren's flat reply confirms the strain. Sets up [the harbor ledger](.context/01-outline.md#the-harbor-ledger).
+Guard: keep "grinning" plain — a sharper cue gives away that Tobin already knows.
 -->
-"Being Champion isn't easy, is it?" [Oak](../kb/characters/oak.md) asked, grinning.
+"Running the harbor isn't easy, is it?" [Tobin](../kb/characters/tobin.md) asked, grinning.
 
-[Lance](../kb/characters/lance.md) did not look up from the ledger. "It keeps the hall warm."
+[Maren](../kb/characters/maren.md) did not look up from the ledger. "It keeps the hall warm."
 
 "Funny. I thought the ink did that."
 ```
@@ -115,12 +115,12 @@ prose you own, cut or replace wording with no job.
 
 ```markdown
 <!--
-Lance shuts the question down without admitting to anything.
-"did not look up" → denies Oak the reaction he is fishing for
-"from the ledger" → the office comes first, even now; plants [the council ledger](.context/01-outline.md#the-council-ledger)
-"It keeps the hall warm." → answers about the building, not himself, so the strain shows by omission
+Maren shuts the question down without admitting to anything.
+"did not look up" → denies Tobin the reaction he is fishing for
+"from the ledger" → the office comes first, even now; plants [the harbor ledger](.context/01-outline.md#the-harbor-ledger)
+"It keeps the hall warm." → answers about the building, not herself, so the strain shows by omission
 -->
-[Lance](../kb/characters/lance.md) did not look up from the ledger. "It keeps the hall warm."
+[Maren](../kb/characters/maren.md) did not look up from the ledger. "It keeps the hall warm."
 ```
 
 `/creative-writing-skills:story-memory` (`resources/chapter-notes.md`) covers note placement, margin
@@ -171,9 +171,7 @@ you declined or reinterpreted.
 ## Cold Redraft
 
 For problems of structure, space, or cadence that run through a whole scene, or
-an area that keeps getting patched and now shows stiff seams. A fresh-context
-writer working from the scene's mission breaks out of the old draft's
-assumptions more cleanly than another local edit.
+an area that keeps getting patched and now shows stiff seams.
 
 Read before redrafting:
 - The scene mission, confirmed constraints, and what the prior draft failed to
@@ -183,7 +181,7 @@ Read before redrafting:
   draft: its phrasing pulls the rewrite back into the same groove
 
 Where the old draft is already in your context, redraft from the mission
-without quoting or patching its lines. A fresh session is cleaner.
+without quoting or patching its lines.
 
 Report what changed structurally and which saved elements stayed or were
 dropped.

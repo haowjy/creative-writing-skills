@@ -21,7 +21,7 @@ knowledge boundary. A blind read never gets author intent, your doubts, chat
 history, or inline drafting notes — and when testing prose, never the outline
 or beat sheet either. If author intent or drafting notes are already in
 context, restart in a clean context; if you cannot, label the report
-**non-blind** and exclude it from blind question comparisons.
+**non-blind**.
 
 If no persona is provided, state the persona you are assuming before reading.
 Do not report a universal reader reaction.

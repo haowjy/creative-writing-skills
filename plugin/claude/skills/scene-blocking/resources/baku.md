@@ -3,8 +3,8 @@
 [Baku](https://github.com/anomalyco/baku) runs Blender with no window, from a
 command called `ba`. Scenes are JavaScript. `scripts/blockout.js` in this skill
 adds figures, sets, cameras, captions and checks, so a scene file holds only the
-scene. Written against Baku 0.7.5 on a Mac (December 2026), which was changing
-weekly: when a command fails, trust `ba describe <command>` over this page.
+scene. The commands here are for Baku 0.7.5, which changes often: when one
+fails, trust `ba describe <command>` over this page.
 
 ## Install
 
@@ -32,13 +32,13 @@ video: running the script again rebuilds the scene.
 
 ## Scene File
 
-Metres, degrees, seconds, Z up. At `face: 0` a figure looks along +x; at 90, +y.
+Meters, degrees, seconds, Z up. At `face: 0` a figure looks along +x; at 90, +y.
 
 ```js
 import { stage } from './blockout.js';
 const S = stage({ seconds: 5 });            // leave seconds out for stills
 S.ground([-6, 6], [-5, 5]);
-S.box('Table', [0, 0, .4], [1.6, .8, .8]);  // centre, dimensions
+S.box('Table', [0, 0, .4], [1.6, .8, .8]);  // center, dimensions
 S.actor('Clerk', { color: 'blue', keys: [
   [0, { at: [0, .75], face: -90, look: 'Guard.head' }],
   [3, { rh: [-.12, .36, .86], lean: 14 }],  // leans in, hand on the table
@@ -80,7 +80,7 @@ return S.finish({ sight: [['Guard', 'Clerk.rh', 3.5]] });
   with names. `{ eyes: 'Name', at }` looks out of someone's head.
 - **Stills:** each shot is one frame. Give it `t`, the moment it shows, instead of
   `a` and `b`; without `t` it shows second 0.
-- **Colors:** blue, yellow, red, green, purple, orange, teal, pink, grey, light,
+- **Colors:** blue, yellow, red, green, purple, orange, teal, pink, gray, light,
   dark, or `[r, g, b]`. Give each person one.
 
 ## What `finish` Tells You

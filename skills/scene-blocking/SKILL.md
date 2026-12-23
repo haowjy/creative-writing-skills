@@ -1,7 +1,7 @@
 ---
 name: scene-blocking
 description: >
-  Experimental. Load to mock a scene as a flat drawing, or with grey 3D figures
+  Experimental. Load to mock a scene as a flat drawing, or with gray 3D figures
   in Baku, a headless Blender: check where everyone stands, who can see or reach what, or how a
   fight, chase, conversation, ambush or reveal plays from different cameras.
 model-invocable: false
@@ -12,7 +12,7 @@ metadata:
 # Scene Blocking (Experimental)
 
 Mock a scene with plain colored figures to answer a question about it. The mock
-is a test, not artwork: grey shapes are enough to show that a plan doesn't work,
+is a test, not artwork: gray shapes are enough to show that a plan doesn't work,
 and a finished look hides it.
 
 ## Use the Cheapest Level That Answers the Question
@@ -28,14 +28,13 @@ and a finished look hides it.
    the picture. It needs only Node, not Baku.
 3. **3D stills:** sight that depends on height and position at once, where a group
    stands, or what a camera would show. Pick the moments that matter, with a
-   labelled plan from above and a few views.
+   labeled plan from above and a few views.
 4. **Moving mock:** order, cause, timing, or how the shots cut together.
    Usually 10–30 seconds: mock the turn, not the whole scene.
 
 ## Make the Mock
 
-**Build 3D on Astra (OpenAI; `astra` in Meridian) if you can.** It is the model
-people report the best Blender results from. If you're running on something else,
+**Build 3D on Astra (OpenAI; `astra` in Meridian) if you can.** If you're running on something else,
 spawn the build on Astra where your app lets you choose a subagent's model, or
 suggest the author switch before you start. If neither is possible, carry on.
 Astra can drift from instructions and break a shot while fixing another, so after

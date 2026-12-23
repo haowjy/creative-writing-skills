@@ -26,7 +26,7 @@ expense of the others breaks the page:
 - **Transportation:** entering the story world, protected by coherent
   progression, a consistent POV contract, and concrete sensory grounding.
 - **Aesthetic:** sentence-level pleasure, protected by rhythm, word choice,
-  sentence shape, and voice. Style is a reward channel, not decoration.
+  sentence shape, and voice.
 - **Social simulation:** modeling characters as minds, protected by behavior,
   interiority, distinct voices, and legible stakes.
 - **Flow:** smooth comprehension matched to pacing, with sentences and

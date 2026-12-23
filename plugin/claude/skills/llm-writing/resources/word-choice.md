@@ -4,9 +4,9 @@ The rules behind Choose Words, with the cases that trip a reader.
 
 ## One Reading Per Sentence
 
-- Keep "only" and "not" next to the word they change: "only fails on growth" and "fails only on growth" say different things.
+- Keep "only" and "not" next to the word they change: "only emails admins" and "emails only admins" say different things.
 - Make every "it", "they", and "this" point at one noun; repeat the noun when in doubt. Never use "this" or "which" to point at a whole clause.
-- Break up noun strings: "the proto import budget check script" is "the script that checks the proto-import budget".
+- Break up noun strings: "the customer invoice export error log" is "the log of errors from exporting customer invoices".
 - Keep the small words that show structure ("that", "the", "a"): "Remove backup file" reads two ways, "Remove the backup file" reads one.
 - Say which parts "and" or "or" joins when a sentence can group two ways; "both … and" and "either … or" settle it.
 - Give each word one meaning and one job, and pick one word per action: "start", not "start" here and "initiate" there.

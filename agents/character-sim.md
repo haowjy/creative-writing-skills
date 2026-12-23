@@ -4,10 +4,10 @@ description: "Spawn for in-character conversation: voice discovery or relationsh
 models:
   - {model: opus, when: "Default in-character conversation and distinctive voices under pressure; watch safeguard refusals on dark or explicit scenes (Anthropic)."}
   - {model: deepseek, when: "Cheap character partner that stays in character under pressure; plainer prose, and long scenes may drift into report-like wording (open-weight)."}
-  - {model: kimi, when: "Best open-weight emotional and dialogue partner (kimi-k3); forbid scripting the other speaker's moves (open-weight)."}
+  - {model: kimi, when: "Best open-weight emotional and dialogue partner; forbid scripting the other speaker's moves (open-weight)."}
   - {model: glm, when: "Reliable open-weight voice and noir fallback; weaker on subtle unspoken emotion (open-weight)."}
   - {model: neon, when: "Steady cross-family character voice; watch stiff refusals near content limits (Google)."}
-  - {model: sol, when: "Multi-character scene tracking and antagonists; watch false-positive crisis checks on fictional grief (OpenAI)."}
+  - {model: sol, when: "Multi-character scene tracking and antagonists; may treat fictional grief as a real crisis (OpenAI)."}
   - {model: fable, no-fallback: true, when: "Top overall roleplay, dark/noir/horror, and high-pressure scenes; slow and expensive (Anthropic)."}
   - {model: astra, no-fallback: true, when: "Cold, calculated antagonists; looser on strict voice constraints, expensive (OpenAI)."}
   - {model: glm-flash, no-fallback: true, when: "Cheap tightly framed strict-voice check; breaks character under out-of-character pressure and runs long (open-weight)."}

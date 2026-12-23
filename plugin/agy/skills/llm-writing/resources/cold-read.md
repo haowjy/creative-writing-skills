@@ -1,8 +1,8 @@
 # Cold Read
 
 A reader who wasn't part of the work checks durable prose for what its
-writer can't see: the labels, links, and reasons that only make sense with
-the work's context. Commission one for new or rewritten prose that
+writer can't see: the labels and links that only make sense with the work's
+context, and the sentences that answer questions the reader never had. Commission one for new or rewritten prose that
 outlives the work (KB pages, `AGENTS.md` and `.context/`, `docs/`, PR
 bodies); deletions and link fixes don't need one.
 
@@ -17,4 +17,5 @@ You hold the context the reader lacks, so you judge each finding. In page
 prose, rewrite every work-local label, every link into a work directory,
 and every reason only the originating conversation explains, without
 changing the meaning. A cold reader also asks for detail the page
-doesn't owe; reject those and note why in your report.
+doesn't owe, and flags reasons that do change what the reader does; reject
+those and note why in your report.

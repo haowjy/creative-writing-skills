@@ -1,6 +1,6 @@
 ---
 name: qi-maintenance
-description: Load on agents that make durable changes to a project's files, so the colocated AGENTS.md and .context/ docs stay true for the next cold agent.
+description: 'Load when you make durable changes to a project''s files: keeps the colocated AGENTS.md and .context/ docs true.'
 metadata:
   type: guardrail
 ---

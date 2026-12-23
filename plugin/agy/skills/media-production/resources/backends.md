@@ -2,7 +2,7 @@
 
 Hot-swappable orientation map across image, video, music, SFX, voice, and
 deterministic assembly tools. **Treat model versions, prices, and caps here as
-a starting map — verify live schemas, pricing, and licences before paid runs.**
+a starting map — verify live schemas, pricing, and licenses before paid runs.**
 Entries below come from official late-2026 docs and practitioner reports (not
 live side-by-side generations); run a cheap probe before committing a full
 project to one backend.
@@ -19,7 +19,7 @@ project to one backend.
 | **Recraft (v4.x)** | Vector marks, controlled palettes, graphic design. | API + official MCP server. |
 | **Midjourney V8.2** | Strong aesthetic exploration (`--sref` / `--oref`). | **No public API** (automation barred in terms); manual human-in-the-loop only. |
 
-*Licence caution:* `Qwen-Image-2.1` is restricted to research/evaluation; check
+*License caution:* `Qwen-Image-2.1` is restricted to research/evaluation; check
 community weights before commercial use.
 
 ## 2. Video Generators (Commercial & Aggregators)
@@ -35,7 +35,7 @@ community weights before commercial use.
 
 *Retirements & policy traps:* **OpenAI Sora 2 and the Videos API were removed
 on 2026-09-24** with no replacement. **Vidu's** written policy blocks
-violence, gore, and blood (avoid for combat/xianxia action).
+violence, gore, and blood (avoid for combat action).
 
 ## 3. Open-Weights & ComfyUI Video Pipelines
 
@@ -45,20 +45,20 @@ misfires:
 
 - **MiniMax H3** (33B dense, native stereo audio, ≤15 s @ 24 fps) + **Fun
   ControlNet Union** (Canny, Depth, HED, MLSD, Pose, and inpainting in one
-  6.8 GB patch). *Licence trap:* **no free commercial threshold in US, EU, UK,
-  or Korea** (requires paid licence from $5,000/mo; $20M free tier applies only
+  6.8 GB patch). *License trap:* **no free commercial threshold in US, EU, UK,
+  or Korea** (requires paid license from $5,000/mo; $20M free tier applies only
   outside those regions).
 - **Wan 2.2** (Apache-2.0, ungated): richest ComfyUI ecosystem (VACE, Fun
   Control, First-Last-Frame, 4-step LoRAs). *Control signal rule:* **Depth**
   locks staging/camera (drops faces/clothes); **Pose** locks limbs/hands (drops
   set/body shape); **Canny** locks layout/outlines (drops shading).
-- **LTX-2.5** (Jul 2026) / **LTX-2.3**: fast open video; paid licence above
+- **LTX-2.5** (Jul 2026) / **LTX-2.3**: fast open video; paid license above
   $10M revenue.
 - **Economics & determinism:** Cloud 4090 costs vary wildly by resolution/steps
   (cheap 640×640 4-step LoRA drafts vs. full 720p VACE costing more than hosted
   APIs — compare like-for-like). ComfyUI seeds are hints, not universal
   determinism across servers/versions; keep determinism in post-assembly.
-  **Mochi** is gone (404); **Hunyuan** excludes EU/UK/KR.
+  **Mochi** is no longer available; **Hunyuan** excludes EU/UK/KR.
 
 ## 4. Music Generators & Symbolic Hybrids
 
@@ -81,7 +81,7 @@ scores**, not pure text prompts:
     time-signature shifts remain a documented limitation).
   - **Mureka** (API + MCP + agent skill; 12-stem WAV+MIDI export).
   - **Stable Audio 3.0** (Stability API + open Small/Medium weights,
-    audio-to-audio & inpainting, licensed-data Community Licence).
+    audio-to-audio & inpainting, licensed-data Community License).
   - **Suno v6.1 / Studio 2.1:** strong MIDI + Video Tracks in Premier/web;
     Platform API docs remain login-gated/beta and UMG/Sony suits are ongoing.
 - **Avoid for export pipelines:** **Udio** permanently disabled audio, video,

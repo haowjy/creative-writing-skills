@@ -1,8 +1,7 @@
 # Local Projects: Git and Source Tags
 
 For projects on the author's own machine (Claude Code, meridian-cli, and other
-local harnesses). Meridian Flow keeps its own history and records who wrote
-what, and claude.ai has no project files, so neither needs this.
+local harnesses).
 
 ## Git
 
@@ -26,9 +25,6 @@ and work folders. When the project uses git, offer this block for its
 - Branch only for a direction experiment across many files (an alternate
   spine, a renamed cast), not for a one-scene take.
 ```
-
-Leave staging and worktrees out of this block: staging used as "edits awaiting
-approval" breaks when several agents edit at once.
 
 ## Source Tags
 

@@ -21,7 +21,7 @@ the contract from the opening, nearby chapters, and style files.
   land so the reader knows whose thought it is on first reading.
 - **Multi-focal narration:** some romance, serial, and modernist stories move
   between focal minds without a visible storyteller. Judge by clarity and
-  consistency with the story's habit, not by a blanket ban.
+  consistency with the story's habit.
 - **Retrospective first person:** the narrating self knows how events ended and
   may judge or report what was learned later. Signal which self is speaking
   (tense, diction, hindsight). Still a slip to report another person's private
@@ -111,7 +111,7 @@ the body, or the gap left unsaid. Follow the story's style:
   sentences.
 - **Clause slots and functional grammar:** put the known topic at the clause
   opening and reveals, turns, or punchlines in the clause-end stress slot.
-  Treat passive voice and modifiers as packaging levers, not category bans.
+  Use passive voice or a modifier when it puts the right word in the right slot.
   Fresh diction lands inside clear syntax; accidental ambiguity stalls reading.
 - **Filter words (`she saw`, `he noticed`):** habitual use adds distance in
   close third; keep them when perceiving is the point or part of a

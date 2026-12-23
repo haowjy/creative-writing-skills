@@ -8,7 +8,7 @@ time and pick the exact **storytelling frames** that carry the sequence.
 - **Beat = value shift, not plot summary.** Pick exchanges where what a
   character wants, risks, knows, or loses actually turns. Cut stretches that
   only restate interior monologue or move characters from room A to room B
-  without changing the board.
+  without changing any of those.
 - **Externalize interiority through juxtaposition.** Instead of voiceover
   explaining a feeling, pair two concrete images (an uninflected setup + a
   revealing detail or reaction) so the viewer supplies the thought between
@@ -17,9 +17,7 @@ time and pick the exact **storytelling frames** that carry the sequence.
   something they cannot yet see — and plant that curiosity in the preceding
   shot. Never cut after a beat has already drained flat.
 - **Match-on-action hides cuts; gaze cues speed recognition.** Cutting across
-  ongoing physical motion hides transitions cleanly. Do not rely on cutting on
-  blinks to make edits invisible — viewers track attention across the cut, not
-  eyelids.
+  ongoing physical motion hides transitions cleanly.
 - **Murch's priority order for cuts:** Emotion first, then Story, then Rhythm,
   then Eye-trace, then 2D screen plane, then 3D space. Keep continuity where
   it helps orientation, but sacrifice 3D geometry before sacrificing emotion.

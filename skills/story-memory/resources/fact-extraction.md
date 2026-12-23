@@ -16,7 +16,8 @@ Common categories to look for, but don't treat as exhaustive:
 - Terminology evidence: new or changed usage for magic, factions, places, customs, relationships, titles, invented words, or recurring in-world phrases
 - Anything else the chapter establishes that future agents would need to know to stay consistent
 
-If something the chapter establishes doesn't fit the common categories but still feels load-bearing, capture it anyway. Closed taxonomies lose information.
+If something the chapter establishes doesn't fit the common categories but still
+feels load-bearing, capture it anyway.
 
 ## Writing to the KB
 

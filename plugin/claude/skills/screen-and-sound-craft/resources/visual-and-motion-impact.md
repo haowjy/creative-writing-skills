@@ -1,7 +1,7 @@
 # Visual and Motion Impact
 
 How weight, acting, mundane tension, and cinematography actually create felt
-impact — separated from inherited production habits and film-school dogma.
+impact.
 
 ## 1. Action Impact: Spacing, Contrast, and Hitstop
 
@@ -68,7 +68,7 @@ its own**. It hits through three concrete levers:
    lighting or weather that begs the viewer to notice how meaningful the shot
    is.
 
-## 4. Cinematography Contrast Without Dogma
+## 4. Cinematography Contrast
 
 - **Intensity = visual contrast; calm = visual affinity.** Modulate contrast
   across space (deep vs. flat), tone (chiaroscuro vs. even), scale (wide vs.

@@ -90,9 +90,8 @@ wasted. Check the failure mode that breaks the kind of piece you're writing:
 ## Fresh Eyes
 
 You can't read your own draft as a stranger would. Pass a fresh reader clean
-prose without prior scores, round numbers, or your defense of why it works. The
-two outside reads answer different questions, and each costs the writer time
-and tokens:
+prose without prior scores, round numbers, or your defense of why it works. Run
+the outside read whose question you need answered:
 
 - `cold-reader` finds where a stranger stops following, and wording that only
   makes sense inside your conversation (`/llm-writing` cold-read guide).

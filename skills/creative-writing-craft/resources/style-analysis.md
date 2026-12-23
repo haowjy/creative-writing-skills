@@ -88,10 +88,10 @@ Intentional patterns go in style files: the voice a writer should reproduce.
 Unconscious tics and inconsistencies go in the issues directory: problems for
 the critic to watch for and the author to address in revision.
 
-The test: would the author want a writer agent to reproduce this? If "for a
-moment" appears 29 times across 17 chapters, that's a tic. If an emotional
-technique works in chapters 2 and 15 but is absent from chapter 11, that's an
-inconsistency to log as an issue.
+The test: would the author want a writer agent to reproduce this? A stock phrase
+that recurs in chapter after chapter with no purpose is a tic. An emotional
+technique that works in some chapters and is missing where the same situation
+recurs is an inconsistency to log as an issue.
 
 ## Without Samples
 

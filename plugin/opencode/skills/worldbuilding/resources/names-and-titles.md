@@ -20,9 +20,6 @@ the innkeeper, a family pattern for the royals. If the author already has a way 
 | **Who gave it** (parents, a master, a crowd, the person) | the name carries a relationship, a class, or a past | nobody in the story would know or care |
 | **No name** | walk-ons, episodic stories, a narrator held at a distance | the reader must follow several unnamed people at once |
 
-Obvious, label-like names are a choice of tone, not a mistake: some traditions and most comedy use
-them on purpose.
-
 Also decide **who says it**. What each person calls a character (full name, surname, title, pet
 name, nothing) shows rank and closeness, so a change of form is an event in the story.
 
@@ -33,8 +30,7 @@ name, nothing) shows rank and closeness, so a change of form is an event in the 
 2. **Offer several sets, not one favorite.** For each important name, give the author about five
    candidates that come from different ways above, each with the job it does. For a cast, offer
    whole sets, since names are judged beside each other. Left to one try, models return the same
-   few names (Mara, Elias, Elara); telling yourself to avoid clichés doesn't help, and banning
-   names only creates new favorites.
+   few names (Mara, Elias, Elara).
 3. **Drop any set that repeats** a name from the current cast, the author's earlier books, or the
    usual AI names (`/creative-writing-skills:writing-principles` AI tells).
 4. **Say your pick and why.** The author chooses.
@@ -63,5 +59,5 @@ the story will leave behind.
 
 ## Chapter Titles
 
-Numbers alone are a respectable default. A title helps readers find their place and shows in a
+Default to numbers alone. A title helps readers find their place and shows in a
 serial's update feed: name an object, a place, or a line, never the outcome.

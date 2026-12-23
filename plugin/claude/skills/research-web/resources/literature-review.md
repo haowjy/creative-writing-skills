@@ -8,7 +8,7 @@ search; web search finds the blog posts, talks and code they miss.
 - **Semantic Scholar**: references and citations of the papers you keep.
 - **arXiv API**: the newest CS, physics and math preprints. 3 seconds between calls.
 - **PubMed / Europe PMC**: biomedical questions, MeSH terms.
-- **Crossref**: DOI and licence lookup, not search.
+- **Crossref**: DOI and license lookup, not search.
 
 OpenAlex and Semantic Scholar need free keys (`OPENALEX_API_KEY`, `S2_API_KEY`): without them,
 Semantic Scholar answers 429 at once and OpenAlex stops after one page. Say so when a missing key

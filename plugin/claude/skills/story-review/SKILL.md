@@ -9,8 +9,7 @@ metadata:
 # Story Review
 
 Diagnose a draft, premise, outline, or beat sheet; leave rewriting to the
-author and the writer. `/creative-writing-skills:reader-sim` is the separate skill for criticism from a
-first-time reader's point of view, which an analytical reviewer can't also give.
+author and the writer. For a first-time reader's criticism, use `/creative-writing-skills:reader-sim`.
 
 ## Core Discipline
 
@@ -46,8 +45,8 @@ Read the full draft before writing notes. Quote or locate every finding, and
 report a repeated error once as a pattern with its scope. For craft findings,
 name what it costs the reader:
 
-- **Editorial review (the default):** the exhaustive pass, over every topic in
-  `resources/prose-critique.md` plus recurring copy/proof patterns. Take one
+- **Editorial review (the default):** every topic in
+  `resources/prose-critique.md`, plus recurring copy/proof patterns. Take one
   topic at a time and note its findings before the next, since small
   contradictions slip past a read for story. Return an
   editorial memo: **Overall diagnosis** (the dominant revision needed),

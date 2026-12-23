@@ -33,8 +33,8 @@ patterns below are common engines, not a closed list.
   - *Structural parody:* run the target genre's actual rules straight into an
     absurd twist, rather than naming tropes and smirking at them.
   - *Running gags and callbacks:* plant a crisp anchor, space returns wide
-    enough to surprise, and escalate or recontextualize each return (watch for
-    context-window echo-looping).
+    enough to surprise, and escalate or recontextualize each return (don't bring
+    one back only because it is still in view).
 
 ## Light Scenes
 
