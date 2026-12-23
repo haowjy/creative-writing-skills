@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `spark`: added `web: allow` to match `muse`.
+
 ## [0.17.3] - 2026-12-23
 
 - Reframed `muse` as the delegating fiction lead (`tech-lead` counterpart: delegates drafting, redrafting, and parallel takes to `writer` by default while handling line edits and short examples inline) and `spark` as the solo-drafting partner (`solo-dev` counterpart via new `/spark` skill: drafts inline while spawning clean-context checks and research, preferring lighter listed models).

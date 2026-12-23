@@ -17,6 +17,7 @@ tools:
   bash: allow
   write: allow
   edit: allow
+  web: allow
   notebook: deny
 sandbox: danger-full-access
 approval: never
