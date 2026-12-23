@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.17] - 2026-12-23
+
 - Removed sentences that defended the setup, argued with nobody, or came from one past project, across the agents and skills. Model notes say what each model is good at and what to watch for, without benchmark names.
 - `/writing-principles`: American English spelling by default; the author's own spelling wins.
 - `/scene-blocking`: the default figure color is `gray`; `grey` still works.
