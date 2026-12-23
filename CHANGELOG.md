@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.7] - 2026-12-23
+
 - Upgraded `/creative-research` into a dual-mode `mode-shift` skill for grounding and inspiration research (lead/solo mode and spawned-worker mode): checks existing durable research first (project research folder, story notes, attached Spaces/libraries via `explorer`, and `session-miner` when needed), mines real-world events, primary sources, legends/folklore, operational mechanics, and other books/media plus reader reception (directly on narrow/solo runs, or via parallel `web-researcher`s on broad questions), matches output shape to inspiration vs. factual finds using `/research-web` source labels with `Conflicts`, `Contradictions`, and `Gaps`, and saves topic notes durably in the story-notes `research/` folder (`kb/research/` in the default layout) apart from canon while keeping workers out of shared indexes. Added `kb/research/` (with `sources/`) to `/story-memory` `resources/kb-layout.md`, added `Researchers` handoff rules and POV-safe research passing to `story-context.md`, and aligned `/story-workflow`, `/story-planning`, `/spark`, `README.md`, and `docs/architecture.md`.
 
 ## [0.17.6] - 2026-12-23

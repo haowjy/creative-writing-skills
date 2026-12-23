@@ -1,6 +1,6 @@
 {
   "name": "creative-writing-skills",
-  "version": "0.17.6",
+  "version": "0.17.7",
   "main": "plugin/opencode/index.mjs",
   "files": [
     "plugin/opencode"
