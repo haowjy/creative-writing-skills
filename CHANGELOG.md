@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.16] - 2026-12-23
+
 - `critic` is exhaustive by default: one critic covers structure, character, voice, prose, continuity, and facts, one topic at a time. It keeps a notes file and leaves margin comments on the passages it's about, so it now has write and edit access; the draft stays unchanged. A brief can still narrow it to one topic or edit level.
 - `reader-sim` is now a critic strictly from the reader's point of view, and harder to keep: it says where the draft would lose a reader, including what it noticed and forgave.
 - `/writing-loop` on chapters runs one blind `reader-sim` and one `critic` per round, with another only for a named risk. A complaint that comes back from an earlier round or loop gets fixed at its cause.
