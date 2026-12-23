@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.15] - 2026-12-23
+
 - Paragraph comments are now the default for finished prose: once the author is happy with a chapter's draft, `/story-workflow` adds a comment above each paragraph saying what it does and why it's worded that way, instead of only when a brief asked. Wording with no job is cut or replaced, and the changes are listed; nothing waits for another approval.
 - Methods that waited for someone to ask are now the normal way of working: parallel `brainstormer`s once the author's sparks are in, testing a premise or arc with `/grill`'s questions before locking it, `analyze.py` and `/ai-checker` on chapter-length critiques, and racing takes for a new arc's voice.
 - Research is now a normal step of story work (`/story-workflow` § Research the Story): real life and similar stories are looked up when a story, arc or major character starts, before each chapter or major scene is outlined, when a detail is a guess, and when the author or a reader asks "why?" or "is that realistic?". `muse`, `spark`, `/writing-loop` and `/arc-loop` follow it.
