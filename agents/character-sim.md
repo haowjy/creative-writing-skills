@@ -3,6 +3,7 @@ name: character-sim
 description: "Spawn for in-character conversation: voice discovery or relationship testing. Pass the character, the story moment, the scenario or relationship to test, and their style and character-state files, leaving out planned outcomes and your doubt (`/story-memory`). Separate runs, one per character, keep each perspective independent; a shared run shows how they interact. The conversation itself is the output."
 models:
   - {model: opus, when: "Default in-character conversation and distinctive voices under pressure; watch safeguard refusals on dark or explicit scenes (Anthropic)."}
+  - {model: deepseek, when: "Cheap character partner that stays in character under pressure; plainer prose, and long scenes may drift into report-like wording (open-weight)."}
   - {model: kimi, when: "Best open-weight emotional and dialogue partner (kimi-k3); forbid scripting the other speaker's moves (open-weight)."}
   - {model: glm, when: "Reliable open-weight voice and noir fallback; weaker on subtle unspoken emotion (open-weight)."}
   - {model: neon, when: "Steady cross-family character voice; watch stiff refusals near content limits (Google)."}

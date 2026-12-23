@@ -7,11 +7,11 @@ models:
   - {model: neon, effort: medium, when: "Targeted fix rounds, tightening, and literal continuity revisions; needs strong voice grounding on raw drafts (Google)."}
   - {model: sol, when: "Clean low-tell cross-family alternate take and plot-driven scenes (OpenAI)."}
   - {model: glm, when: "Top open-weight all-rounder for multi-character friction; guard against purple prose, weak dialogue tags, and positivity drift (open-weight)."}
+  - {model: glm-flash, when: "Cheap fast rough or alternate take; runs long and may sidestep explicit scenes (open-weight)."}
   - {model: kimi, when: "Lyrical, atmospheric alternate take (kimi-k3); watch instruction drift and epigrammatic closers (open-weight)."}
   - {model: grok, when: "Low-slop longform alternate take and unflattering tone; watch sparse dialogue and purple prose (xAI)."}
   - {model: fable, effort: high, no-fallback: true, when: "Explicit opt-in dark/noir/horror or causal object-driven scenes; high cost, watch refusal retries and 'not X; it was Y' hinges (Anthropic)."}
   - {model: astra, no-fallback: true, when: "Explicit opt-in constrained-premise plotting and dry warmth; high cost, forbid 1-line paragraph bloat, 'Nell', and softening dark stakes (OpenAI)."}
-  - {model: glm-flash, no-fallback: true, when: "Cheap fast rough or alternate take; runs long and may sidestep explicit scenes (open-weight)."}
   - {model: hy4-flash, no-fallback: true, when: "Fast, cheap rough take; unbenchmarked on fiction, so compare it with another take (open-weight)."}
 skills:
   load: [creative-writing-craft, writing-principles]

@@ -7,6 +7,7 @@ models:
   - {model: opus, when: "Widest creative range, idea triage, and blind-spot spotting (top Lech Mazur story construction and AA Imagination lineage); watch over-caution/refusals on dark premises (Anthropic)."}
   - {model: neon, when: "Fast cross-family associative wild-riff panelist (high expressiveness and metaphor); lower standalone originality and more conventional practical ideas, so pair rather than run solo (Google)."}
   - {model: glm, when: "Top open-weight divergent counterweight (EQ-Bench Creativity #1, strong system and faction friction); watch bequest-artifact ending templates (open-weight)."}
+  - {model: glm-flash, when: "Cheap extra angle with creativity scores near glm's; less depth, and runs long (open-weight)."}
   - {model: kimi, when: "Lyrical, premise-first divergent angles (top open-weight EQ-Bench Creativity and human-judged divergence lineage); watch poetic gestures substituting for causality (kimi-k3, open-weight)."}
   - {model: fable, no-fallback: true, when: "Explicit opt-in deep structured brainstorming (Orivel Brainstorming #1 tie); expensive, watch refusal retries on sensitive briefs and folk-fable gravity (Anthropic)."}
 effort: medium

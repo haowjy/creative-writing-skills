@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- `writer`, `brainstormer`: `glm-flash` is now a backup above `kimi`.
+- `character-sim`: `deepseek` is a new backup above `kimi`.
+
 ## [0.17.13] - 2026-12-23
 
 - **`/writing-loop` pre-flight, evidence-gated `character-sim` default, grounded familiarity, and step-back deduplication (`agents/`, `skills/`, `AGENTS.md`, `docs/`):**
