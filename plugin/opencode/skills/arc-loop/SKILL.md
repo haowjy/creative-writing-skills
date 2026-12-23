@@ -27,10 +27,10 @@ and confirming background `kb-lead` passes at natural breaks).
 Once confirmed, **load `/creative-writing-skills:swarm`** (following `/creative-writing-skills:story-workflow`'s fiction swarm
 strategies) and fan out parallel workers on distinct open angles:
 
-- Contrasting arc shapes and endings (`subagent` loading `/creative-writing-skills:story-planning`,
-  explicitly banning the obvious default continuation)
+- Contrasting arc shapes and endings (`brainstormer`, explicitly banning the
+  obvious default continuation)
 - Cultural/socioeconomic priors and offstage faction moves within the agreed
-  contracts (`subagent` loading `/creative-writing-skills:worldbuilding`)
+  contracts (`brainstormer` loading `/creative-writing-skills:worldbuilding`)
 - Voice discovery and relationship pressure tests (`character-sim`)
 - Factual, historical, or genre grounding (`web-researcher` loading
   `/creative-writing-skills:creative-research`)

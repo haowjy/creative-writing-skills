@@ -121,6 +121,7 @@ question comparisons.
 Constraints, not answers:
 
 - **The question being explored**, scoped tightly
+- **The author's own sparks and "definitely nots"**, marked as theirs. Leave your own pitches out.
 - **What limits the answer:** character state, timeline, prior decisions
 - **What's been rejected**, so they don't propose it again
 - **Existing vocab**, so they don't coin a second name for something

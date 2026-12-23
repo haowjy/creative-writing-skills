@@ -54,6 +54,7 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 
 ## New for v0.17
 
+- **Restored optional `brainstormer` agent (v0.17.5):** un-deprecated `brainstormer` for parallel, fresh-context brainstorming angles (and breaking same-axis spinning) without chat anchoring — pre-loaded with `/brainstorm`, `/story-planning`, `/story-memory`, and `/intent-modeling`, with `/worldbuilding`, web search (`web: allow`), and creative cross-family model routing.
 - **`muse` / `spark` split, proactive specialist spawns, and `/brainstorm` (v0.17.3–v0.17.4):** `muse` now delegates drafting, redrafting, and parallel takes to `writer` by default (keeping line edits and short examples inline), while `spark` drafts inline via `/spark` and spawns clean-context checks (`explorer`, `reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) preferring lighter models, with direct `web` access. Removed the 1-review-per-stretch cap and prose-only review gate so both proactively check bare pitches, stripped outlines/beat sheets, and substantial drafts (without chaining silent rewrite loops). Added `/brainstorm` (from `meridian-base` `v0.35.4`), dual pre-draft grounding (`explorer` on durable docs + `web-researcher` for real-world texture and contradictions), and `creative-writing-craft/resources/psychology-and-minds.md` (behavioral human psychology and non-human Umwelt/killjoy grounding).
 - **Mock a scene (v0.17.1, flat drawings added in v0.17.2):** `scene-blocking`, described under [Experimental](#experimental).
 - **Two experimental skills for screen and sound:** `screen-and-sound-craft` and `media-production`, described under [Experimental](#experimental).
@@ -68,8 +69,7 @@ Changes since v0.14 that may affect an older setup. The deprecated agents still 
 
 | Name | Status | Use instead |
 |---|---|---|
-| `brainstormer` agent | Deprecated in v0.14 | `subagent` with `/brainstorm` and `/story-planning` |
-| `outliner` agent | Deprecated in v0.14 | `subagent` with `/story-planning` |
+| `outliner` agent | Deprecated in v0.14 | `muse`/`spark` directly, or `subagent` with `/story-planning` |
 | `continuity-checker` agent | Deprecated in v0.14 | `critic`, asked for a continuity pass, with `/shared-dao` |
 | `style-creator` agent | Deprecated in v0.14 | `muse` directly, or `subagent`, with `/creative-writing-craft` |
 | `creative-researcher` agent | Deprecated in v0.15 | `web-researcher` with `/creative-research` |
@@ -176,13 +176,13 @@ flowchart TB
 
     subgraph Explore ["Explore & Plan"]
         direction LR
-        P[subagent + /story-planning] ~~~ CS[character-sim]
+        P[brainstormer] ~~~ CS[character-sim]
         CS ~~~ CRES[web-researcher + /creative-research]
     end
 
     subgraph Draft ["Draft & Revise"]
         direction TB
-        W[muse drafts, or writer] --> CR[critic lanes & continuity]
+        W[writer] --> CR[critic lanes & continuity]
         CR -->|findings or editorial memo| W
         M -.->|pivotal scenes| RS[reader-sim]
     end
@@ -219,12 +219,13 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 | **critic** | Diagnoses a draft, premise, outline, or beat sheet in one focused pass ("lane"): a focus area (structure, character, voice, prose, or cross-chapter continuity with shared vocabulary `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
 | **reader-sim** | Blind experiential reader response to a fiction or nonfiction draft, bare premise, outline, or beat sheet, moment by moment |
 | **character-sim** | In-character conversation for voice discovery and relationship testing |
+| **brainstormer** | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning`, web search enabled) |
 | **web-researcher** | Web research for primary sources, domain accuracy, and cultural detail (tell it to load `/creative-research` for fiction grounding) |
 | **kb-lead** | Records accepted prose, research findings, and author rulings in the kb; loads `/story-memory` for fiction |
 
 Four general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow, and `subagent` takes a bounded task none of the others fit.
 
-Five older agents also still ship for existing setups; see [Deprecated and Removed](#deprecated-and-removed).
+Four older agents also still ship for existing setups; see [Deprecated and Removed](#deprecated-and-removed).
 
 ## Skills
 

@@ -79,6 +79,7 @@ Tell the author what you think is actually wrong and propose one of these:
   brief (`/story-memory` for what to leave out; `/creative-writing-craft` for
   cold-redraft mode).
 - **Break same-axis brainstorming:** load `/brainstorm` to ban the shared
-  default assumption and change a real structural variable, or run 2 to 3 blind
-  contrasting `writer` takes that cannot see each other and put the fork to the
-  author instead of guessing again.
+  default assumption and change a real structural variable, spawn 2 to 3
+  `brainstormer`s on distinct angles with that assumption banned, or, when the
+  question is how it reads on the page, run 2 to 3 blind contrasting `writer`
+  takes. Put the fork to the author instead of guessing again.

@@ -30,10 +30,10 @@ and confirming background `kb-lead` passes at natural breaks).
 Once confirmed, **load `/swarm`** (following `/story-workflow`'s fiction swarm
 strategies) and fan out parallel workers on distinct open angles:
 
-- Contrasting arc shapes and endings (`subagent` loading `/story-planning`,
-  explicitly banning the obvious default continuation)
+- Contrasting arc shapes and endings (`brainstormer`, explicitly banning the
+  obvious default continuation)
 - Cultural/socioeconomic priors and offstage faction moves within the agreed
-  contracts (`subagent` loading `/worldbuilding`)
+  contracts (`brainstormer` loading `/worldbuilding`)
 - Voice discovery and relationship pressure tests (`character-sim`)
 - Factual, historical, or genre grounding (`web-researcher` loading
   `/creative-research`)

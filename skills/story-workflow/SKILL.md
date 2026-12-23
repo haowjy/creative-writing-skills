@@ -51,8 +51,10 @@ author only hears questions only they can answer. Say your read in a line when a
 different reading would change the work, ask blocking choices together, and
 leave undecided "maybes" alone. When the space or premise is still open, load
 `/brainstorm` to pull the author's raw sparks and diverge past defaults before
-converging; when they want to lock down a chosen direction, `/grill` it with
-them.
+converging. Once their sparks are in, you can spawn 2 to 3 `brainstormer`s on
+distinct angles (on different model families where available) when they want a
+wide search or ideas keep circling one axis. When they want to lock down a
+chosen direction, `/grill` it with them.
 
 Organize and outline direction with `/story-planning`, keeping confirmed
 decisions apart from trials (`/story-memory`). Before locking a major premise,

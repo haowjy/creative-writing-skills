@@ -29,9 +29,9 @@ leave audible seams and drifting facts.
   vocabulary. Reconcile the slices yourself: a contradiction between two slices
   is invisible from inside either one.
 - **Expand (before the prose):** `web-researcher` workers (loading
-  `/creative-research`) on independent factual questions, or `subagent`s on
-  distinct story angles (loading `/story-planning`), before committing to an
-  outline.
+  `/creative-research`) on independent factual questions, or `brainstormer`s on
+  distinct story angles (on different model families where available), before
+  committing to an outline.
 
 ## What Changes From a Code Swarm
 

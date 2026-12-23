@@ -15,12 +15,10 @@ Use this for pre-page decisions: what the story wants, what options exist, and h
 - **Use `/brainstorm` while the space is open:** pull the author's raw sparks and diverge past defaults before proposing settled shapes. Once a direction is chosen and you are settling an outline or confirming details, **propose defaults over questionnaires**: offer concrete defaults and a few pointed questions rather than multi-turn interviews.
 - **Calibrate voice early:** before committing to full chapters in a new voice, test the voice and pacing on a short scene so the writer can react before scale amplifies drift.
 
-## Handing Planning to a `subagent`
+## Delegating Planning Work
 
-A `subagent` takes its method from the skills you tell it to load:
-
-- **Brainstorming:** `/brainstorm`, this skill (`resources/brainstorming.md`), `/story-memory`, and `/intent-modeling`, plus `/character-sim` for character arcs and `/worldbuilding` for world design. Give parallel workers distinct angles; copies of one angle return the same ideas. `web-researcher` (loading `/creative-research`) supplies the real-world facts an angle turns on. Brief per `/story-memory` (constraints and rejected options, not full project history).
-- **Outlining:** this skill (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-craft` (for pacing styles), `/writing-principles` (for structural AI tells), `/story-memory`, and `/md-validation` for Mermaid diagrams. An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
+- **Parallel brainstorming angles (`brainstormer`):** optional specialist pre-loaded with `/brainstorm`, this skill (`resources/brainstorming.md`), `/story-memory`, and `/intent-modeling` (with `/worldbuilding` and web search available). Give parallel `brainstormer`s distinct angles, on different model families where available; copies of one angle return the same ideas. Brief per `/story-memory` (author's sparks, constraints, rejected options, and vocab — not full project history). Pair with `character-sim` for character arcs and `web-researcher` (loading `/creative-research`) for deep factual sourcing.
+- **Standalone outlining (`subagent`):** tell it to load `/story-planning` (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-craft` (for pacing styles), `/writing-principles` (for structural AI tells), `/story-memory`, and `/md-validation` for Mermaid diagrams (and pick a strong planning model over `subagent`'s cheap default). An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
 
 ## Resources
 

@@ -11,7 +11,7 @@ models:
 skills:
   load: [creative-writing-muse, story-workflow, story-memory, intent-modeling, writing-principles]
   available: [brainstorm, story-planning, worldbuilding, creative-writing-craft, llm-writing, swarm, story-review, creative-research, shared-dao, grill, ai-checker, md-validation]
-subagents: [character-sim, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
+subagents: [brainstormer, character-sim, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:
   bash: allow
   write: allow

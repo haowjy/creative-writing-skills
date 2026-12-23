@@ -182,7 +182,7 @@ No media was generated for that research.
 flowchart TB
     You([Author]) --> Lead["muse (delegating lead) / spark (solo-drafting) / press (nonfiction)"]
 
-    Lead --> Plan["subagent + /brainstorm, /story-planning & /worldbuilding"]
+    Lead --> Plan["planning inline (/brainstorm, /story-planning), optional brainstormers"]
     Lead --> Sim["character-sim"]
     Lead --> Res["web-researcher + /creative-research"]
 
@@ -208,15 +208,15 @@ flowchart TB
 | `critic` | Diagnoses a clean draft, premise, outline, or beat sheet in one lane: focus area (structure, character, voice, prose, continuity) or edit level (editorial, developmental, line, copy, proof) |
 | `reader-sim` | Blind experiential first read of a draft, bare pitch, or stripped outline from a target persona (zero craft/AI-tell skills, zero intent or doubts) |
 | `character-sim` | In-character conversation for voice discovery and relationship testing |
+| `brainstormer` | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning` + `/worldbuilding`, web search enabled) |
 | `web-researcher` | Primary-source web research (shared base agent; loads `/creative-research` for fiction grounding) |
 | `kb-lead` | Durable KB capture and sweeps (shared base agent; loads `/story-memory` for fiction) |
 
 General helpers come from the shared `meridian-base` dependency: `explorer`,
 `session-miner`, `cold-reader`, and `subagent`. Legacy specialist stubs
-(`brainstormer`, `outliner`, `continuity-checker`, `style-creator`,
-`creative-researcher`) stay installed for backward compatibility so older setups
-don't break, configured (`model-invocable: false`) so models cannot invoke them
-on their own.
+(`outliner`, `continuity-checker`, `style-creator`, `creative-researcher`) stay
+installed for backward compatibility so older setups don't break, configured
+(`model-invocable: false`) so models cannot invoke them on their own.
 
 ### Core Skills
 
