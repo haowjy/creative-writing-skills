@@ -25,10 +25,10 @@ their call before the next one.
 
 Only the author can start `/creative-writing-skills:writing-loop` or `/creative-writing-skills:arc-loop`: if they ask in prose,
 or a resumed session is mid-loop without the skill loaded, ask them to invoke
-the command instead of improvising the loop. `/creative-writing-skills:writing-loop` states its plan and
-runs immediately; for `/creative-writing-skills:arc-loop` or `/creative-writing-skills:swarm` (load `/creative-writing-skills:swarm` and open
-`resources/swarm-strategies.md`), settle the plan with them first, then run
-without stopping between steps.
+the command instead of improvising the loop. `/creative-writing-skills:writing-loop` and `/creative-writing-skills:swarm`
+(open `resources/swarm-strategies.md`) state their plan and run immediately; for
+`/creative-writing-skills:arc-loop`, settle the plan with them first, then run without stopping between
+steps.
 
 ## Write It Down
 

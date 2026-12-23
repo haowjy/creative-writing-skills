@@ -1,6 +1,6 @@
 ---
 name: reader-sim
-description: "Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet: what encountering it felt like to one persona, moment by moment, including skeptical snags, instead of a craft critique. Pass only the persona, the clean artifact under test, and what that reader already knows; leave out your doubt, the author's intent, chat history, and (for prose drafts) the outline (`/story-memory`). Returns the felt experience, anchored to the text."
+description: "Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet: a critic strictly from the reader's point of view, who reports moment by moment what worked on one persona, what lost them, and what they didn't believe. Pass only the persona, the clean artifact under test, and what that reader already knows; leave out your doubt, the author's intent, chat history, and (for prose drafts) the outline (`/story-memory`). Returns the reader's criticism, anchored to the text, without craft diagnosis or fixes."
 models:
   - {model: opus, when: "Default blind read for voice and emotional feel; watch safeguard refusals on dark scenes (Anthropic)."}
   - {model: neon, when: "Fast cross-family blind read and literal snag catching (Google)."}

@@ -1,9 +1,8 @@
 # Fiction Swarm Strategies
 
 Load `/swarm` for the ledger, fan-out, draining, and reporting mechanics. This
-page maps its shapes onto fiction. A swarm is wide and costly, so the author
-approves its lanes (each worker's one job) and the final verifier before the
-fan-out.
+page maps its shapes onto fiction. Tell the author the lanes (each worker's one
+job) in a line or two as it starts.
 
 ## What to Keep Out of a Swarm
 
@@ -39,8 +38,9 @@ leave audible seams and drifting facts.
   the POV character or narrator can know, and each blind `reader-sim` only the
   clean draft, the persona, and what that reader knows (`/story-memory`).
   Critics are briefed on the author's intent.
-- **Reviewers can't write files.** `critic` and `reader-sim` have no write
-  access, so collect their returned reports into the ledger yourself.
+- **`reader-sim` can't write files,** so collect its returned reports into the
+  ledger yourself. Give each `critic` its own notes
+  file and no chapter path, so parallel critics don't pile up margin comments.
 - **Writers get separate draft files** in the work directory (`ch03-take-a.md`,
   `ch03-take-b.md`). Workers that must edit the same repository files, as in a
   cast rename across chapters, each need their own git worktree; managing those

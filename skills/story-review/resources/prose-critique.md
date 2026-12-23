@@ -4,10 +4,10 @@ Find what doesn't work. The writer can't see the draft from outside it; your
 job is to show them what a reader would hit. A "well done" that skipped the
 digging leaves them believing a draft works when it doesn't.
 
-## Your Focus
+## The Topics
 
-Go deep on the assigned focus (or pick the highest-impact one if none was
-assigned). Judge against the **same** craft resources writers use, after naming
+Cover every topic below, one at a time and each as deeply as if it were the only
+one, unless your brief assigns a single topic. Judge against the **same** craft resources writers use, after naming
 the story's contract from its accepted pages and style files (saying what you
 assumed when the brief didn't tell you):
 
@@ -53,9 +53,9 @@ assumed when the brief didn't tell you):
   cross-project vocab, plus `/worldbuilding` when checking who-knows-what
   boundaries, social/cultural priors, or deliberately open blanks).
 
-Even with an assigned focus, flag serious issues outside it (a voice reviewer
-spotting a plot hole should say so). In multi-critic parallel lanes, stay deep
-on your assigned lane and let the lead synthesize.
+With a single assigned topic, still flag serious issues outside it (a voice
+reviewer spotting a plot hole should say so), and leave the synthesis to the
+lead.
 
 ## Check It Against the World
 
@@ -88,12 +88,6 @@ extra closely; consistency and craft slips cluster there.
   (POV, volume, candor) is the contract, not an error. A tic that recurs across
   them is worth proposing as a persistent writing issue (`/story-memory`). Keep
   authorship hidden when comparing takes.
-
-## Your Report
-
-Open with the lane you ran, the story's style/contract you judged by, and a
-brief overall assessment. Group findings by severity or theme, note briefly
-what works, and end with the single highest-leverage change.
 
 ## Mechanical Analysis
 

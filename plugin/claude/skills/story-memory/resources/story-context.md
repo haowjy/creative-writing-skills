@@ -81,7 +81,9 @@ comparisons). Other drafts can simply be told where to look for background.
 ### Critics
 
 A clean copy of the draft, premise, outline, or beat sheet, plus what this
-critic's focus judges it against:
+critic judges it against (all of it, unless the brief narrows the review to one
+topic), a fresh path for its notes, and, for a chapter, the chapter's own path for
+margin comments:
 
 - **Scene brief or outline** (for prose drafts) and the **author's intent**, to
   check whether the work did what it set out to do. Say when a chapter is meant
@@ -95,16 +97,17 @@ critic's focus judges it against:
 - **The project's research folder** (such as `kb/research/`), to check facts
 - **Known project issues** (such as `kb/issues/`), so it can tell recurring
   project tics from deliberate style choices. Leave prior scores, round numbers,
-  and earlier review verdicts on this same artifact out of a fresh critic's brief
+  and earlier verdicts, notes, and margin comments on this same artifact out of a
+  fresh critic's brief
   so they don't anchor its judgment; compare reports across rounds yourself.
 
-Name the skills the lane needs: `/creative-writing-skills:creative-writing-craft` for structure,
+Name the skills the review needs: `/creative-writing-skills:creative-writing-craft` for structure,
 prose, voice, editorial review, developmental, or line edits; `/creative-writing-skills:rethink-spine` for a
 whole-stack foundation teardown (pass the clean draft, kb, outlines, plans, and
 the author's goal, with explicit license to challenge the premise and skip line
 edits — leaving out your own diagnosis and leaned-toward directions);
 `/creative-writing-skills:worldbuilding` when auditing world contracts, social/cultural priors, or
-who-knows-what boundaries; `/creative-writing-skills:shared-dao` for continuity; `/creative-writing-skills:ai-checker` for
+who-knows-what boundaries; `/creative-writing-skills:shared-dao` for continuity and editorial review; `/creative-writing-skills:ai-checker` for
 cadence where there is a local shell. For continuity, say whether to check one
 chapter against its neighbors or follow the kb's links across the project. Hide
 authorship labels when asking a critic to compare takes.
@@ -119,8 +122,8 @@ demographic(s); when the audience is multiple or broad, vary contrasting persona
 across passes instead of averaging them. For an outline or beat sheet, pass a stripped copy
 holding only what happens, in order — cut scene purpose, intended reader
 questions, withheld facts, and confirmed/trial marks. Author intent, writer
-rationales, chat history, prior review scores, round numbers, or verdicts stay
-out, and so does the doubt that made you run it — and when testing prose,
+rationales, chat history, margin comments, prior review scores, round numbers, or
+verdicts stay out, and so does the doubt that made you run it — and when testing prose,
 outlines and beat sheets stay out too: a reader told what to look for is no
 longer blind. The value of the read is the gap between what you meant and what
 a stranger found, and a reader who knows the plan closes that gap for you.

@@ -22,7 +22,7 @@ Track issues where the project already does; one file per issue in the kb's
 `issues/` directory is a good default. They are notes about the prose, so keep
 them apart from canon. They outlast any one draft or revision.
 
-`critic` can't write files: it proposes issues and new evidence in its report,
+`critic` proposes issues and new evidence in its report and notes,
 and whoever leads the session records the ones that hold up.
 
 ## What to Include

@@ -183,7 +183,7 @@ flowchart TB
 
     subgraph Draft ["Draft & Revise"]
         direction TB
-        W[writer] --> CR[critic lanes & continuity]
+        W[writer] --> CR[critic]
         CR -->|findings or editorial memo| W
         M -.->|pivotal scenes| RS[reader-sim]
     end
@@ -217,8 +217,8 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 | **spark** | Solo-drafting creative partner: plans, matches your voice, drafts, and revises prose inline while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) when needed |
 | **press** | Author-facing nonfiction partner for articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces: matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
 | **writer** | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) for passes that need their own session |
-| **critic** | Diagnoses a draft, premise, outline, or beat sheet in one focused pass ("lane"): a focus area (structure, character, voice, prose, or cross-chapter continuity with shared vocabulary `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
-| **reader-sim** | Blind experiential reader response to a fiction or nonfiction draft, bare premise, outline, or beat sheet, moment by moment |
+| **critic** | Exhaustive critic of a draft, premise, outline, or beat sheet: structure, character, voice, prose, continuity, and facts, one topic at a time, with notes and margin comments. Can be narrowed to one topic or edit level (developmental, line edit, copyedit, proofreading) |
+| **reader-sim** | Blind critic strictly from the reader's point of view: reads a fiction or nonfiction draft, bare premise, outline, or beat sheet as one persona and reports moment by moment what worked and what lost them |
 | **character-sim** | In-character conversation for voice discovery and relationship testing |
 | **brainstormer** | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning`, web search enabled) |
 | **web-researcher** | Web research for primary sources, domain accuracy, and cultural detail (tell it to load `/creative-research` for fiction grounding) |

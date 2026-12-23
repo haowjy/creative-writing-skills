@@ -21,8 +21,8 @@ spots before they cost chapters of drafting.
     `cold-reader` for fiction pitches and prose (`cold-reader` loads
     `/llm-writing` and is for durable KB/reference docs, not story voice).
   - `critic` for structure, causality, practicality (physics, geography,
-    logistics, off-POV incentives), behavioral grounding, voice, prose, or
-    continuity.
+    logistics, off-POV incentives), behavioral grounding, voice, prose,
+    continuity, and facts. One covers them all.
   - `character-sim` for in-character voice, motive, and relationship tests
     (when: `/story-workflow` § Produce).
   - `explorer` for existing durable docs, KB, canon, prior decisions, and saved
@@ -37,10 +37,8 @@ spots before they cost chapters of drafting.
 - **Model choice and second opinions:** for premise reality checks, prefer a
   cross-family, literal-snag model from `reader-sim` or `critic`'s model list
   rather than checking a poetic pitch with the same model family that generated
-  it. When a premise is high-stakes, a draft has two distinct risks (such as
-  blind feel *and* continuity), or a diagnosis feels disputed, spawn in
-  parallel or switch provider/model family or focus lane rather than repeating
-  the same lens. Record checks run in the work directory's state note. Inside an
+  it. When a premise is high-stakes or a diagnosis feels disputed, get a second
+  opinion from another model family, narrowed to the question in doubt. Record checks run in the work directory's state note. Inside an
   invoked `/writing-loop` or confirmed `/arc-loop`, its plan sets the coverage
   instead.
 

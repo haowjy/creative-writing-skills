@@ -189,7 +189,7 @@ flowchart TB
     Lead --> Res["web-researcher + /creative-research"]
 
     Lead --> Draft["writer (muse default) or spark inline"]
-    Plan --> Critic["critic (premise, outline, or draft lane)"]
+    Plan --> Critic["critic (premise, outline, or draft)"]
     Plan --> Reader["blind reader-sim (bare pitch, stripped beats, or clean prose)"]
     Draft --> Critic
     Draft --> Reader
@@ -207,8 +207,8 @@ flowchart TB
 | `spark` | Solo-drafting fiction partner: drafts and revises prose inline via `/spark` while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) |
 | `press` | Nonfiction partner across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces |
 | `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
-| `critic` | Diagnoses a clean draft, premise, outline, or beat sheet in one lane: focus area (structure, character, voice, prose, continuity) or edit level (editorial, developmental, line, copy, proof) |
-| `reader-sim` | Blind experiential first read of a draft, bare pitch, or stripped outline from a target persona (zero craft/AI-tell skills, zero intent or doubts) |
+| `critic` | Reviews a clean draft, premise, outline, or beat sheet exhaustively, one topic at a time (structure, character, voice, prose, continuity, facts), writing notes and margin comments as it goes; a brief can narrow it to one topic or edit level |
+| `reader-sim` | Blind critic strictly from the reader's point of view: first read of a draft, bare pitch, or stripped outline as a target persona (zero craft/AI-tell skills, zero intent or doubts) |
 | `character-sim` | In-character conversation for voice discovery and relationship testing |
 | `brainstormer` | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning` + `/worldbuilding`, web search enabled) |
 | `web-researcher` | Primary-source web research (shared base agent; loads `/creative-research` for fiction grounding) |

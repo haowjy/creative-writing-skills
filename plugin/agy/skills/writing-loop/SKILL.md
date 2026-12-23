@@ -42,7 +42,10 @@ anything**:
   name (`reader-sim`, not "a fresh reader"), with its question and model (using
   cross-family models where distinct perspectives help), and the round cap (what
   the author asked for, the project's limit, or **2 rounds** by default—the
-  second round checks whether repairs actually worked).
+  second round checks whether repairs actually worked). For chapters, each round
+  is one blind `reader-sim` and one `critic` on an editorial review, which covers
+  story, prose, continuity, and facts together. Add another only for a risk you
+  can name that these two would miss.
 
 Pause before launching **only** if the target artifact or direction itself is
 missing or contradictory; pause after pre-flight **only** if it found a hole
@@ -57,8 +60,8 @@ copies of the same version before every review round, and don't edit the
 artifact while reviews are out:
 
 - **Chapter or scene prose:** clean copies of the same version (`prose` mode
-  for blind `reader-sim` and craft `critic`, `focus` mode when a continuity
-  `critic` needs links; `/story-memory` `resources/chapter-notes.md`). When a
+  for blind `reader-sim`, `focus` mode for `critic`, which follows the links to
+  check facts; `/story-memory` `resources/chapter-notes.md`). When a
   review calls a reaction stiff or plot-forced, run `character-sim` before
   repairing it.
 - **Outline or beat sheet:** a stripped copy to blind `reader-sim`, the full
@@ -74,6 +77,9 @@ artifact while reviews are out:
 For story work, brief every fresh reviewer per `/story-memory`
 `resources/story-context.md`. Label a `reader-sim` report non-blind when its
 context held spoilers or the plan.
+
+A complaint that also came up in an earlier round or loop is the one to fix at
+its cause.
 
 When several fixes point to the same fault, a fresh `reader-sim` confirms a
 misread you already revised to fix, or revisions oscillate between surface swaps

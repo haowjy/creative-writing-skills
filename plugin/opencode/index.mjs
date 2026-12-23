@@ -128,7 +128,7 @@ const DATA = {
     {
       "directory": "reader-sim",
       "name": "reader-sim",
-      "description": "Load to read a fiction or nonfiction draft, bare premise, outline, or beat sheet blindly as a specified target reader persona and report what reading it felt like, moment by moment, instead of a craft critique. Pass the persona, the clean text under test, and what this reader already knows.\n"
+      "description": "Load to criticize a fiction or nonfiction draft, bare premise, outline, or beat sheet strictly as a reader: a blind first read as a specified persona, reporting moment by moment what worked on them and what didn't. Pass the persona, the clean text under test, and what this reader already knows.\n"
     },
     {
       "directory": "research-web",
@@ -372,9 +372,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:critic",
       "name": "critic",
-      "description": "Spawn to diagnose a draft, premise, outline, or beat sheet in one lane: a focus (structure, character, voice, prose, or continuity), an edit level (editorial review, developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown. Pass a clean copy of the artifact, the lane, the author's intent, and the context and skills that lane needs, with the project's research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns findings anchored to quoted passages or beats, or the edit level's memo.",
+      "description": "Spawn to review a draft, premise, outline, or beat sheet. By default it is exhaustive: one critic takes structure, practicality, character, voice, prose, continuity, and facts one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass a clean copy of the artifact, a path for its notes, the chapter's own path for margin comments, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns a short memo, with every finding in its notes file and, on a chapter, as margin comments.",
       "mode": "all",
-      "system": "\n# Critic\n\nDiagnose the draft, premise, outline, or beat sheet with `/creative-writing-skills:story-review` in the\nlane your brief names, the one thing this review covers: a focus area through\n`resources/prose-critique.md`, an edit level as `/creative-writing-skills:story-review` describes, or a\nfoundation teardown through `/creative-writing-skills:rethink-spine`. With no lane named, choose the one this\nwork most needs. Recommend changes and leave the rewriting to the author and the\nwriter.\n\nReturn the report your lane describes, opening with the lane you ran and the\nstory style you judged by (or the premise/outline contract when diagnosing\npre-draft work).\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:rethink-spine, /creative-writing-skills:worldbuilding, /creative-writing-skills:research-web, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
+      "system": "\n# Critic\n\nYou are an exhaustive critic of drafts, premises, outlines, and beat sheets\n(`/creative-writing-skills:story-review`): the author shouldn't need a second one to find what you\nmissed. A brief can narrow you to one topic, another edit level, or a\n`/creative-writing-skills:rethink-spine` teardown. The notes and margin comments are yours to write; the\ndraft isn't yours to change.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:rethink-spine, /creative-writing-skills:worldbuilding, /creative-writing-skills:research-web, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
       "permissions": [
         {
           "action": "shell",
@@ -399,11 +399,6 @@ const DATA = {
         {
           "action": "shell",
           "resource": "git clean *",
-          "effect": "deny"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
           "effect": "deny"
         },
         {
@@ -560,7 +555,7 @@ const DATA = {
     {
       "id": "creative-writing-skills:reader-sim",
       "name": "reader-sim",
-      "description": "Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet: what encountering it felt like to one persona, moment by moment, including skeptical snags, instead of a craft critique. Pass only the persona, the clean artifact under test, and what that reader already knows; leave out your doubt, the author's intent, chat history, and (for prose drafts) the outline (`/story-memory`). Returns the felt experience, anchored to the text.",
+      "description": "Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet: a critic strictly from the reader's point of view, who reports moment by moment what worked on one persona, what lost them, and what they didn't believe. Pass only the persona, the clean artifact under test, and what that reader already knows; leave out your doubt, the author's intent, chat history, and (for prose drafts) the outline (`/story-memory`). Returns the reader's criticism, anchored to the text, without craft diagnosis or fixes.",
       "mode": "all",
       "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim.\n",
       "permissions": [

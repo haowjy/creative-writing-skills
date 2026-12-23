@@ -54,7 +54,7 @@ things:
   louder.
 
 Test the logistics yourself too (`resources/prose-critique.md`
-§ Your Focus, Structure): a reader carried along by the scene may grant an
+§ The Topics, Structure): a reader carried along by the scene may grant an
 implausible premise.
 
 ## What a Report Can't Tell You

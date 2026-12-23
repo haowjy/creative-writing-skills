@@ -40,13 +40,15 @@ uv run <skill-folder>/resources/comment.py add ch01.md --quote "exact words" --b
   a throwaway clean file when passing a chapter to blind `reader-sim` (so it
   never opens the raw noted file), `ai-checker`, or a parallel review council.
 - Use **`prose` mode** (default) for `reader-sim`, craft/voice/structure
-  `critic`, `ai-checker`, and publishing; use **`focus` mode** when a continuity
-  `critic` or `cold-reader` needs clean text while still seeing where links
-  point.
+  `critic`, `ai-checker`, and publishing; use **`focus` mode** when an editorial
+  or continuity `critic` or a `cold-reader` needs clean text while still seeing
+  where links point.
 - The clean copy is thrown away after the review; fixes go into the noted
   chapter.
-- `comment.py -h` covers listing, replying, and resolving. Copy quotes from the
-  noted chapter, within one paragraph. Read open comments before revising a
+- `comment.py -h` covers listing, replying, and resolving. Copy quotes from
+  within one paragraph. Read open comments before revising a
   chapter.
+- A comment stays open until it's dealt with. Whoever fixes it replies with what
+  changed and resolves it; one that needs the author's decision stays open.
 - Meridian Flow needs neither script: it has a built-in `comment` tool and reads
   `reader-sim` in `prose` mode and `critic` in `focus` mode automatically.

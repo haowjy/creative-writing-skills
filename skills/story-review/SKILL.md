@@ -13,8 +13,8 @@ metadata:
 # Story Review
 
 Diagnose a draft, premise, outline, or beat sheet; leave rewriting to the
-author and the writer. `/reader-sim` is the separate skill for what a
-first-time reader feels, which an analytical reviewer can't also report.
+author and the writer. `/reader-sim` is the separate skill for criticism from a
+first-time reader's point of view, which an analytical reviewer can't also give.
 
 ## Core Discipline
 
@@ -34,6 +34,15 @@ first-time reader feels, which an analytical reviewer can't also report.
 - **Name what works, briefly.** One or two sentences identifying what lands
   (and why) tell the author which instincts to keep during revision.
 
+## Notes
+
+Your notes file holds every finding, by topic. The memo says what you covered
+and the story style you judged by, ranks what matters most, and links to the
+notes. On a chapter, a finding about a passage also goes on that passage as a
+margin comment (`/story-memory` `resources/chapter-notes.md`). Work from your
+clean copy, and leave earlier comments and critics' notes unread so the judgment
+is your own.
+
 ## Edit Levels
 
 Follow the assigned edit level (each assumes the ones above it are stable).
@@ -41,14 +50,13 @@ Read the full draft before writing notes. Quote or locate every finding, and
 report a repeated error once as a pattern with its scope. For craft findings,
 name what it costs the reader:
 
-- **Editorial review:** holistic book-editor pass. Check in order: reader
-  promise, developmental structure (load `/creative-writing-craft` for pacing
-  styles), voice and style, recurring line patterns, recurring copy/proof
-  patterns. Return an editorial memo: **Overall diagnosis** (the dominant
-  revision needed), **Priority queue** (ordered by reader cost), **Major notes**
-  (anchored to passages with reader cost and structural direction, not
-  replacement prose), **Recurring line/voice/copy patterns**, **Revision
-  order**, and what works.
+- **Editorial review (the default):** the exhaustive pass, over every topic in
+  `resources/prose-critique.md` plus recurring copy/proof patterns. Take one
+  topic at a time and note its findings before the next, since small
+  contradictions slip past a read for story. Return an
+  editorial memo: **Overall diagnosis** (the dominant revision needed),
+  **Priority queue** (ordered by reader cost, with structural direction rather
+  than replacement prose), **Revision order**, and what works.
 - **Developmental edit:** structure, promise, connection, pacing (load
   `/creative-writing-craft`), skeptical practicality (off-POV actors, obstacles,
   and logistics holding up), scene function, character arc, stakes, and
@@ -74,8 +82,8 @@ name what it costs the reader:
 
 ## Craft Critique and Resources
 
-- `resources/prose-critique.md`: deep adversarial pass on one focus area
-  (structure, character, voice, prose, or continuity), mapping each focus to
+- `resources/prose-critique.md`: deep adversarial pass on each topic
+  (structure, character, voice, prose, continuity), mapping each one to
   its shared `/creative-writing-craft` guide, plus `analyze.py`.
 - `resources/continuity.md`: cross-referencing character state, timeline,
   geography, terminology (`/shared-dao`), and established world/narrative rules.

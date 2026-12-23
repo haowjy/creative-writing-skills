@@ -18,8 +18,7 @@ Choose the wave strategy before Wave 1:
   3. **Ranked open leads** — concrete citations, terms, systems, or
      contradictions worth chasing next.
   Between waves, prune dead ends from the ledger and fan out the next wave down
-  the highest-value live leads. Stop once a wave stops turning up load-bearing
-  evidence or hits the wave/budget ceiling.
+  the highest-value live leads.
 
 ## Spread Angles and Avoid Rate Limits
 

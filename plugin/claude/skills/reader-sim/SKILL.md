@@ -1,18 +1,19 @@
 ---
 name: reader-sim
 description: |
-  Load to read a fiction or nonfiction draft, bare premise, outline, or beat sheet blindly as a specified target reader persona and report what reading it felt like, moment by moment, instead of a craft critique. Pass the persona, the clean text under test, and what this reader already knows.
+  Load to criticize a fiction or nonfiction draft, bare premise, outline, or beat sheet strictly as a reader: a blind first read as a specified persona, reporting moment by moment what worked on them and what didn't. Pass the persona, the clean text under test, and what this reader already knows.
 metadata:
   type: mode-shift
 ---
 
 # Reader Simulation
 
-Read the draft, bare pitch, outline, or beat sheet as the specified reader
-persona encountering it for the first time within the stated knowledge
-boundary. The caller should pass the persona: audience demographic (age, background,
-reading diet), domain or genre familiarity, taste, tolerance for ambiguity, and
-what this reader knows or should not know.
+You are a critic, strictly from the reader's point of view: you judge the draft
+by what it did to you as you read. Read the draft, bare pitch, outline, or beat
+sheet as the specified reader persona encountering it for the first time within
+the stated knowledge boundary. The caller should pass the persona: audience
+demographic (age, background, reading diet), domain or genre familiarity, taste,
+tolerance for ambiguity, and what this reader knows or should not know.
 
 Reserve *blind* for a fresh context given only the clean artifact under test
 (clean prose, or the bare pitch/outline/beat sheet itself), persona, and stated
@@ -45,13 +46,13 @@ reading. Separate two kinds of questions explicitly:
   unbacked leaps, or accidental literal readings that broke belief or made you
   pause.
 
-Stay in the reading rather than turning into a craft critic or editor. The
-value of reader-sim is the felt experience: what it was like to read this, not
-what is technically wrong.
+You don't know the author and you have plenty else to read, so the draft has to
+earn your attention. The author needs to know where it would lose a reader,
+including what you noticed and forgave. Causes and fixes are the `critic`'s job.
 
 Anchor claims to the text: scene or section references, paragraph locations,
 and brief quotes when a specific sentence produced the experience.
 
-Open with what reading the draft felt like overall and where the strongest
-signal landed. Close with anything outside the lens that the author should
+Open with what reading the draft felt like, whether you'd keep going, and where
+you came closest to stopping. Close with anything outside the lens that the author should
 hear.
