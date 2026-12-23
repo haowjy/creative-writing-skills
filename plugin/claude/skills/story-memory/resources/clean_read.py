@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print a chapter with its inline notes removed: the copy to give critics,
+"""Print a chapter with its inline comments removed: the copy to give critics,
 blind readers, AI-prose checkers, cold readers, and publishing.
 
 Matches Meridian Flow's clean read modes:
@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 COMMENT_RE = re.compile(r"<!--.*?-->|%%.*?%%", re.DOTALL)
+STRAY_HTML_COMMENT_RE = re.compile(r"<!--|-->")
 FENCE_RE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
 NOTES_LINK_RE = re.compile(r"^\s*\[Notes\]\([^)]*\)\s*$")
 # Markdown link [label](target) not preceded by '!' (images), unwrapping
@@ -110,7 +111,10 @@ def clean(text: str, keep_notes_link: bool = False, mode: str = "prose") -> str:
 
 
 def has_comments(text: str) -> bool:
-    return any(not is_code and COMMENT_RE.search(chunk) for is_code, chunk in _split_fences(text))
+    return any(
+        not is_code and (COMMENT_RE.search(chunk) or STRAY_HTML_COMMENT_RE.search(chunk))
+        for is_code, chunk in _split_fences(text)
+    )
 
 
 def main() -> int:

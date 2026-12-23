@@ -44,7 +44,8 @@ goals and the project's styles directory.
 Load only the resource the pass needs:
 
 - `resources/prose-modes.md`: production modes (fresh draft, revision, cold
-  redraft, bridge, alternate take, line polish) and inline drafting notes. Read
+  redraft, bridge, alternate take, line polish) and inline comments (per-beat
+  default, linking, and phrase-by-phrase deep audit). Read its opening rules and
   the section for your pass before writing.
 - `resources/pov-and-prose.md`: POV contracts (limited, multi-focal,
   omniscient, retrospective), psychic distance, exposition and withholding,

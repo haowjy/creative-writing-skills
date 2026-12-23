@@ -35,27 +35,59 @@ Before you hand prose back, reread it for default phrasing and for explanation
 that weakens the effect you wanted. `/writing-principles` (its AI-tells
 resource) helps diagnose a problem that keeps recurring.
 
-**Leave inline notes where a passage's job isn't obvious.** Use `<!-- ... -->`
-(or `%% ... %%`) in the draft for TKs, cut prose, guards on fragile lines, or
-the thinking behind a non-obvious beat, setup, or wording choice:
+**Inline comments: state every beat's job and link what it serves.** Draft the
+whole scene or beat first, then add its inline comments (`<!-- ... -->` or
+`%% ... %%`) in a second pass so analysis does not interrupt drafting flow. On a
+draft, comment every beat; on a revision or line polish, comment only the beats
+you write or change. Treat a run of short dialogue or action lines as one beat,
+with one comment after the run.
+
+Each comment covers:
+
+1. **Beat and job:** open with the outline beat it belongs to (linked when an
+   outline is in your brief) and what the beat does for it. If it does not move
+   the plot on, name its real job — voice, rest, tempo, company, texture, or
+   planting.
+2. **Links to everything it touches or serves:** inside the comment, link setups
+   and payoffs (`Sets up [...]`, `Pays off [...]`), kb/canon pages, style rules,
+   prior chapters, and non-secret planning notes, using relative paths from the
+   chapter's final folder. Under a POV-limited brief, link only to targets the
+   brief lists or project files it passed (never throwaway work-dir excerpts),
+   and name any other beat or entity in plain text. Keep secret and future-twist
+   links out of inline comments so later POV-limited writers never see them
+   (`/story-memory` `resources/chapter-notes.md`).
+3. **Guards, TKs, and cut test:** call out fragile wording so later revisers do
+   not smooth it away, and place TKs or cut prose where needed. Never write a
+   comment that merely retells the lines or defends a theme ("this shows his
+   grief"). If you cannot state a concrete job for a beat you wrote, cut or
+   merge it instead of inventing one; in existing prose outside your brief,
+   report it instead of cutting.
 
 ```markdown
-"Being Champion isn't easy, is it?" Oak asked, grinning.
+"Being Champion isn't easy, is it?" [Oak](../kb/characters/oak.md) asked, grinning.
+
+[Lance](../kb/characters/lance.md) did not look up from the ledger. "It keeps the hall warm."
+
+"Funny. I thought the ink did that."
 <!--
-Lets Oak test how [Lance](../kb/characters/lance.md) is carrying the office
-while it sounds like small talk. Plants the resignation.
+[The hallway test](.context/01-outline.md#the-hallway-test): lets Oak probe Lance without tipping his hand.
+Small talk hides the check on how Lance is carrying the office; Lance's flat reply confirms the strain. Sets up [the resignation](.context/01-outline.md#resignation).
+Keep "grinning" plain — a sharper cue gives away that Oak already knows.
 -->
 ```
 
-Say what the lines do to a reader who doesn't know your plan, what they plant
-or pay off, or why this wording over the obvious one; rest, tempo, and company
-are jobs too. Skip beats whose job is already plain on the page, and never
-write a note that merely retells the line or defends the theme ("this shows his
-grief"). Link an entity's page on first mention, written as it will resolve
-from the chapter's final folder. Notes stay in the chapter after acceptance: in
-a revision, update notes on lines you change, delete notes of lines you cut,
-and keep the rest so later revisers see why a line is there before smoothing it
-away. `/story-memory` covers working notes, margin comments, and clean copies.
+**Deep-audit pass (phrase-by-phrase):** when the brief asks for word-by-word or
+phrase-by-phrase justification (such as a high-stakes opening or a strict
+tightening audit), list each phrase inside the paragraph's comment as
+`<phrase> → <job>` (use `→`, never `-->`), linking every beat, setup/payoff, and
+kb target it serves, and cut any word or clause with no job in prose you own.
+Reserve this depth for explicit audits and polish passes — never first drafts.
+
+Inline comments stay in the chapter after acceptance: in a revision, update
+comments on lines you change, delete comments of lines you cut, and keep the
+rest so later revisers see what a line protects before smoothing it away.
+`/story-memory` (`resources/chapter-notes.md`) covers where links live (prose
+vs. comments vs. `.context/`), margin threads, and clean copies.
 
 ## Fresh Draft
 
@@ -161,5 +193,6 @@ what the reader already got.
 
 Do not polish away the point. Keep awkwardness, repetition, fragments,
 withholding, or rough rhythm when those choices express POV, pressure, or the
-scene's intended effect. `/ai-checker` can flag synthetic cadence to reread
-where there is a local shell.
+scene's intended effect. For word-by-word justification, run the deep-audit pass
+above. `/ai-checker` can flag synthetic cadence to reread where there is a local
+shell.

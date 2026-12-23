@@ -59,6 +59,16 @@ Use inline Mermaid diagrams where they clarify tangled dependencies. Save
 outlines where the project keeps chapter plans, or in the work directory if it
 has no convention.
 
+**Make beats and setup/payoff threads linkable.** Give each beat and
+setup/payoff thread its own short heading, and keep the wording stable: inline
+comments in the chapter link to the heading's slug (`#the-locked-door`). If you
+rename a heading, update the links (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
+Default to Markdown outlines (`.context/<ch>-outline.md` or the project's
+outline folder); where `/creative-writing-skills:atlas` is installed and the chapter is structurally
+dense or the author asks for a browsable visual map, build a
+`.context/<ch>-outline.html` atlas with `{#id}` cards for beats and setup/payoff
+threads.
+
 **Premise and practicality check:** before handing beats to a writer, test that
 off-POV actors, obstacles, and logistics hold up under skeptical scrutiny
 rather than cooperating with the protagonist's beat. Where the story runs on

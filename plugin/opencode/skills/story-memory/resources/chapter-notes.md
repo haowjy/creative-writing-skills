@@ -6,26 +6,22 @@ each in its own place (durable cross-chapter facts still graduate to `kb/`, not
 
 | Kind | Where | What goes in it |
 |---|---|---|
-| **Inline comment** | in the chapter's Markdown (`<!-- ... -->` or `%% ... %%`) | TKs, cut prose, guards on fragile lines, or craft reasoning for a non-obvious beat, setup, or wording choice |
-| **Working notes** | `.context/<name>.md` beside the chapter (or project root); start chapter-scoped notes with `For [Chapter 1](../ch01.md)` | chapter-level thinking: beat plans, scene jobs, setups for later, research, dropped takes, and links to the kb pages the chapter relies on |
+| **Inline comment** | in the chapter's Markdown (`<!-- ... -->` or `%% ... %%`) | one folded block per beat: its job, links, fragile-line guards, TKs, cut prose (`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`) |
+| **Working notes** | `.context/<name>.md` beside the chapter (or project root); start chapter-scoped notes with `For [Chapter 1](../ch01.md)` | chapter-level thinking: beat plans, chapter outline (`/creative-writing-skills:story-planning` `resources/outlining.md`), secret or forward-twist links kept out of POV-limited chapters, research, dropped takes, and relied-on kb links |
 | **Margin comment** | `.comments/`, written with the comment tool (never edited as raw files in Meridian Flow) | questions or review threads waiting on the author, anchored to their passage |
 
 ## Conventions
 
-- **Whoever writes the prose writes its inline notes** (load
-  `/creative-writing-skills:creative-writing-craft` for inline drafting notes). They stay in the chapter
-  after the author accepts it.
+- **Whoever writes the prose writes its inline comments** (`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`). Comments stay in the chapter after the author accepts it. Keep secret and future-twist links in the chapter's `.context/` working note, never in its inline comments, because later POV-limited writers receive the noted chapter on revision.
+- **Link to everything, in the right layer:**
+  - **In prose:** link an entity's page with a standard relative Markdown link (`[Name](../kb/...)`) on its first mention so prose stays readable instead of filling with chips. When the author hasn't chosen a name yet, load `/creative-writing-skills:worldbuilding` § Names and Working Placeholders.
+  - **In inline comments:** link everything the beat touches or serves — its outline beat, setups and payoffs, kb/canon pages, style rules, prior chapters, and non-secret plans, written as relative paths from the chapter's final folder. In Meridian Flow, internal references and external URLs inside inline comments and comment blocks resolve as live links (hover preview, click-through, and rename tracking) while staying excluded from blind reads (`prose`/`focus`), word counts, and chapter links. Outside Meridian Flow, link checkers may skip inline comments, so search for the old path or heading when you rename one.
 - **Keep working notes tidy.** A chapter may have as many `.context/` notes as
-  it needs (beats, research, callbacks), and folder-wide notes omit the `For`
-  line. Update existing notes as drafts iterate and point their `For` link at
-  the current draft instead of duplicating them per draft version.
-- **Link what you name.** Use standard relative Markdown links
-  (`[Name](../kb/...)`) the first time a chapter or note names a character,
-  place, object, or rule that has a page. In Meridian Flow only links in prose
-  and `.context/` notes resolve as references (not links inside `<!-- ... -->`),
-  so link every page the chapter relies on in its `.context/` notes too. When
-  the author hasn't chosen a name yet, load `/creative-writing-skills:worldbuilding` § Names and Working
-  Placeholders.
+  it needs (beats, outline, research, callbacks), and folder-wide notes omit the
+  `For` line. Link key kb pages in the `.context/` note too (outside Meridian
+  Flow, those are the links a checker can see), update existing notes as drafts
+  iterate, and point their `For` link at the current draft instead of
+  duplicating them per draft version.
 
 ## Reading Clean Copies and Adding Margin Comments
 
@@ -48,7 +44,8 @@ uv run <skill-folder>/resources/comment.py add ch01.md --quote "exact words" --b
   point.
 - The clean copy is thrown away after the review; fixes go into the noted
   chapter.
-- `comment.py -h` covers listing, replying, and resolving. Read open comments
-  before revising a chapter.
+- `comment.py -h` covers listing, replying, and resolving. Copy quotes from the
+  noted chapter, within one paragraph. Read open comments before revising a
+  chapter.
 - Meridian Flow needs neither script: it has a built-in `comment` tool and reads
   `critic` and `reader-sim` in `prose` mode automatically.

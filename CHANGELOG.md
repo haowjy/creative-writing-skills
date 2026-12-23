@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Made inline comments and cross-linking prescriptive across `/creative-writing-craft` (`resources/prose-modes.md`, `SKILL.md`), `/story-memory` (`SKILL.md`, `resources/chapter-notes.md`, `resources/story-context.md`), `/story-planning` (`resources/outlining.md`), and `agents/writer.md`: second-pass per-beat inline comments (scoped to changed beats on revision/polish, grouping dialogue/action runs) naming the linked outline beat, job, setups/payoffs, kb/canon/plan links, fragile-line guards, and cut test; named phrase-by-phrase (`<phrase> → <job>`) deep-audit pass for explicit tightening/justification audits; linkable chapter outline headings (with optional `/atlas` `.html` cards for dense or requested visual maps); updated Meridian Flow conventions to reflect live links inside inline comments; POV-safe handling keeping secret/forward-twist links in `.context/` notes and passing `prose`-mode clean continuity anchors to POV-limited writers; and hardened `clean_read.py --check` to catch stray HTML comment delimiters (`<!--` / `-->`).
+
 ## [0.17.5] - 2026-12-23
 
 - Restored `brainstormer` as an optional subagent for parallel, fresh-context brainstorming angles without chat anchoring (pre-loaded with `/brainstorm`, `/story-planning`, `/story-memory`, and `/intent-modeling`, with `/worldbuilding`, web search `web: allow`, and creative cross-family `models:`), wired into `muse`, `spark`, `/story-workflow`, `/story-planning`, `/arc-loop`, and `swarm-strategies.md`.

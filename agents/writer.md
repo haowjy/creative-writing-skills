@@ -1,6 +1,6 @@
 ---
 name: writer
-description: "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` describes for writers. One writer per continuous take. Returns the draft with a note on what each paragraph is for, its judgment calls, and contradictions with character state."
+description: "Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, or line polish. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` describes for writers. One writer per continuous take. Returns the draft with inline comments giving each beat's job, plus its judgment calls and contradictions with character state."
 models:
   - {model: opus, effort: high, when: "Default primary drafter and cold redrafts; watch safeguard refusals on dark or gritty scenes (Anthropic)."}
   - {model: sonnet, when: "Routine prose passes and bridges (Anthropic)."}

@@ -29,8 +29,14 @@ Enough to stay in voice and on canon:
   asked for one: a writer told a length writes to the number, not the scene.
 - **Effect and open calls:** what the prose should do to a reader, what to leave
   ambiguous, and which parts of the plan are still trials.
-- **Inline notes:** ask for them, and for a revision pass the noted chapter, not
-  the clean copy. "Clean prose, no comments" in a brief loses every reason.
+- **Inline comments:** ask for per-beat inline comments (or phrase-by-phrase
+  only on an explicit deep-audit pass), and for a revision pass the noted
+  chapter, not the clean copy. "Clean prose, no comments" in a brief loses every
+  reason. When passing excerpts instead of full project files to a POV-limited
+  writer, list exact relative link targets for any entities or safe outline
+  beats it should link and tell it not to open those pages. Keep secret and
+  future-twist links in the chapter's `.context/` note, never in its inline
+  comments, so later POV-limited writers never see them.
 - **Style:** the project's style files; each says when it applies.
 - **Character state** for whoever appears, plus each speaker's knowledge
   limits **copied from** the project's `common-knowledge.md` (`/creative-writing-skills:worldbuilding`)
@@ -38,7 +44,9 @@ Enough to stay in voice and on canon:
   the whole page to a POV-limited writer: its exception links can point to who
   is hiding what.
 - **Continuity anchors:** the chapter or scene just before, plus the specific
-  chapters that establish facts this scene uses.
+  chapters that establish facts this scene uses. For a POV-limited writer, pass
+  neighboring chapters as `prose`-mode clean copies so inline comments in prior
+  chapters cannot leak secrets.
 - **Vocab:** the entries for invented terms, faction and magic names, titles, and
   relationship labels the scene uses. Pass them rather than sending the writer
   to `/creative-writing-skills:shared-dao`, whose lookups can reach terms the POV character hasn't
