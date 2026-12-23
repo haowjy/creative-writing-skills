@@ -62,12 +62,11 @@ setup/payoff thread its own short heading, and keep the wording stable: inline
 comments in the chapter link to the heading's slug (`#the-locked-door`). If you
 rename a heading, update the links (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
 Default to Markdown outlines (`.context/<ch>-outline.md` or the project's
-outline folder), starting a chapter-scoped note's **first body paragraph**
-(below any `#` heading, because Meridian Flow skips leading headings) with
-`For [Chapter N](../<ch>.md)` so Flow attaches it in the Notes popout; where
-`/creative-writing-skills:atlas` is installed and the chapter is structurally dense or the author asks
-for a browsable visual map, build a `.context/<ch>-outline.html` atlas with
-`{#id}` cards for beats and setup/payoff threads.
+outline folder), formatted to attach per `/creative-writing-skills:story-memory`
+`resources/chapter-notes.md`; where `/creative-writing-skills:atlas` is installed and the chapter is
+structurally dense or the author asks for a browsable visual map, build a
+`.context/<ch>-outline.html` atlas with `{#id}` cards for beats and
+setup/payoff threads.
 
 **Premise and practicality check:** before handing beats to a writer, test that
 off-POV actors, obstacles, and logistics hold up under skeptical scrutiny
@@ -83,7 +82,8 @@ it, and if they can't, tell the author and offer to cut, merge, or split them.
 ## Outline vs. Discovery
 
 Outlines are hypotheses, not contracts. If drafting reveals that a beat fights
-the characters or the story, change the outline instead of forcing dead prose
-to hit the plan. For discovery writers, knowing what the current stretch is for
-(its central question, or the mood, relationship, or progress it carries) helps
-catch dead ends without pre-plotting every turn.
+the characters or the story, change a trial beat—or propose the change when the
+author confirmed it—instead of forcing dead prose to hit the plan. For discovery
+writers, knowing what the current stretch is for (its central question, or the
+mood, relationship, or progress it carries) helps catch dead ends without
+pre-plotting every turn.

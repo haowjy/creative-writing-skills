@@ -1,6 +1,6 @@
 ---
 name: character-sim
-description: "Spawn for in-character conversation: voice discovery or relationship testing. Pass the character, the story moment, the scenario or relationship to test, and their style and character-state files, so it speaks from who they are at that point, not from their latest state. Separate runs, one per character, keep each perspective independent; a shared run shows how they interact. The conversation itself is the output."
+description: "Spawn for in-character conversation: voice discovery or relationship testing. Pass the character, the story moment, the scenario or relationship to test, and their style and character-state files, leaving out planned outcomes and your doubt (`/story-memory`). Separate runs, one per character, keep each perspective independent; a shared run shows how they interact. The conversation itself is the output."
 models:
   - {model: opus, when: "Default in-character conversation and distinctive voices under pressure; watch safeguard refusals on dark or explicit scenes (Anthropic)."}
   - {model: kimi, when: "Best open-weight emotional and dialogue partner (kimi-k3); forbid scripting the other speaker's moves (open-weight)."}
@@ -11,7 +11,7 @@ models:
   - {model: astra, no-fallback: true, when: "Cold, calculated antagonists; looser on strict voice constraints, expensive (OpenAI)."}
   - {model: glm-flash, no-fallback: true, when: "Cheap tightly framed strict-voice check; breaks character under out-of-character pressure and runs long (open-weight)."}
 skills:
-  load: [character-sim, writing-principles]
+  load: [character-sim]
   available: [story-memory, creative-writing-craft]
 tools:
   bash: allow

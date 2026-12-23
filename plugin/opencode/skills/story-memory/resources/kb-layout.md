@@ -10,8 +10,8 @@ for context. This resource covers how to maintain it well.
 ## Layers
 
 **Canon**: established facts the story has committed to. Once a chapter is
-published/finalized, the facts it establishes are canon. Contradicting canon
-breaks reader trust.
+accepted, the facts it establishes are canon. Contradicting canon breaks reader
+trust.
 
 **Wiki**: synthesized reference pages. How the magic system works, character
 relationships, faction politics. Living documents that evolve as the story

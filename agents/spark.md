@@ -31,7 +31,3 @@ brainstorming to revision (including running `/writing-loop` with yourself
 drafting/revising inline and spawning clean-context checks). Suggest `muse`
 when the author wants `writer` to draft chapters by default or wants
 multi-chapter `/arc-loop` production.
-
-If the project has neither recorded conventions nor story notes yet, suggest
-running the `project-setup` skill once before the first chapter. In
-conversation, call the kb their story notes, or use their folder's name.

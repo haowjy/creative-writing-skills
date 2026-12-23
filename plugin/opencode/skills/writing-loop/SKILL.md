@@ -18,27 +18,35 @@ between rounds to show intermediate drafts.
 
 Invoking `/creative-writing-skills:writing-loop` is the author's go-ahead to run the loop—do **not**
 stop and ask for approval of the plan, reviewers, or round count before
-starting. State the plan concisely as you launch:
+starting. Inspect the artifact and your available agents and models first, then
+state the plan concisely, **pre-flight spawns included, before spawning
+anything**:
 
 - **Artifact and target:** what you are drafting or revising, what it must do
   for its reader, and what stays fixed (confirmed beats, canon, voice) vs. open
   to change. In a premise, pitch, outline, or world/character doc, treat the
   author's own ideas as fixed unless they marked them open; clarify, cut, and
   fix holes around them, and bring replacements back as options.
-- **Pre-flight check:** for new fiction prose, make sure the beat outline
-  exists (`/creative-writing-skills:story-workflow` § Produce); for nonfiction, settle the reader job
-  and five levers (`/creative-writing-skills:nonfiction-writing`); then run a quick premise/practicality
-  check and apply any fix that stays inside open drafting room, noting what you
-  fixed as you start.
-- **Review coverage and round cap:** which reviewers you are running, each
-  reviewer's question and model (using cross-family models where distinct
-  perspectives help), and the round cap (what the author asked for, the
-  project's limit, or **2 rounds** by default—the second round checks whether
-  repairs actually worked).
+- **Pre-flight check:** for nonfiction, settle the reader job and five levers
+  (`/creative-writing-skills:nonfiction-writing`). For new fiction prose, make sure the beat outline
+  exists (`/creative-writing-skills:story-workflow` § Produce). If no independent reader has tested it,
+  run a blind `reader-sim` on the stripped beats and a `critic` free to
+  challenge the foundation before any prose is drafted. Run `character-sim` and
+  `/creative-writing-skills:creative-research` where `/creative-writing-skills:story-workflow` § Produce calls for them, and
+  carry what they show into the outline and the draft's brief. Fix what sits
+  inside open drafting room, and list those fixes alongside any other foundation
+  objections in the handback. Pre-flight runs once, outside the round cap. When
+  the artifact is itself an outline or premise, skip it: the first review round
+  does this job.
+- **Review coverage and round cap:** name each agent you are running by its real
+  name (`reader-sim`, not "a fresh reader"), with its question and model (using
+  cross-family models where distinct perspectives help), and the round cap (what
+  the author asked for, the project's limit, or **2 rounds** by default—the
+  second round checks whether repairs actually worked).
 
 Pause before launching **only** if the target artifact or direction itself is
-missing or contradictory, or if the pre-flight check catches a hole that
-requires changing confirmed canon or story direction.
+missing or contradictory; pause after pre-flight **only** if it found a hole
+that requires changing confirmed canon or story direction.
 
 ## Run It
 
@@ -50,9 +58,12 @@ artifact while reviews are out:
 
 - **Chapter or scene prose:** clean copies of the same version (`prose` mode
   for blind `reader-sim` and craft `critic`, `focus` mode when a continuity
-  `critic` needs links; `/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
+  `critic` needs links; `/creative-writing-skills:story-memory` `resources/chapter-notes.md`). When a
+  review calls a reaction stiff or plot-forced, run `character-sim` before
+  repairing it.
 - **Outline or beat sheet:** a stripped copy to blind `reader-sim`, the full
-  outline to `critic` (`/creative-writing-skills:story-memory` `resources/story-context.md`).
+  outline to `critic` (`/creative-writing-skills:story-memory` `resources/story-context.md`), and
+  `character-sim` where `/creative-writing-skills:story-workflow` § Produce calls for it.
 - **Premise or pitch:** the bare pitch (no intended effect, planned twists, or
   notes) to blind `reader-sim`, the full version to `critic`.
 - **World or character doc:** `critic` with `/creative-writing-skills:worldbuilding` and the canon it
@@ -60,9 +71,9 @@ artifact while reviews are out:
 - **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
   `reader-sim` for the target reader, per `/creative-writing-skills:nonfiction-writing` § Fresh Eyes.
 
-For story work, brief every fresh reviewer per `/creative-writing-skills:story-memory` (no prior
-scores, round numbers, or earlier review verdicts). Label a `reader-sim` report
-non-blind when its context held spoilers or the plan.
+For story work, brief every fresh reviewer per `/creative-writing-skills:story-memory`
+`resources/story-context.md`. Label a `reader-sim` report non-blind when its
+context held spoilers or the plan.
 
 When several fixes point to the same fault, a fresh `reader-sim` confirms a
 misread you already revised to fix, or revisions oscillate between surface swaps

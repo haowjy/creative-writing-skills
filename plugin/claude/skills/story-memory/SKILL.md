@@ -52,11 +52,9 @@ differ.
 ## Chapter Notes, Links, and Clean Copies
 
 Keep the three chapter note kinds separate: inline comments (`<!-- ... -->` or
-`%% ... %%`) for the chapter header and per-beat craft reasoning, guards, and
-links (`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`); `.context/`
-working notes for chapter outlines/beat plans, secret/forward-plan links, and
-relied-on kb links; and `.comments/` margin threads for author questions. Follow
-`/creative-writing-skills:worldbuilding` § Names and Working Placeholders for unchosen names.
+`%% ... %%`, `/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`), `.context/`
+working notes, and `.comments/` margin threads. Follow `/creative-writing-skills:worldbuilding` § Names
+and Working Placeholders for unchosen names.
 
 Open `resources/chapter-notes.md` when setting up chapter notes and links,
 prepping a clean copy for review (`clean_read.py`), leaving margin comments
@@ -84,17 +82,11 @@ briefs. Open `resources/story-context.md` before briefing any subagent.
 
 ## Resources
 
-Load only the resource needed:
+Additional resources, loaded only when needed:
 
-- `resources/chapter-notes.md`: Meridian Flow note conventions, linking rules,
-  and `clean_read.py` / `comment.py` commands.
-- `resources/story-context.md`: what context to pass into handoffs for writers,
-  critics, reader-sim, planning lanes, and knowledge agents.
 - `resources/fact-extraction.md`: extract durable facts from accepted chapters
   (character state, timeline, reveals, terminology).
 - `resources/story-reference-writing.md`: wiki pages, vocab, decisions,
   summaries, and issue logs.
-- `resources/kb-layout.md`: default kb layout, front pages, layers, vocab pages,
-  and create-versus-update rules.
 - `resources/writing-issues.md`: persistent writing issue tracking across
   chapters.

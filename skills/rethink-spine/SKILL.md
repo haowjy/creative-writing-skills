@@ -31,9 +31,11 @@ until the author picks a direction.
   genre habit. Prefer fewer moving parts doing double duty — cut, merge, or
   invert rather than rescuing a weak spine by bolting on another twist,
   character, or lore layer.
-- **Reader pull and originality.** Where does the story actually land a jolt or
-  earn feeling, and where does it settle into predictable tropes or echo an
-  existing work too closely?
+- **Reader pull, familiarity, and originality.** Where does the story land a
+  jolt or earn feeling? What recognizable foothold does it give its intended
+  audience(s) (lived human and emotional logic, real social or historical
+  behavior, or intuitive rules they can reason with)? Where does it settle into
+  predictable tropes, or echo an existing work closely enough to name?
 
 **When spawned to report a rethink diagnosis (as a `critic`, for example):**
 stop here. Read the full stack passed in your brief, skip line edits, and
@@ -53,16 +55,13 @@ You anchor on what you helped build. When subagents are available, bring in
 fresh eyes before proposing directions (preferring cross-family, high-pushback
 models from their lists):
 
-- **High-level `critic` with `/rethink-spine` loaded:** pass the full stack (clean
-  draft, KB, outlines, plans, and the author's goal — `/story-memory`
-  `resources/story-context.md`) with explicit license to say "throw X out" and
-  no line editing. Leave out your own diagnosis and the directions you are
-  leaning toward.
-- **Blind `reader-sim`:** pass **only** the clean draft (or, before there is
-  one, the bare pitch or an outline stripped to what happens, in order), the
-  reader persona, and what that reader already knows (`/story-memory`
-  `resources/story-context.md` § Reader-Sim). Its report exposes the gap between
-  what the notes claim and what a stranger actually feels and for whom.
+- **High-level `critic` with `/rethink-spine` loaded:** brief per
+  `/story-memory` `resources/story-context.md` with explicit license to say
+  "throw X out" and no line editing, leaving out your own diagnosis and the
+  directions you are leaning toward.
+- **Blind `reader-sim`:** brief per `/story-memory` `resources/story-context.md`
+  § Reader-Sim. Its report exposes the gap between what the notes claim and what
+  a stranger actually feels and for whom.
 - **Ground in reality and prior works when needed:** load `/creative-research`
   when real-world events, primary sources, legends, or comparable works would
   sharpen the rethink or test whether the premise sits too close to a known

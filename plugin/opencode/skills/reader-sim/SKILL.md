@@ -10,9 +10,9 @@ metadata:
 
 Read the draft, bare pitch, outline, or beat sheet as the specified reader
 persona encountering it for the first time within the stated knowledge
-boundary. The caller should pass the persona: domain or genre familiarity,
-taste, audience segment when relevant, tolerance for ambiguity, and what this
-reader knows or should not know.
+boundary. The caller should pass the persona: audience demographic (age, background,
+reading diet), domain or genre familiarity, taste, tolerance for ambiguity, and
+what this reader knows or should not know.
 
 Reserve *blind* for a fresh context given only the clean artifact under test
 (clean prose, or the bare pitch/outline/beat sheet itself), persona, and stated

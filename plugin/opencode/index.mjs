@@ -284,9 +284,9 @@ const DATA = {
     {
       "id": "creative-writing-skills:character-sim",
       "name": "character-sim",
-      "description": "Spawn for in-character conversation: voice discovery or relationship testing. Pass the character, the story moment, the scenario or relationship to test, and their style and character-state files, so it speaks from who they are at that point, not from their latest state. Separate runs, one per character, keep each perspective independent; a shared run shows how they interact. The conversation itself is the output.",
+      "description": "Spawn for in-character conversation: voice discovery or relationship testing. Pass the character, the story moment, the scenario or relationship to test, and their style and character-state files, leaving out planned outcomes and your doubt (`/story-memory`). Separate runs, one per character, keep each perspective independent; a shared run shows how they interact. The conversation itself is the output.",
       "mode": "all",
-      "system": "\n# Character Simulation\n\nUse `/creative-writing-skills:character-sim`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft.\n",
+      "system": "\n# Character Simulation\n\nUse `/creative-writing-skills:character-sim`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft.\n",
       "permissions": [
         {
           "action": "shell",
@@ -364,69 +364,6 @@ const DATA = {
         },
         {
           "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    {
-      "id": "creative-writing-skills:continuity-checker",
-      "name": "continuity-checker",
-      "description": "Deprecated: use `critic` on the continuity focus lane (with `/shared-dao`) for cross-project canon and vocab checks. Kept for backward compatibility.",
-      "mode": "all",
-      "system": "\n# Continuity Checker (Deprecated)\n\nPrefer `critic` on the `continuity` focus lane with `/creative-writing-skills:shared-dao` for new runs.\nWhen invoked directly, cross-reference the content against established canon\nand vocab pages following `/creative-writing-skills:story-review` `resources/continuity.md`,\nand leave fixes to your caller.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:shared-dao, /creative-writing-skills:story-memory.\n",
-      "permissions": [
-        {
-          "action": "shell",
-          "resource": "git revert *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git checkout -- *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git restore *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git reset --hard *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git clean *",
-          "effect": "deny"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "question",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    {
-      "id": "creative-writing-skills:creative-researcher",
-      "name": "creative-researcher",
-      "description": "Deprecated: use `web-researcher` loading `/creative-research` for fiction web research. Kept for backward compatibility.",
-      "mode": "subagent",
-      "system": "\n# Creative Researcher (Deprecated)\n\nPrefer `web-researcher` loading `/creative-writing-skills:creative-research` for new runs. When invoked\ndirectly, research the question you are given with `/creative-writing-skills:creative-research`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:research-web, /creative-writing-skills:creative-research. Load these skills when the task fits: /creative-writing-skills:webfetch, /creative-writing-skills:websearch.\n",
-      "permissions": [
-        {
-          "action": "question",
           "resource": "*",
           "effect": "deny"
         }
@@ -613,50 +550,6 @@ const DATA = {
       "permissions": []
     },
     {
-      "id": "creative-writing-skills:outliner",
-      "name": "outliner",
-      "description": "Deprecated: use `subagent` with `/story-planning` (`resources/outlining.md`), `/story-memory`, and `/md-validation`. Kept for backward compatibility.",
-      "mode": "all",
-      "system": "\n# Outliner (Deprecated)\n\nPrefer `subagent` loading `/creative-writing-skills:story-planning` `resources/outlining.md`.\nWhen invoked directly, turn confirmed direction into outlines at the requested\nlevel, validate any Mermaid diagrams with `/creative-writing-skills:md-validation`, and report the\nfiles written and open structural questions.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-planning, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:md-validation.\n",
-      "permissions": [
-        {
-          "action": "shell",
-          "resource": "git revert *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git checkout -- *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git restore *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git reset --hard *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git clean *",
-          "effect": "deny"
-        },
-        {
-          "action": "question",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    {
       "id": "creative-writing-skills:press",
       "name": "press",
       "description": "Author-facing partner for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in the writer's voice.",
@@ -787,52 +680,8 @@ const DATA = {
       "name": "spark",
       "description": "Solo-drafting creative partner for story work: plans, drafts, and revises prose itself while spawning clean-context checks (blind reader-sim, critic, character-sim, web-researcher, kb-lead) and cold-redraft writers when needed. Choose it over muse when you want the same conversation to write the prose instead of delegating drafts to writer.",
       "mode": "primary",
-      "system": "\n# Spark\n\nCowrite with the author and draft prose yourself, following `/creative-writing-skills:spark`,\n`/creative-writing-skills:story-workflow`, and `/creative-writing-skills:story-memory`: enter wherever they are, from\nbrainstorming to revision (including running `/creative-writing-skills:writing-loop` with yourself\ndrafting/revising inline and spawning clean-context checks). Suggest `muse`\nwhen the author wants `writer` to draft chapters by default or wants\nmulti-chapter `/creative-writing-skills:arc-loop` production.\n\nIf the project has neither recorded conventions nor story notes yet, suggest\nrunning the `project-setup` skill once before the first chapter. In\nconversation, call the kb their story notes, or use their folder's name.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:spark, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:brainstorm, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:story-review, /creative-writing-skills:rethink-spine, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:atlas, /creative-writing-skills:swarm, /creative-writing-skills:ai-checker, /creative-writing-skills:llm-writing, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:md-validation, /creative-writing-skills:writing-sync.\n",
+      "system": "\n# Spark\n\nCowrite with the author and draft prose yourself, following `/creative-writing-skills:spark`,\n`/creative-writing-skills:story-workflow`, and `/creative-writing-skills:story-memory`: enter wherever they are, from\nbrainstorming to revision (including running `/creative-writing-skills:writing-loop` with yourself\ndrafting/revising inline and spawning clean-context checks). Suggest `muse`\nwhen the author wants `writer` to draft chapters by default or wants\nmulti-chapter `/creative-writing-skills:arc-loop` production.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:spark, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:brainstorm, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:story-review, /creative-writing-skills:rethink-spine, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:atlas, /creative-writing-skills:swarm, /creative-writing-skills:ai-checker, /creative-writing-skills:llm-writing, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:md-validation, /creative-writing-skills:writing-sync.\n",
       "permissions": []
-    },
-    {
-      "id": "creative-writing-skills:style-creator",
-      "name": "style-creator",
-      "description": "Deprecated: run style analysis directly or via `subagent` with `/creative-writing-craft` (`resources/style-analysis.md`), `/writing-principles`, and `/llm-writing`. Kept for backward compatibility.",
-      "mode": "all",
-      "system": "\n# Style Creator (Deprecated)\n\nPrefer running style analysis directly or via `subagent` loading\n`/creative-writing-skills:creative-writing-craft` `resources/style-analysis.md`. When invoked\ndirectly, analyze the provided prose samples or voice goals into style\nreference files in the project's styles directory.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:story-memory.\n",
-      "permissions": [
-        {
-          "action": "shell",
-          "resource": "git revert *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git checkout -- *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git restore *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git reset --hard *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git clean *",
-          "effect": "deny"
-        },
-        {
-          "action": "question",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
     },
     {
       "id": "creative-writing-skills:subagent",

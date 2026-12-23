@@ -215,10 +215,9 @@ flowchart TB
 | `kb-lead` | Durable KB capture and sweeps (shared base agent; loads `/story-memory` for fiction) |
 
 General helpers come from the shared `meridian-base` dependency: `explorer`,
-`session-miner`, `cold-reader`, and `subagent`. Legacy specialist stubs
-(`outliner`, `continuity-checker`, `style-creator`, `creative-researcher`) stay
-installed for backward compatibility so older setups don't break, configured
-(`model-invocable: false`) so models cannot invoke them on their own.
+`session-miner`, `cold-reader`, and `subagent`. The four older specialist stubs
+(`outliner`, `continuity-checker`, `style-creator`, `creative-researcher`) were
+removed in favor of `critic`, `web-researcher`, and `subagent`.
 
 ### Core Skills
 

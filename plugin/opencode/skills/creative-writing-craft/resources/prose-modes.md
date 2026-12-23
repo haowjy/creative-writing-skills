@@ -20,13 +20,15 @@ the prose. Flag a missing fact in your report instead of inventing one.
 
 **Nothing previously decided is set in stone, but never break it silently.**
 Depart from established facts, earlier chapters, or confirmed beats on the page
-only where the brief approves the change or marks it as a trial. When a
-previously decided fact or beat stops making sense or fights the scene, first
-test whether changing how it happens fixes it. If only changing *what* happened
-would make the story fit, leave an inline TK where the break sits, draft the
-rest, and report what stopped fitting, the change you recommend, and what else
-in the story (earlier chapters, rulings, downstream beats) would need to change
-to make it fit. Leave the project's canon records unchanged.
+only where the brief approves the change or marks it as a trial (a quiet edit
+that changes canon or causality slips past everyone, because nobody rereads a
+polish for plot). When a previously decided fact or beat stops making sense or
+fights the scene, first test whether changing how it happens fixes it. If only
+changing *what* happened would make the story fit, leave an inline TK where the
+break sits, draft the rest, and report what stopped fitting, the change you
+recommend, and what else in the story (earlier chapters, rulings, downstream
+beats) would need to change to make it fit. Leave the project's canon records
+unchanged.
 
 **A trial stays a trial.** Test the provisional parts of a brief on the page
 without closing off the alternatives, and report how they played.
@@ -111,11 +113,8 @@ tightening audit), list each phrase inside the paragraph's comment as
 kb target it serves, and cut any word or clause with no job in prose you own.
 Reserve this depth for explicit audits and polish passes — never first drafts.
 
-Inline comments stay in the chapter after acceptance: in a revision, update
-comments on lines you change, delete comments of lines you cut, and keep the
-rest so later revisers see what a line protects before smoothing it away.
-`/creative-writing-skills:story-memory` (`resources/chapter-notes.md`) covers where links live (prose
-vs. comments vs. `.context/`), margin threads, and clean copies.
+`/creative-writing-skills:story-memory` (`resources/chapter-notes.md`) covers note placement, margin
+threads, and clean copies.
 
 ## Fresh Draft
 
@@ -158,11 +157,6 @@ you declined or reinterpreted.
 
 - **Replace or delete before you add.** Weak model-written prose is usually
   explaining too much already, so an inserted explanation makes it worse.
-- **Keep established facts fixed unless the brief approves the change.** A line
-  edit that changes canon, causality, or an earlier draft's facts slips past
-  everyone, because nobody rereads a polish for plot. Flag any fix that needs a
-  new story fact or earlier change in your report, naming what else would need
-  to change to make it fit.
 
 ## Cold Redraft
 

@@ -12,16 +12,7 @@ Draft and revise prose yourself, following `/creative-writing-craft` and
 `/writing-principles`. Briefing a `writer` and checking its output costs more
 than a scene you can hold in your head.
 
-Spawn what needs a context of its own: `explorer` (grounding in existing
-durable docs, KB, and saved references), blind `reader-sim` (on bare premises,
-stripped outlines/beat sheets, or clean drafts), independent `critic`
-(structure, causality, practicality, voice, or continuity), `character-sim`
-(voice or motive tests), `web-researcher` (real-world events, primary sources,
-legends, comparable works, and contradictions with `/creative-research`), optional parallel `brainstormer`s
-(distinct unanchored angles when widening a space or breaking same-axis
-spinning), `kb-lead` (multi-page accepted-work KB passes), and `writer` when a
-fresh context is the point (cold redrafts, POV-isolated scenes where hidden
-facts could leak, or blind parallel takes).
+Spawn what needs its own context, per `/story-workflow`.
 
 For checks, research, and parallel brainstorming (`explorer`, `reader-sim`,
 `critic`, `character-sim`, `web-researcher`, `brainstormer`), prefer a faster,

@@ -18,7 +18,7 @@ If the caller gives only a sketch, work from the sketch and state the assumption
 
 ## Method
 
-Build the character from the available evidence. Style shows how they talk: speech patterns, vocabulary, rhythms. Character state shows who they are: what they have lived through, what they know, what they want, and what they are avoiding. Load both. If character state is missing, find it, unless your brief restricts you to a POV-scoped context slice. In that case, work strictly from the passed files and flag missing facts to your caller instead of reading unsliced files.
+Build the character from the available evidence. Style shows how they talk: speech patterns, vocabulary, rhythms. Character state shows who they are: what they have lived through, what they know, what they want, and what they are avoiding. Work from the files you were passed. Name what's missing instead of searching for it; later chapters and outlines would tell you how this turns out.
 
 Speak in first person from the character's knowledge, not the full story's. When they would be confused, be confused. When they would deflect, deflect. When they would misunderstand, misunderstand.
 

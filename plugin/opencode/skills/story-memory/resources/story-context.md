@@ -31,18 +31,13 @@ Enough to stay in voice and on canon:
   not the scene.
 - **Effect and open calls:** what the prose should do to a reader, what to leave
   ambiguous, and which parts of the plan are still trials.
-- **Inline comments and links:** ask for the top-of-chapter header comment under
-  `# Title` (linking the chapter's `.context/` outline/notes, POV, setting, and
-  style), one inline comment **above** each beat (or phrase-by-phrase only on an
-  explicit deep-audit pass), and first-mention links for every higher-level
-  entity with a project page (unless a link gives away an unrevealed identity).
-  For a revision, pass the noted chapter, not the clean copy—"Clean prose, no
-  comments" in a brief loses every reason. Tell a POV-limited writer, on drafts
-  and revisions alike, not to open linked pages it wasn't passed; when passing
-  excerpts instead of full project files, list exact relative link targets for
-  any entities, notes, or safe outline beats it should link. Keep secret and
-  future-twist links in the chapter's `.context/` note, never in its inline
-  comments, so later POV-limited writers never see them.
+- **Inline comments and links:** follow `/creative-writing-skills:creative-writing-craft`
+  `resources/prose-modes.md` and `resources/chapter-notes.md`. For a revision,
+  pass the noted chapter, not the clean copy—"Clean prose, no comments" in a
+  brief loses every reason. When passing excerpts instead of full project files,
+  list exact relative link targets for entities, notes, or safe outline beats,
+  and tell a POV-limited writer (on drafts and revisions alike) not to open
+  unpassed linked pages.
 - **Style:** the project's style files; each says when it applies.
 - **Character state** for whoever appears, plus each speaker's knowledge
   limits **copied from** the project's `common-knowledge.md` (`/creative-writing-skills:worldbuilding`)
@@ -78,9 +73,10 @@ Check what else the agent will see: inherited history, project instructions
 that load by themselves (`AGENTS.md`), and memory. Moving to an empty working
 folder does **not** stop most harnesses from injecting the project's
 `AGENTS.md`, so keeping plot summaries, twists, and hidden facts out of
-`AGENTS.md` is required for POV-isolated drafting inside a repo; otherwise run
-the pass outside the project or label the draft **not POV-isolated**. Other
-drafts can simply be told where to look for background.
+`AGENTS.md` is required for both POV-isolated drafting and blind `reader-sim`
+inside a repo; otherwise run the pass outside the project or label the output
+**not POV-isolated** / **non-blind** (excluding non-blind reads from question
+comparisons). Other drafts can simply be told where to look for background.
 
 ### Critics
 
@@ -117,7 +113,9 @@ authorship labels when asking a critic to compare takes.
 Pass three things: the clean artifact under test (a clean copy of the draft per
 `resources/chapter-notes.md`, or the bare premise, pitch, outline, or beat
 sheet), the reader persona, and what this reader already knows (earlier
-chapters or context). For an outline or beat sheet, pass a stripped copy
+chapters or context). Match the persona to the project's intended audience(s) or
+demographic(s); when the audience is multiple or broad, vary contrasting personas
+across passes instead of averaging them. For an outline or beat sheet, pass a stripped copy
 holding only what happens, in order — cut scene purpose, intended reader
 questions, withheld facts, and confirmed/trial marks. Author intent, writer
 rationales, chat history, prior review scores, round numbers, or verdicts stay
@@ -126,14 +124,14 @@ outlines and beat sheets stay out too: a reader told what to look for is no
 longer blind. The value of the read is the gap between what you meant and what
 a stranger found, and a reader who knows the plan closes that gap for you.
 Check the doubt against its report yourself (load `/creative-writing-skills:story-review` for weighing
-`reader-sim` signal).
+`reader-sim` signal). Check what else it will see (including injected
+`AGENTS.md`), as for writers above.
 
-Check what else it will see, as for writers. Because harnesses still inject the
-repo's `AGENTS.md` even from an empty working folder, any premise summary or
-plot spoiler in `AGENTS.md` breaks blindness inside the project: keep
-`AGENTS.md` spoiler-free (moving plot overviews into `kb/`), run the blind
-read outside the project, or label the read **non-blind** and leave it out of
-question comparisons.
+### Character-Sim
+
+Pass the character, the story moment, their style and state files as of that
+moment, and the scenario or pressure they face. Leave out the planned outcome
+and your doubt about it: a sim told the character forgives him will forgive him.
 
 ### Brainstorming Passes
 
@@ -171,12 +169,6 @@ For `web-researcher` loading `/creative-writing-skills:creative-research` (and `
   of it
 - **Mining past sessions:** the prior run where your runtime can carry it, or
   the saved notes and transcripts, plus the kb paths where findings belong
-
-## Second Opinions
-
-When running a second `critic` or `reader-sim`, use another provider's model
-where one is available, since models from one provider share blind spots;
-otherwise vary the focus or the persona.
 
 ## Between Passes
 

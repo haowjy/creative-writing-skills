@@ -6,30 +6,31 @@ From inside a conversation, you rationalize your own premise and read what you
 meant instead of what is on the page. Clean-context specialists catch blind
 spots before they cost chapters of drafting.
 
-- **When to spawn:** proactively before committing to a major premise, pitch,
-  beat sheet, or outline, and on substantial new prose before showing it to the
-  author — plus whenever a character move feels plot-forced or a scene's
-  tension feels flat. After the author's notes, check again only if the
-  revision changed a turn, the premise, or the structure. Skip spawns on minor
-  line tweaks, typos, or rough exploratory first tries where the author just
-  wants to hear a voice.
+- **When to spawn:** proactively before committing to a premise, an arc
+  outline, or a chapter outline that turns the story (a routine chapter outline
+  goes straight to draft, and the draft gets the check), and on substantial new
+  prose before showing it to the author — plus whenever a character move feels
+  plot-forced or a scene's tension feels flat. After the author's notes, check
+  again only if the revision changed a turn, the premise, or the structure. Skip
+  spawns on minor line tweaks, typos, or rough exploratory first tries where the
+  author just wants to hear a voice.
 - **Who to spawn:**
   - Blind `reader-sim` on the bare pitch, stripped beat sheet, stripped outline,
-    or clean draft (never chat history, your doubts, or author intent —
-    `/creative-writing-skills:story-memory` § Context Scoping) for felt experience and *"wait, why?"*
-    skeptical snags. Use `reader-sim` rather than `cold-reader` for fiction
-    pitches and prose (`cold-reader` loads `/creative-writing-skills:llm-writing` and is for durable
-    KB/reference docs, not story voice).
+    or clean draft (`/creative-writing-skills:story-memory` `resources/story-context.md`) for felt
+    experience and *"wait, why?"* skeptical snags. Use `reader-sim` rather than
+    `cold-reader` for fiction pitches and prose (`cold-reader` loads
+    `/creative-writing-skills:llm-writing` and is for durable KB/reference docs, not story voice).
   - `critic` for structure, causality, practicality (physics, geography,
     logistics, off-POV incentives), behavioral grounding, voice, prose, or
     continuity.
-  - `character-sim` for in-character voice, motive, and relationship pressure
-    tests before outlining or drafting a confrontation.
+  - `character-sim` for in-character voice, motive, and relationship tests
+    (when: `/creative-writing-skills:story-workflow` § Produce).
   - `explorer` (existing durable docs, KB, canon, prior decisions, and saved
     research) and `/creative-writing-skills:creative-research` (directly or via `web-researcher`s) when
-    the premise rests on real-world mechanics, history, or living culture, may
-    sit close to a known work, or needs fresh inspiration — asking for
-    contradictions with the pitch's assumptions.
+    the premise or key beats rest on real-world mechanics, behavior in a
+    specific real situation, history, or living culture, may sit close to a
+    known work, or need fresh inspiration — asking for contradictions with the
+    pitch's assumptions.
 - **Tell, don't ask — and don't silently loop:** say in a line what you ran and
   fold your synthesis into what you present; the author gets your read, not a
   raw dump of reports. Do not chain silent rewrite-and-recheck loops without the

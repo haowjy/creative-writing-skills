@@ -34,12 +34,16 @@ Do not load the others.
 ## 1. Lightweight Onboarding Intake
 
 Ask only what is not already recorded in the workspace (in Meridian Flow, the
-UI onboarding has already captured these in `AGENTS.md`; skip straight to
-§ 2). Keep it to one brief conversational pass covering the five onboarding
-signals:
+UI onboarding has captured all but who it's for; ask that in § 2). Keep it to
+one brief conversational pass covering these onboarding signals:
 
 - **What you're working on:** a novel, web serial, or short stories (`book`);
   non-fiction (`article`); a world or setting (`world`); or a script (`script`).
+- **Who it's for (and where you're coming from):** intended audience(s) or
+  demographic(s) (one segment, several, or broad) — plus whatever of the
+  author's own demographic or lived background they want to share so everyday
+  grounding, social instincts, and references match their real experience
+  instead of generic defaults.
 - **Stage:** starting fresh, or already underway (if underway, ask what
   chapters, notes, or writing samples they want to bring in).
 - **Experience:** new to writing, writing for yourself, publishing online/books,
@@ -86,8 +90,13 @@ project-specific conventions:
 
 - **About the writer** (skip if already stored in a personal/user `AGENTS.md`,
   as in Meridian Flow): experience, working style, and where they want help.
-- **About this project (spoiler-free):** kind of work, stage, and at most a
-  back-cover blurb. Keep `AGENTS.md` free of arc summaries, late-book plot
+  Put any shared demographic or lived background in `kb/styles/` (or Personal
+  Space `AGENTS.md` in Flow) rather than project `AGENTS.md`, so `muse`,
+  `spark`, and `writer` read it without leaking author context into blind
+  `reader-sim` runs.
+- **About this project (spoiler-free):** kind of work, stage, intended
+  audience(s) or demographic(s), and at most a back-cover blurb. Keep
+  `AGENTS.md` free of arc summaries, late-book plot
   twists, and hidden antagonist secrets, because every agent (including blind
   `reader-sim` and POV-scoped writers) receives it automatically even from an
   empty working folder. Store plot overviews and hidden secrets in dedicated KB

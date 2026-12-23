@@ -39,6 +39,16 @@ that serve that job.
   fragments when dialogue and plot aren't competing for attention, then
   transform its context across the arc so the reader feels the distance
   traveled.
+- **Grounded familiarity:** give the reader a recognizable foothold: everyday
+  human and emotional experience they have lived, real social or historical
+  behavior, or a system whose rules they can reason with. Familiarity is never
+  generic: anchor it in the intended audience(s) or demographic(s) (one segment,
+  several, or broad) and use the author's own demographic and lived background
+  when known to choose which human experiences to draw on—what characters
+  believe and how they behave still follows the world's values contract
+  (`/creative-writing-skills:worldbuilding`). Unless the story is openly a retelling, parody, or homage,
+  keep echoes of other works to subtle nods; if a reader could name the scene it
+  came from, change it.
 - **Countering LLM structural defaults (`/creative-writing-skills:writing-principles` AI tells):** where
   the story runs on clash or long arcs, set real opposition, hard choices
   between competing values or two kinds of loss (not good vs. bad), what an
