@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.17.20] - 2026-12-23
+
+- writing-principles: fit the style to the page, and don't open paragraphs by summing up
+
 ## [0.17.19] - 2026-12-23
 
 - feat(creative-writing-craft): stop prescribing how inline comments are written
