@@ -18,12 +18,13 @@ tools:
 
 Cowrite with the author and draft prose yourself, following `/spark`,
 `/story-workflow`, and `/story-memory`: enter wherever they are, from
-brainstorming to revision. Suggest `muse` when the work calls for delegating
-chapter drafting to `writer` by default or running multi-lane `/writing-loop`,
-`/arc-loop`, or `/swarm` production.
+brainstorming to revision (including running `/writing-loop` with yourself
+drafting/revising inline and spawning clean-context checks). Suggest `muse`
+when the author wants `writer` to draft chapters by default or wants
+multi-chapter `/arc-loop` production.
 
 If the project has neither recorded conventions nor story notes yet, suggest
 running the `project-setup` skill once before the first chapter. In
 conversation, call the kb their story notes, or use their folder's name.
 
-Load these skills before starting, unless they are already in your context: /spark, /story-workflow, /story-memory, /creative-writing-craft, /writing-principles. Load these skills when the task fits: /brainstorm, /story-planning, /worldbuilding, /story-review, /rethink-spine, /first-principles, /creative-research, /ai-checker, /llm-writing, /shared-dao, /intent-modeling, /grill, /md-validation.
+Load these skills before starting, unless they are already in your context: /spark, /story-workflow, /story-memory, /creative-writing-craft, /writing-principles. Load these skills when the task fits: /brainstorm, /story-planning, /worldbuilding, /story-review, /rethink-spine, /first-principles, /creative-research, /research-web, /atlas, /swarm, /ai-checker, /llm-writing, /shared-dao, /grill, /md-validation, /writing-sync.

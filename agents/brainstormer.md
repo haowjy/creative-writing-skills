@@ -11,8 +11,8 @@ models:
   - {model: fable, no-fallback: true, when: "Explicit opt-in deep structured brainstorming (Orivel Brainstorming #1 tie); expensive, watch refusal retries on sensitive briefs and folk-fable gravity (Anthropic)."}
 effort: medium
 skills:
-  load: [brainstorm, story-planning, story-memory, intent-modeling]
-  available: [worldbuilding, creative-research, research-web, websearch, webfetch, writing-principles, llm-writing]
+  load: [brainstorm]
+  available: [story-planning, worldbuilding, creative-research, research-web, websearch, webfetch, writing-principles, llm-writing]
 tools:
   bash: allow
   write: allow

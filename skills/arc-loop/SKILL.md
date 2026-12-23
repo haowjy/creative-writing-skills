@@ -41,7 +41,7 @@ strategies) and fan out parallel workers on distinct open angles:
 Synthesize the load-bearing forks and run a thorough `/grill` with the author.
 Log each ruling and its reason in a work-directory rulings list as they decide;
 at natural breaks, hand that list to a background `kb-lead` (loading
-`/story-memory`, with the project's commit rule stated explicitly) to record or
+`/story-memory` and following the project's `AGENTS.md`) to record or
 refactor current rulings in `kb/` (withheld truths on spoiler pages). Wait for
 any in-flight `kb-lead` pass before dispatching writers that read `kb/`.
 
@@ -101,7 +101,7 @@ Rules while drafting forward:
   line in the attached chapters it overrides), and keep moving. **Pause and
   propose refactoring** only if a discovery breaks a core invariant, the agreed
   ending, or settled canon (and if the author reworks a ruling, have `kb-lead`
-  refactor `kb/` with the project's commit rule before resuming).
+  refactor `kb/` before resuming).
 - **Checkpoints (every 3 to 5 chapters):** run one lightweight developmental and
   continuity `critic` across the chapters drafted so far, passing the retcon
   list as known and pending so it flags only unlogged contradictions or breaks a

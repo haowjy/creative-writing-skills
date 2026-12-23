@@ -55,8 +55,10 @@ invented exact distances contradict themselves, and long exchanges drop held
 objects, pinned limbs, or blocked sightlines. Write and maintain this backstage
 blocking in a linked chapter working note (for example
 `.context/<chapter>-blocking.md`, `/story-memory` `resources/chapter-notes.md`)
-so it stays out of the finished prose, survives across
-sessions, and can be checked during revision or continuity review:
+so it stays out of the finished prose, survives across sessions, and can be
+checked during revision or continuity review (a spawned `writer` writes that
+file only when the brief names its path, otherwise returning the blocking map
+in its report for the lead to file):
 
 - **Map the space in 2D/3D with named landmarks and barriers** (ASCII diagram,
   zone list, or elevation sketch covering horizontal layout, vertical levels

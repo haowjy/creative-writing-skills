@@ -35,14 +35,6 @@ expense of the others breaks the page:
   means, or how a rule plays out, protected by information gaps, setup/payoff,
   **and** rules the reader knows well enough to reason with.
 
-## Style Analysis
-
-Use `resources/style-analysis.md` when reading writer samples to build concise,
-sample-cited style files (including what not to imitate). To hand that to a
-`subagent`, tell it to load this skill (naming that resource),
-`/writing-principles`, and `/llm-writing`, and pass the prose samples or voice
-goals and the project's styles directory.
-
 ## Resources
 
 Load only the resource the pass needs:
@@ -72,7 +64,11 @@ Load only the resource the pass needs:
   shifts.
 - `resources/action-and-blocking.md`: fight and movement craft (ground before
   blow, state-changing exchanges, spatial/limb/sightline staging).
-- `resources/style-analysis.md`: analyzing prose samples into style files.
+- `resources/style-analysis.md`: analyzing prose samples into concise,
+  sample-cited style files (to delegate to `subagent`, tell it to load
+  `/creative-writing-craft` and open this resource, plus `/writing-principles`
+  and `/llm-writing`, passing the samples or voice goals and the styles
+  directory).
 - Genre addenda (open only the genre shaping the page):
   `resources/genre/fantasy.md`, `resources/genre/horror.md`,
   `resources/genre/litfic.md`, `resources/genre/mystery.md`,

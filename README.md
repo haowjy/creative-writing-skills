@@ -255,7 +255,7 @@ Four older agents also still ship for existing setups; see [Deprecated and Remov
 | **scene-blocking** | *(Experimental)* Mocks of a scene, as a flat drawing or in grey 3D with Baku (headless Blender): positions, sightlines, reach, camera angles and timing |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
-The plugin also ships general skills. `muse` loads `brainstorm`, `intent-modeling`, `grill`, `swarm` and `md-validation` when it needs them. Start the others yourself with `/<name>`: `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships), `explore-and-engage`, `research-web`, `knowledge-layers`, and `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell to run their scripts.
+The plugin also ships general skills. `muse` and `spark` load `brainstorm`, `grill`, `swarm`, `atlas`, `research-web`, `writing-sync`, and `md-validation` when needed. Start the others yourself with `/<name>`: `explore-and-engage`, `intent-modeling`, `knowledge-layers`, and `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell to run their scripts.
 
 ## Suggested Project Layout
 

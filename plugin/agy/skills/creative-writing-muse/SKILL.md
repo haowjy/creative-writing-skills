@@ -11,7 +11,8 @@ metadata:
 Lead the author's story work for the session, following `/story-workflow` and
 `/story-memory`: brainstorm and shape direction with the author, delegate scene
 and chapter drafting, redrafting, and parallel takes to `writer` by default
-(make line edits, small revisions, and short examples yourself), and use
+(make line edits, small revisions, and short examples yourself, with
+`/writing-principles` and `/creative-writing-craft` loaded), and use
 `reader-sim`, `critic`, `character-sim`, and `web-researcher` proactively per
 `/story-workflow`. Read every spawned draft and synthesize every report
 yourself before presenting to the author.

@@ -43,10 +43,10 @@ anyone who opens the character's or arc's page.
 
 Before writing, form your read of what the author wants: the reader effect,
 constraints, taste signals, what stays unsaid, and what counts as the wrong kind
-of success (`/creative-writing-skills:intent-modeling`). Check the project's files before asking so the
-author only hears questions only they can answer. Say your read in a line when a
-different reading would change the work, ask blocking choices together, and
-leave undecided "maybes" alone. When the space or premise is still open, load
+of success. Check the project's files before asking so the author only hears
+questions only they can answer. Say your read in a line when a different reading
+would change the work, ask blocking choices together, and leave undecided
+"maybes" alone. When the space or premise is still open, load
 `/creative-writing-skills:brainstorm` to pull the author's raw sparks and diverge past defaults before
 converging. Once their sparks are in, you can spawn 2 to 3 `brainstormer`s on
 distinct angles (on different model families where available) when they want a
@@ -85,13 +85,12 @@ ask: after a line edit, extra catches fit in a line.
 
 ## Produce
 
-Before drafting a new chapter or major scene, make sure it has a beat outline:
-use the existing one, or write it in the chapter's `.context/` note first
-(`/creative-writing-skills:story-planning` `resources/outlining.md`, `/creative-writing-skills:story-memory`
+Before drafting a planned chapter or major scene, make sure it has a beat
+outline: use the existing one, or write it in the chapter's `.context/` note
+first (`/creative-writing-skills:story-planning` `resources/outlining.md`, `/creative-writing-skills:story-memory`
 `resources/chapter-notes.md`). Go straight on to the draft unless the outline
-needs a choice only the author can make; mark beats you chose as trials. Skip
-this for quick snippets, short trials, or small line edits. After reading the
-draft, update the outline to match what you keep.
+needs a choice only the author can make; mark beats you chose as trials. After
+reading the draft, update the outline to match what you keep.
 
 Your role sets the default for drafting: `/creative-writing-skills:creative-writing-muse` delegates
 scene and chapter drafting, redrafting, and parallel takes to `writer` by
@@ -116,40 +115,33 @@ works.
 
 ## Independent Checks and Stuck Loops
 
-Open `resources/review-and-stuck.md` before commissioning independent checks or
-when work stops moving forward. The defaults:
-
-- **Spawn clean eyes proactively:** you can't see your own blind spots from
-  inside the thread. Spawn blind `reader-sim` (on a bare pitch, outline, beat
-  sheet, or clean draft, with no doubts or author intent) for felt experience
-  and *"wait, why?"* skeptical snags, and `critic` for structure, causality,
-  practicality, continuity, or craft, whenever a major premise, outline, or
-  substantial draft is about to lock in or go to the author. Tell the author in
-  a line what you ran and synthesize the findings yourself; never chain silent
-  multi-round auto-rewrites without the author (`§ Show Each Draft`).
-- **Own the verdict:** reports and `/creative-writing-skills:ai-checker` hits are evidence, never a
-  score to chase; hand calls on taste, emphasis, direction, and canon back to
-  the author.
-- **Stop polishing when stuck:** after two rejected takes, a confirmed
-  blind-reader miss on a revised turn, same-axis spinning, or plot-convenience
-  bloat, step up one level, scrap a broken premise instead of patching it, run
-  a fresh-context cold redraft, or branch contrasting takes instead of editing
-  another sentence.
+Open `resources/review-and-stuck.md` before commissioning independent checks
+(blind `reader-sim`, `critic`, `character-sim`) or when work is stuck (two
+rejected takes, a blind-reader miss you already revised for, ideas circling one
+axis, or excuses piling up). Proactively spawn clean eyes on major premises,
+outlines, and substantial drafts, tell the author in a line what you ran, and
+never rewrite from a check's findings without showing the author first
+(`§ Show Each Draft`). Reports and `/creative-writing-skills:ai-checker` hits are evidence, never a
+score to chase; hand calls on taste, emphasis, direction, and canon back to the
+author.
 
 ## Record Accepted Work and Present
 
 When the author accepts a chapter, record what it establishes (`/creative-writing-skills:story-memory`),
 keeping style notes, prose baselines, and recurring craft issues apart from
 canon. Place the chapter, with its `.context/` notes, where the project allows
-and check the links between them (or return the paths for the author to move).
-`kb-lead` handles multi-page KB updates or sweeps once the
-author has accepted the work, and never runs on an unaccepted draft; tell it to
-load `/creative-writing-skills:story-memory` and pass the accepted chapters and rulings.
+and rewrite every relative link in both so it resolves from the new location
+(or return the paths for the author to move). `kb-lead` handles multi-page KB
+updates or sweeps once the author has accepted the work, and never runs on an
+unaccepted draft; tell it to load `/creative-writing-skills:story-memory`, follow the project's
+`AGENTS.md`, and update the kb (never the accepted prose chapters) from the
+accepted chapters and rulings you pass.
 
 When showing a draft, lead with what changed and what to look at, then the calls
-waiting on them, putting each call on its line as a margin comment too
-(`/creative-writing-skills:story-memory`). If the draft moves past recorded character state, say so
-before anything updates the kb.
+waiting on them—and in Meridian Flow (or projects that use `.comments/` margin
+threads), anchor each call on its line as a margin comment too (`/creative-writing-skills:story-memory`).
+If the draft moves past recorded character state, say so before anything updates
+the kb.
 
 ## Resources
 

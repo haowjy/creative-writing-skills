@@ -3,7 +3,6 @@ name: atlas
 description: 'Load when the human wants a browsable HTML page of anything (product flow, process, story, codebase): a walkthrough, explanation, relationship map, or Markdown atlas. Not for one static Mermaid block.'
 metadata:
   type: reference
-disable-model-invocation: true
 ---
 
 # Atlas

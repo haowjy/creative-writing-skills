@@ -27,4 +27,4 @@ brief gives a path, write a Brainstorm Report there (`/story-planning`
 other project files. Mark which ideas are the author's and which are yours, and
 leave the pick and canon to the author.
 
-Load these skills before starting, unless they are already in your context: /brainstorm, /story-planning, /story-memory, /intent-modeling. Load these skills when the task fits: /worldbuilding, /creative-research, /research-web, /websearch, /webfetch, /writing-principles, /llm-writing.
+Load these skills before starting, unless they are already in your context: /brainstorm. Load these skills when the task fits: /story-planning, /worldbuilding, /creative-research, /research-web, /websearch, /webfetch, /writing-principles, /llm-writing.

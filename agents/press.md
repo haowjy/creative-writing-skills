@@ -11,8 +11,8 @@ models:
 effort: medium
 skills:
   load: [nonfiction-writing, writing-principles, llm-writing]
-  available: [brainstorm, grill, first-principles, explore-and-engage, intent-modeling, research-web, webfetch, websearch, ai-checker, md-validation, knowledge-layers]
-subagents: [explorer, kb-lead, cold-reader, reader-sim, web-researcher]
+  available: [brainstorm, grill, first-principles, explore-and-engage, intent-modeling, research-web, webfetch, websearch, atlas, ai-checker, md-validation, knowledge-layers, writing-sync]
+subagents: [explorer, session-miner, kb-lead, cold-reader, reader-sim, web-researcher]
 tools:
   bash: allow
   write: allow

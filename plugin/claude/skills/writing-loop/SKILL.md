@@ -26,10 +26,11 @@ starting. State the plan concisely as you launch:
   to change. In a premise, pitch, outline, or world/character doc, treat the
   author's own ideas as fixed unless they marked them open; clarify, cut, and
   fix holes around them, and bring replacements back as options.
-- **Pre-flight check:** for new prose, make sure the beat outline exists
-  (`/creative-writing-skills:story-workflow` § Produce), then run a quick premise/practicality check
-  and apply any fix that stays inside open drafting room, noting what you fixed
-  as you start.
+- **Pre-flight check:** for new fiction prose, make sure the beat outline
+  exists (`/creative-writing-skills:story-workflow` § Produce); for nonfiction, settle the reader job
+  and five levers (`/creative-writing-skills:nonfiction-writing`); then run a quick premise/practicality
+  check and apply any fix that stays inside open drafting room, noting what you
+  fixed as you start.
 - **Review coverage and round cap:** which reviewers you are running, each
   reviewer's question and model (using cross-family models where distinct
   perspectives help), and the round cap (what the author asked for, the

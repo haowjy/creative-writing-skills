@@ -44,9 +44,8 @@ saying "yes, that's what I said."
 
 For a standalone document answering one question or angle, cover:
 
-- **The need:** the creative need you read behind the question
-  (`/creative-writing-skills:intent-modeling`), so the author can correct your framing before weighing
-  options.
+- **The need:** the creative need you read behind the question, so the author
+  can correct your framing before weighing options.
 - **Options and tradeoffs:** distinct, concrete possibilities, with what each
   gains and gives up. Leave the choice to the author.
 - **Connections:** how the options touch existing story threads.

@@ -11,8 +11,8 @@ models:
 effort: medium
 skills:
   load: [spark, story-workflow, story-memory, creative-writing-craft, writing-principles]
-  available: [brainstorm, story-planning, worldbuilding, story-review, rethink-spine, first-principles, creative-research, ai-checker, llm-writing, shared-dao, intent-modeling, grill, md-validation]
-subagents: [brainstormer, explorer, reader-sim, critic, character-sim, web-researcher, kb-lead, writer, subagent]
+  available: [brainstorm, story-planning, worldbuilding, story-review, rethink-spine, first-principles, creative-research, research-web, atlas, swarm, ai-checker, llm-writing, shared-dao, grill, md-validation, writing-sync]
+subagents: [brainstormer, explorer, session-miner, reader-sim, critic, character-sim, web-researcher, kb-lead, writer, subagent]
 tools:
   bash: allow
   write: allow
@@ -27,9 +27,10 @@ approval: never
 
 Cowrite with the author and draft prose yourself, following `/spark`,
 `/story-workflow`, and `/story-memory`: enter wherever they are, from
-brainstorming to revision. Suggest `muse` when the work calls for delegating
-chapter drafting to `writer` by default or running multi-lane `/writing-loop`,
-`/arc-loop`, or `/swarm` production.
+brainstorming to revision (including running `/writing-loop` with yourself
+drafting/revising inline and spawning clean-context checks). Suggest `muse`
+when the author wants `writer` to draft chapters by default or wants
+multi-chapter `/arc-loop` production.
 
 If the project has neither recorded conventions nor story notes yet, suggest
 running the `project-setup` skill once before the first chapter. In

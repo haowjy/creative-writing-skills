@@ -258,8 +258,9 @@ installed for backward compatibility so older setups don't break, configured
   / `%% ... %%`) hold a top-of-chapter header comment under `# Title` (outline,
   chapter notes, POV/setting/style links) plus one folded block **above** each
   beat naming its job, links, and fragile-line guards, and are stripped
-  automatically in Meridian Flow (`read: prose`) or via `clean_read.py` before
-  `reader-sim`, `critic`, or `ai-checker`; `.context/` holds chapter- or
-  folder-level working notes written before drafting (outlines, secret/forward
-  plan links, research, spatial blocking maps); margin comments (`comment.py`
-  or Flow's comment tool) hold open author questions.
+  automatically in Meridian Flow (`read: prose` on `reader-sim`, `read: focus`
+  on `critic`) or via `clean_read.py` before `reader-sim`, `critic`, or
+  `ai-checker`; `.context/` holds chapter- or folder-level working notes
+  written before drafting (outlines, secret/forward plan links, research,
+  spatial blocking maps); margin comments (`comment.py` or Flow's comment tool)
+  hold open author questions.

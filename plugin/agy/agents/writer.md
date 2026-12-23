@@ -25,4 +25,4 @@ restructured and why, your judgment calls, and any conflict with the brief,
 established facts, or character state (naming what else in the story would need
 to change to make a proposed fix fit).
 
-Load these skills before starting, unless they are already in your context: /creative-writing-craft, /writing-principles. Load these skills when the task fits: /story-memory, /story-review, /shared-dao, /ai-checker.
+Load these skills before starting, unless they are already in your context: /creative-writing-craft, /writing-principles. Load these skills when the task fits: /story-memory, /ai-checker.

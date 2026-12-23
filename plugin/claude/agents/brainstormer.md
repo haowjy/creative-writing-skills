@@ -4,9 +4,6 @@ description: Optional specialist for parallel, fresh-context brainstorming angle
 model: opus
 skills:
 - creative-writing-skills:brainstorm
-- creative-writing-skills:story-planning
-- creative-writing-skills:story-memory
-- creative-writing-skills:intent-modeling
 disallowedTools:
 - Agent
 - SendMessage
@@ -30,4 +27,4 @@ brief gives a path, write a Brainstorm Report there (`/creative-writing-skills:s
 other project files. Mark which ideas are the author's and which are yours, and
 leave the pick and canon to the author.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:brainstorm, /creative-writing-skills:story-planning, /creative-writing-skills:story-memory, /creative-writing-skills:intent-modeling. Load these skills when the task fits: /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:brainstorm. Load these skills when the task fits: /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing.

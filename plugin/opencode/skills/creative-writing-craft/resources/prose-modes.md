@@ -51,11 +51,10 @@ resource) helps diagnose a problem that keeps recurring.
      that no longer fits follows the TK-and-report rule above. Afterward, update
      the comments to match the prose, add fragile-line guards, and report where
      the draft left the outline.
-   - **When drafting without a separate chapter note:** lay down the 1–2 line
-     beat-comment skeleton first (each beat's job, what the beat gives the
-     reader, and links), read the comments alone to cut or merge any dead
-     stretch before writing prose, then draft underneath and update the comments
-     afterward for discovered turns and fragile-line guards.
+   - **When drafting without a separate chapter note:** lay down a 1–2 line
+     beat-comment skeleton first when structure matters (or add per-beat
+     comments right after drafting an exploratory pass), cut dead stretches,
+     and update comments afterward for discovered turns and fragile-line guards.
    - **On a revision or line polish:** read each beat's comment *before* editing
      so you see what it protects; comment or update only the beats you write or
      change, delete comments of cut beats, and leave untouched beats intact.
@@ -70,8 +69,8 @@ resource) helps diagnose a problem that keeps recurring.
      unrevealed identity; in the **chapter header and beat comments**, always
      link every outline beat, entity, setup/payoff (`Sets up [...]`,
      `Pays off [...]`), kb/canon page, world/vocab rule, style note, prior
-     chapter, and non-secret plan it draws on, using relative paths from the
-     chapter's final folder.
+     chapter, and non-secret plan it draws on, using relative paths valid from
+     where the file lives now (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
    - **Guards, TKs, and cut test:** call out fragile wording so later revisers
      do not smooth it away, and place TKs or cut prose where needed. Never write
      a comment that merely retells the lines or defends a theme ("this shows his
@@ -90,12 +89,12 @@ resource) helps diagnose a problem that keeps recurring.
 <!--
 Plan: [01-outline](.context/01-outline.md) · Notes: [hallway research](.context/01-research.md)
 POV: [Oak](../kb/characters/oak.md) · Setting: [Indigo Hall](../kb/world/indigo-hall.md) · Style: [court voice](../kb/styles/court.md)
-Chapter job: show Oak testing Lance's stamina without revealing he already knows about the resignation.
+Chapter job: show Oak testing Lance's stamina without tipping his hand.
 -->
 
 <!--
 [The hallway test](.context/01-outline.md#the-hallway-test): Oak probes [Lance](../kb/characters/lance.md) without tipping his hand; reader wonders if Lance notices.
-Small talk hides the check on how Lance is carrying the office; Lance's flat reply confirms the strain. Sets up [the resignation](.context/01-outline.md#resignation).
+Small talk hides the check on how Lance is carrying the office; Lance's flat reply confirms the strain. Sets up [the council ledger](.context/01-outline.md#the-council-ledger).
 Guard: keep "grinning" plain — a sharper cue gives away that Oak already knows.
 -->
 "Being Champion isn't easy, is it?" [Oak](../kb/characters/oak.md) asked, grinning.

@@ -9,8 +9,8 @@ models:
   - sol
   - {model: fable, no-fallback: true}
 skills:
-  load: [creative-writing-muse, story-workflow, story-memory, intent-modeling, writing-principles]
-  available: [brainstorm, story-planning, worldbuilding, creative-writing-craft, llm-writing, swarm, story-review, rethink-spine, first-principles, creative-research, shared-dao, grill, ai-checker, md-validation]
+  load: [creative-writing-muse, story-workflow, story-memory]
+  available: [brainstorm, story-planning, worldbuilding, creative-writing-craft, writing-principles, atlas, llm-writing, swarm, story-review, rethink-spine, first-principles, creative-research, research-web, shared-dao, grill, ai-checker, md-validation, writing-sync]
 subagents: [brainstormer, character-sim, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:
   bash: allow

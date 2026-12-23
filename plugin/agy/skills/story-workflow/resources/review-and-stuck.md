@@ -11,7 +11,8 @@ spots before they cost chapters of drafting.
   author — plus whenever a character move feels plot-forced or a scene's
   tension feels flat. After the author's notes, check again only if the
   revision changed a turn, the premise, or the structure. Skip spawns on minor
-  line tweaks or typos.
+  line tweaks, typos, or rough exploratory first tries where the author just
+  wants to hear a voice.
 - **Who to spawn:**
   - Blind `reader-sim` on the bare pitch, stripped beat sheet, stripped outline,
     or clean draft (never chat history, your doubts, or author intent —
@@ -31,9 +32,9 @@ spots before they cost chapters of drafting.
     contradictions with the pitch's assumptions.
 - **Tell, don't ask — and don't silently loop:** say in a line what you ran and
   fold your synthesis into what you present; the author gets your read, not a
-  raw dump of reports. Do not chain silent multi-round rewrite-and-recheck
-  loops without the author (`§ Show Each Draft`): show the draft with what the
-  check caught, or fix a clear defect once and present the result.
+  raw dump of reports. Do not chain silent rewrite-and-recheck loops without the
+  author (`§ Show Each Draft`): show the draft with what the check caught and
+  wait for their call.
 - **Model choice and second opinions:** for premise reality checks, prefer a
   cross-family, literal-snag model from `reader-sim` or `critic`'s model list
   rather than checking a poetic pitch with the same model family that generated

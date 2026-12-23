@@ -15,7 +15,7 @@ models:
   - {model: hy4-flash, no-fallback: true, when: "Fast, cheap rough take; unbenchmarked on fiction, so compare it with another take (open-weight)."}
 skills:
   load: [creative-writing-craft, writing-principles]
-  available: [story-memory, story-review, shared-dao, ai-checker]
+  available: [story-memory, ai-checker]
 tools:
   bash: allow
   write: allow

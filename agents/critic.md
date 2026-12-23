@@ -28,7 +28,7 @@ sandbox: danger-full-access
 approval: never
 harness-overrides:
   meridian-flow:
-    read: prose
+    read: focus
 ---
 
 # Critic
