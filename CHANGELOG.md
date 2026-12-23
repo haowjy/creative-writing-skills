@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.11] - 2026-12-23
+
 - **First-principles seam & flexibility cleanup (`agents/`, `/story-workflow`, `/writing-loop`, `/worldbuilding`, `/creative-writing-craft`, `/story-memory`, `/arc-loop`):**
   - Switched `critic`'s Meridian Flow override from `read: prose` to `read: focus` so continuity reviews can follow KB links while still stripping inline drafting comments (`reader-sim` stays `read: prose`).
   - Wired `atlas` (which is `model-invocable: false`), `research-web`, and `writing-sync` into `muse` and `spark` `available` (plus `swarm` and `session-miner` on `spark`, `atlas`/`writing-sync`/`session-miner` on `press`), and removed `shared-dao` and `story-review` from `writer`'s `available`.
