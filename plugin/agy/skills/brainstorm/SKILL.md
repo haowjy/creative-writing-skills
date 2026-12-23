@@ -8,9 +8,8 @@ metadata:
 
 # Brainstorm
 
-Load `/intent-modeling` if it isn't already loaded. Open the space and find
-grounded contenders worth building. Once the human picks a direction to lock
-down, switch to `/grill` to settle its decision tree.
+Open the space and find grounded contenders worth building. Once the human picks
+a direction to lock down, switch to `/grill` to settle its decision tree.
 
 During open brainstorming, hold back the usual habit of attaching a recommended
 answer to every question: pull the human's own raw sparks first before offering

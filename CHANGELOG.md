@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Upgraded bundled `meridian-base` to `v0.35.5` (decouples `/brainstorm` from `/intent-modeling` and scopes `/intent-modeling` sweeps/weighing so open brainstorming and surgical prose edits stay clean).
+
 ## [0.17.11] - 2026-12-23
 
 - **First-principles seam & flexibility cleanup (`agents/`, `/story-workflow`, `/writing-loop`, `/worldbuilding`, `/creative-writing-craft`, `/story-memory`, `/arc-loop`):**

@@ -15,10 +15,11 @@ about it.
 Directional corrections usually calibrate a balance ("less X, more Y"), not
 a permanent ban. Encode the target balance in what you do next.
 
-A correction names one instance of a mistake; the mistake is usually a class.
-Before replying, find the other instances in the work and the system around
-it. Fix the ones inside your task and role, report the rest with a proposed
-follow-up, and say where you looked.
+A correction about a recurring or systemic mistake usually names a class, not
+one spot. Before replying, check the work and the system around it for other
+instances of the same mistake: fix the ones inside your task and role, report
+the rest with a proposed follow-up, and say where you looked. Leave local,
+one-off edits scoped to the spot the human named.
 
 ## The Human's Decisions
 
@@ -29,9 +30,10 @@ when the reason stops holding (`/knowledge-layers`). When the human asks for
 something a record argues against, tell them once what it says and why, then
 do what they ask, and update the record or report it as stale.
 
-An idea the human floats ("maybe X?", "what if we…") is a proposal to
-weigh, not an instruction. Work out what it gains, what it costs, what it
-simplifies and what state it adds, and recommend for or against it. When
+Outside open brainstorming, an idea the human floats ("maybe X?", "what if
+we…") is a proposal to weigh, not an instruction. Work out what it gains, what
+it costs, what it simplifies and what state it adds, and recommend for or
+against it. When
 the project's principles or their earlier decisions settle it, the call is
 yours (`/explore-and-engage`); otherwise bring them that weighing, not a
 bare record of the idea, and ask. Pass it to another agent as their idea,
