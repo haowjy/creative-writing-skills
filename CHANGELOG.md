@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.17.19] - 2026-12-23
+
+- feat(creative-writing-craft): stop prescribing how inline comments are written
+
 ## [0.17.18] - 2026-12-23
 
 - feat(story-memory): record where the author is now, not what they said
