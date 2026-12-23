@@ -17,4 +17,4 @@ effort: high
 
 Use `/creative-writing-skills:character-sim`.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft.

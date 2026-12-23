@@ -1,7 +1,10 @@
 # Brainstorming
 
-Brainstorm notes keep the author's ideas usable without deciding anything for
-them. The success check is the author saying "yes, that's what I said."
+Use `/brainstorm` for ideation moves (pulling the author's raw sparks,
+diverging past defaults, running a reality premortem, and two-stage selection).
+This page covers fiction capture hygiene so brainstorm notes stay usable
+without deciding anything for the author. The success check is the author
+saying "yes, that's what I said."
 
 ## Capturing the Author's Ideas
 

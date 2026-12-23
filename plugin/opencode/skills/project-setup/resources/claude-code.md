@@ -30,5 +30,5 @@ Any of them can own a session when you want to work on one thing: `claude
    agents do not call it. It creates `AGENTS.md`, the kb layout, and style
    files when you have samples.
 2. Start `claude --agent creative-writing-skills:muse` (or `spark` for
-   lightweight single-chat fiction, or `press` for nonfiction) and describe the
+   solo-drafting fiction, or `press` for nonfiction) and describe the
    project. It reads `AGENTS.md` and the kb before proposing a next step.

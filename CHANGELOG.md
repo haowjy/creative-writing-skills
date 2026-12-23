@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Reframed `muse` as the delegating fiction lead (`tech-lead` counterpart: delegates drafting, redrafting, and parallel takes to `writer` by default while handling line edits and short examples inline) and `spark` as the solo-drafting partner (`solo-dev` counterpart via new `/spark` skill: drafts inline while spawning clean-context checks and research, preferring lighter listed models).
+- Removed the 1-review-per-stretch budget cap and prose-only/named-doubt review gates in `/story-workflow` and `resources/review-and-stuck.md`: both `muse` and `spark` now proactively spawn blind `reader-sim`, `critic`, `character-sim`, and `web-researcher` on premises, stripped outlines/beat sheets, and substantial drafts while preserving `Show Each Draft` (no silent multi-round rewrite loops).
+- Extended `reader-sim`, `critic`, `/story-review`, and `story-context.md` to diagnose bare pitches and stripped outlines/beat sheets alongside prose drafts (stripping scene purpose, intended reader questions, and withheld facts so outline reads stay blind).
+- Added `skills/creative-writing-craft/resources/psychology-and-minds.md` (1-hop behavioral grounding for human scenes — on-the-record cost, wrong-object fights, justification search, cutting therapy-speak and pop-psych labels — and non-human/animal/alien Umwelt and killjoy checks), wired into `creative-writing-craft`, `critic`'s Character focus, and `character-sim` (plus causal gap, trait–behavior clash, and world-model-breaking ass-pull checks in `prose-critique.md`).
+- Moved `explorer` (existing durable docs/KB/references) and `web-researcher` (`/creative-research` for real-world texture and premise contradictions) up into pre-draft premise grounding in `/story-workflow`, added `explorer` to `spark`, and nudged premise reality checks toward cross-family literal-snag models rather than checking a poetic pitch with the same model family.
+- Wired `meridian-base`'s `/brainstorm` into `muse`, `spark`, `press` (plus `/grill` on `press`), `/story-workflow`, `/story-planning`, and `review-and-stuck.md`, and excluded `spark` from Claude.ai `.skill` zips.
+
 ## [0.17.2] - 2026-12-22
 
 - **`/scene-blocking` tries a flat drawing before 3D:** `scripts/flat.mjs` takes a list of positions, reports who can see or reach what from above or from the side, and draws it to scale as an SVG. It needs only Node, so simple questions no longer need Baku.

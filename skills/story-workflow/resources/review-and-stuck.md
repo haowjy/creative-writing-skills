@@ -1,35 +1,46 @@
-# Review and Stuck Loops
+# Independent Checks and Stuck Loops
 
-## Review Your Own Prose
+## Independent Checks (Premises, Outlines, and Drafts)
 
-You can't read your own draft as a stranger would, so some checks need another
-reader. Each review costs the author time and tokens, and a draft that answers
-to several reports drifts toward a committee's idea of the story. A review earns
-its place when there is something specific on the page you can't judge yourself.
+From inside a conversation, you rationalize your own premise and read what you
+meant instead of what is on the page. Clean-context specialists catch blind
+spots before they cost chapters of drafting.
 
-- **When:** after a scene or more of new or rewritten prose, when you can point
-  to the passage, the competing reading or risk, and the question the review
-  would answer. "Will a reader catch the motive?" alone isn't enough; "the only
-  clue to his motive comes after he refuses the money; will the refusal read as
-  arbitrary?" is. With nothing to point to, show the draft as it is.
-- **Who:** a doubt about what a reader will take from the page goes to a blind
-  `reader-sim` on the clean draft, since it's the only reader who doesn't know
-  what you meant; keep the doubt out of its brief (`/story-memory` § Context
-  Scoping). A craft, structure, or continuity doubt goes to a `critic`.
-- **Tell, don't ask:** say in a line what you're running and why, and fold the
-  result into what you show. The author gets your synthesis, not the report.
-  Follow `/story-memory` on what each reviewer sees, and compare reports across
-  rounds yourself.
-- **How much:** one review per stretch of work, unless the project or the author
-  sets another number. A stretch is whatever the author treats as one piece of
-  work: a scene they're fixing, a chapter draft, an evening's revisions. When
-  it's unclear, ask them once and record the answer in the project's
-  instructions, so later sessions use it. A second review in the same stretch
-  needs the author's ask, since a second opinion on the same draft mostly
-  re-argues the first. Don't review your own fixes. Note each review and its
-  reason in the state note, so a resumed session knows the stretch's review is
-  spent. Inside a confirmed `/writing-loop` or `/arc-loop`, its plan sets the
-  coverage instead.
+- **When to spawn:** proactively before committing to a major premise, pitch,
+  beat sheet, or outline, and on substantial new prose before showing it to the
+  author — plus whenever a character move feels plot-forced or a scene's
+  tension feels flat. After the author's notes, check again only if the
+  revision changed a turn, the premise, or the structure. Skip spawns on minor
+  line tweaks or typos.
+- **Who to spawn:**
+  - Blind `reader-sim` on the bare pitch, stripped beat sheet, stripped outline,
+    or clean draft (never chat history, your doubts, or author intent —
+    `/story-memory` § Context Scoping) for felt experience and *"wait, why?"*
+    skeptical snags. Use `reader-sim` rather than `cold-reader` for fiction
+    pitches and prose (`cold-reader` loads `/llm-writing` and is for durable
+    KB/reference docs, not story voice).
+  - `critic` for structure, causality, practicality (physics, geography,
+    logistics, off-POV incentives), behavioral grounding, voice, prose, or
+    continuity.
+  - `character-sim` for in-character voice, motive, and relationship pressure
+    tests before outlining or drafting a confrontation.
+  - `explorer` (existing durable docs, KB, prior decisions) and `web-researcher`
+    (loading `/creative-research` for real-world texture and contradictions
+    with the pitch's assumptions) before locking a premise that rests on canon
+    or real-world mechanics.
+- **Tell, don't ask — and don't silently loop:** say in a line what you ran and
+  fold your synthesis into what you present; the author gets your read, not a
+  raw dump of reports. Do not chain silent multi-round rewrite-and-recheck
+  loops without the author (`§ Show Each Draft`): show the draft with what the
+  check caught, or fix a clear defect once and present the result.
+- **Model choice and second opinions:** for premise reality checks, prefer a
+  cross-family, literal-snag model from `reader-sim` or `critic`'s model list
+  rather than checking a poetic pitch with the same model family that generated
+  it. When a premise is high-stakes, a draft has two distinct risks (such as
+  blind feel *and* continuity), or a diagnosis feels disputed, spawn in
+  parallel or switch provider/model family or focus lane rather than repeating
+  the same lens. Record checks run in the work directory's state note. Inside a
+  confirmed `/writing-loop` or `/arc-loop`, its plan sets the coverage instead.
 
 ## Own the Verdict
 
@@ -43,30 +54,31 @@ the author instead of polishing past them.
 
 ## When It's Stuck
 
-Stop polishing sentences in the same thread when any of these shows up:
+Stop polishing sentences or patching premises in the same thread when any of
+these shows up:
 
 - **Repeat rejection:** the author rejects two takes in a row, or says the page
   still feels flat without pointing to a line fix.
 - **Confirmed blind-reader miss:** a blind `reader-sim` misreads a turn you
-  already revised to fix. (This doesn't buy an extra review beyond the stretch's
-  budget, and don't wait for a `critic` to stop finding notes; an adversarial
-  critic can always argue taste.)
+  already revised to fix. (Don't wait for a `critic` to stop finding notes; an
+  adversarial critic can always argue taste.)
 - **Same-axis spinning:** new brainstorms or takes swap wording or props while
   leaving the same setup, room, POV, or conflict intact.
 - **Plot-convenience or bloat:** reaching the next beat forces a character out
-  of character, or the draft grows longer each pass to patch earlier
+  of character, or the draft or pitch accumulates excuses to patch earlier
   assumptions.
 
 Tell the author what you think is actually wrong and propose one of these:
 
-- **Step up one level:** revisit the scene's premise, whose POV it's in, where it
-  starts or ends, or whether to cut or merge it before editing another line.
+- **Scrap, don't patch:** judge by the story's own rules; when a reality,
+  logistics, or incentive objection breaks a core premise, propose dropping the
+  broken assumption and re-deriving from the real constraint (`/brainstorm`).
+- **Step up one level:** revisit the scene's premise, whose POV it's in, where
+  it starts or ends, or whether to cut or merge it before editing another line.
 - **Cold redraft in a fresh context:** hand a fresh `writer` a cold-redraft
   brief (`/story-memory` for what to leave out; `/creative-writing-craft` for
   cold-redraft mode).
-- **Break same-axis brainstorming:** keep a short list of rejected pitches so
-  they don't return, explicitly name and ban the obvious defaults, and look for
-  options that change a real variable (incentive, who knows what, cost, timing).
-  When testing prose directions, generate 2 or 3 contrasting takes independently
-  without letting them read each other, and put the fork to the author instead
-  of guessing again.
+- **Break same-axis brainstorming:** load `/brainstorm` to ban the shared
+  default assumption and change a real structural variable, or run 2 to 3 blind
+  contrasting `writer` takes that cannot see each other and put the fork to the
+  author instead of guessing again.

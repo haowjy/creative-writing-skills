@@ -16,9 +16,10 @@ the same kind of reveal.
 
 **Show what each option gains and costs.** Sketch a few lines of prose where the
 difference is one of feel, so the author can react to a page instead of a
-description. Their reaction is the test. Blind reads belong to the review
-budget in `/story-workflow`. Recommend one option, name the tension it leaves,
-and let them decide; a project whose instructions ask for options without a pick
+description. Their reaction is the test. For a blind reality or feel read on a
+bare pitch or sample, spawn `reader-sim` (`/story-workflow`). Once the options
+are down to a shortlist, recommend one option, name the tension it leaves, and
+let them decide; a project whose instructions ask for options without a pick
 gets them that way.
 
 **Move to the page.** A confirmed direction is ready to draft from: pass on the

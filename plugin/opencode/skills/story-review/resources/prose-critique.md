@@ -16,9 +16,13 @@ assumed when the brief didn't tell you):
   - *Connection and pacing:* does each stretch deliver its style's reward
     (cause/consequence in plot-driven; company, mood, comedy, growth, or
     payoff elsewhere)? Judge quiet chapters beside neighbors.
-  - *Skeptical practicality:* audit off-POV actors, obstacles, guards,
-    bystanders, and logistics as if not cooperating with the scene's mood;
-    flag practical holes explicitly.
+  - *Causal grounding and practicality:* audit off-POV actors, obstacles,
+    guards, bystanders, and logistics as if not cooperating with the scene's
+    mood. Flag causal gaps and causeless effects (skipped mechanisms between A
+    and B), trait–behavior or setting–event clashes (a character or setting
+    violating its own established constraints), and world-model-breaking
+    endings or ass-pulls (inventing a new cause or substitute profundity
+    instead of paying off setup).
   - *Scene purpose:* what would the reader lose if cut: a change, or the
     company, mood, comedy, rest, or wanted knowledge it gives? Don't auto-cut
     serial recaps or promised exposition; flag generic padding that gives
@@ -28,11 +32,14 @@ assumed when the brief didn't tell you):
     payoff is shown.** Flag missing groundwork, abandoned promises, convenient
     coincidences that rescue characters where the story's contract doesn't
     invite them, or telegraphed twists.
-- **Character:** check motivation coherence against established character state
-  (flag plot-convenience actions), earned arc progression (regression and flat
-  arcs are valid), agency sized to the pacing style (a protagonist may be
-  carried along in quiet, episodic, or four-part-turn stories), and distinct
-  relationship dynamics evolving on the page rather than in summary.
+- **Character:** load `/creative-writing-skills:creative-writing-craft` (for behavioral psychology and
+  non-human minds when the scene turns on motive, conflict, or non-human POV).
+  Check motivation coherence against established character state (flag
+  plot-puppet actions, therapy-speak monologues, and costless mind-changes),
+  earned arc progression (regression and flat arcs are valid), agency sized to
+  the pacing style (a protagonist may be carried along in quiet, episodic, or
+  four-part-turn stories), and distinct relationship dynamics evolving on the
+  page rather than in summary.
 - **Voice:** load `/creative-writing-skills:creative-writing-craft` (for POV, prose, and dialogue).
   Name the story's POV contract first, then flag unattributable thoughts,
   accidental drift, unrouted knowledge, voice drift between opening and ending,
@@ -58,7 +65,8 @@ on your assigned lane and let the lead synthesize.
   stakes), not merely that a pattern appeared.
 - **Directable:** point to the kind of fix or author decision needed.
 - **Non-obvious:** skip typos unless proofreading; never re-litigate premise
-  choices the author already settled.
+  choices the author already settled, unless the premise is what you were asked
+  to test.
 
 Lead with highest-impact findings. In long drafts, inspect middle passages
 extra closely; consistency and craft slips cluster there.

@@ -52,6 +52,11 @@ Load only the resource the pass needs:
   audits, and paragraph focus.
 - `resources/dialogue.md`: priority-driven speech, subtext vs. direct
   declaration, rhythm, status and forms of address, tags and action beats.
+- `resources/psychology-and-minds.md`: behavioral grounding for human scenes
+  (on-the-record cost, wrong-object fights, justification search, spoken reason
+  vs. mechanism, cutting therapy-speak and pop-psych labels) and non-human,
+  animal, or alien minds (Umwelt/sensors first, killjoy test, real social
+  units).
 - `resources/scene-and-openings.md`: story and serial openings, transitions,
   and narrative proportion.
 - `resources/pacing.md`: pacing styles (plot-driven, slice of life, cozy,

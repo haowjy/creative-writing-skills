@@ -31,5 +31,5 @@ release and use **Customize** → **Skills** → **+** → **Upload skill**.
    - **claude.ai / Claude Desktop chat (skills only):** turn on
      **creative-writing-muse** for fiction or **nonfiction-writing** for
      non-fiction.
-   - **Cowork (agents + skills):** start with `muse` (multi-agent fiction),
-     `spark` (single-chat fiction), or `press` (non-fiction).
+   - **Cowork (agents + skills):** start with `muse` (delegating fiction lead),
+     `spark` (solo-drafting fiction), or `press` (non-fiction).

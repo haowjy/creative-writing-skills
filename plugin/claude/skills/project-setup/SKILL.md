@@ -122,10 +122,11 @@ Do not stop at "setup complete." Briefly orient the author on what is ready and
 how to continue in their environment:
 
 - **Where agents run** (Meridian Flow, meridian-cli, Claude Code, Cowork,
-  Cursor, Grok, Antigravity): `spark` for lightweight single-chat fiction,
-  `muse` for multi-agent chapter production, or `press` for non-fiction (plus
-  optional skills like `reader-sim`, `character-sim`, or `atlas` when
-  installed).
+  Cursor, Grok, Antigravity): `spark` for solo-drafting fiction (drafts inline
+  and spawns clean-context checks when needed), `muse` for a delegating fiction
+  lead (hands drafts to `writer` and runs multi-lane production), or `press`
+  for non-fiction (plus optional skills like `reader-sim`, `character-sim`, or
+  `atlas` when installed).
 - **On skill-only hosts** (claude.ai, Claude Desktop chat, Codex, OpenCode):
   turn on `creative-writing-muse` for fiction or `nonfiction-writing` for
   non-fiction.

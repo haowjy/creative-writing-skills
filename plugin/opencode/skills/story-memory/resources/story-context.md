@@ -68,20 +68,21 @@ drafts can simply be told where to look for background.
 
 ### Critics
 
-A clean copy of the draft, plus what this critic's focus judges it against:
+A clean copy of the draft, premise, outline, or beat sheet, plus what this
+critic's focus judges it against:
 
-- **Scene brief or outline** and the **author's intent**, to check whether the
-  draft did what it set out to do. Say when a chapter is meant to be quiet, or
-  the critic has to guess.
+- **Scene brief or outline** (for prose drafts) and the **author's intent**, to
+  check whether the work did what it set out to do. Say when a chapter is meant
+  to be quiet, or the critic has to guess.
 - **Style**, for voice
 - **Prior chapters**, for structure, pacing, character and continuity: a critic
   can't tell a rest from a stall without the chapters around it
 - **Character state**, for character and continuity
-- **Canon, timeline, and vocab pages** the draft touches, for continuity; a
+- **Canon, timeline, and vocab pages** the work touches, for continuity; a
   cross-project check can follow the kb's links itself
 - **Known project issues** (such as `kb/issues/`), so it can tell recurring
   project tics from deliberate style choices. Leave prior scores, round numbers,
-  and earlier review verdicts on this same draft out of a fresh critic's brief
+  and earlier review verdicts on this same artifact out of a fresh critic's brief
   so they don't anchor its judgment; compare reports across rounds yourself.
 
 Name the skills the lane needs: `/creative-writing-skills:creative-writing-craft` for structure,
@@ -94,14 +95,19 @@ when asking a critic to compare takes.
 
 ### Reader-Sim
 
-Pass three things: a clean copy of the draft (`resources/chapter-notes.md`),
-the reader persona, and what this reader already knows (earlier chapters or
-context). Outlines, beat sheets, author intent, writer rationales, and prior
-review scores, round numbers, or verdicts stay out, and so does the doubt that
-made you run it: a reader told what to look for is no longer blind. The value of
-the read is the gap between what you meant and what a stranger found, and a
-reader who knows the plan closes that gap for you. Check the doubt against its
-report yourself (load `/creative-writing-skills:story-review` for weighing `reader-sim` signal).
+Pass three things: the clean artifact under test (a clean copy of the draft per
+`resources/chapter-notes.md`, or the bare premise, pitch, outline, or beat
+sheet), the reader persona, and what this reader already knows (earlier
+chapters or context). For an outline or beat sheet, pass a stripped copy
+holding only what happens, in order — cut scene purpose, intended reader
+questions, withheld facts, and confirmed/trial marks. Author intent, writer
+rationales, chat history, prior review scores, round numbers, or verdicts stay
+out, and so does the doubt that made you run it — and when testing prose,
+outlines and beat sheets stay out too: a reader told what to look for is no
+longer blind. The value of the read is the gap between what you meant and what
+a stranger found, and a reader who knows the plan closes that gap for you.
+Check the doubt against its report yourself (load `/creative-writing-skills:story-review` for weighing
+`reader-sim` signal).
 
 Check what else it will see, as for writers. Because harnesses still inject the
 repo's `AGENTS.md` even from an empty working folder, any premise summary or
@@ -133,9 +139,9 @@ conservative ideas that fit neatly into existing patterns.
 
 ## Second Opinions
 
-When the author asks for a second `critic` or `reader-sim`, use another
-provider's model where one is available, since models from one provider share
-blind spots; otherwise vary the focus or the persona.
+When running a second `critic` or `reader-sim`, use another provider's model
+where one is available, since models from one provider share blind spots;
+otherwise vary the focus or the persona.
 
 ## Between Passes
 

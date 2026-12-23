@@ -1,7 +1,7 @@
 ---
 name: story-workflow
 description: |
-  Carry story work with an author from intent to an accepted page as a proactive cowriter: setting direction, drafting and revising, raising problems, reviewing within a budget, recording decisions, and running /writing-loop, /arc-loop, or /swarm when asked.
+  Carry story work from intent to accepted page: brainstorming and setting direction, drafting, raising problems, spawning blind readers, critics, and character sims on premises, outlines, and drafts, recording decisions, and running /writing-loop, /arc-loop, or /swarm.
 metadata:
   type: reference
 ---
@@ -45,13 +45,29 @@ constraints, taste signals, what stays unsaid, and what counts as the wrong kind
 of success (`/intent-modeling`). Check the project's files before asking so the
 author only hears questions only they can answer. Say your read in a line when a
 different reading would change the work, ask blocking choices together, and
-leave undecided "maybes" alone. When the author wants to settle something,
-`/grill` it with them.
+leave undecided "maybes" alone. When the space or premise is still open, load
+`/brainstorm` to pull the author's raw sparks and diverge past defaults before
+converging; when they want to lock down a chosen direction, `/grill` it with
+them.
 
-Explore and decide direction with `/story-planning`, keeping confirmed decisions
-apart from trials (`/story-memory`). Before drafting a chapter or major scene,
-test the premise like a skeptical reader: do off-POV actors, obstacles, and
-logistics hold up, and what should the reader leave feeling or wondering?
+Organize and outline direction with `/story-planning`, keeping confirmed
+decisions apart from trials (`/story-memory`). Before locking a major premise,
+chapter plan, or beat sheet, ground it on both sides:
+
+- **Durable docs and real-world mechanics:** spawn `explorer` when the project
+  has existing KB pages, canon, prior decisions, or saved references that bear
+  on the premise, and `web-researcher` (loading `/creative-research`) whenever
+  the pitch rests on physical, geographic, historical, or domain mechanics —
+  asking specifically for concrete real-world texture and **contradictions with
+  what the pitch assumes**.
+- **Premise test:** check reality and internal coherence within the story's own
+  rules (off-POV actors, incentives, physics, geography, logistics, and what
+  the reader should leave feeling or wondering). Proactively spawn a blind
+  `reader-sim` (on the bare pitch or stripped beats) or a fresh `critic` —
+  preferring a cross-family, literal-snag model from their list — to catch what
+  you no longer see from inside the thread. When a reality objection breaks a
+  core premise, say so and propose dropping the broken assumption to re-derive
+  from the real constraint instead of patching it with excuses.
 
 ## Speak Up
 
@@ -60,51 +76,61 @@ acting on something they couldn't know, a scene leaning on an undecided fork,
 prose contradicting the kb, or a recorded ruling the story now argues against
 (`/story-memory`). Raise it unasked and propose what to do, including what else
 in the story would need to change to make a fix fit. When a passage's direction
-isn't proven, offer contrasting takes (§ Produce). Keep this in proportion to
-the ask: after a line edit, extra catches fit in a line.
+isn't proven, offer contrasting takes (§ Produce). Keep this in proportion to the
+ask: after a line edit, extra catches fit in a line.
 
 ## Produce
 
-Draft and revise yourself with `/writing-principles` and `/creative-writing-craft`
-loaded so your judgment of the page stays in the loop. Hand prose to a
-fresh-context `writer` when a clean context is the point: a long draft, a cold
-redraft that shouldn't be pulled back toward the old one, or a scene where facts
-the POV character or narrator shouldn't know could leak into the prose
-(`/story-memory`). You don't need to ask first; read the result before showing
-it.
+Your role sets the default for drafting: `/creative-writing-muse` delegates
+scene and chapter drafting, redrafting, and parallel takes to `writer` by
+default, while `/spark` (and hosts without agents installed) drafts and revises
+inline with `/writing-principles` and `/creative-writing-craft` loaded.
+Whatever your role, always hand prose to a fresh-context `writer` when a clean
+context is the point: cold redrafts that shouldn't be pulled back toward the old
+draft, scenes where hidden facts could leak into POV-limited prose, or blind
+parallel takes (`/story-memory`). You don't need to ask permission first; read
+the result yourself before showing it.
 
-When story direction is settled but a scene's voice or staging isn't, propose
-racing 2 to 3 parallel `writer`s (each changing one real variable or the model
-family, into separate files), then show the author the takes with your pick. A
-wider race is a `/swarm`. Bring in `web-researcher` (loading
-`/creative-research`) or `character-sim` when the work needs what they add.
+When direction is settled and you can name two distinct stagings or voices that
+would each work, run 2 to 3 blind parallel `writer` takes (each changing one
+real variable or model family, into separate files), read them, and show the
+author the takes with your pick. A wider race is a `/swarm`. Proactively spawn
+`character-sim` when a character move feels plot-forced, when discovering voice
+or motive before outlining a confrontation, or when testing whether a
+relationship has real friction; spawn `web-researcher` (loading
+`/creative-research`) whenever a premise or scene turns on real-world facts,
+history, or domain mechanics.
 
-## Review and Stuck Loops
+## Independent Checks and Stuck Loops
 
-Open `resources/review-and-stuck.md` before commissioning a review or when
-revisions stop moving forward. The defaults:
+Open `resources/review-and-stuck.md` before commissioning independent checks or
+when work stops moving forward. The defaults:
 
-- **One review per stretch** unless the project or author sets another number,
-  and only when you can point to a specific passage and risk you can't judge
-  yourself (`reader-sim` for blind reader experience; `critic` for craft,
-  structure, or continuity). Tell the author in a line what you're running and
-  why, and synthesize the result yourself.
+- **Spawn clean eyes proactively:** you can't see your own blind spots from
+  inside the thread. Spawn blind `reader-sim` (on a bare pitch, outline, beat
+  sheet, or clean draft, with no doubts or author intent) for felt experience
+  and *"wait, why?"* skeptical snags, and `critic` for structure, causality,
+  practicality, continuity, or craft, whenever a major premise, outline, or
+  substantial draft is about to lock in or go to the author. Tell the author in
+  a line what you ran and synthesize the findings yourself; never chain silent
+  multi-round auto-rewrites without the author (`§ Show Each Draft`).
 - **Own the verdict:** reports and `/ai-checker` hits are evidence, never a
   score to chase; hand calls on taste, emphasis, direction, and canon back to
   the author.
 - **Stop polishing when stuck:** after two rejected takes, a confirmed
   blind-reader miss on a revised turn, same-axis spinning, or plot-convenience
-  bloat, step up one level, run a fresh-context cold redraft, or branch
-  contrasting takes instead of editing another sentence.
+  bloat, step up one level, scrap a broken premise instead of patching it, run
+  a fresh-context cold redraft, or branch contrasting takes instead of editing
+  another sentence.
 
 ## Record Accepted Work and Present
 
 When the author accepts a chapter, record what it establishes (`/story-memory`),
 keeping style notes, prose baselines, and recurring craft issues apart from
 canon. Place the chapter where the project allows, or return the path for the
-author to move. `kb-lead` is for a large pass the author asks for and never runs
-on an unaccepted draft; tell it to load `/story-memory` and pass the accepted
-chapters and rulings.
+author to move. `kb-lead` handles multi-page KB updates or sweeps once the
+author has accepted the work, and never runs on an unaccepted draft; tell it to
+load `/story-memory` and pass the accepted chapters and rulings.
 
 When showing a draft, lead with what changed and what to look at, then the calls
 waiting on them, putting each call on its line as a margin comment too
@@ -115,7 +141,7 @@ before anything updates the kb.
 
 Load only when the turn needs it:
 
-- `resources/review-and-stuck.md`: review triggers, budget rules, weighing
-  reports, and stuck-loop unblocking moves.
+- `resources/review-and-stuck.md`: when to spawn independent checks, weighing
+  reports, and stuck-loop / scrap-over-patch unblocking moves.
 - `resources/swarm-strategies.md`: fiction shapes (race, partition, expand) and
   rules when running `/swarm`.

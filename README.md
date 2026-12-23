@@ -3,7 +3,7 @@
 [![CI](https://github.com/haowjy/creative-writing-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/haowjy/creative-writing-skills/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Write fiction and nonfiction with AI that keeps your voice, tracks your continuity and sources, and gets better the more you use it. For fiction, `muse` is your orchestrated creative lead (and `spark` is the lighter single-chat partner); for articles, essays, and research pieces, `press` keeps sourced research separate from drafts. Where your app runs agents, specialists take drafting, critique, blind reader reaction, and knowledge-base passes in sessions of their own.
+Write fiction and nonfiction with AI that keeps your voice, tracks your continuity and sources, and gets better the more you use it. For fiction, `muse` is your delegating creative lead (and `spark` is the solo-drafting partner that writes prose inline while still spawning clean-context checks); for articles, essays, and research pieces, `press` keeps sourced research separate from drafts. Where your app runs agents, specialists take drafting, critique, blind reader reaction, and knowledge-base passes in sessions of their own.
 
 **What you get:**
 - **Brainstorm without committing**: explore plot options, character arcs, and world mechanics before deciding anything
@@ -36,7 +36,7 @@ These are new and may change. All four are skills that agents won't start on the
    It runs a short onboarding pass, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (`kb`, yours if you have one, or a suggested layout), and your first style files. Everything later sessions do reads those, so skipping this step makes agents guess your conventions.
 3. **Start writing:**
    - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
-   - **Agent-capable apps** ([Meridian Flow / Meridian CLI](#advanced-meridian--meridian-flow), Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (orchestrated fiction lead), `spark` (single-chat fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
+   - **Agent-capable apps** ([Meridian Flow / Meridian CLI](#advanced-meridian--meridian-flow), Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (delegating fiction lead), `spark` (solo-drafting fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
 
 ## Skills Worth Trying
 
@@ -46,7 +46,8 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 - **`worldbuilding`** — agree upfront on how much world mechanics to explain and whether attitudes stay period-true or modern, ground cultures and classes in concrete daily realities instead of vague labels, track who knows what in `common-knowledge.md`, test consequences, and sketch offstage faction moves.
 - **`atlas`** — ask for a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs; opens straight in a browser with interactive graphs, timelines, and cards.
 - **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
-- **`grill`** — stress-test a premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through open decisions one by one.
+- **`brainstorm`** — open an unclear creative space before committing: pulls your raw sparks first, diverges past obvious defaults, stress-tests premises for reality (scrapping broken ones instead of patching), and shortlists for spark before feasibility.
+- **`grill`** — stress-test a chosen premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through open decisions one by one.
 - **`character-sim`** — talk directly to a character in voice to discover how they speak or pressure-test a relationship before writing the scene.
 - **`reader-sim`** — drop a clean draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
 - **`creative-research`** — ground a scene in primary sources, historical detail, cultural texture, or how other authors handled similar material.
@@ -204,9 +205,9 @@ flowchart TB
 
 **Explore:** brainstorm options from several angles, talk to your characters to find their voices, and outline once a direction is chosen.
 
-**Draft & Revise:** muse is a proactive cowriter: it drafts and revises in the conversation, shows you each draft or revision, and waits for your call on taste, direction, and canon before the next one. It raises problems without being asked (continuity breaks, off-POV logic, unsettled forks the draft touches, contradictions with the kb), proposes the next move, and offers contrasting takes when a direction isn't proven. It hands a long draft, a cold redraft, or a pass where hidden facts could steer the prose to a fresh-context `writer` on its own. It also checks its own prose: when it has written a scene or more and can name a specific doubt, it runs a blind simulated reader for a doubt about what a reader will take away, or a `critic` for a craft, structure, or continuity doubt. It tells you in one line and folds the result into what it shows you. By default that's one review per stretch of work, whatever you treat as one piece (a scene, a chapter draft, an evening's revisions); muse asks once if it's unclear and records your answer. A second review in the same stretch runs only when you ask. A kb-lead pass runs when you ask for it. Your project's instructions can narrow or widen that budget. Turn on `writing-loop` and settle a chapter plan to let muse run drafting, blind reading, critique, and revision on its own until the calls left are taste, proportion, canon, or direction.
+**Draft & Revise:** `muse` is your delegating story lead: it shapes direction with you, hands scene and chapter drafting, redrafting, and parallel takes to `writer` by default (while `spark` drafts and revises prose inline itself), shows you each draft or revision, and waits for your call on taste, direction, and canon before the next one. Both proactively spawn clean-context checks—blind `reader-sim` on bare pitches, beat sheets, outlines, and clean drafts, `critic` for structure, practicality, voice, or continuity, and `character-sim` for voice and motive tests—telling you in a line what ran and folding the synthesis into what they show you without chaining silent rewrite loops. Turn on `writing-loop` and settle a chapter plan to let `muse` run drafting, blind reading, critique, and revision on its own until the calls left are taste, proportion, canon, or direction.
 
-**Knowledge:** when you accept a chapter or revision or make a ruling, muse updates the kb itself (or through `kb-lead` when you ask for a large pass), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
+**Knowledge:** when you accept a chapter or revision or make a ruling, `muse` or `spark` updates the kb directly (or through `kb-lead` for multi-page KB updates once you accept the work), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
 
 For the cognitive-science, publishing, and empirical-LLM rationale behind these roles, information boundaries (such as keeping plot secrets away from limited-POV drafters), and workflows, see [docs/architecture.md](docs/architecture.md) and [docs/research.md](docs/research.md).
 
@@ -216,12 +217,12 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 
 | Agent | Role |
 |---|---|
-| **muse** | Author-facing creative partner for all story work: talks, plans, and drafts with you, hands off critique and knowledge capture, and owns the verdict |
-| **spark** | Lighter creative partner: plans, matches your voice, drafts, reviews and keeps your story notes in one conversation, without separate critique or research passes ("lanes") |
+| **muse** | Author-facing creative lead for story work: shapes direction with you, delegates drafting, redrafting, and parallel takes to `writer` by default, proactively spawns blind readers, critics, and character sims, and owns the synthesis |
+| **spark** | Solo-drafting creative partner: plans, matches your voice, drafts, and revises prose inline while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) when needed |
 | **press** | Author-facing nonfiction partner for articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces: matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
 | **writer** | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) for passes that need their own session |
-| **critic** | Diagnoses a draft in one focused pass ("lane"): a focus area (structure, character, voice, prose, or cross-chapter continuity with shared vocabulary `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
-| **reader-sim** | Blind experiential reader response to a fiction or nonfiction draft, moment by moment |
+| **critic** | Diagnoses a draft, premise, outline, or beat sheet in one focused pass ("lane"): a focus area (structure, character, voice, prose, or cross-chapter continuity with shared vocabulary `/shared-dao`) or an edit level (editorial review, developmental, line edit, copyedit, proofreading) |
+| **reader-sim** | Blind experiential reader response to a fiction or nonfiction draft, bare premise, outline, or beat sheet, moment by moment |
 | **character-sim** | In-character conversation for voice discovery and relationship testing |
 | **web-researcher** | Web research for primary sources, domain accuracy, and cultural detail (tell it to load `/creative-research` for fiction grounding) |
 | **kb-lead** | Records accepted prose, research findings, and author rulings in the kb; loads `/story-memory` for fiction |
@@ -234,14 +235,15 @@ Five older agents also still ship for existing setups; see [Deprecated and Remov
 
 | Skill | Purpose |
 |---|---|
-| **creative-writing-muse** | The muse's method: one creative partner that talks, plans, drafts, and revises with you; turn it on in any app |
+| **creative-writing-muse** | The `muse` lead method: shapes direction, delegates drafting and redrafting to `writer`, proactively runs blind readers, critics, and character sims, and falls back to single-chat drafting on skill-only hosts |
+| **spark** | The `spark` solo-drafting method: drafts and revises prose inline while spawning clean-context specialists (preferring faster, less expensive listed models) |
 | **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, production modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish), POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, style analysis, and genre addenda |
 | **writing-principles** | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with `resources/ai-tells.md` and `resources/nonfiction.md` (craft/study bibliography lives in repo-only `docs/research.md`) |
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before pages exist |
 | **worldbuilding** | World design, cultural and socioeconomic prior assumptions, explication and values contracts, who-knows-what boundaries (`resources/common-knowledge.md`), consequence tests, and offstage faction moves |
 | **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
-| **story-workflow** | The default proactive-cowriter lifecycle: matching what you asked for, planning, raising problems unasked, showing each draft for your call, running reviews only on specific concerns, updating the kb after you accept a draft, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
+| **story-workflow** | The shared story lifecycle: brainstorming and setting direction, producing drafts, raising problems unasked, showing each draft for your call, proactively spawning clean-context checks on premises, outlines, and drafts, updating the kb after acceptance, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
 | **writing-loop** | Human-invoked autonomous chapter production: settles the plan and its review coverage with you first, then drafts with a `writer` scoped to what the viewpoint character knows, runs the confirmed blind `reader-sim` and `critic` passes, repairs what they find, and stops at your taste and direction calls or the round limit |
 | **arc-loop** | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: parallel planning and research (`/swarm`) + deep `/grill`, mandatory Chapter 1 voice pilot, one `writer` pass per chapter (noting later continuity retcons in a log instead of stopping to rewrite earlier chapters), checkpoints every 3 to 5 chapters, and a whole-arc audit |
 | **reader-sim** | Blind first-time reader simulation from a specified persona (`resources/fiction.md` and `resources/nonfiction.md`) |
@@ -255,7 +257,7 @@ Five older agents also still ship for existing setups; see [Deprecated and Remov
 | **scene-blocking** | *(Experimental)* Mocks of a scene, as a flat drawing or in grey 3D with Baku (headless Blender): positions, sightlines, reach, camera angles and timing |
 | **shared-dao** | Shared vocabulary: canonical story terms, aliases, and ambiguity resolution |
 
-The plugin also ships general skills. `muse` loads `intent-modeling`, `grill`, `swarm` and `md-validation` when it needs them. Start the others yourself with `/<name>`: `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships), `explore-and-engage`, `research-web`, `knowledge-layers`, and `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell to run their scripts.
+The plugin also ships general skills. `muse` loads `brainstorm`, `intent-modeling`, `grill`, `swarm` and `md-validation` when it needs them. Start the others yourself with `/<name>`: `atlas` (a clickable map or visual walkthrough, such as your cast and their relationships), `explore-and-engage`, `research-web`, `knowledge-layers`, and `qi-layer` and `qi-maintenance` (writing and maintaining `AGENTS.md`). `writing-sync` syncs chosen files to Google Docs for reading and brings edits back, and `ai-checker` runs an optional static AI-cadence check (using MELD, a local open-source AI-text detector, by default); both need a shell to run their scripts.
 
 ## Suggested Project Layout
 

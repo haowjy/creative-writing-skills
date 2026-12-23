@@ -12,7 +12,7 @@ models:
   - {model: glm-flash, no-fallback: true, when: "Cheap tightly framed strict-voice check; breaks character under out-of-character pressure and runs long (open-weight)."}
 skills:
   load: [character-sim, writing-principles]
-  available: [story-memory]
+  available: [story-memory, creative-writing-craft]
 tools:
   bash: allow
   read: allow

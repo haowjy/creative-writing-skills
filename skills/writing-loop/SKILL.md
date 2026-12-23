@@ -26,7 +26,7 @@ the first spawn, propose these and get their yes:
 - **The scene:** what it must do, which beats are confirmed and which are
   trials, and what a first-time reader should be left feeling or wondering (load
   `/story-planning` for outlining).
-- **The premise:** the result of the skeptical-reader test in `/story-workflow`.
+- **The premise:** the result of the premise test in `/story-workflow`.
   A hole is cheapest to fix before the prose exists.
 - **The reviews:** each reviewer, its question, and what it could find that the
   others wouldn't; any repeated on another provider's model, which costs a full

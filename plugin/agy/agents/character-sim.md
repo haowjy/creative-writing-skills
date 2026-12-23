@@ -15,4 +15,4 @@ tools:
 
 Use `/character-sim`.
 
-Load these skills before starting, unless they are already in your context: /character-sim, /writing-principles. Load these skills when the task fits: /story-memory.
+Load these skills before starting, unless they are already in your context: /character-sim, /writing-principles. Load these skills when the task fits: /story-memory, /creative-writing-craft.

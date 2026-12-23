@@ -49,10 +49,12 @@ Every specialist sees only what helps its job—and never what corrupts it:
   files stay off POV-limited `writer` and `character-sim`—`muse` and `spark`
   copy only what the scene's speakers are allowed to know into the scene brief.
 - **Experiential firewall on `reader-sim`:** `reader-sim` gets only the clean
-  prose (inline drafting comments stripped), a persona, and what that reader
-  has read so far—no outlines, no author intent, no caller doubts, and no craft
-  or AI-tell checklists (`writing-principles` is intentionally omitted from
-  `reader-sim`). A beta reader told what to hunt stops being blind.
+  artifact under test (clean prose with inline drafting comments stripped, or a
+  bare pitch/stripped outline holding only what happens in order), a persona,
+  and what that reader has read so far—no author intent, no caller doubts, no
+  craft or AI-tell checklists (`writing-principles` is intentionally omitted
+  from `reader-sim`), and for prose drafts no outlines or beat sheets. A beta
+  reader told what to hunt stops being blind.
 - **Anti-anchoring on fresh reviewers:** Prior numeric scores or verdicts
   anchor LLM judges downward, and *"ignore prior scores"* warnings do not
   reliably remove the shift (arXiv:2608.25869). Fresh `critic` and `reader-sim`
@@ -72,9 +74,12 @@ Every specialist sees only what helps its job—and never what corrupts it:
   beat random on expert literary quality (Chakrabarty et al., arXiv:2504.07532),
   and dense multi-agent critique collapses diversity (Chen et al., ACL Findings
   2026).
-- **Default (`story-workflow`):** `muse` writes and revises draft by draft,
-  raises continuity or off-POV logic holes unasked, runs at most one
-  doubt-driven check per stretch of work, and waits for the author's call.
+- **Default (`story-workflow`):** `muse` delegates drafting, redrafting, and
+  parallel takes to `writer` by default (while `spark` drafts inline), raises
+  continuity or off-POV logic holes unasked, proactively spawns blind
+  `reader-sim`, `critic`, and `character-sim` on premises, outlines, beat
+  sheets, and substantial drafts, and waits for the author's call on each draft
+  or revision without chaining silent rewrite loops.
 - **Opt-in (`writing-loop`):** Sometimes a writer *knows* what happens in a
   chapter and does not want to babysit draft 1's obvious continuity, logic, or
   confusion bugs (or dull their own first-read reaction on rough drafts).
@@ -134,7 +139,7 @@ All craft, workflow, review, memory, and worldbuilding methods live in
 `skills/`; `agents/` hold only role boundaries, tool permissions, model lists,
 and handoff descriptions. That keeps one source of truth across multi-agent
 harnesses (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok,
-Antigravity), single-chat `spark`, and skill-only hosts (Codex, OpenCode,
+Antigravity), solo-drafting `spark`, and skill-only hosts (Codex, OpenCode,
 Claude.ai).
 
 ### 7. Screen and Sound: Craft Apart from Tools *(Experimental)*
@@ -175,15 +180,17 @@ No media was generated for that research.
 
 ```mermaid
 flowchart TB
-    You([Author]) --> Lead["muse (fiction) / spark (single-chat) / press (nonfiction)"]
+    You([Author]) --> Lead["muse (delegating lead) / spark (solo-drafting) / press (nonfiction)"]
 
-    Lead --> Plan["subagent + /story-planning & /worldbuilding"]
+    Lead --> Plan["subagent + /brainstorm, /story-planning & /worldbuilding"]
     Lead --> Sim["character-sim"]
     Lead --> Res["web-researcher + /creative-research"]
 
-    Lead --> Draft["Lead drafts, or fresh-context writer"]
-    Draft --> Critic["critic (focus lane or edit level)"]
-    Draft --> Reader["blind reader-sim (clean prose only)"]
+    Lead --> Draft["writer (muse default) or spark inline"]
+    Plan --> Critic["critic (premise, outline, or draft lane)"]
+    Plan --> Reader["blind reader-sim (bare pitch, stripped beats, or clean prose)"]
+    Draft --> Critic
+    Draft --> Reader
     Critic --> Lead
     Reader --> Lead
 
@@ -194,12 +201,12 @@ flowchart TB
 
 | Agent | Role |
 |---|---|
-| `muse` | Orchestrated fiction lead: proactive cowriter by default, human-invoked `/writing-loop`, `/arc-loop`, and `/swarm`, owns synthesis and verdict |
-| `spark` | Lightweight single-chat fiction partner (planning, drafting, self-review, KB capture via `kb-lead` when asked) |
+| `muse` | Delegating fiction lead: delegates drafting, redrafting, and parallel takes to `writer` by default, proactively spawns specialist checks, runs human-invoked `/writing-loop`, `/arc-loop`, and `/swarm`, and owns synthesis |
+| `spark` | Solo-drafting fiction partner: drafts and revises prose inline via `/spark` while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) |
 | `press` | Nonfiction partner across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces |
 | `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
-| `critic` | Diagnoses a clean draft in one lane: focus area (structure, character, voice, prose, continuity) or edit level (editorial, developmental, line, copy, proof) |
-| `reader-sim` | Blind experiential first read from a target persona (zero craft/AI-tell skills, zero outlines or intent) |
+| `critic` | Diagnoses a clean draft, premise, outline, or beat sheet in one lane: focus area (structure, character, voice, prose, continuity) or edit level (editorial, developmental, line, copy, proof) |
+| `reader-sim` | Blind experiential first read of a draft, bare pitch, or stripped outline from a target persona (zero craft/AI-tell skills, zero intent or doubts) |
 | `character-sim` | In-character conversation for voice discovery and relationship testing |
 | `web-researcher` | Primary-source web research (shared base agent; loads `/creative-research` for fiction grounding) |
 | `kb-lead` | Durable KB capture and sweeps (shared base agent; loads `/story-memory` for fiction) |
@@ -215,12 +222,13 @@ on their own.
 
 | Skill | Responsibility |
 |---|---|
-| `creative-writing-muse` | Entry-point skill for skill-only hosts; runs `/story-workflow` + `/story-memory` |
-| `story-workflow` | Default proactive-cowriter lifecycle, doubt-driven review budget (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
+| `creative-writing-muse` | `muse` lead method (delegates drafting to `writer`, proactive checks) and entry-point fallback for hosts without agents installed |
+| `spark` | `spark` solo-drafting method: drafts inline, spawns clean-context checks and research preferring lighter listed models, keeps `writer` on default |
+| `story-workflow` | Shared story lifecycle, proactive independent checks and stuck-loop moves (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
 | `writing-loop` | Human-invoked autonomous single-chapter polish loop (plan, draft, blind reader/critic, revise, stop at taste) |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
 | `writing-principles` | Universal reader trust, economy, ranked precedence, consolidated fiction/general AI tells (`resources/ai-tells.md`), and empirical nonfiction tells (`resources/nonfiction.md`) |
-| `creative-writing-craft` | Single fiction craft reference shared by `writer` and `critic` (reward channels, prose modes, POV/prose, dialogue, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, style analysis, genre addenda) |
+| `creative-writing-craft` | Single fiction craft reference shared by `writer`, `critic`, and `character-sim` (reward channels, prose modes, POV/prose, dialogue, behavioral psychology and non-human minds, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, style analysis, genre addenda) |
 | `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
 | `worldbuilding` | Three world-fact states (established, withheld, open), explication & values contracts, concrete cultural/socioeconomic beliefs over bare labels, `common-knowledge.md` boundaries, consequence tests, offstage faction moves, and linked working placeholder names |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |

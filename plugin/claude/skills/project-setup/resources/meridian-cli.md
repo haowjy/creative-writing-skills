@@ -22,6 +22,6 @@ project runs the setup bootstrap on first launch.
    style files when samples exist. Meridian gives each task its own work
    directory, so setup does not need to create a project-level `work/`
    directory.
-2. Start `muse` (or `meridian -a spark` for lightweight single-chat fiction, or
+2. Start `muse` (or `meridian -a spark` for solo-drafting fiction, or
    `meridian -a press` for nonfiction) and describe what you are working on. It
    reads the project's instructions and the kb before proposing a next step.

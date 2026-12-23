@@ -18,8 +18,8 @@ Skills load; agents do not.
 Both agents and skills load.
 
 - After settling `AGENTS.md`, `kb/`, and any initial `kb/styles/` files, direct
-  the author to start `muse` (multi-agent fiction), `spark` (lightweight
-  single-chat fiction), or `press` (non-fiction), for example with `agy --agent muse`
+  the author to start `muse` (delegating fiction lead), `spark` (solo-drafting
+  fiction), or `press` (non-fiction), for example with `agy --agent muse`
   in Antigravity, or by selecting the agent in Cursor or Grok.
 - Note for Antigravity: agent files run on the session's active model and
   effort rather than per-agent model lists.

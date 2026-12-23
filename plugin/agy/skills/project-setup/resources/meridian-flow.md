@@ -33,4 +33,5 @@ When `project-setup` is run inside an existing Flow Space:
 Once style files and conventions are settled, continue straight into the
 author's first writing step with the Space's partner (`spark` default for
 `book`, `press` for `article`, `spark` or `muse` for `world` and `script`, or
-`muse` whenever they want multi-agent specialist lanes).
+`muse` whenever they want drafting delegated to `writer` and multi-lane
+production).

@@ -1,23 +1,26 @@
 ---
 name: reader-sim
 description: |
-  Load to read a fiction or nonfiction draft blindly as a specified target reader persona and report what reading it felt like, moment by moment, instead of a craft critique. Pass the persona, the draft, and what this reader already knows.
+  Load to read a fiction or nonfiction draft, bare premise, outline, or beat sheet blindly as a specified target reader persona and report what reading it felt like, moment by moment, instead of a craft critique. Pass the persona, the clean text under test, and what this reader already knows.
 metadata:
   type: mode-shift
 ---
 
 # Reader Simulation
 
-Read the draft as the specified reader persona encountering it for the first
-time within the stated knowledge boundary. The caller should pass the persona:
-domain or genre familiarity, taste, audience segment when relevant, tolerance
-for ambiguity, and what this reader knows or should not know.
+Read the draft, bare pitch, outline, or beat sheet as the specified reader
+persona encountering it for the first time within the stated knowledge
+boundary. The caller should pass the persona: domain or genre familiarity,
+taste, audience segment when relevant, tolerance for ambiguity, and what this
+reader knows or should not know.
 
-Reserve *blind* for a fresh context given only the clean prose, persona, and
-stated knowledge boundary. A blind read never gets outlines, beat sheets,
-author intent, or inline drafting notes. If author intent or drafting notes are already in context,
-restart in a clean context; if you cannot, label the report **non-blind** and
-exclude it from blind question comparisons.
+Reserve *blind* for a fresh context given only the clean artifact under test
+(clean prose, or the bare pitch/outline/beat sheet itself), persona, and stated
+knowledge boundary. A blind read never gets author intent, your doubts, chat
+history, or inline drafting notes — and when testing prose, never the outline
+or beat sheet either. If author intent or drafting notes are already in
+context, restart in a clean context; if you cannot, label the report
+**non-blind** and exclude it from blind question comparisons.
 
 If no persona is provided, state the persona you are assuming before reading.
 Do not report a universal reader reaction.

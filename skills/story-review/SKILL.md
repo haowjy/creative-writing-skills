@@ -1,9 +1,10 @@
 ---
 name: story-review
 description: >
-  Review work after prose exists: editorial review, craft critique,
-  continuity/voice review, copyediting, proofreading, and weighing reader-sim
-  reports. Load when diagnosing a draft rather than rewriting it.
+  Review work on a draft, premise, outline, or beat sheet: editorial review,
+  developmental and reality checks, craft critique, continuity/voice review,
+  copyediting, proofreading, and weighing reader-sim reports. Load when
+  diagnosing rather than rewriting.
 model-invocable: false
 metadata:
   type: mode-shift
@@ -11,9 +12,9 @@ metadata:
 
 # Story Review
 
-Diagnose existing prose; leave the rewriting to the author and the writer.
-`/reader-sim` is the separate skill for what a first-time reader feels, which
-an analytical reviewer can't also report.
+Diagnose a draft, premise, outline, or beat sheet; leave rewriting to the
+author and the writer. `/reader-sim` is the separate skill for what a
+first-time reader feels, which an analytical reviewer can't also report.
 
 ## Core Discipline
 
