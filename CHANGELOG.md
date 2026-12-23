@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.3] - 2026-12-23
+
 - Reframed `muse` as the delegating fiction lead (`tech-lead` counterpart: delegates drafting, redrafting, and parallel takes to `writer` by default while handling line edits and short examples inline) and `spark` as the solo-drafting partner (`solo-dev` counterpart via new `/spark` skill: drafts inline while spawning clean-context checks and research, preferring lighter listed models).
 - Removed the 1-review-per-stretch budget cap and prose-only/named-doubt review gates in `/story-workflow` and `resources/review-and-stuck.md`: both `muse` and `spark` now proactively spawn blind `reader-sim`, `critic`, `character-sim`, and `web-researcher` on premises, stripped outlines/beat sheets, and substantial drafts while preserving `Show Each Draft` (no silent multi-round rewrite loops).
 - Extended `reader-sim`, `critic`, `/story-review`, and `story-context.md` to diagnose bare pitches and stripped outlines/beat sheets alongside prose drafts (stripping scene purpose, intended reader questions, and withheld facts so outline reads stay blind).
