@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.9] - 2026-12-23
+
 - `/rethink-spine`: explicitly prefer fewer moving parts doing double duty (cut, merge, or invert rather than rescuing a weak spine by bolting on another twist, character, or lore layer).
 
 ## [0.17.8] - 2026-12-23
