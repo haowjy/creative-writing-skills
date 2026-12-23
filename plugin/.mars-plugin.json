@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mars_version": "0.51.0",
   "plugin_name": "creative-writing-skills",
-  "version": "0.17.17",
+  "version": "0.17.18",
   "inputs_hash": "sha256:b931651967bc515afd47fc241893218c90d5cad163246f5af632e321182f3a86",
   "dependencies": {
     "ai-checker": {
@@ -33,7 +33,7 @@
     "agy/agents/subagent.md": "sha256:8ba661fe2b46599baa080ca45d2a4a997fd6f6087f3f40bf8a18cd0b918ff044",
     "agy/agents/web-researcher.md": "sha256:9c8ef82aefef8ad0645977fdb5157a9c53d74a1b7f402708f11a0b28648ad458",
     "agy/agents/writer.md": "sha256:9b1cdb57423b3c20a814d1cd8e1451ce8b5741550a1a66e9133847e28b4b0767",
-    "agy/plugin.json": "sha256:b83d9bd0413fb5a7b46e368208a15d88ea957e197c38237112cd56ce4602ddce",
+    "agy/plugin.json": "sha256:c7daf853db89129d35eba5df34afb4bb5c8537d82be95600bf3b92597e1a295a",
     "agy/skills/ai-checker/.gitignore": "sha256:4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
     "agy/skills/ai-checker/SKILL.md": "sha256:d60e82c0d413dc13399261a9fb5c84c1ed927ede761b43ef894794bcde07f8d5",
     "agy/skills/ai-checker/resources/meld.md": "sha256:0c5607d8793c4251f578bc6e583ef5f3718f3a53af44007c0642c00f4e1f6855",
@@ -371,7 +371,7 @@
     "agy/skills/writing-sync/tests/test_unchanged.py": "sha256:9a995015896c35d1a2ed9e12df0b1ae5e3f345dd25d8005dcb83a009f11cfb07",
     "agy/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9",
     "agy/skills/zoom-out/SKILL.md": "sha256:a38ddbc4ff33148490d9a6cbde20221ff4035613a9c3d739f3b40c3903b94431",
-    "claude/.claude-plugin/plugin.json": "sha256:b83d9bd0413fb5a7b46e368208a15d88ea957e197c38237112cd56ce4602ddce",
+    "claude/.claude-plugin/plugin.json": "sha256:c7daf853db89129d35eba5df34afb4bb5c8537d82be95600bf3b92597e1a295a",
     "claude/agents/brainstormer.md": "sha256:ac80b8de43a1d1b74f3e95f83a82a29f06df43e05fa26d5ea6a08c6bc6c34af8",
     "claude/agents/character-sim.md": "sha256:b0f8afb42c354def39f1e20522feb4da4db6311c5154a28454754d7c1567773c",
     "claude/agents/cold-reader.md": "sha256:48d00cb3dbb79dc4061cc95b3177200c19aa8f297a5104fc3c38b98ae07a0ec2",
@@ -724,7 +724,7 @@
     "claude/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9",
     "claude/skills/zoom-out/SKILL.md": "sha256:69ab6be00bb36c8184e1a69a9328dde98ee4f9e1d1d35bd937646d3afd06159d",
     "opencode/index.mjs": "sha256:7e7a208d170451288474db15c334848919defb791eb2bdd30529a8cb98551f6b",
-    "opencode/package.json": "sha256:09a2b22ab2caa7af78d6aa472ba5112a79c7a6e14629c13b599ba07fac9f29c9",
+    "opencode/package.json": "sha256:273b957c08a57a31699f52746508052a2bf258c89a76c990821ad10621997afe",
     "opencode/skills/ai-checker/.gitignore": "sha256:4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
     "opencode/skills/ai-checker/SKILL.md": "sha256:d60e82c0d413dc13399261a9fb5c84c1ed927ede761b43ef894794bcde07f8d5",
     "opencode/skills/ai-checker/resources/meld.md": "sha256:0c5607d8793c4251f578bc6e583ef5f3718f3a53af44007c0642c00f4e1f6855",
@@ -1064,8 +1064,8 @@
     "opencode/skills/zoom-out/SKILL.md": "sha256:a38ddbc4ff33148490d9a6cbde20221ff4035613a9c3d739f3b40c3903b94431"
   },
   "root_files": {
-    ".claude-plugin/marketplace.json": "sha256:f4bf5c7c875c14760ef11cefc9e47c0f4c7afe34c807e65e98dc2e7c8f3101f0",
-    "package.json": "sha256:2bb2d2e698f39f01d615b31fb2bac89e375282c49d089278295746e45d5859d7"
+    ".claude-plugin/marketplace.json": "sha256:cdc559867699f8c27c88e56ce886e71e2d8bf90a46099c53a80c6d810c55d8ff",
+    "package.json": "sha256:fc6d1594abea9f1e99a68eecea135cf966a072613f4651852d2eea71927eafa2"
   },
   "root_directories": [
     ".claude-plugin"

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.17.18] - 2026-12-23
+
+- feat(story-memory): record where the author is now, not what they said
+
 ## [0.17.17] - 2026-12-23
 
 - Removed sentences that defended the setup, argued with nobody, or came from one past project, across the agents and skills. Model notes say what each model is good at and what to watch for, without benchmark names.
