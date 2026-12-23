@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.10] - 2026-12-23
+
 - **Chapter `.context/` beat notes first, top-of-chapter header comments, above-beat inline comments, and entity cross-linking:** `/story-workflow` (and `/arc-loop`) now ensure a chapter's beat outline exists in `.context/` before drafting (using an existing outline rather than duplicating it, starting its first body paragraph below `# Title` with `For [Chapter N](...)` so Meridian Flow attaches it, and updating the outline after drafting to match what was kept). `prose-modes.md` and `chapter-notes.md` now place a top-of-chapter header comment directly under `# Title` (linking the outline, chapter notes, POV, setting, style, and 1-line chapter job), move per-beat inline comments **above** each beat (laying down a 1–2 line beat-comment skeleton first when drafting without a chapter note, keeping confirmed beats under the TK-and-report rule while letting prose discovery win within them), and require linking higher-level entities on first mention in prose (unless revealing an unrevealed identity) and all relied-on notes/beats/entities/rules inside comments, with explicit POV-isolation guards keeping POV-limited writers from opening unpassed links in headers or drafts.
 - **Generic, execute-immediately `/writing-loop`:** generalized `/writing-loop` from chapters only to any writing artifact (chapters, scenes, outlines, beat sheets, premises, world/character docs, and nonfiction drafts) with artifact-matched clean-copy prep, and removed the upfront `"OK to start?"` confirmation gate so invoking `/writing-loop` states its plan concisely and launches immediately (pausing beforehand only when direction is missing or a pre-flight check catches a hole requiring a confirmed canon/direction change).
 
