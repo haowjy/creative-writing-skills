@@ -37,91 +37,55 @@ Before you hand prose back, reread it for default phrasing and for explanation
 that weakens the effect you wanted. `/writing-principles` (its AI-tells
 resource) helps diagnose a problem that keeps recurring.
 
-**Inline comments and links: chapter header under `# Title`, one comment *above* each beat, one above each paragraph once the draft is settled, and higher-level entities always linked.**
+## Inline Comments
 
-1. **Top-of-chapter header comment (under `# Title`):** on a full chapter or major
-   scene, put one comment block (`<!-- ... -->` or `%% ... %%`) directly under
-   `# Title` linking the chapter's `.context/` outline and any other high-level
-   chapter notes (research, callbacks, non-secret plans), plus chapter-wide
-   context (POV, setting, timeline/arc, style file) and a 1-line chapter job.
-   Never put a bare `[Outline](.context/...)` link in prose outside a comment.
-2. **Beat comments *above* each beat:** place one folded comment block **above**
-   each beat (treating a run of short dialogue or action lines as one beat).
-   - **When drafting from a chapter `.context/` outline note:** draft freely
-     under beat comments linked to the outline's `#beat` headings. How a beat
-     plays, splits, or orders is yours, and so are trial beats; a confirmed beat
-     that no longer fits follows the TK-and-report rule above. Afterward, update
-     the comments to match the prose, add fragile-line guards, and report where
-     the draft left the outline.
-   - **When drafting without a separate chapter note:** lay down a 1–2 line
-     beat-comment skeleton first (on an exploratory pass, add the comments right
-     after drafting), cut dead stretches,
-     and update comments afterward for discovered turns and fragile-line guards.
-   - **On a revision or line polish:** read each beat's comment *before* editing
-     so you see what it protects; comment or update only the beats you write or
-     change, delete comments of cut beats, and leave untouched beats intact.
-3. **What every beat comment covers:**
-   - **Beat and job:** open with the outline beat it belongs to (linked when an
-     outline is in your brief) and what the beat does for it. If it does not
-     move the plot on, name its real job — voice, rest, tempo, company, texture,
-     or planting.
-   - **Always link higher-level information:** in **prose**, always link every
-     entity with a project page (character, place, faction, item, rule, or
-     canonical term) on its first mention, unless the link gives away an
-     unrevealed identity; in the **chapter header and beat comments**, always
-     link every outline beat, entity, setup/payoff (`Sets up [...]`,
-     `Pays off [...]`), kb/canon page, world/vocab rule, style note, prior
-     chapter, and non-secret plan it draws on, using relative paths valid from
-     where the file lives now (`/story-memory` `resources/chapter-notes.md`).
-   - **Guards, TKs, and cut test:** call out fragile wording so later revisers
-     do not smooth it away, and place TKs or cut prose where needed. Never write
-     a comment that merely retells the lines or defends a theme ("this shows his
-     grief"). If you cannot state a concrete job for a beat you wrote, cut or
-     merge it instead of inventing one; in existing prose outside your brief,
-     report it instead of cutting.
-4. **Under a POV-limited brief (header and beat comments alike):** link only to
-   targets the brief lists or project files it passed (never throwaway work-dir
-   excerpts), name anything else in plain text, and don't open links already in
-   the chapter. Keep secret and future-twist links in the chapter's `.context/`
-   note, never in inline comments, so later POV-limited writers never see them
-   (`/story-memory` `resources/chapter-notes.md`).
+Inline comments (`<!-- ... -->` or `%% ... %%`) tell the author, and whoever
+revises next, what a passage is for and what would break if it changed. Explain
+it the way you'd tell the author out loud. How you word one, how long it runs,
+and how it's laid out are yours. Never write `-->` inside a comment: it closes
+the comment early.
 
-```markdown
-# The Hallway Test
-<!--
-Plan: [01-outline](.context/01-outline.md) · Notes: [hallway research](.context/01-research.md)
-POV: [Tobin](../kb/characters/tobin.md) · Setting: [Harbor Office](../kb/world/harbor-office.md) · Style: [dockside voice](../kb/styles/dockside.md)
-Chapter job: show Tobin testing Maren's stamina without tipping his hand.
--->
-
-<!--
-[The hallway test](.context/01-outline.md#the-hallway-test): Tobin probes [Maren](../kb/characters/maren.md) without tipping his hand; reader wonders if Maren notices.
-Small talk hides the check on how Maren is carrying the office; Maren's flat reply confirms the strain. Sets up [the harbor ledger](.context/01-outline.md#the-harbor-ledger).
-Guard: keep "grinning" plain — a sharper cue gives away that Tobin already knows.
--->
-"Running the harbor isn't easy, is it?" [Tobin](../kb/characters/tobin.md) asked, grinning.
-
-[Maren](../kb/characters/maren.md) did not look up from the ledger. "It keeps the hall warm."
-
-"Funny. I thought the ink did that."
-```
-
-**Paragraph comments are the default for finished prose.** Once the author is
-happy with the draft, go through it paragraph by paragraph. Above each one, say
-what the paragraph does, then why it's worded this way, as `<phrase> → <job>`
-(use `→`, never `-->`). A few short lines of dialogue that make one move share a
-comment. A job names what the reader gets; "adds rhythm" alone is not one. In
-prose you own, cut or replace wording with no job.
-
-```markdown
-<!--
-Maren shuts the question down without admitting to anything.
-"did not look up" → denies Tobin the reaction he is fishing for
-"from the ledger" → the office comes first, even now; plants [the harbor ledger](.context/01-outline.md#the-harbor-ledger)
-"It keeps the hall warm." → answers about the building, not herself, so the strain shows by omission
--->
-[Maren](../kb/characters/maren.md) did not look up from the ledger. "It keeps the hall warm."
-```
+- **Under `# Title`, one for the chapter:** what the chapter is for and what
+  holds all the way through it, with links to its `.context/` outline, its style
+  file, and its other non-secret notes. Never put a bare
+  `[Outline](.context/...)` link in prose outside a comment.
+- **Above each beat, one for the beat** (a run of short dialogue or action lines
+  is one beat): what it does for the chapter. If it doesn't move the plot on,
+  its real job may be voice, rest, tempo, company, texture, or planting. If you
+  can't name a job for a beat you wrote, cut or merge it; in prose outside your
+  brief, report it instead. Don't retell the lines or defend a theme ("this
+  shows his grief").
+  - **When drafting from a chapter `.context/` outline note:** draft freely
+    under beat comments linked to the outline's `#beat` headings. How a beat
+    plays, splits, or orders is yours, and so are trial beats; a confirmed beat
+    that no longer fits follows the TK-and-report rule above. Afterward, update
+    the comments to match the prose, and report where the draft left the outline.
+  - **When drafting without a separate chapter note:** put a line or two above
+    each beat first (on an exploratory pass, add the comments right after
+    drafting), cut dead stretches, and update the comments afterward.
+  - **On a revision or line polish:** read each beat's comment *before* editing
+    so you see what it protects; comment or update only the beats you write or
+    change, delete comments of cut beats, and leave untouched beats intact.
+- **Above the paragraphs, once the author is happy with the draft:** check every
+  phrase for a job, and in prose you own, cut or replace wording that has none
+  ("adds rhythm" alone isn't a job). Keep that check to yourself, and comment
+  with what the author or a later reviser would want to know about the
+  paragraph. Skip one whose job is obvious.
+- **Say what's fragile.** Where smoothing a line would give something away or
+  break a later payoff, say so. Leave TKs and
+  cut prose in a comment at the spot they belong to.
+- **Link what you rely on.** In **prose**, link every entity with a project page
+  (character, place, faction, item, rule, or canonical term) on its first
+  mention, unless the link gives away an unrevealed identity. In **comments**,
+  link every outline beat, entity, setup and payoff, canon page, world rule,
+  style note, prior chapter, and non-secret plan the passage draws on. Use
+  relative paths valid from where the file lives now (`/story-memory`
+  `resources/chapter-notes.md`).
+- **Under a POV-limited brief,** link only to targets the brief lists or project
+  files it passed (never throwaway work-dir excerpts), name anything else in
+  plain text, and don't open links already in the chapter. Keep secret and
+  future-twist links in the chapter's `.context/` note, never in inline
+  comments, so later POV-limited writers never see them.
 
 `/story-memory` (`resources/chapter-notes.md`) covers note placement, margin
 threads, and clean copies.

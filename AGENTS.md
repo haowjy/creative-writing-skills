@@ -72,10 +72,12 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   discovery win within confirmed beats and updating comments + fragile-line
   guards afterward; an exploratory pass may add its beat comments right after
   drafting; paragraph comments come once the author is happy with the draft,
-  never on a first draft), higher-level entities
-  always linked on first mention in prose (unless revealing an unrevealed
+  never on a first draft, and only where the job isn't obvious), higher-level
+  entities always linked on first mention in prose (unless revealing an unrevealed
   identity) with structural/note links inside comments, and secret/future-twist
-  links kept in `.context/` notes so POV-limited writers never see them.
+  links kept in `.context/` notes so POV-limited writers never see them. Prescribe where
+  comments go and what they're for, never their wording or layout: agents fill
+  in a set format line by line, and the author can't read the result.
 
 ## Commands
 

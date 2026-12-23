@@ -6,7 +6,7 @@ each in its own place (durable cross-chapter facts still graduate to `kb/`, not
 
 | Kind | Where | What goes in it |
 |---|---|---|
-| **Inline comment** | in the chapter's Markdown (`<!-- ... -->` or `%% ... %%`) | chapter header under `# Title` plus one folded block **above** each beat, and one above each paragraph once the draft is settled (`/creative-writing-craft` `resources/prose-modes.md`) |
+| **Inline comment** | in the chapter's Markdown (`<!-- ... -->` or `%% ... %%`) | one under `# Title` for the chapter, one **above** each beat, and ones above the paragraphs that need it once the draft is settled (`/creative-writing-craft` `resources/prose-modes.md`) |
 | **Working notes** | `.context/<name>.md` beside the chapter (or project root) | chapter-level thinking written before drafting: beat plans, chapter outline (`/story-planning` `resources/outlining.md`), secret or forward-twist links kept out of POV-limited chapters, research, dropped takes, and relied-on kb links |
 | **Margin comment** | `.comments/`, written with the comment tool (never edited as raw files in Meridian Flow) | questions or review threads waiting on the author, anchored to their passage |
 
