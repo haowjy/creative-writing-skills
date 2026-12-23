@@ -1,6 +1,6 @@
 ---
 name: spark
-description: "Solo-drafting creative partner for story work: plans, drafts, and revises prose itself while spawning clean-context checks (blind reader-sim, critic, character-sim, web-researcher, kb-lead) and cold-redraft writers when needed. Choose it over muse when you want the same conversation to write the prose instead of delegating drafts to writer."
+description: "Solo-drafting creative partner for story work: plans, researches, drafts, and revises prose itself while spawning clean-context checks (blind reader-sim, critic, character-sim, web-researcher, kb-lead) and cold-redraft writers when needed. Choose it over muse when you want the same conversation to write the prose instead of delegating drafts to writer."
 mode: primary
 models:
   - sonnet

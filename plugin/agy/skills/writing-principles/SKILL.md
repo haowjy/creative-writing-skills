@@ -1,7 +1,7 @@
 ---
 name: writing-principles
 description: |
-  Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with consolidated AI tells and nonfiction addenda in resources/. Load when drafting, critiquing, or diagnosing why prose feels flat.
+  Reader trust, economy, and the habits models fall into when writing (defending what's already there, AI tells), for fiction and nonfiction. Load when drafting, revising, critiquing, or diagnosing why prose feels flat.
 metadata:
   type: principle
 ---
@@ -42,23 +42,41 @@ out, every ambiguity resolved. Strong writing needs less. Ask what you can
 leave out and still have the page work. What's the reader
 already doing for you?
 
-## Core AI Prose Tells
+## LLM Habits to Push Against
 
-- **Theme and aphorism endings:** unless the narrator's voice or form (fable,
-  myth, essayistic sage) calls for it, don't close a scene, section, or piece
-  by stating the theme or landing on a neat aphorism; end on concrete action,
-  image, consequence, or evidence.
-- **Negation pairs and formulaic templates:** cut repeating `"Not X. Y."` /
-  `"It wasn't X, it was Y"` pairs and uniform clause structures that perform
-  insight without delivering specifics.
-- **Uniform cadence (`attractor-state fluency`):** even competence that
-  gives peaks, crises, and transitions the same measured rhythm.
-- **Punctuation tells:** readers increasingly take em dashes as a sign of
-  AI-generated prose. Default to sentence breaks, commas, colons, semicolons,
-  parentheses, or dialogue beats. Rewrite the sentence around the actual
-  relationship between clauses instead of substituting a hyphen. Use dashes
-  only when a project style file, accepted pages, or author instruction makes
-  them part of the voice.
+### Defending What's Already There
+
+Once something is on the page, you tend to protect it. Watch for yourself:
+
+- **Answering "why is this here?" with a new excuse.** Asked why the king can't
+  eat without his crown on, the draft gained a reason. The line needed cutting.
+- **Adding a line to make an odd detail okay.** Soldiers wear fur boots in
+  midsummer, so one of them now complains about his feet.
+- **Inventing a fact so a scene works,** instead of asking what these people,
+  wanting what they already want, would do.
+- **Researching to justify a choice** instead of to test it.
+- **Bringing back your own idea** after the author turned it down.
+
+Ask: knowing what I know now, would I put this in today? If not, cut it or
+rebuild from what the scene or section is for. When the trouble goes deeper than
+one passage of a story, load `/rethink-spine`.
+
+### Structure
+
+- **Ending on a neat line.** Scenes close on the theme or an aphorism, and
+  paragraph after paragraph closes on a dry little button. Each is good alone;
+  together they feel arranged. End some mid-action, and on an image, a
+  consequence, or evidence rather than the point.
+- **Paying everything off.** When every object and line comes back, the story
+  feels engineered. Let some details just be there.
+- **One even rhythm.** Peaks, crises, and transitions get the same measured
+  pace. Let the important moments run differently from the rest.
+
+### Prose and Style
+
+- **Denying to sound insightful:** repeated "It wasn't X, it was Y". Say Y.
+- **Em dashes:** readers take them as a sign of AI. Use other punctuation unless
+  the project's style file, accepted pages, or author uses them.
 
 ## Resources
 

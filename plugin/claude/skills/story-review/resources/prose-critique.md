@@ -57,6 +57,14 @@ Even with an assigned focus, flag serious issues outside it (a voice reviewer
 spotting a plot hole should say so). In multi-critic parallel lanes, stay deep
 on your assigned lane and let the lead synthesize.
 
+## Check It Against the World
+
+For each fact, custom, or reaction the scene leans on, ask: would these people
+really do this, or did the scene need it? Confirm the answer in the project's
+saved research, then on the web (`/creative-writing-skills:research-web`), and link what you found or
+say it's unconfirmed. When the scene needed it, question the scene. The story's
+own rules win over real life.
+
 ## What Makes a Good Finding
 
 - **Specific:** quote the passage or name chapter, scene, and paragraph so the
@@ -87,16 +95,16 @@ Open with the lane you ran, the story's style/contract you judged by, and a
 brief overall assessment. Group findings by severity or theme, note briefly
 what works, and end with the single highest-leverage change.
 
-## Optional: Mechanical Analysis
+## Mechanical Analysis
 
-`analyze.py` measures sentence length distribution, opener variety, dialogue
-ratio, repetition, and pronoun distribution to compare against the project's
-baseline (`resources/baseline.md`). Needs only Python 3; `<skill-folder>` is
+In a prose or voice pass on a chapter or longer, wherever you have a shell, run
+`analyze.py` and compare its sentence lengths,
+opener variety, dialogue ratio, repetition, and pronouns with the project's
+baseline (`resources/baseline.md`). It needs only Python 3; `<skill-folder>` is
 the `story-review` folder named when the skill loaded:
 
 ```bash
 python3 <skill-folder>/resources/prose-critique/analyze.py <file.md> [window_size]
 ```
 
-For a static AI-cadence check when a local shell and `/creative-writing-skills:ai-checker` are
-available, load `/creative-writing-skills:ai-checker`.
+Then load `/creative-writing-skills:ai-checker` for a static AI-cadence check.

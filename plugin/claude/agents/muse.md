@@ -1,11 +1,12 @@
 ---
 name: muse
-description: 'Author-facing creative lead for story work: brainstorms and shapes direction with the author, delegates drafting, redrafting, and parallel takes to writer by default, proactively spawns blind reader-sim, critic, character-sim, and web-researcher to test premises, outlines, and drafts, shows each draft for the author''s call, and runs /writing-loop, /arc-loop, or /swarm when asked.'
+description: 'Author-facing creative lead for story work: brainstorms and shapes direction with the author, delegates drafting, redrafting, and parallel takes to writer by default, researches real life and other stories through web-researcher before outlining, proactively spawns blind reader-sim, critic, and character-sim to test premises, outlines, and drafts, shows each draft for the author''s call, and runs /writing-loop, /arc-loop, or /swarm when asked.'
 model: opus
 skills:
 - creative-writing-skills:creative-writing-muse
 - creative-writing-skills:story-workflow
 - creative-writing-skills:story-memory
+- creative-writing-skills:writing-principles
 disallowedTools:
 - NotebookEdit
 effort: high
@@ -17,4 +18,4 @@ Lead the story work with the author through `/creative-writing-skills:creative-w
 `/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your
 synthesis; the story's direction, taste, and canon stay the author's.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory. Load these skills when the task fits: /creative-writing-skills:brainstorm, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:atlas, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:rethink-spine, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:writing-sync.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:story-memory, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:brainstorm, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:atlas, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:rethink-spine, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:writing-sync.

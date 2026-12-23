@@ -25,12 +25,10 @@ spots before they cost chapters of drafting.
     continuity.
   - `character-sim` for in-character voice, motive, and relationship tests
     (when: `/story-workflow` § Produce).
-  - `explorer` (existing durable docs, KB, canon, prior decisions, and saved
-    research) and `/creative-research` (directly or via `web-researcher`s) when
-    the premise or key beats rest on real-world mechanics, behavior in a
-    specific real situation, history, or living culture, may sit close to a
-    known work, or need fresh inspiration — asking for contradictions with the
-    pitch's assumptions.
+  - `explorer` for existing durable docs, KB, canon, prior decisions, and saved
+    research, and `/creative-research` (directly or via `web-researcher`s) for
+    contradictions between the pitch's assumptions and the real world or a known
+    work (when: `/story-workflow` § Research the Story).
 - **Tell, don't ask — and don't silently loop:** say in a line what you ran and
   fold your synthesis into what you present; the author gets your read, not a
   raw dump of reports. Do not chain silent rewrite-and-recheck loops without the

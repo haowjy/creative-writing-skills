@@ -1,7 +1,7 @@
 ---
 name: creative-research
 description: |
-  Load when a story needs real-world grounding or inspiration: history, primary sources, legends, trades, or comparable books/media and reader reception. Checks saved research first; files sourced finds apart from canon.
+  Load when starting a story, arc, or character, outlining a chapter or major scene, or replacing a guessed or generic detail: finds the real history, legends, trades, and behavior behind it, and how other stories handled it and readers took it.
 metadata:
   type: mode-shift
 ---

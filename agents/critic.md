@@ -1,6 +1,6 @@
 ---
 name: critic
-description: "Spawn to diagnose a draft, premise, outline, or beat sheet in one lane: a focus (structure, character, voice, prose, or continuity), an edit level (editorial review, developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown. Pass a clean copy of the artifact, the lane, the author's intent, and the context and skills that lane needs, as `/story-memory` describes for critics. Returns findings anchored to quoted passages or beats, or the edit level's memo."
+description: "Spawn to diagnose a draft, premise, outline, or beat sheet in one lane: a focus (structure, character, voice, prose, or continuity), an edit level (editorial review, developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown. Pass a clean copy of the artifact, the lane, the author's intent, and the context and skills that lane needs, with the project's research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns findings anchored to quoted passages or beats, or the edit level's memo."
 models:
   - {model: opus, when: "Editorial taste, voice fit, and developmental judgment; watch safeguard refusals on dark scenes (Anthropic)."}
   - {model: neon, when: "Continuity, literal-sense, practicality, and step-back structural audits; holds ground without Opus refusals (Google)."}
@@ -11,12 +11,13 @@ models:
 effort: medium
 skills:
   load: [story-review, writing-principles]
-  available: [story-memory, creative-writing-craft, rethink-spine, worldbuilding, shared-dao, ai-checker]
+  available: [story-memory, creative-writing-craft, rethink-spine, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
 tools:
   bash: allow
   read: allow
   write: deny
   edit: deny
+  web: allow
   notebook: deny
   ask_user: deny
   'bash(git revert:*)': deny

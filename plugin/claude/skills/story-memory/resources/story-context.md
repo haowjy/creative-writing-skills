@@ -92,6 +92,7 @@ critic's focus judges it against:
 - **Character state**, for character and continuity
 - **Canon, timeline, and vocab pages** the work touches, for continuity; a
   cross-project check can follow the kb's links itself
+- **The project's research folder** (such as `kb/research/`), to check facts
 - **Known project issues** (such as `kb/issues/`), so it can tell recurring
   project tics from deliberate style choices. Leave prior scores, round numbers,
   and earlier review verdicts on this same artifact out of a fresh critic's brief

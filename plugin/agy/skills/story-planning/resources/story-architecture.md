@@ -74,7 +74,7 @@ Check a problem against what the stretch was meant to give
   or out of character to reach the next beat, fix the beat, premise, or
   off-POV logistics instead of polishing the dialogue.
 
-## Complex Dependencies (Optional)
+## Complex Dependencies
 
 When multi-arc stories, parallel timelines, setup/payoff chains, or asymmetric
 character knowledge outgrow linear outlines:
@@ -85,5 +85,5 @@ character knowledge outgrow linear outlines:
 - Use inline **Mermaid diagrams** only when the dependency graph is too tangled
   to hold in your head (parallel timelines, open plot threads, relationship
   shifts), never as decoration. Keep the project's Markdown files as the single
-  source of truth, and use `/atlas` optionally where installed when the author
-  wants an interactive visual map.
+  source of truth, and where `/atlas` is installed, build an
+  interactive map from them once one diagram can't hold it.

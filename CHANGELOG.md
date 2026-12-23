@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+- Paragraph comments are now the default for finished prose: once the author is happy with a chapter's draft, `/story-workflow` adds a comment above each paragraph saying what it does and why it's worded that way, instead of only when a brief asked. Wording with no job is cut or replaced, and the changes are listed; nothing waits for another approval.
+- Methods that waited for someone to ask are now the normal way of working: parallel `brainstormer`s once the author's sparks are in, testing a premise or arc with `/grill`'s questions before locking it, `analyze.py` and `/ai-checker` on chapter-length critiques, and racing takes for a new arc's voice.
+- Research is now a normal step of story work (`/story-workflow` § Research the Story): real life and similar stories are looked up when a story, arc or major character starts, before each chapter or major scene is outlined, when a detail is a guess, and when the author or a reader asks "why?" or "is that realistic?". `muse`, `spark`, `/writing-loop` and `/arc-loop` follow it.
+- `critic` now checks what a draft leans on (events, jobs, customs, how people behave, closeness to known stories) against the project's research and the web, and links what it found. It has web access and the research skills, and leads pass it the research folder.
+- `/rethink-spine` can now be loaded by the model, on a second fix to the same spot as well as on a flat story, and has a quick version for a line, beat, or scene.
+- `/worldbuilding` § Name What Each Part Is Borrowed From: world pages name the real cultures, periods, and stories behind each part, and a custom a scene leans on lets the reader work out why people keep it. `critic` asks whether the people would really do it or the scene needed it.
+- `/writing-principles` § LLM Habits to Push Against now names the sunk-cost habits seen in real sessions: excusing an odd detail, inventing a fact so a scene works, researching to justify a choice, bringing back a rejected idea. Its AI tells are now split into structure (neat closing lines, everything paying off, one even rhythm) and prose and style. `muse` now loads the skill from the start.
+- `/worldbuilding`: new `resources/names-and-titles.md` on the many ways to choose a character name, book title or chapter title, when each fits, and offering several sets instead of one favorite.
+- `/worldbuilding` and `/creative-writing-craft` descriptions name more of what they cover (naming and titles; style files, inline comments, psychology and non-human minds).
+
 ## [0.17.14] - 2026-12-23
 
 - `writer`, `brainstormer`: `glm-flash` is now a backup above `kimi`.

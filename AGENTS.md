@@ -15,6 +15,13 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   `story-workflow` hold how `muse` works; agent bodies hold only the job,
   boundaries, and handoff contract. Behavior trapped in an agent body never
   reaches skill-only hosts (Claude.ai, Codex, OpenCode).
+- **State every method as the default way of working.** Say when in the work it
+  happens ("once the author is happy with the draft"), never that it waits for a
+  request ("when the brief asks", "optional", "you may"): the author doesn't know
+  to ask, so the method never runs. Keep a condition where it protects something:
+  the author's approval, spending, file ownership, or author-only commands such
+  as `/writing-loop`. A new method adds no new stop for the author: do the work,
+  show what changed, and let them take it back.
 - **Write how to brief an agent into its `description`,** which a lead reads
   when it spawns, in about three sentences: when to spawn it, what to pass, what
   comes back. The detail of what to pass, and what each agent may know, has one home, `skills/story-memory/resources/story-context.md`;
@@ -64,7 +71,8 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   header comment under `# Title`, one comment above each beat (letting prose
   discovery win within confirmed beats and updating comments + fragile-line
   guards afterward; an exploratory pass may add its beat comments right after
-  drafting; never phrase-by-phrase on first drafts), higher-level entities
+  drafting; paragraph comments come once the author is happy with the draft,
+  never on a first draft), higher-level entities
   always linked on first mention in prose (unless revealing an unrevealed
   identity) with structural/note links inside comments, and secret/future-twist
   links kept in `.context/` notes so POV-limited writers never see them.

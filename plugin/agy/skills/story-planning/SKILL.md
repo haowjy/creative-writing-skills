@@ -17,7 +17,7 @@ Use this for pre-page decisions: what the story wants, what options exist, and h
 
 ## Delegating Planning Work
 
-- **Parallel brainstorming angles (`brainstormer`):** optional specialist pre-loaded with `/brainstorm` (with `/story-planning`, `/worldbuilding`, and web search available). Give parallel `brainstormer`s distinct angles, on different model families where available; copies of one angle return the same ideas. Brief per `/story-memory` (author's sparks, constraints, rejected options, and vocab — not full project history). Pair with `character-sim` for character arcs and `/creative-research` (directly or via parallel `web-researcher`s) for real-world events, primary sources, legends, and comparable works.
+- **Parallel brainstorming angles (`brainstormer`):** specialists pre-loaded with `/brainstorm` (with `/story-planning`, `/worldbuilding`, and web search available). Give parallel `brainstormer`s distinct angles, on different model families where available; copies of one angle return the same ideas. Brief per `/story-memory` (author's sparks, constraints, rejected options, and vocab — not full project history). Pair with `character-sim` for character arcs and `/creative-research` (directly or via parallel `web-researcher`s) for real-world events, primary sources, legends, and comparable works.
 - **Standalone outlining (`subagent`):** tell it to load `/story-planning` (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-craft` (for pacing styles), `/writing-principles` (for structural AI tells), `/story-memory`, and `/md-validation` for Mermaid diagrams (and pick a strong planning model over `subagent`'s cheap default). An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
 
 ## Resources
@@ -26,5 +26,5 @@ Load only the resource needed:
 
 - `resources/creative-direction.md`: author-facing direction and option synthesis.
 - `resources/brainstorming.md`: fiction capture hygiene (chapters, characters, timelines/contradictions) and the brainstorm report (ideation moves live in `/brainstorm`). For world design, cultural/socioeconomic priors, and who-knows-what boundaries, load `/worldbuilding`.
-- `resources/story-architecture.md`: structural levers (connection, suspense vs. surprise, coincidence, stakes and emotional trajectory, countering model defaults), symptom-based structural diagnosis, and optional dependency graphs.
+- `resources/story-architecture.md`: structural levers (connection, suspense vs. surprise, coincidence, stakes and emotional trajectory, countering model defaults), symptom-based structural diagnosis, and dependency graphs.
 - `resources/outlining.md`: chapter and scene design, what each outline beat carries, pre-draft practicality checks, and outline vs. discovery.

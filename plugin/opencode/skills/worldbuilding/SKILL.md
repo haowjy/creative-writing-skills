@@ -1,7 +1,7 @@
 ---
 name: worldbuilding
 description: |
-  Load when inventing, recording, briefing a scene from, or checking a story's world: magic or tech rules, cultures, classes, religions, factions, geography, history, names, and what each kind of person would know or believe.
+  Load when inventing, naming, recording, briefing a scene from, or checking anything in a story's world: character and place names, book and chapter titles, magic or tech rules, cultures, classes, religions, factions, geography, history, and what each kind of person would know or believe.
 metadata:
   type: reference
 ---
@@ -66,6 +66,13 @@ believe and what they do about it instead of bare class or cultural labels:
 - **Internal disagreement:** where the story spends time inside a group, let
   its members want different things.
 
+## Name What Each Part Is Borrowed From
+
+On each kingdom, people, faith, or institution's page, name the real cultures,
+periods, myths, or stories its parts come from, and what you changed. Borrowed
+customs bring their reasons with them; ones made up to serve a line have none.
+When a scene leans on a custom, let the reader work out why people keep it.
+
 ## Knowledge Boundaries and Social Tells
 
 Open `resources/common-knowledge.md` when a story spans social tiers, regions,
@@ -95,9 +102,10 @@ unplanned mystery. Build just ahead of the scenes:
 
 ## Names and Working Placeholders
 
-Names signal culture, era, and class immediately (and prime model assumptions),
-and characters sharing scenes need distinct sounds and silhouettes. Avoid LLM
-default favorites (`/creative-writing-skills:writing-principles` AI tells).
+There are many good ways to choose a name (its sound, the joke, a family
+pattern, who gave it), so pick by what the name has to do. Open
+`resources/names-and-titles.md` before proposing names for characters, places,
+or groups, or titles for a book, series, or chapter.
 
 Never silently harden an invented name into permanent canon when the author
 hasn't chosen one:

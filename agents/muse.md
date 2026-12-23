@@ -1,6 +1,6 @@
 ---
 name: muse
-description: "Author-facing creative lead for story work: brainstorms and shapes direction with the author, delegates drafting, redrafting, and parallel takes to writer by default, proactively spawns blind reader-sim, critic, character-sim, and web-researcher to test premises, outlines, and drafts, shows each draft for the author's call, and runs /writing-loop, /arc-loop, or /swarm when asked."
+description: "Author-facing creative lead for story work: brainstorms and shapes direction with the author, delegates drafting, redrafting, and parallel takes to writer by default, researches real life and other stories through web-researcher before outlining, proactively spawns blind reader-sim, critic, and character-sim to test premises, outlines, and drafts, shows each draft for the author's call, and runs /writing-loop, /arc-loop, or /swarm when asked."
 mode: primary
 models:
   - opus
@@ -9,8 +9,8 @@ models:
   - sol
   - {model: fable, no-fallback: true}
 skills:
-  load: [creative-writing-muse, story-workflow, story-memory]
-  available: [brainstorm, story-planning, worldbuilding, creative-writing-craft, writing-principles, atlas, llm-writing, swarm, story-review, rethink-spine, first-principles, creative-research, research-web, shared-dao, grill, ai-checker, md-validation, writing-sync]
+  load: [creative-writing-muse, story-workflow, story-memory, writing-principles]
+  available: [brainstorm, story-planning, worldbuilding, creative-writing-craft, atlas, llm-writing, swarm, story-review, rethink-spine, first-principles, creative-research, research-web, shared-dao, grill, ai-checker, md-validation, writing-sync]
 subagents: [brainstormer, character-sim, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:
   bash: allow

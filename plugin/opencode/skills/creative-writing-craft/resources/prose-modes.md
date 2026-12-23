@@ -37,7 +37,7 @@ Before you hand prose back, reread it for default phrasing and for explanation
 that weakens the effect you wanted. `/creative-writing-skills:writing-principles` (its AI-tells
 resource) helps diagnose a problem that keeps recurring.
 
-**Inline comments and links: chapter header under `# Title`, one comment *above* each beat, and higher-level entities always linked.**
+**Inline comments and links: chapter header under `# Title`, one comment *above* each beat, one above each paragraph once the draft is settled, and higher-level entities always linked.**
 
 1. **Top-of-chapter header comment (under `# Title`):** on a full chapter or major
    scene, put one comment block (`<!-- ... -->` or `%% ... %%`) directly under
@@ -54,8 +54,8 @@ resource) helps diagnose a problem that keeps recurring.
      the comments to match the prose, add fragile-line guards, and report where
      the draft left the outline.
    - **When drafting without a separate chapter note:** lay down a 1–2 line
-     beat-comment skeleton first when structure matters (or add per-beat
-     comments right after drafting an exploratory pass), cut dead stretches,
+     beat-comment skeleton first (on an exploratory pass, add the comments right
+     after drafting), cut dead stretches,
      and update comments afterward for discovered turns and fragile-line guards.
    - **On a revision or line polish:** read each beat's comment *before* editing
      so you see what it protects; comment or update only the beats you write or
@@ -106,12 +106,22 @@ Guard: keep "grinning" plain — a sharper cue gives away that Oak already knows
 "Funny. I thought the ink did that."
 ```
 
-**Deep-audit pass (phrase-by-phrase):** when the brief asks for word-by-word or
-phrase-by-phrase justification (such as a high-stakes opening or a strict
-tightening audit), list each phrase inside the paragraph's comment as
-`<phrase> → <job>` (use `→`, never `-->`), linking every beat, setup/payoff, and
-kb target it serves, and cut any word or clause with no job in prose you own.
-Reserve this depth for explicit audits and polish passes — never first drafts.
+**Paragraph comments are the default for finished prose.** Once the author is
+happy with the draft, go through it paragraph by paragraph. Above each one, say
+what the paragraph does, then why it's worded this way, as `<phrase> → <job>`
+(use `→`, never `-->`). A few short lines of dialogue that make one move share a
+comment. A job names what the reader gets; "adds rhythm" alone is not one. In
+prose you own, cut or replace wording with no job.
+
+```markdown
+<!--
+Lance shuts the question down without admitting to anything.
+"did not look up" → denies Oak the reaction he is fishing for
+"from the ledger" → the office comes first, even now; plants [the council ledger](.context/01-outline.md#the-council-ledger)
+"It keeps the hall warm." → answers about the building, not himself, so the strain shows by omission
+-->
+[Lance](../kb/characters/lance.md) did not look up from the ledger. "It keeps the hall warm."
+```
 
 `/creative-writing-skills:story-memory` (`resources/chapter-notes.md`) covers note placement, margin
 threads, and clean copies.
@@ -215,6 +225,5 @@ what the reader already got.
 
 Do not polish away the point. Keep awkwardness, repetition, fragments,
 withholding, or rough rhythm when those choices express POV, pressure, or the
-scene's intended effect. For word-by-word justification, run the deep-audit pass
-above. `/creative-writing-skills:ai-checker` can flag synthetic cadence to reread where there is a local
-shell.
+scene's intended effect. Where there is a
+local shell, run `/creative-writing-skills:ai-checker` and reread what it flags.

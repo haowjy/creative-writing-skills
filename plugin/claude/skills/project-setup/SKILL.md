@@ -113,7 +113,7 @@ project-specific conventions:
   `meridian-cli` (which auto-manages per-task work directories), **do not**
   create `work/` or `scratch/` folders in the project.
 - **Otherwise** (Claude Code, Cowork, Cursor, Codex, OpenCode, Grok,
-  Antigravity, or plain local repos), consider creating a `work/` or `scratch/`
+  Antigravity, or plain local repos), create a `work/` or `scratch/`
   folder for tentative brainstorms, outlines, draft iterations, and critique
   reports so working files stay separate from finished prose and `kb/`.
 

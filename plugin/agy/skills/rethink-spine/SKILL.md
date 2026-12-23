@@ -1,18 +1,23 @@
 ---
 name: rethink-spine
 description: |
-  Use when a story stays flat after revision, patches keep piling up, or the author wants to tear down a premise, arc, or chapter's spine: audits the full stack with fresh eyes and returns 2–3 distinct foundations.
+  Use when you're about to fix the same spot a second time or explain away an earlier choice, when a story stays flat after revision, or when the author wants to tear down a premise, arc, chapter, or scene: drops the sunk cost and asks what should be there at all.
 metadata:
   type: mode-shift
 ---
 
 # Rethink Spine
 
-Step out of polishing prose or patching notes and inspect the whole story stack
-— manuscript or draft, outlines, KB, planning notes, and the author's original
-sparks and goal — not only the latest revision. Follow the project's `AGENTS.md`
-and the author's confirmed intent; never change accepted canon or rewrite prose
-until the author picks a direction.
+**Match the size of the problem.** For a line, a beat, or a scene, ask: knowing
+what I know now, would I put this in today? If not, cut it or rebuild it from
+what the scene is for, say so in a line, and carry on. The rest of this skill is
+for a chapter's spine, an arc, or a premise.
+
+For those, step out of polishing prose or patching notes and inspect the whole
+story stack — manuscript or draft, outlines, KB, planning notes, and the
+author's original sparks and goal — not only the latest revision. Follow the
+project's `AGENTS.md` and the author's confirmed intent; never change accepted
+canon or rewrite prose until the author picks a direction.
 
 ## Lenses
 
@@ -59,10 +64,9 @@ models from their lists):
 - **Blind `reader-sim`:** brief per `/story-memory` `resources/story-context.md`
   § Reader-Sim. Its report exposes the gap between what the notes claim and what
   a stranger actually feels and for whom.
-- **Ground in reality and prior works when needed:** load `/creative-research`
-  when real-world events, primary sources, legends, or comparable works would
-  sharpen the rethink or test whether the premise sits too close to a known
-  story.
+- **Ground in reality and prior works:** load `/creative-research` for the
+  real-world events, primary sources, and legends the story rests on, and to
+  test whether the premise sits too close to a known story.
 
 Without subagents, state the current foundation's load-bearing premises
 explicitly and attack each one before keeping it.

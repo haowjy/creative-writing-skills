@@ -32,9 +32,9 @@ anything**:
   (`/creative-writing-skills:nonfiction-writing`). For new fiction prose, make sure the beat outline
   exists (`/creative-writing-skills:story-workflow` § Produce). If no independent reader has tested it,
   run a blind `reader-sim` on the stripped beats and a `critic` free to
-  challenge the foundation before any prose is drafted. Run `character-sim` and
-  `/creative-writing-skills:creative-research` where `/creative-writing-skills:story-workflow` § Produce calls for them, and
-  carry what they show into the outline and the draft's brief. Fix what sits
+  challenge the foundation before any prose is drafted. Research the
+  chapter (`/creative-writing-skills:story-workflow` § Research the Story), run `character-sim` where
+  its § Produce calls for it, and carry what they show into the outline and the draft's brief. Fix what sits
   inside open drafting room, and list those fixes alongside any other foundation
   objections in the handback. Pre-flight runs once, outside the round cap. When
   the artifact is itself an outline or premise, skip it: the first review round

@@ -68,7 +68,7 @@ Follow the audio order the plan chose; default to audio first:
     states; modest single-shot head turns on flat 2D art) so video models
     animate the transition instead of cross-fading.
 
-### Optional: Mock the Shot in Grey 3D First
+### Mock the Shot in Grey 3D First
 
 When a shot depends on camera movement, positions or timing, mock it with
 `/scene-blocking` (or ask the author to start it) and get the movement approved

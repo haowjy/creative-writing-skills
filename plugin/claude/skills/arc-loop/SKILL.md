@@ -33,7 +33,8 @@ strategies) and fan out parallel workers on distinct open angles:
 - Cultural/socioeconomic priors and offstage faction moves within the agreed
   contracts (`brainstormer` loading `/creative-writing-skills:worldbuilding`)
 - Voice discovery and relationship pressure tests (`character-sim`)
-- Factual, historical, or genre grounding (`web-researcher` loading
+- The real events, places, and trades the arc rests on, and how other stories
+  handled the same kind of arc (one `web-researcher` each, loading
   `/creative-writing-skills:creative-research`)
 
 Synthesize the load-bearing forks and run a thorough `/creative-writing-skills:grill` with the author.
@@ -54,10 +55,10 @@ they only wanted the Blueprint.
 ## Phase 2: Chapter 1 Voice Pilot (Mandatory Human Gate)
 
 Draft and tune Chapter 1 with the author, draft by draft, and **stop for the
-author's call** before generating Chapters 2 onward. To calibrate a new voice
-from real pages, you may propose racing 2 to 3 parallel `writer`s on different
-entry points, voice registers, or model families (or the author can invoke
-`/creative-writing-skills:writing-loop` for Chapter 1). Generating ten chapters before the author
+author's call** before generating Chapters 2 onward. When the voice isn't
+settled yet, find it from real pages: race 2 to 3 parallel `writer`s on different entry points, voice
+registers, or model families, and show the author the takes (or the author can
+invoke `/creative-writing-skills:writing-loop` for Chapter 1). Generating ten chapters before the author
 confirms that voice, psychic distance, and pacing feel like their book wastes
 every chapter after the first. Fold their adjustments, and the model that wrote
 the chosen take, into the Blueprint and style notes (via `kb-lead` when updating

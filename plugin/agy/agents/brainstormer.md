@@ -1,6 +1,6 @@
 ---
 name: brainstormer
-description: Optional specialist for parallel, fresh-context brainstorming angles without chat anchoring (or breaking same-axis spinning). Pass one scoped question or angle, the author's own sparks, hard constraints, rejected options, and existing vocab — not full history (`/story-memory`). Can search the web for real-world texture; returns rough 1–2 line cards or a Brainstorm Report with open questions.
+description: 'Spawn 2 to 3 in parallel, each on its own angle, for a premise, an arc, or another question the story turns on, once the author''s first sparks are in, or when ideas keep circling one axis: fresh context, free of what the chat has already settled on. Pass one scoped question or angle, the author''s own sparks, hard constraints, rejected options, and existing vocab — not full history (`/story-memory`). Can search the web for real-world texture; returns rough 1–2 line cards or a Brainstorm Report with open questions.'
 tools:
 - find_by_name
 - grep_search
