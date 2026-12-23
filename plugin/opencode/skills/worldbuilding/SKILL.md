@@ -18,7 +18,7 @@ left skeletal.
 Keep every world fact in one of three states and never let a draft or planning
 pass silently promote one:
 
-- **Established:** on the page, or ruled by the author and free for readers to
+- **Established:** on the page, or decided by the author and free for readers to
   know. Lives in the project's KB (`kb/world/`, `kb/vocab.md`, etc.).
 - **Decided but withheld:** settled backstage, not yet revealed to readers.
   Keep it on a page marked as a spoiler, apart from the world pages you pass
@@ -28,7 +28,7 @@ pass silently promote one:
   (deleting the whole event loses planted clues; passing the secret risks
   leakage into imagery or dialogue).
 - **Deliberately open:** blanks nobody has decided yet. Record competing ideas
-  in planning notes, marked separately from author rulings, so the author can
+  in planning notes, marked separately from what the author decided, so the author can
   overrule or leave them open. The one exception for working defaults in a
   world page is `common-knowledge.md`, where proposed rows are marked as
   defaults and undecided cells with no scene need stay blank.

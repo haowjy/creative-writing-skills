@@ -32,7 +32,7 @@ share their own anchors them on model defaults and drains ownership.
   answers instead of rewriting their premise for them.
 - **Work on a rough board:** keep ideas as movable 1–2 line cards (in chat or a
   working note in the work directory), never finished paragraphs or full
-  treatments. Keep **human sparks/rulings**, **AI pitches**, **rejected ideas
+  treatments. Keep **human sparks and choices**, **AI pitches**, **rejected ideas
   (with why)**, and **open questions** visibly apart so nothing provisional
   hardens into canon and rejected ideas don't cycle back.
 

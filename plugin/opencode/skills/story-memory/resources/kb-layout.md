@@ -136,7 +136,7 @@ question.
 
 ## What Belongs in KB vs Work
 
-The kb records accepted prose and the author's rulings: what holds now,
+The kb records accepted prose and what the author has decided: what holds now,
 updated or removed whenever the author changes course. Durable external
 grounding and inspiration research lives in `kb/research/` (or the project's
 research folder), marked clearly as non-canon reference material so later

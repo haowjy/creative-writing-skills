@@ -13,8 +13,8 @@ alignment and a mandatory Chapter 1 voice pilot. Unlike `/writing-loop` (which
 polishes one artifact through critique rounds), `/arc-loop` drafts forward fast
 to discover the shape of the whole arc, then audits the full draft once.
 
-Every ruling recorded along the way is a **current ruling**, not frozen: it
-holds until the author reworks it. Unaccepted chapter drafts and working state
+Every decision recorded along the way is **current**, not frozen: it holds until
+the author changes it. Unaccepted chapter drafts and working state
 stay in the work directory until the author accepts them.
 
 ## Phase 1: Pre-Production Swarm and Deep Grill
@@ -37,15 +37,15 @@ parallel workers on distinct open angles:
   `/creative-research`)
 
 Synthesize the load-bearing forks and run a thorough `/grill` with the author.
-Log each ruling and its reason in a work-directory rulings list as they decide;
+Keep each decision and its reason in a work-directory list as they decide;
 at natural breaks, hand that list to a background `kb-lead` (loading
 `/story-memory` and following the project's `AGENTS.md`) to record or
-refactor current rulings in `kb/` (withheld truths on spoiler pages). Wait for
+refactor current decisions in `kb/` (withheld truths on spoiler pages). Wait for
 any in-flight `kb-lead` pass before dispatching writers that read `kb/`.
 
 Save the **Arc Blueprint** in the work directory: reader promise, pacing style,
 POV contract, tonal register, ending and its real cost, current invariants and
-rulings, provisional chapter spine, checkpoint cadence (every 3 to 5 chapters),
+decisions, provisional chapter spine, checkpoint cadence (every 3 to 5 chapters),
 and stop conditions. Where `/atlas` is installed, build a browsable high-level
 map (plus deep-dive views if tangled) **in the work directory** from the
 Blueprint. Get the author's explicit yes before drafting. Stop after Phase 1 if
@@ -98,7 +98,7 @@ Rules while drafting forward:
   patch Ch 2 in revision"*), brief later chapters on the new truth (naming any
   line in the attached chapters it overrides), and keep moving. **Pause and
   propose refactoring** only if a discovery breaks a core invariant, the agreed
-  ending, or settled canon (and if the author reworks a ruling, have `kb-lead`
+  ending, or settled canon (and if the author changes a decision, have `kb-lead`
   refactor `kb/` before resuming).
 - **Checkpoints (every 3 to 5 chapters):** run one lightweight developmental and
   continuity `critic` across the chapters drafted so far, passing the retcon

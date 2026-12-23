@@ -1,7 +1,7 @@
 ---
 name: story-memory
 description: |
-  Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean copies, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and author rulings into a story KB.
+  Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean copies, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.
 metadata:
   type: reference
 ---
@@ -20,8 +20,8 @@ differ.
   `lore/`, `world/`, outlines) and what the author calls them.
   `resources/kb-layout.md` is a starting layout when none exists; record where
   folders live in `AGENTS.md` when unrecorded or moved.
-- **Canon holds only what the author accepted:** accepted prose and their
-  rulings. Drafts and trials never land there as fact.
+- **Canon holds only what the author accepted:** accepted prose and what they
+  have decided. Drafts and trials never land there as fact.
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the
   project's planning notes, marked as proposals, or in the work directory.
 - **External research and inspiration** (real-world history, primary sources,
@@ -29,25 +29,34 @@ differ.
   research folder (`research/` inside the story-notes folder, `kb/research/` in
   the default layout, or a root `research/` folder), marked as reference
   material — never canon until adopted (`/creative-writing-skills:creative-research`).
-- **Character state** comes from accepted chapters and rulings, never drafts.
-  Earlier events are content, not stale history: grow a character's page chapter
-  by chapter and keep earlier states when facts change over story time.
+- **Character state** comes from accepted chapters and the author's decisions,
+  never drafts. Earlier events are content, not stale history: grow a
+  character's page chapter by chapter and keep earlier states when facts change
+  over story time.
 
 ## Record It as It Happens
 
-- **Write it down instead of leaving it in chat.** Rulings, liked ideas,
+- **Write it down instead of leaving it in chat.** Choices, liked ideas,
   research findings, voice notes, and open questions go into the project's files
   so the author never has to repeat them.
-- **Record a ruling on its topic's page with its reason.** Most rulings arrive
-  partly settled: write the confirmed part and the author's reason on the page
-  for its character, place, arc, or plan when made, and link the planning note
-  holding proposed details.
-- **Nothing on record is set in stone, and drafts never break it silently.** A
-  ruling holds until the author changes it. Whenever new prose or a better idea
-  makes a ruling, beat, or accepted chapter stop fitting, keep the record and
-  propose changing it: what it says, why it was made, what argues against it
-  now, and what else in the story would need to change to make it fit. The
-  author's own edits win.
+- **Write down where the author is now and the context behind it, not what they
+  said.** Use plain words, say how sure they are ("a maybe", "trying it",
+  "decided"), and give their reason if they gave one. When they change their
+  mind, rewrite or delete the line. A reaction to one scene isn't a rule for the
+  story. What they've decided goes on the page for its character, place, or arc;
+  maybes and trials go in the planning note that page links to. Leave out quotes
+  and session IDs, and link to their message where that link will still open
+  later.
+- **Keep the conversation out of the page.** Check what you wrote against
+  `/creative-writing-skills:llm-writing` § Conversational Bleed. Once the author has moved on from a
+  reference page you added or rewrote, have a `cold-reader` read it
+  (`/creative-writing-skills:llm-writing` `resources/cold-read.md`); a small edit doesn't need one.
+- **Nothing on record is set in stone, and drafts never break it silently.** What
+  the author has decided holds until they change it. Whenever new prose or a
+  better idea makes a decision, beat, or accepted chapter stop fitting, keep the
+  record and propose changing it: what it says, why it was made, what argues
+  against it now, and what else in the story would need to change to make it
+  fit. The author's own edits win.
 
 ## Chapter Notes, Links, and Clean Copies
 
@@ -65,13 +74,13 @@ prepping a clean copy for review (`clean_read.py`), leaving margin comments
 - **Prefer linking to copying.** Give each fact one home and link to it from
   dependent pages. Keep one topic per page grouped by kind, with `AGENTS.md` for
   agent routing and `README.md` for the author's index (`resources/kb-layout.md`).
-- **Follow the links before you rule, and after.** Read affected pages before
-  ruling or briefing a writer. After recording a changed fact, search the kb,
-  lore, outlines, and planning notes under all known names, update or flag stale
-  pages, and run `/creative-writing-skills:md-validation`.
+- **Follow the links before a fact changes, and after.** Read affected pages
+  before recording a change or briefing a writer. After recording it, search the
+  kb, lore, outlines, and planning notes under all known names, update or flag
+  stale pages, and run `/creative-writing-skills:md-validation`.
 - **Delegate wide searches:** use `explorer` across a large lore bible or
   several aliases, and `session-miner` for decisions buried in earlier
-  conversations (recording settled findings with their source session).
+  conversations.
 
 ## Context Scoping
 

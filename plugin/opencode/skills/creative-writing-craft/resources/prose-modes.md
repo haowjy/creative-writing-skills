@@ -26,7 +26,7 @@ polish for plot). When a previously decided fact or beat stops making sense or
 fights the scene, first test whether changing how it happens fixes it. If only
 changing *what* happened would make the story fit, leave an inline TK where the
 break sits, draft the rest, and report what stopped fitting, the change you
-recommend, and what else in the story (earlier chapters, rulings, downstream
+recommend, and what else in the story (earlier chapters, decisions, downstream
 beats) would need to change to make it fit. Leave the project's canon records
 unchanged.
 

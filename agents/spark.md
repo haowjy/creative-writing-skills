@@ -12,7 +12,7 @@ effort: medium
 skills:
   load: [spark, story-workflow, story-memory, creative-writing-craft, writing-principles]
   available: [brainstorm, story-planning, worldbuilding, story-review, rethink-spine, first-principles, creative-research, research-web, atlas, swarm, ai-checker, llm-writing, shared-dao, grill, md-validation, writing-sync]
-subagents: [brainstormer, explorer, session-miner, reader-sim, critic, character-sim, web-researcher, kb-lead, writer, subagent]
+subagents: [brainstormer, cold-reader, explorer, session-miner, reader-sim, critic, character-sim, web-researcher, kb-lead, writer, subagent]
 tools:
   bash: allow
   write: allow

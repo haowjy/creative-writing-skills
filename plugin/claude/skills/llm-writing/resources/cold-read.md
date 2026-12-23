@@ -4,7 +4,7 @@ A reader who wasn't part of the work checks durable prose for what its
 writer can't see: the labels and links that only make sense with the work's
 context, and the sentences that answer questions the reader never had. Commission one for new or rewritten prose that
 outlives the work (KB pages, `AGENTS.md` and `.context/`, `docs/`, PR
-bodies); deletions and link fixes don't need one.
+bodies); deletions, link fixes and small edits don't need one.
 
 ## Commissioning
 

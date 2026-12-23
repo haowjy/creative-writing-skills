@@ -17,7 +17,7 @@ and work folders. When the project uses git, offer this block for its
 
 - Drafts and takes are files in the work directory (`ch03-v2.md`,
   `ch03-take-b.md`), so two versions can be read side by side.
-- Git records what the author accepted: accepted chapters and rulings. Agents
+- Git records what the author accepted: accepted chapters and decisions. Agents
   commit only when the author asks, with a message that names what was
   accepted.
 - Compare prose with `git diff --word-diff` (or `--color-words`). A paragraph
@@ -35,7 +35,7 @@ to mark who proposed what. If yes, add this to the project's `AGENTS.md`:
 ## Source Tags
 
 In planning, brainstorm, and state notes (lore, architecture, and work-directory
-brainstorms; not kb pages, which hold only accepted prose and rulings):
+brainstorms; not kb pages, which hold only accepted prose and decisions):
 
 - Untagged text: the author said it.
 - `<AI>...</AI>`: an AI suggestion the author hasn't adopted.

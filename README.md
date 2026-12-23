@@ -203,7 +203,7 @@ flowchart TB
 
 **Draft & Revise:** `muse` is your delegating story lead: it shapes direction with you, hands scene and chapter drafting, redrafting, and parallel takes to `writer` by default (while `spark` drafts and revises prose inline itself), shows you each draft or revision, and waits for your call on taste, direction, and canon before the next one. Both proactively spawn clean-context checks—blind `reader-sim` on bare pitches, beat sheets, outlines, and clean drafts, `critic` for structure, practicality, voice, or continuity, and `character-sim` for voice and motive tests—telling you in a line what ran and folding the synthesis into what they show you without chaining silent rewrite loops. Turn on `writing-loop` on any chapter, outline, beat sheet, premise, or doc to have the lead state its plan and run drafting/revision, blind reading, critique, and repair immediately until the calls left are taste, proportion, canon, or direction.
 
-**Knowledge:** when you accept a chapter or revision or make a ruling, `muse` or `spark` updates the kb directly (or through `kb-lead` for multi-page KB updates once you accept the work), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
+**Knowledge:** when you accept a chapter or revision or decide something, `muse` or `spark` updates the kb directly (or through `kb-lead` for multi-page KB updates once you accept the work), so drafts and trials stay in the work directory and the kb reflects what holds now. Style files capture your voice from prose samples. The kb grows with the project, so every later session starts with accurate context.
 
 For the cognitive-science, publishing, and empirical-LLM rationale behind these roles, information boundaries (such as keeping plot secrets away from limited-POV drafters), and workflows, see [docs/architecture.md](docs/architecture.md) and [docs/research.md](docs/research.md).
 
@@ -222,7 +222,7 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 | **character-sim** | In-character conversation for voice discovery and relationship testing |
 | **brainstormer** | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning`, web search enabled) |
 | **web-researcher** | Web research for primary sources, domain accuracy, and cultural detail (tell it to load `/creative-research` for fiction grounding) |
-| **kb-lead** | Records accepted prose, research findings, and author rulings in the kb; loads `/story-memory` for fiction |
+| **kb-lead** | Records accepted prose, research findings, and the author's choices in the kb; loads `/story-memory` for fiction |
 
 Four general-purpose helpers ship with them for the work around the writing: `explorer` finds what's related in a large project, `session-miner` finds where past sessions discuss a question, `cold-reader` checks notes and docs for what a reader who wasn't there cannot follow, and `subagent` takes a bounded task none of the others fit.
 

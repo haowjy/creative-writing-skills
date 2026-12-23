@@ -7,7 +7,7 @@ a monoculture where everyone thinks alike.
 
 ## Structure of `common-knowledge.md`
 
-Keep the file short enough to check before a scene. Mark **author rulings**
+Keep the file short enough to check before a scene. Mark **what the author decided**
 separately from **working defaults** so the author can overrule defaults
 easily, and leave a cell blank when the author hasn't decided and no scene
 needs it:

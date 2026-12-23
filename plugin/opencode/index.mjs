@@ -168,7 +168,7 @@ const DATA = {
     {
       "directory": "story-memory",
       "name": "story-memory",
-      "description": "Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean copies, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and author rulings into a story KB.\n"
+      "description": "Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean copies, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.\n"
     },
     {
       "directory": "story-planning",

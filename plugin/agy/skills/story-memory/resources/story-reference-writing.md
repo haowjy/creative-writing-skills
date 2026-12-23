@@ -38,7 +38,7 @@ what does it constrain, and what remains unknown?
 
 Record a creative choice that will affect future work on its topic
 page: the choice, its reason, and what it changes downstream. Record the
-reason for an author ruling too (or that none was given), so a later session
+author's reason too (or that none was given), so a later session
 can tell whether it still holds. Update or delete it when the author changes
 course. Name a rejected alternative only
 with what ruled it out. Live brainstorm options stay out.

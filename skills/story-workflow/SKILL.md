@@ -89,7 +89,7 @@ and tell the author in a line what it changed. Finds are options, never canon.
 
 Raise these unasked, and propose what to do: a continuity break, a character
 acting on something they couldn't know, a scene leaning on an undecided fork,
-prose contradicting the kb, or a recorded ruling the story now argues against
+prose contradicting the kb, or a recorded decision the story now argues against
 (`/story-memory`). Include what else in the story would need to change to make a
 fix fit. When a passage's direction
 isn't proven, offer contrasting takes (§ Produce). Keep this in proportion to the
@@ -144,7 +144,8 @@ and rewrite every relative link in both so it resolves from the new location
 updates or sweeps once the author has accepted the work, and never runs on an
 unaccepted draft; tell it to load `/story-memory`, follow the project's
 `AGENTS.md`, and update the kb (never the accepted prose chapters) from the
-accepted chapters and rulings you pass.
+accepted chapters and the author's decisions
+you pass.
 
 When showing a draft, lead with what changed and what to look at, then the calls
 waiting on them—and in Meridian Flow (or projects that use `.comments/` margin

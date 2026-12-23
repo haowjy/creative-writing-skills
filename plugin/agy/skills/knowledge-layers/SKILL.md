@@ -39,6 +39,22 @@ thing changes. The KB holds what would survive rewriting any one part. Deferred
 work follows the project's own conventions (`resources/deferred-work.md`
 describes what to record and a starting pattern).
 
+## Write Where People Are Now
+
+Wherever you record what someone wants or thinks, write down where they are now
+and the context behind it, not what they said: a line lifted from a
+conversation reads as a ruling long after they've moved on. Use plain words, say
+how sure they are ("a maybe", "trying it", "decided"), and give their reason if
+they gave one. When they change their mind, rewrite or delete the line. A
+reaction to one thing isn't a rule for everything like it. Leave out names,
+quotes and session IDs, except on the project's recurring-mistakes log
+(`resources/recurring-mistakes.md`), and link to their message where that link
+will still open later.
+
+Check what you wrote against `/llm-writing` § Conversational Bleed, and have a
+`cold-reader` read each durable page you add or rewrite, once it settles
+(`/llm-writing` `resources/cold-read.md`); a small edit doesn't need one.
+
 ## The KB Records Why
 
 A KB page says what the project does, or what the human chose it should
@@ -46,9 +62,7 @@ do, and why: the reason, the fact or
 constraint behind it, and what would change it. The reason is the content.
 An agent that knows it can tell when it stops holding; an agent given only
 the verdict can only obey it. A rule whose reason nobody can state gets
-deleted. State the behavior and its reason without names, quotes or session
-IDs (except on the project's recurring-mistakes log, `resources/recurring-mistakes.md`):
-a line lifted from a conversation reads as a ruling.
+deleted.
 
 Organize by topic: no decision IDs, no `decisions/` tree, no lists of rejected
 options. A KB that already keeps a decision register keeps it; add to it in its
@@ -58,9 +72,8 @@ saved at once"). Without its reason it reads as a ban nobody can re-examine.
 
 Two things reach the KB: what the human chose, and what finished work
 established. An option they floated, a question they asked, or a list they
-gave without picking stays in the work directory until they choose. Read how
-they said it: "maybe X?" is not a choice, and a choice made with a hedge is
-written "for now" or "trying".
+gave without picking stays in the work directory until they choose:
+"maybe X?" is not a choice.
 
 Before writing about some work, read the docs, `AGENTS.md`, `.context/` and
 comments it updated. Link to them and write only what they don't say. When
