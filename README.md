@@ -51,6 +51,7 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 - **`character-sim`** — talk directly to a character in voice to discover how they speak or pressure-test a relationship before writing the scene.
 - **`reader-sim`** — drop a clean draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
 - **`creative-research`** — shift into grounding and inspiration research: check prior project research, mine real-world events, primary sources, legends, domain mechanics, and other books/media (directly or via parallel `web-researcher`s), synthesize what to borrow/avoid/drop, and save durably apart from canon.
+- **`rethink-spine`** — step out of polishing or patching when a story stays flat after revision or lore excuses keep piling up: inspect the whole stack with a fresh high-level `critic` and blind `reader-sim`, separate author bedrock from inherited scaffolding, and bring 2–3 genuinely different foundations (simplify in place vs. destroy to create).
 
 ## New for v0.17
 
@@ -238,6 +239,7 @@ Four older agents also still ship for existing setups; see [Deprecated and Remov
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before pages exist |
 | **worldbuilding** | World design, cultural and socioeconomic prior assumptions, explication and values contracts, who-knows-what boundaries (`resources/common-knowledge.md`), consequence tests, and offstage faction moves |
 | **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
+| **rethink-spine** | Mode-shift for tearing down and rebuilding a flat or heavily patched premise, arc, or chapter's spine: inspects the whole stack with a fresh high-level `critic` and blind `reader-sim`, separates author bedrock from inherited scaffolding, and brings 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
 | **story-workflow** | The shared story lifecycle: brainstorming and setting direction, producing drafts, raising problems unasked, showing each draft for your call, proactively spawning clean-context checks on premises, outlines, and drafts, updating the kb after acceptance, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
 | **writing-loop** | Human-invoked autonomous chapter production: settles the plan and its review coverage with you first, then drafts with a `writer` scoped to what the viewpoint character knows, runs the confirmed blind `reader-sim` and `critic` passes, repairs what they find, and stops at your taste and direction calls or the round limit |

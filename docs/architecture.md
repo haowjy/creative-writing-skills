@@ -232,6 +232,7 @@ installed for backward compatibility so older setups don't break, configured
 | `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
 | `worldbuilding` | Three world-fact states (established, withheld, open), explication & values contracts, concrete cultural/socioeconomic beliefs over bare labels, `common-knowledge.md` boundaries, consequence tests, offstage faction moves, and linked working placeholder names |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
+| `rethink-spine` | Whole-stack story spine teardown mode-shift: fresh high-level `critic` + blind `reader-sim`, bedrock vs. inherited scaffolding, and 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
 | `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), and [three-primitive chapter notes](#durable-memory--chapter-note-flow) + `clean_read.py` / `comment.py` (`resources/chapter-notes.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |

@@ -1,10 +1,9 @@
 ---
 name: creative-research
 description: >
-  Load when a story needs real-world grounding or fresh inspiration: history,
-  primary sources, legends, how a trade works, or how other books and media
-  handled similar material and how readers took it. Checks the project's saved
-  research first; returns sourced finds, kept apart from canon.
+  Load when a story needs real-world grounding or inspiration: history, primary
+  sources, legends, trades, or comparable books/media and reader reception.
+  Checks saved research first; files sourced finds apart from canon.
 model-invocable: false
 metadata:
   type: mode-shift

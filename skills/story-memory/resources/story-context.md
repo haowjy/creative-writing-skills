@@ -96,12 +96,15 @@ critic's focus judges it against:
   so they don't anchor its judgment; compare reports across rounds yourself.
 
 Name the skills the lane needs: `/creative-writing-craft` for structure,
-prose, voice, editorial review, developmental, or line edits; `/worldbuilding`
-when auditing world contracts, social/cultural priors, or who-knows-what
-boundaries; `/shared-dao` for continuity; `/ai-checker` for cadence where there
-is a local shell. For continuity, say whether to check one chapter against its
-neighbors or follow the kb's links across the project. Hide authorship labels
-when asking a critic to compare takes.
+prose, voice, editorial review, developmental, or line edits; `/rethink-spine` for a
+whole-stack foundation teardown (pass the clean draft, kb, outlines, plans, and
+the author's goal, with explicit license to challenge the premise and skip line
+edits — leaving out your own diagnosis and leaned-toward directions);
+`/worldbuilding` when auditing world contracts, social/cultural priors, or
+who-knows-what boundaries; `/shared-dao` for continuity; `/ai-checker` for
+cadence where there is a local shell. For continuity, say whether to check one
+chapter against its neighbors or follow the kb's links across the project. Hide
+authorship labels when asking a critic to compare takes.
 
 ### Reader-Sim
 
