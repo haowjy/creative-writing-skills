@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.13] - 2026-12-23
+
 - **`/writing-loop` pre-flight, evidence-gated `character-sim` default, grounded familiarity, and step-back deduplication (`agents/`, `skills/`, `AGENTS.md`, `docs/`):**
   - `/writing-loop` now inspects the artifact and available agents/models first and states the plan (pre-flight spawns included, using real agent names and models) before spawning anything; pre-flight runs once outside the round cap on new fiction prose (blind `reader-sim` + foundation-challenging `critic` on untested outlines, `character-sim` and `/creative-research` per `/story-workflow` § Produce, skipped when the artifact itself is an outline or premise to avoid duplicate reviews), with foundation objections outside open drafting room listed in the handback and pauses limited to missing direction or holes requiring canon/direction changes.
   - `/story-workflow` § Produce is now the single source of truth for defaulting `character-sim` when no accepted page or earlier sim covers how a character sounds or acts in a scene (new voice, post-time-skip change, unfamiliar turn/confrontation, or plot-forced/flat beat) and for scoping `/creative-research` to specific real situations rather than ordinary human scenes; `story-context.md` adds a `### Character-Sim` briefing rule (leaving out planned outcomes and doubts), `character-sim/SKILL.md` works strictly from passed files instead of searching `kb/`/outlines, `agents/character-sim.md` drops always-loaded `/writing-principles` so in-character speech isn't pulled toward tight economy, and `writing-loop` runs `character-sim` before repairing stiff/plot-forced prose findings.
