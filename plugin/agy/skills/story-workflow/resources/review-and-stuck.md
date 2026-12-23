@@ -40,8 +40,9 @@ spots before they cost chapters of drafting.
   it. When a premise is high-stakes, a draft has two distinct risks (such as
   blind feel *and* continuity), or a diagnosis feels disputed, spawn in
   parallel or switch provider/model family or focus lane rather than repeating
-  the same lens. Record checks run in the work directory's state note. Inside a
-  confirmed `/writing-loop` or `/arc-loop`, its plan sets the coverage instead.
+  the same lens. Record checks run in the work directory's state note. Inside an
+  invoked `/writing-loop` or confirmed `/arc-loop`, its plan sets the coverage
+  instead.
 
 ## Own the Verdict
 

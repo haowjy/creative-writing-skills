@@ -159,7 +159,7 @@ under whatever name fits the project):
 ```text
 work/
   status.md              # current-state note: chapters, critique rounds, open questions, trials
-  outline/               # current outline being worked
+  outline/               # arc- or book-level outlines; chapter outlines go in .context/ beside the chapter
   drafts/                # draft iterations (v1, v2, etc.)
   critique-reports/      # critic output for each round
   brainstorm/            # brainstorm captures and synthesis

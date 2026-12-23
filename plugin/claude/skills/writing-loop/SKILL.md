@@ -1,7 +1,7 @@
 ---
 name: writing-loop
 description: |
-  Invoke only when the author asks for autonomous end-to-end chapter production (multi-agent drafting, blind reader simulation, critique, and revision), and settle the chapter plan first. A chapter draft or a request for feedback is not that ask.
+  Invoke only when the author asks for an autonomous produce-review-revise loop on any writing artifact (chapter, outline, premise, world/character doc, or nonfiction). A draft or feedback ask is not that ask; states plan and runs.
 metadata:
   type: mode-shift
 disable-model-invocation: true
@@ -9,59 +9,81 @@ disable-model-invocation: true
 
 # Writing Loop
 
-The author has handed you a whole chapter or major scene. Run `/creative-writing-skills:story-workflow`
-on it from plan to a draft worth their time, without stopping between steps. All
-of it still applies except two things: you settle the plan once instead of
-showing each draft, and the plan sets the review coverage.
+Run an autonomous produce/revise → independent review → repair loop on whatever
+writing artifact the author hands you: a chapter or scene, an outline or beat
+sheet, a premise or pitch, world/character notes, or a nonfiction draft. Follow
+`/creative-writing-skills:story-workflow` (or `/creative-writing-skills:nonfiction-writing` for nonfiction), without stopping
+between rounds to show intermediate drafts.
 
-## Settle the Plan First
+## State the Plan and Start
 
-Asking for this loop is not approving a plan, and neither is handing you a
-draft: the author can't agree to a cost or direction they haven't seen. Before
-the first spawn, propose these and get their yes:
+Invoking `/creative-writing-skills:writing-loop` is the author's go-ahead to run the loop—do **not**
+stop and ask for approval of the plan, reviewers, or round count before
+starting. State the plan concisely as you launch:
 
-- **The scene:** what it must do, which beats are confirmed and which are
-  trials, and what a first-time reader should be left feeling or wondering (load
-  `/creative-writing-skills:story-planning` for outlining).
-- **The premise:** the result of the premise test in `/creative-writing-skills:story-workflow`.
-  A hole is cheapest to fix before the prose exists.
-- **The reviews:** each reviewer, its question, and what it could find that the
-  others wouldn't; any repeated on another provider's model, which costs a full
-  extra pass; and the number of rounds (the project's limit, or two where it
-  sets none). The second round shows whether a repair nobody watched actually
-  worked.
+- **Artifact and target:** what you are drafting or revising, what it must do
+  for its reader, and what stays fixed (confirmed beats, canon, voice) vs. open
+  to change. In a premise, pitch, outline, or world/character doc, treat the
+  author's own ideas as fixed unless they marked them open; clarify, cut, and
+  fix holes around them, and bring replacements back as options.
+- **Pre-flight check:** for new prose, make sure the beat outline exists
+  (`/creative-writing-skills:story-workflow` § Produce), then run a quick premise/practicality check
+  and apply any fix that stays inside open drafting room, noting what you fixed
+  as you start.
+- **Review coverage and round cap:** which reviewers you are running, each
+  reviewer's question and model (using cross-family models where distinct
+  perspectives help), and the round cap (what the author asked for, the
+  project's limit, or **2 rounds** by default—the second round checks whether
+  repairs actually worked).
+
+Pause before launching **only** if the target artifact or direction itself is
+missing or contradictory, or if the pre-flight check catches a hole that
+requires changing confirmed canon or story direction.
 
 ## Run It
 
-Their yes covers every step in the plan and nothing beyond it, so a returned
-draft or report is evidence for your next move, not a reason to stop and ask.
-Log each spawn and its reason in the state note.
+When the artifact is a kb page or an already accepted chapter, revise a copy in
+the work directory; it replaces the original only when the author accepts it.
+Log each spawn and its reason in a state note in the work directory, prep clean
+copies of the same version before every review round, and don't edit the
+artifact while reviews are out:
 
-Review one clean copy (`/creative-writing-skills:story-memory`) and don't edit the chapter while it's
-out, so every report describes the same text. Brief each fresh reviewer per
-`/creative-writing-skills:story-memory` (no prior scores, round numbers, or earlier review verdicts).
-Label a `reader-sim` report non-blind when its context held spoilers or the
-plan.
+- **Chapter or scene prose:** clean copies of the same version (`prose` mode
+  for blind `reader-sim` and craft `critic`, `focus` mode when a continuity
+  `critic` needs links; `/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
+- **Outline or beat sheet:** a stripped copy to blind `reader-sim`, the full
+  outline to `critic` (`/creative-writing-skills:story-memory` `resources/story-context.md`).
+- **Premise or pitch:** the bare pitch (no intended effect, planned twists, or
+  notes) to blind `reader-sim`, the full version to `critic`.
+- **World or character doc:** `critic` with `/creative-writing-skills:worldbuilding` and the canon it
+  touches; add `character-sim` when voice or motive is in question.
+- **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
+  `reader-sim` for the target reader, per `/creative-writing-skills:nonfiction-writing` § Fresh Eyes.
+
+For story work, brief every fresh reviewer per `/creative-writing-skills:story-memory` (no prior
+scores, round numbers, or earlier review verdicts). Label a `reader-sim` report
+non-blind when its context held spoilers or the plan.
 
 When several fixes point to the same fault, a fresh `reader-sim` confirms a
-misread you already revised to fix, or revisions oscillate between word swaps
-and invented plot beats (or bloat the draft), stop patching lines. If a round
-remains in the agreed plan, repair the beat or scene that causes it, or run a
-fresh-context cold redraft (briefed per `/creative-writing-skills:story-memory`, drafted with
-`/creative-writing-skills:creative-writing-craft`). If the agreed rounds are spent, hand the draft back
-with the defect named. Changes to the agreed story, emphasis, or canon go to the
-author.
+misread you already revised to fix, or revisions oscillate between surface swaps
+and bolted-on excuses (or bloat), stop patching lines. If a round remains,
+repair the underlying beat, structure, or premise—or run a fresh-context cold
+redraft (for prose, briefed per `/creative-writing-skills:story-memory`, drafted with
+`/creative-writing-skills:creative-writing-craft`). If the round cap is spent, hand the artifact back
+with the defect named. Changes to confirmed story direction, emphasis, or canon
+go to the author.
 
 ## Stop and Hand It Back
 
-Polishing past the defects starts making the author's decisions, because in
-fiction the words and the space each beat gets are the architecture. Stop at
+Polishing past objective defects starts making the author's decisions, because
+in writing the words, proportion, and framing *are* the architecture. Stop at
 whichever comes first:
 
 - What remains is a question of taste, emphasis, how much stays unsaid,
   direction, or canon.
-- The agreed rounds are spent.
-- Another pass stops improving the draft.
+- The round cap is spent.
+- Another pass stops improving the artifact.
 
-Present it per `/creative-writing-skills:story-workflow`, with each open defect, its consequence, and
-the options.
+Present the result per `/creative-writing-skills:story-workflow` (or `/creative-writing-skills:nonfiction-writing`), with the
+story choices you made for them, what changed across rounds, each open defect,
+its consequence, and the options.

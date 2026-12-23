@@ -80,12 +80,14 @@ Every specialist sees only what helps its job—and never what corrupts it:
   `reader-sim`, `critic`, and `character-sim` on premises, outlines, beat
   sheets, and substantial drafts, and waits for the author's call on each draft
   or revision without chaining silent rewrite loops.
-- **Opt-in (`writing-loop`):** Sometimes a writer *knows* what happens in a
-  chapter and does not want to babysit draft 1's obvious continuity, logic, or
-  confusion bugs (or dull their own first-read reaction on rough drafts).
-  `writing-loop` settles one plan up front (beats, practicality check, review
-  coverage, round cap), lets specialists catch and fix objective defects, and
-  stops hard at the **defect-vs.-taste boundary** (usually 2 rounds).
+- **Opt-in (`writing-loop`):** Sometimes a writer wants an autonomous
+  produce/revise → review → repair loop on a chapter, outline, beat sheet,
+  premise, world/character doc, or nonfiction draft without babysitting
+  obvious continuity, logic, or clarity defects. Invoking `writing-loop`
+  states the plan (artifact, pre-flight check, review coverage, round cap —
+  default 2) and runs immediately without an upfront approval pause unless
+  direction is missing or a hole changes confirmed canon, stopping hard at the
+  **defect-vs.-taste boundary**.
 
 ### 4. Stepping Out of Stuck Loops (`Cold Redraft` & Keep-vs.-Wipe)
 
@@ -225,7 +227,7 @@ installed for backward compatibility so older setups don't break, configured
 | `creative-writing-muse` | `muse` lead method (delegates drafting to `writer`, proactive checks) and entry-point fallback for hosts without agents installed |
 | `spark` | `spark` solo-drafting method: drafts inline, spawns clean-context checks and research preferring lighter listed models, keeps `writer` on default |
 | `story-workflow` | Shared story lifecycle, proactive independent checks and stuck-loop moves (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
-| `writing-loop` | Human-invoked autonomous single-chapter polish loop (plan, draft, blind reader/critic, revise, stop at taste) |
+| `writing-loop` | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, nonfiction): states its plan and runs immediately, stopping at taste or round cap |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
 | `writing-principles` | Universal reader trust, economy, ranked precedence, consolidated fiction/general AI tells (`resources/ai-tells.md`), and empirical nonfiction tells (`resources/nonfiction.md`) |
 | `creative-writing-craft` | Single fiction craft reference shared by `writer`, `critic`, and `character-sim` (reward channels, prose modes, POV/prose, dialogue, behavioral psychology and non-human minds, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, style analysis, genre addenda) |
@@ -247,13 +249,17 @@ installed for backward compatibility so older setups don't break, configured
 
 ## Durable Memory & Chapter Note Flow
 
-- **Working space vs. durable KB:** Drafts, outlines, brainstorms, trial
-  directions, and critique reports stay in the work directory; `kb/` holds only
-  accepted canon, character state, style files, vocab, and logged craft issues.
+- **Working space vs. durable KB:** Unaccepted drafts, brainstorms, trial
+  directions, and critique reports stay in the work directory; chapter outlines
+  live in `.context/` beside their chapters (or the project's outline folder);
+  `kb/` holds only accepted canon, character state, style files, vocab, durable
+  non-canon `research/`, and logged craft issues.
 - **Three note primitives (`/story-memory`):** Inline comments (`<!-- ... -->`
-  / `%% ... %%`) preserve non-obvious line intent in accepted chapters and are
-  stripped automatically in Meridian Flow (`read: prose`) or via
-  `clean_read.py` before `reader-sim`, `critic`, or `ai-checker`; `.context/`
-  holds chapter- or folder-level working notes (including spatial blocking
-  maps); margin comments (`comment.py` or Flow's comment tool) hold open author
-  questions.
+  / `%% ... %%`) hold a top-of-chapter header comment under `# Title` (outline,
+  chapter notes, POV/setting/style links) plus one folded block **above** each
+  beat naming its job, links, and fragile-line guards, and are stripped
+  automatically in Meridian Flow (`read: prose`) or via `clean_read.py` before
+  `reader-sim`, `critic`, or `ai-checker`; `.context/` holds chapter- or
+  folder-level working notes written before drafting (outlines, secret/forward
+  plan links, research, spatial blocking maps); margin comments (`comment.py`
+  or Flow's comment tool) hold open author questions.

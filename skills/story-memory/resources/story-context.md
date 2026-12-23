@@ -23,18 +23,24 @@ blind reader learns the plan, and brainstorms settle into what already exists.
 
 Enough to stay in voice and on canon:
 
-- **Scene brief or outline:** what happens, the beats to hit (marking which
-  ones the author confirmed), and what the scene is for, such as pushing the
-  plot or an easy evening with the cast. Give no word count unless the author
-  asked for one: a writer told a length writes to the number, not the scene.
+- **Scene brief or outline:** the chapter's `.context/` beat/outline note (when
+  POV-safe, or POV-safe excerpts when limited) with what happens, the beats to
+  hit (marking which ones the author confirmed), and what the scene is for, such
+  as pushing the plot or an easy evening with the cast. Give no word count
+  unless the author asked for one: a writer told a length writes to the number,
+  not the scene.
 - **Effect and open calls:** what the prose should do to a reader, what to leave
   ambiguous, and which parts of the plan are still trials.
-- **Inline comments:** ask for per-beat inline comments (or phrase-by-phrase
-  only on an explicit deep-audit pass), and for a revision pass the noted
-  chapter, not the clean copy. "Clean prose, no comments" in a brief loses every
-  reason. When passing excerpts instead of full project files to a POV-limited
-  writer, list exact relative link targets for any entities or safe outline
-  beats it should link and tell it not to open those pages. Keep secret and
+- **Inline comments and links:** ask for the top-of-chapter header comment under
+  `# Title` (linking the chapter's `.context/` outline/notes, POV, setting, and
+  style), one inline comment **above** each beat (or phrase-by-phrase only on an
+  explicit deep-audit pass), and first-mention links for every higher-level
+  entity with a project page (unless a link gives away an unrevealed identity).
+  For a revision, pass the noted chapter, not the clean copy—"Clean prose, no
+  comments" in a brief loses every reason. Tell a POV-limited writer, on drafts
+  and revisions alike, not to open linked pages it wasn't passed; when passing
+  excerpts instead of full project files, list exact relative link targets for
+  any entities, notes, or safe outline beats it should link. Keep secret and
   future-twist links in the chapter's `.context/` note, never in its inline
   comments, so later POV-limited writers never see them.
 - **Style:** the project's style files; each says when it applies.

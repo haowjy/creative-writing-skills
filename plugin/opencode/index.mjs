@@ -213,7 +213,7 @@ const DATA = {
     {
       "directory": "writing-loop",
       "name": "writing-loop",
-      "description": "Invoke only when the author asks for autonomous end-to-end chapter production (multi-agent drafting, blind reader simulation, critique, and revision), and settle the chapter plan first. A chapter draft or a request for feedback is not that ask.\n"
+      "description": "Invoke only when the author asks for an autonomous produce-review-revise loop on any writing artifact (chapter, outline, premise, world/character doc, or nonfiction). A draft or feedback ask is not that ask; states plan and runs.\n"
     },
     {
       "directory": "writing-principles",

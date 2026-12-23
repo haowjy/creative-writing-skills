@@ -55,19 +55,19 @@ Each beat carries:
 - Confirmed vs. trial status for anything provisional, so a writer never treats
   a trial as settled canon
 
-Use inline Mermaid diagrams where they clarify tangled dependencies. Save
-outlines where the project keeps chapter plans, or in the work directory if it
-has no convention.
+Use inline Mermaid diagrams where they clarify tangled dependencies.
 
 **Make beats and setup/payoff threads linkable.** Give each beat and
 setup/payoff thread its own short heading, and keep the wording stable: inline
 comments in the chapter link to the heading's slug (`#the-locked-door`). If you
 rename a heading, update the links (`/story-memory` `resources/chapter-notes.md`).
 Default to Markdown outlines (`.context/<ch>-outline.md` or the project's
-outline folder); where `/atlas` is installed and the chapter is structurally
-dense or the author asks for a browsable visual map, build a
-`.context/<ch>-outline.html` atlas with `{#id}` cards for beats and setup/payoff
-threads.
+outline folder), starting a chapter-scoped note's **first body paragraph**
+(below any `#` heading, because Meridian Flow skips leading headings) with
+`For [Chapter N](../<ch>.md)` so Flow attaches it in the Notes popout; where
+`/atlas` is installed and the chapter is structurally dense or the author asks
+for a browsable visual map, build a `.context/<ch>-outline.html` atlas with
+`{#id}` cards for beats and setup/payoff threads.
 
 **Premise and practicality check:** before handing beats to a writer, test that
 off-POV actors, obstacles, and logistics hold up under skeptical scrutiny

@@ -35,45 +35,74 @@ Before you hand prose back, reread it for default phrasing and for explanation
 that weakens the effect you wanted. `/creative-writing-skills:writing-principles` (its AI-tells
 resource) helps diagnose a problem that keeps recurring.
 
-**Inline comments: state every beat's job and link what it serves.** Draft the
-whole scene or beat first, then add its inline comments (`<!-- ... -->` or
-`%% ... %%`) in a second pass so analysis does not interrupt drafting flow. On a
-draft, comment every beat; on a revision or line polish, comment only the beats
-you write or change. Treat a run of short dialogue or action lines as one beat,
-with one comment after the run.
+**Inline comments and links: chapter header under `# Title`, one comment *above* each beat, and higher-level entities always linked.**
 
-Each comment covers:
-
-1. **Beat and job:** open with the outline beat it belongs to (linked when an
-   outline is in your brief) and what the beat does for it. If it does not move
-   the plot on, name its real job — voice, rest, tempo, company, texture, or
-   planting.
-2. **Links to everything it touches or serves:** inside the comment, link setups
-   and payoffs (`Sets up [...]`, `Pays off [...]`), kb/canon pages, style rules,
-   prior chapters, and non-secret planning notes, using relative paths from the
-   chapter's final folder. Under a POV-limited brief, link only to targets the
-   brief lists or project files it passed (never throwaway work-dir excerpts),
-   and name any other beat or entity in plain text. Keep secret and future-twist
-   links out of inline comments so later POV-limited writers never see them
+1. **Top-of-chapter header comment (under `# Title`):** on a full chapter or major
+   scene, put one comment block (`<!-- ... -->` or `%% ... %%`) directly under
+   `# Title` linking the chapter's `.context/` outline and any other high-level
+   chapter notes (research, callbacks, non-secret plans), plus chapter-wide
+   context (POV, setting, timeline/arc, style file) and a 1-line chapter job.
+   Never put a bare `[Outline](.context/...)` link in prose outside a comment.
+2. **Beat comments *above* each beat:** place one folded comment block **above**
+   each beat (treating a run of short dialogue or action lines as one beat).
+   - **When drafting from a chapter `.context/` outline note:** draft freely
+     under beat comments linked to the outline's `#beat` headings. How a beat
+     plays, splits, or orders is yours, and so are trial beats; a confirmed beat
+     that no longer fits follows the TK-and-report rule above. Afterward, update
+     the comments to match the prose, add fragile-line guards, and report where
+     the draft left the outline.
+   - **When drafting without a separate chapter note:** lay down the 1–2 line
+     beat-comment skeleton first (each beat's job, what the beat gives the
+     reader, and links), read the comments alone to cut or merge any dead
+     stretch before writing prose, then draft underneath and update the comments
+     afterward for discovered turns and fragile-line guards.
+   - **On a revision or line polish:** read each beat's comment *before* editing
+     so you see what it protects; comment or update only the beats you write or
+     change, delete comments of cut beats, and leave untouched beats intact.
+3. **What every beat comment covers:**
+   - **Beat and job:** open with the outline beat it belongs to (linked when an
+     outline is in your brief) and what the beat does for it. If it does not
+     move the plot on, name its real job — voice, rest, tempo, company, texture,
+     or planting.
+   - **Always link higher-level information:** in **prose**, always link every
+     entity with a project page (character, place, faction, item, rule, or
+     canonical term) on its first mention, unless the link gives away an
+     unrevealed identity; in the **chapter header and beat comments**, always
+     link every outline beat, entity, setup/payoff (`Sets up [...]`,
+     `Pays off [...]`), kb/canon page, world/vocab rule, style note, prior
+     chapter, and non-secret plan it draws on, using relative paths from the
+     chapter's final folder.
+   - **Guards, TKs, and cut test:** call out fragile wording so later revisers
+     do not smooth it away, and place TKs or cut prose where needed. Never write
+     a comment that merely retells the lines or defends a theme ("this shows his
+     grief"). If you cannot state a concrete job for a beat you wrote, cut or
+     merge it instead of inventing one; in existing prose outside your brief,
+     report it instead of cutting.
+4. **Under a POV-limited brief (header and beat comments alike):** link only to
+   targets the brief lists or project files it passed (never throwaway work-dir
+   excerpts), name anything else in plain text, and don't open links already in
+   the chapter. Keep secret and future-twist links in the chapter's `.context/`
+   note, never in inline comments, so later POV-limited writers never see them
    (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
-3. **Guards, TKs, and cut test:** call out fragile wording so later revisers do
-   not smooth it away, and place TKs or cut prose where needed. Never write a
-   comment that merely retells the lines or defends a theme ("this shows his
-   grief"). If you cannot state a concrete job for a beat you wrote, cut or
-   merge it instead of inventing one; in existing prose outside your brief,
-   report it instead of cutting.
 
 ```markdown
+# The Hallway Test
+<!--
+Plan: [01-outline](.context/01-outline.md) · Notes: [hallway research](.context/01-research.md)
+POV: [Oak](../kb/characters/oak.md) · Setting: [Indigo Hall](../kb/world/indigo-hall.md) · Style: [court voice](../kb/styles/court.md)
+Chapter job: show Oak testing Lance's stamina without revealing he already knows about the resignation.
+-->
+
+<!--
+[The hallway test](.context/01-outline.md#the-hallway-test): Oak probes [Lance](../kb/characters/lance.md) without tipping his hand; reader wonders if Lance notices.
+Small talk hides the check on how Lance is carrying the office; Lance's flat reply confirms the strain. Sets up [the resignation](.context/01-outline.md#resignation).
+Guard: keep "grinning" plain — a sharper cue gives away that Oak already knows.
+-->
 "Being Champion isn't easy, is it?" [Oak](../kb/characters/oak.md) asked, grinning.
 
 [Lance](../kb/characters/lance.md) did not look up from the ledger. "It keeps the hall warm."
 
 "Funny. I thought the ink did that."
-<!--
-[The hallway test](.context/01-outline.md#the-hallway-test): lets Oak probe Lance without tipping his hand.
-Small talk hides the check on how Lance is carrying the office; Lance's flat reply confirms the strain. Sets up [the resignation](.context/01-outline.md#resignation).
-Keep "grinning" plain — a sharper cue gives away that Oak already knows.
--->
 ```
 
 **Deep-audit pass (phrase-by-phrase):** when the brief asks for word-by-word or

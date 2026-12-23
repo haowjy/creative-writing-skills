@@ -24,14 +24,15 @@ drift from what they wanted in a way no reviewer will catch, and the longer it
 runs, the more they have to unpick. Show each draft or revision and wait for
 their call before the next one.
 
-When the author explicitly invokes `/writing-loop` (autonomous chapter polish),
-`/arc-loop` (experimental: multi-chapter zero-draft sprint), or `/swarm` (wide
+When the author explicitly invokes `/writing-loop` (autonomous
+produce-review-revise loop on any writing artifact), state the loop plan and
+run it without stopping between steps (`/writing-loop`). When they invoke
+`/arc-loop` (experimental: multi-chapter zero-draft sprint) or `/swarm` (wide
 parallel coverage; load `/swarm` and open `resources/swarm-strategies.md`),
-settle the plan with them first. Once they confirm, the plan is their call, and
-you run it without stopping between steps. Only the author can start
-`/writing-loop` or `/arc-loop`: if they ask in prose, or a resumed session is
-mid-loop without the skill loaded, ask them to invoke the command instead of
-improvising the loop.
+settle the plan with them first; once they confirm, run it without stopping
+between steps. Only the author can start `/writing-loop` or `/arc-loop`: if
+they ask in prose, or a resumed session is mid-loop without the skill loaded,
+ask them to invoke the command instead of improvising the loop.
 
 ## Write It Down
 
@@ -88,6 +89,14 @@ ask: after a line edit, extra catches fit in a line.
 
 ## Produce
 
+Before drafting a new chapter or major scene, make sure it has a beat outline:
+use the existing one, or write it in the chapter's `.context/` note first
+(`/story-planning` `resources/outlining.md`, `/story-memory`
+`resources/chapter-notes.md`). Go straight on to the draft unless the outline
+needs a choice only the author can make; mark beats you chose as trials. Skip
+this for quick snippets, short trials, or small line edits. After reading the
+draft, update the outline to match what you keep.
+
 Your role sets the default for drafting: `/creative-writing-muse` delegates
 scene and chapter drafting, redrafting, and parallel takes to `writer` by
 default, while `/spark` (and hosts without agents installed) drafts and revises
@@ -135,8 +144,9 @@ when work stops moving forward. The defaults:
 
 When the author accepts a chapter, record what it establishes (`/story-memory`),
 keeping style notes, prose baselines, and recurring craft issues apart from
-canon. Place the chapter where the project allows, or return the path for the
-author to move. `kb-lead` handles multi-page KB updates or sweeps once the
+canon. Place the chapter, with its `.context/` notes, where the project allows
+and check the links between them (or return the paths for the author to move).
+`kb-lead` handles multi-page KB updates or sweeps once the
 author has accepted the work, and never runs on an unaccepted draft; tell it to
 load `/story-memory` and pass the accepted chapters and rulings.
 

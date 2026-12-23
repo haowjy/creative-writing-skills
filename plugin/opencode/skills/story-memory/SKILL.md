@@ -52,12 +52,11 @@ differ.
 ## Chapter Notes, Links, and Clean Copies
 
 Keep the three chapter note kinds separate: inline comments (`<!-- ... -->` or
-`%% ... %%`) for per-beat craft reasoning, fragile-line guards, and links;
-`.context/` working notes for chapter outlines, secret/forward-plan links, and
-relied-on kb links; and `.comments/` margin threads for author questions. Link
-first mentions of entities in prose and everything else a beat serves inside
-its inline comments (within POV limits). Follow `/creative-writing-skills:worldbuilding` § Names and
-Working Placeholders for unchosen names.
+`%% ... %%`) for the chapter header and per-beat craft reasoning, guards, and
+links (`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`); `.context/`
+working notes for chapter outlines/beat plans, secret/forward-plan links, and
+relied-on kb links; and `.comments/` margin threads for author questions. Follow
+`/creative-writing-skills:worldbuilding` § Names and Working Placeholders for unchosen names.
 
 Open `resources/chapter-notes.md` when setting up chapter notes and links,
 prepping a clean copy for review (`clean_read.py`), leaving margin comments

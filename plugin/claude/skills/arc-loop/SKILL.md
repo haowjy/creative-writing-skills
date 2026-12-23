@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 Fast multi-chapter zero-draft sprint across an arc or book, with upfront
 alignment and a mandatory Chapter 1 voice pilot. Unlike `/creative-writing-skills:writing-loop` (which
-polishes one chapter through critique rounds), `/creative-writing-skills:arc-loop` drafts forward fast
+polishes one artifact through critique rounds), `/creative-writing-skills:arc-loop` drafts forward fast
 to discover the shape of the whole arc, then audits the full draft once.
 
 Every ruling recorded along the way is a **current ruling**, not frozen: it
@@ -79,6 +79,10 @@ needs `/creative-writing-skills:arc-loop` invoked again):
 
 Rules while drafting forward:
 
+- **Short beat note per chapter:** before each chapter, write a short beat note
+  in `.context/` beside its work-directory draft (`/creative-writing-skills:story-memory`
+  `resources/chapter-notes.md`), and copy only its POV-safe beats into the
+  writer's brief.
 - **POV-clean writer briefs:** brief each chapter's `writer` per `/creative-writing-skills:story-memory`
   from settled `kb/`, `prose`-mode clean copies of the approved Chapter 1 pilot
   (voice anchor) and the prior chapter, and relevant lines **copied from** the
