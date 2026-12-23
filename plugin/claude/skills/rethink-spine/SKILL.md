@@ -25,7 +25,9 @@ until the author picks a direction.
   deletion that makes several problems vanish at once.
 - **Dead weight and inherited scaffolding.** Question every character, subplot,
   scene, world rule, or structural frame carried over from earlier drafts or
-  genre habit. What does the story gain if you cut, merge, or invert it?
+  genre habit. Prefer fewer moving parts doing double duty — cut, merge, or
+  invert rather than rescuing a weak spine by bolting on another twist,
+  character, or lore layer.
 - **Reader pull and originality.** Where does the story actually land a jolt or
   earn feeling, and where does it settle into predictable tropes or echo an
   existing work too closely?
