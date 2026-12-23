@@ -42,6 +42,14 @@ out, every ambiguity resolved. Strong writing needs less. Ask what you can
 leave out and still have the page work. What's the reader
 already doing for you?
 
+## Fit the Style to the Page
+
+Pay attention to the kind of thing you're writing, and ask what style fits this
+page and what's happening on it. A chase, a joke, a quiet supper, and an essay
+each want different sentences. Left alone, you write all of them in the even,
+helpful voice you explain things in. Keep the story's voice, and let how it
+moves change with the moment.
+
 ## LLM Habits to Push Against
 
 ### Defending What's Already There
@@ -69,12 +77,15 @@ one passage of a story, load `/creative-writing-skills:rethink-spine`.
   consequence, or evidence rather than the point.
 - **Paying everything off.** When every object and line comes back, the story
   feels engineered. Let some details just be there.
-- **One even rhythm.** Peaks, crises, and transitions get the same measured
-  pace. Let the important moments run differently from the rest.
 
 ### Prose and Style
 
 - **Denying to sound insightful:** repeated "It wasn't X, it was Y". Say Y.
+- **Summing up instead of telling:** paragraphs keep opening on "So", "Then", or
+  "That's why" to explain how they follow from the last one, often because the
+  outline said it that way. Start with what happens: "Something hit the gate",
+  not "Then something hit the gate". Keep the word where it's a real pause, or
+  where the order or cause would be unclear without it.
 - **Em dashes:** readers take them as a sign of AI. Use other punctuation unless
   the project's style file, accepted pages, or author uses them.
 - **Spelling:** use American English by default; keep the author's own where it
