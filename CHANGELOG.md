@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.4] - 2026-12-23
+
 - `spark`: added `web: allow` to match `muse`.
 
 ## [0.17.3] - 2026-12-23
