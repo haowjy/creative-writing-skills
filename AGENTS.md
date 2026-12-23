@@ -46,6 +46,18 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   reader already doing for you?"). It is an untested hypothesis on whether a
   question triggers a better self-check than a statement; keep it until a
   side-by-side comparison settles it.
+- **Per-beat inline comments and cross-linking are intentionally prescriptive**
+  (`skills/creative-writing-craft/resources/prose-modes.md`,
+  `skills/story-memory/resources/chapter-notes.md`,
+  `skills/story-planning/resources/outlining.md`). Do not loosen them back to
+  "comment only when non-obvious": the point is that both the author and later
+  models can see the original intent behind every beat — which outline beat it
+  serves, what it sets up or pays off, what kb/canon it relies on, and what
+  fragile wording it protects — instead of losing those reasons across sessions
+  and revisions. Keep the boundary where it sits: per-beat in a second pass
+  after drafting (not phrase-by-phrase on first drafts), entity first-mentions
+  in prose with structural links in inline comments, and secret/future-twist
+  links in `.context/` notes so POV-limited writers never see them.
 
 ## Commands
 
