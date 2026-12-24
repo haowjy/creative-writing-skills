@@ -25,11 +25,12 @@ starting. Inspect the artifact and your available agents and models first, then
 state the plan concisely, **pre-flight spawns included, before spawning
 anything**:
 
-- **Artifact and target:** what you are drafting or revising, what it must do
-  for its reader, and what stays fixed (confirmed beats, canon, voice) vs. open
-  to change. In a premise, pitch, outline, or world/character doc, treat the
-  author's own ideas as fixed unless they marked them open; clarify, cut, and
-  fix holes around them, and bring replacements back as options.
+- **Artifact and target:** the draft you'll work in, what you are drafting or
+  revising, what it must do for its reader, and what stays fixed (confirmed
+  beats, canon, voice) vs. open to change. In a premise, pitch, outline, or
+  world/character doc, treat the author's own ideas as fixed unless they marked them open; clarify, cut, and
+  fix holes around them, and bring replacements back as options. When they asked
+  for ideas, the artifact is the list they'll pick from.
 - **Pre-flight check:** for nonfiction, settle the reader job and five levers
   (`/nonfiction-writing`). For new fiction prose, make sure the beat outline
   exists (`/story-workflow` § Produce). If no independent reader has tested it,
@@ -55,8 +56,10 @@ that requires changing confirmed canon or story direction.
 
 ## Run It
 
-When the artifact is a kb page or an already accepted chapter, revise a copy in
-the work directory; it replaces the original only when the author accepts it.
+Work in one separate draft from the first version to the last, and leave the
+author's own pages alone until they say yes (`/draft-separately`). Before you hand it back, bring the story pages it changes up to date in
+the same draft.
+
 Log each spawn and its reason in a state note in the work directory, prep clean
 copies of the same version before every review round, and don't edit the
 artifact while reviews are out:
@@ -102,6 +105,6 @@ whichever comes first:
 - The round cap is spent.
 - Another pass stops improving the artifact.
 
-Present the result per `/story-workflow` (or `/nonfiction-writing`), with the
+Present the draft per `/story-workflow` (or `/nonfiction-writing`), with the
 story choices you made for them, what changed across rounds, each open defect,
 its consequence, and the options.

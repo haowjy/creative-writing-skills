@@ -83,8 +83,8 @@ the comment early.
   mention, unless the link gives away an unrevealed identity. In **comments**,
   link every outline beat, entity, setup and payoff, canon page, world rule,
   style note, prior chapter, and non-secret plan the passage draws on. Use
-  relative paths valid from where the file lives now (`/story-memory`
-  `resources/chapter-notes.md`).
+  relative paths that work from the chapter's real path, in a draft too
+  (`/story-memory` `resources/chapter-notes.md`).
 - **Under a POV-limited brief,** link only to targets the brief lists or project
   files it passed (never throwaway work-dir excerpts), name anything else in
   plain text, and don't open links already in the chapter. Keep secret and

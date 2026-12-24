@@ -23,6 +23,7 @@ blind reader learns the plan, and brainstorms settle into what already exists.
 
 Enough to stay in voice and on canon:
 
+- **The draft to write in** (`/draft-separately`) and the chapter's path in it.
 - **Scene brief or outline:** the chapter's `.context/` beat/outline note (when
   POV-safe, or POV-safe excerpts when limited) with what happens, the beats to
   hit (marking which ones the author confirmed), and what the scene is for, such
@@ -79,10 +80,10 @@ inside a repo; otherwise run the pass outside the project or label the output
 
 ### Critics
 
-A clean copy of the draft, premise, outline, or beat sheet, plus what this
-critic judges it against (all of it, unless the brief narrows the review to one
-topic), a fresh path for its notes, and, for a chapter, the chapter's own path for
-margin comments:
+A clean copy of the draft (by name), premise, outline, or beat sheet, plus what
+this critic judges it against (all of it, unless the brief narrows the review to
+one topic), a fresh path for its notes, and, for a chapter, the chapter's own
+path in that draft for margin comments:
 
 - **Scene brief or outline** (for prose drafts) and the **author's intent**, to
   check whether the work did what it set out to do. Say when a chapter is meant
@@ -166,8 +167,8 @@ For `web-researcher` loading `/creative-research` (and `/research-web`):
 
 ### Knowledge Maintenance
 
-- **Fact extraction:** the accepted chapters, plus the canon, timeline, and
-  vocab files to check for duplicates
+- **Fact extraction:** the accepted chapters (or, inside a draft, that draft's),
+  plus the canon, timeline, and vocab files to check for duplicates
 - **KB restructuring:** the full kb directory, since rebuilding links needs all
   of it
 - **Mining past sessions:** the prior run where your runtime can carry it, or

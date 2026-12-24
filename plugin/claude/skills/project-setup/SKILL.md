@@ -80,9 +80,9 @@ folders when already underway:
 
 ## 3. Quietly Settle `AGENTS.md` & Scratch Space
 
-Propose concrete defaults and confirm only real boundary calls (especially: may
-agents write accepted chapters directly into the prose folder, or leave
-finished drafts in work/scratch for the author to move?).
+Propose concrete defaults and confirm only real boundary calls (especially: once
+the author says yes to a draft, may agents move it into the prose folder, or will
+the author?).
 
 Merge into (or draft) the project's instruction file (`AGENTS.md`, or an
 existing `CLAUDE.md`), keeping durable writer preferences distinct from
@@ -102,7 +102,7 @@ project-specific conventions:
   empty working folder. Store plot overviews and hidden secrets in dedicated KB
   or work files instead.
 - **Layout, write boundary, style & vocab:** where prose and notes/KB live,
-  whether agents may edit the prose folder directly, active style files
+  who moves accepted drafts into the prose folder, active style files
   (`kb/styles/`) or voice goals, naming/POV conventions, and early canonical
   terms (`kb/vocab.md` at the KB root when named terms exist).
 
@@ -113,8 +113,8 @@ project-specific conventions:
   create `work/` or `scratch/` folders in the project.
 - **Otherwise** (Claude Code, Cowork, Cursor, Codex, OpenCode, Grok,
   Antigravity, or plain local repos), create a `work/` or `scratch/`
-  folder for tentative brainstorms, outlines, draft iterations, and critique
-  reports so working files stay separate from finished prose and `kb/`.
+  folder for brainstorms, separate drafts, and critique reports, so they stay
+  apart from the author's own pages.
 
 **Local projects** (Claude Code, meridian-cli, and other local harnesses): offer
 git and optional source tags for planning notes, following

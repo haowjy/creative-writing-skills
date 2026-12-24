@@ -1,6 +1,6 @@
 ---
 name: writer
-description: 'Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments on existing prose. Pass the mode, the output path, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` describes for writers. One writer per continuous take. Returns the draft with its inline comments, plus its judgment calls and contradictions with character state.'
+description: 'Spawn for production prose in one mode: fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments on existing prose. Pass the mode, the draft to write in and the path in it, the scene brief or revision notes, and the style, character and canon files, as `/story-memory` describes for writers. One writer per continuous take. Returns the draft with its inline comments, plus its judgment calls and contradictions with character state.'
 model: opus
 skills:
 - creative-writing-skills:creative-writing-craft

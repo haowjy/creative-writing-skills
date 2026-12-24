@@ -15,8 +15,9 @@ metadata:
 For articles, essays, profiles, speeches, explainers, tutorials, reviews, and
 research pieces. Pairs with `/writing-principles` (its nonfiction resource for
 reader trust and empirical AI tells) and `/llm-writing` for reader framing and
-plain word choice. Start from what the writer brought (research, framing, lived
-material, or a draft to write or review) and stop when it's done.
+plain word choice, and `/draft-separately` for what goes in a draft and what goes
+straight onto the writer's page. Start from what the writer brought (research,
+framing, lived material, or a draft to write or review) and stop when it's done.
 
 ## Reader Job and Levers
 

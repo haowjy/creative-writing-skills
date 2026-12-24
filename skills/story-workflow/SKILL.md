@@ -24,8 +24,9 @@ neither recorded conventions nor story notes yet, suggest running
 
 Taste can't be delegated. Every revision made without the author looking can
 drift from what they wanted in a way no reviewer will catch, and the longer it
-runs, the more they have to unpick. Show each draft or revision and wait for
-their call before the next one.
+runs, the more they have to unpick. Work with choices of your own in it goes in a
+separate draft (`/draft-separately`). Show each draft or revision
+and wait for their call before the next one.
 
 Only the author can start `/writing-loop` or `/arc-loop`: if they ask in prose,
 or a resumed session is mid-loop without the skill loaded, ask them to invoke
@@ -57,7 +58,9 @@ space or premise is still open, load `/brainstorm` to pull the author's raw
 sparks and diverge past defaults before converging. For a premise,
 an arc, or another question the story turns on, spawn 2 to 3 `brainstormer`s on
 distinct angles once their sparks are in, on different model families where
-available, and again whenever ideas keep circling one axis. Before
+available, and again whenever ideas keep circling one axis. When the author asks
+for ideas, show them the whole list with your pick, including the ones you'd
+pass on, and let them choose before you build one out. Before
 locking a premise or an arc, put `/grill`'s questions to it yourself and bring
 them only the ones you can't settle.
 
@@ -113,7 +116,7 @@ yourself before showing it.
 
 When direction is settled and you can name two distinct stagings or voices that
 would each work, run 2 to 3 blind parallel `writer` takes (each changing one
-real variable or model family, into separate files), read them, and show the
+real variable or model family, in its own draft), read them, and show the
 author the takes with your pick. A wider race is a `/swarm`. Spawn
 `character-sim` by default before outlining or drafting a scene when no accepted
 page or earlier sim shows how the character would sound or act in it: a new
@@ -129,21 +132,16 @@ rejected takes, a blind-reader miss you already revised for, ideas circling one
 axis, or excuses piling up). Never rewrite from a check's findings without
 showing the author first (`§ Show Each Draft`).
 
-## Record Accepted Work and Present
+## Record and Present
 
-When the author accepts a chapter, record what it establishes (`/story-memory`),
-keeping style notes, prose baselines, and recurring craft issues apart from
-canon. Place the chapter, with its `.context/` notes, where the project allows
-and rewrite every relative link in both so it resolves from the new location
-(or return the paths for the author to move). `kb-lead` handles multi-page KB
-updates or sweeps once the author has accepted the work, and never runs on an
-unaccepted draft; tell it to load `/story-memory`, follow the project's
-`AGENTS.md`, and update the kb (never the accepted prose chapters) from the
-accepted chapters and the author's decisions
-you pass.
+Before you show a draft, bring the story pages it changes up to date inside it. Keep style notes, prose
+baselines, and recurring craft issues apart from canon. `kb-lead` handles
+multi-page updates and sweeps: tell it to load `/story-memory`, follow the
+project's `AGENTS.md`, and update the kb (never the prose chapters) from the
+chapters and the author's decisions you pass. For an unaccepted draft, name the
+draft and the pages, and have it touch nothing else.
 
-When showing a draft, lead with what changed and what to look at, then the calls
-waiting on them—and in Meridian Flow (or projects that use `.comments/` margin
+When showing a draft, say where it is, what changed and what to look at, then the
+calls waiting on them—and in Meridian Flow (or projects that use `.comments/` margin
 threads), anchor each call on its line as a margin comment too (`/story-memory`).
-If the draft moves past recorded character state, say so before anything updates
-the kb.
+If the draft changes recorded character state, say so.

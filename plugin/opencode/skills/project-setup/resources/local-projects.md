@@ -15,15 +15,13 @@ and work folders. When the project uses git, offer this block for its
 ```markdown
 ## Versions and Git
 
-- Drafts and takes are files in the work directory (`ch03-v2.md`,
-  `ch03-take-b.md`), so two versions can be read side by side.
+- Drafts live in `drafts/<name>/` in the work directory, so two versions can be
+  read side by side.
 - Git records what the author accepted: accepted chapters and decisions. Agents
   commit only when the author asks, with a message that names what was
   accepted.
 - Compare prose with `git diff --word-diff` (or `--color-words`). A paragraph
   is one line, so a plain diff marks the whole paragraph as changed.
-- Branch only for a direction experiment across many files (an alternate
-  spine, a renamed cast), not for a one-scene take.
 ```
 
 ## Source Tags

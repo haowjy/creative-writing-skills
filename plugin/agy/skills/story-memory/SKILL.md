@@ -20,17 +20,18 @@ differ.
   `lore/`, `world/`, outlines) and what the author calls them.
   `resources/kb-layout.md` is a starting layout when none exists; record where
   folders live in `AGENTS.md` when unrecorded or moved.
-- **Canon holds only what the author accepted:** accepted prose and what they
-  have decided. Drafts and trials never land there as fact.
+- **Canon holds only what the author accepted.** Story pages an unaccepted
+  chapter changes go in its draft (`/draft-separately`).
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the
-  project's planning notes, marked as proposals, or in the work directory.
+  project's planning notes, marked as proposals. The work directory keeps the
+  state note, reviews, and clean copies.
 - **External research and inspiration** (real-world history, primary sources,
   legends, domain mechanics, comparable works) live durably in the project's
   research folder (`research/` inside the story-notes folder, `kb/research/` in
   the default layout, or a root `research/` folder), marked as reference
   material — never canon until adopted (`/creative-research`).
-- **Character state** comes from accepted chapters and the author's decisions,
-  never drafts. Earlier events are content, not stale history: grow a
+- **Character state** comes from accepted chapters and the author's decisions.
+  Earlier events are content, not stale history: grow a
   character's page chapter by chapter and keep earlier states when facts change
   over story time.
 
@@ -47,8 +48,8 @@ differ.
   maybes and trials go in the planning note that page links to. Leave out quotes
   and session IDs, and link to their message where that link will still open
   later.
-- **Keep the conversation out of the page.** Check what you wrote against
-  `/llm-writing` § Conversational Bleed. Once the author has moved on from a
+- **Keep the conversation out of the page.** Call them "the author", never by
+  name. Check what you wrote against `/llm-writing` § Conversational Bleed. Once the author has moved on from a
   reference page you added or rewrote, have a `cold-reader` read it
   (`/llm-writing` `resources/cold-read.md`); a small edit doesn't need one.
 - **Nothing on record is set in stone, and drafts never break it silently.** What

@@ -41,10 +41,9 @@ leave audible seams and drifting facts.
 - **`reader-sim` can't write files,** so collect its returned reports into the
   ledger yourself. Give each `critic` its own notes
   file and no chapter path, so parallel critics don't pile up margin comments.
-- **Writers get separate draft files** in the work directory (`ch03-take-a.md`,
-  `ch03-take-b.md`). Workers that must edit the same repository files, as in a
-  cast rename across chapters, each need their own git worktree; managing those
-  is your job, not the author's.
+- **Each `writer` in a race gets its own draft** (`/creative-writing-skills:draft-separately`).
+  Workers splitting one change across chapters, as in a cast
+  rename, share a draft and each own different chapters.
 - **The final verifier checks your synthesis** against the reports and the page,
   and catches minority findings you dropped or evidence you misread. Use
   `web-researcher` (loading `/creative-writing-skills:creative-research`) for a research synthesis and a

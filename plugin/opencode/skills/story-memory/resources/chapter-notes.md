@@ -16,13 +16,12 @@ each in its own place (durable cross-chapter facts still graduate to `kb/`, not
 - **Whoever writes the prose writes its inline comments** (`/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`). Comments stay in the chapter after the author accepts it.
 - **Link in the right layer** (what goes inside each comment and prose first-mention linking live in `/creative-writing-skills:creative-writing-craft` `resources/prose-modes.md`):
   - **In prose:** use standard relative Markdown links (`[Name](../kb/...)`) so prose stays readable instead of filling with chips. If a page would reveal who or what something is before the story does, link a stub named for the role readers already see, or leave it unlinked. Never put a bare `[Notes](.context/...)` link in prose outside a comment. When the author hasn't chosen a name yet, load `/creative-writing-skills:worldbuilding` § Names and Working Placeholders.
-  - **In inline comments (chapter header, beats, and paragraphs):** write relative paths valid from where the file lives now, and rewrite relative links when moving an accepted chapter and its `.context/` notes into their final folder (when drafting in an external work directory outside the repo, use the exact links the brief gives, or plain text until moved). In Meridian Flow, internal references and external URLs inside inline comments and comment blocks resolve as live links (hover preview, click-through, and rename tracking) while staying excluded from blind reads (`prose`/`focus`), word counts, and chapter links. Outside Meridian Flow, link checkers may skip inline comments, so search for the old path or heading when you rename one.
+  - **In inline comments (chapter header, beats, and paragraphs):** write relative paths that work from the chapter's real path, in a draft too (`/creative-writing-skills:draft-separately`). In Meridian Flow, internal references and external URLs inside inline comments and comment blocks resolve as live links (hover preview, click-through, and rename tracking) while staying excluded from blind reads (`prose`/`focus`), word counts, and chapter links. Outside Meridian Flow, link checkers may skip inline comments, so search for the old path or heading when you rename one.
 - **Keep working notes tidy.** A chapter may have as many `.context/` notes as
   it needs (beats, outline, research, callbacks), and folder-wide notes omit the
   `For` line. Link key kb pages in the `.context/` note too (outside Meridian
-  Flow, those are the links a checker can see), update existing notes as drafts
-  iterate, and point their `For` link at the current draft instead of
-  duplicating them per draft version.
+  Flow, those are the links a checker can see), and update existing notes as the
+  draft changes instead of adding a set per version.
 
 ## Reading Clean Copies and Adding Margin Comments
 

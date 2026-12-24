@@ -14,8 +14,9 @@ polishes one artifact through critique rounds), `/creative-writing-skills:arc-lo
 to discover the shape of the whole arc, then audits the full draft once.
 
 Every decision recorded along the way is **current**, not frozen: it holds until
-the author changes it. Unaccepted chapter drafts and working state
-stay in the work directory until the author accepts them.
+the author changes it. The whole arc is one separate draft, chapters and story
+pages together (`/creative-writing-skills:draft-separately`); the Blueprint, ledger, and
+logs stay in the work directory.
 
 ## Phase 1: Pre-Production Swarm and Deep Grill
 
@@ -55,13 +56,14 @@ they only wanted the Blueprint.
 
 Draft and tune Chapter 1 with the author, draft by draft, and **stop for the
 author's call** before generating Chapters 2 onward. When the voice isn't
-settled yet, find it from real pages: race 2 to 3 parallel `writer`s on different entry points, voice
-registers, or model families, and show the author the takes (or the author can
-invoke `/creative-writing-skills:writing-loop` for Chapter 1). Generating ten chapters before the author
+settled yet, find it from real pages: race 2 to 3 parallel `writer`s on
+different entry points, voice registers, or model families, each in its own
+draft, and carry the one the author picks into the arc's draft (or the author
+can invoke `/creative-writing-skills:writing-loop` for Chapter 1). Generating ten chapters before the author
 confirms that voice, psychic distance, and pacing feel like their book wastes
 every chapter after the first. Fold their adjustments, and the model that wrote
-the chosen take, into the Blueprint and style notes (via `kb-lead` when updating
-`kb/`), then proceed once confirmed.
+the chosen take, into the Blueprint and the arc draft's style notes, then proceed
+once confirmed.
 
 ## Phase 3: Draft Forward (Chapters 2 to N)
 
@@ -70,7 +72,7 @@ the chosen pilot model (no per-chapter critique or polishing loops). Keep two se
 linked from the state note (and note in the state note that resuming mid-arc
 needs `/creative-writing-skills:arc-loop` invoked again):
 
-- **Arc ledger:** chapter status, draft paths, working character-state deltas,
+- **Arc ledger:** chapter status, working character-state deltas,
   open setups/payoffs, **retcons logged forward**, working defaults, and
   placeholder names.
 - **Reader-knowledge log (separate file):** only facts the drafted pages state
@@ -80,11 +82,10 @@ needs `/creative-writing-skills:arc-loop` invoked again):
 Rules while drafting forward:
 
 - **Short beat note per chapter:** before each chapter, write a short beat note
-  in `.context/` beside its work-directory draft (`/creative-writing-skills:story-memory`
-  `resources/chapter-notes.md`), and copy only its POV-safe beats into the
-  writer's brief.
+  in `.context/` beside it (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`), and
+  copy only its POV-safe beats into the writer's brief.
 - **POV-clean writer briefs:** brief each chapter's `writer` per `/creative-writing-skills:story-memory`
-  from settled `kb/`, `prose`-mode clean copies of the approved Chapter 1 pilot
+  from settled `kb/`, `prose`-mode clean copies of the chosen Chapter 1 pilot
   (voice anchor) and the prior chapter, and relevant lines **copied from** the
   ledger (never pass the ledger or Blueprint path). Give exact link targets for
   any entity to link and tell `writer` not to open those pages.
@@ -121,8 +122,9 @@ Once the final chapter is drafted, run:
   explains when building the decision map.
 
 Refresh the work-directory `/creative-writing-skills:atlas` where installed. Do not silently polish the
-arc into committee prose. Hand the drafts back with an **author decision map**:
+arc into committee prose. Have `kb-lead` write the story pages the arc changes
+into the same draft, then hand it back with an **author decision map**:
 where the arc landed, the retcon list, open defects, working defaults and
 placeholder names invented along the way, the highest-leverage structural or
-taste calls, which chapters merit `/creative-writing-skills:writing-loop` or interactive revision next,
-and what is ready for `kb-lead` to promote into `kb/` once accepted.
+taste calls, and which chapters merit `/creative-writing-skills:writing-loop` or interactive revision
+next.

@@ -140,11 +140,11 @@ The kb records accepted prose and what the author has decided: what holds now,
 updated or removed whenever the author changes course. Durable external
 grounding and inspiration research lives in `kb/research/` (or the project's
 research folder), marked clearly as non-canon reference material so later
-chapters and sessions can reuse it. Draft iterations and critique reports stay
-in the work directory. Brainstorm options, proposals, and trials go where the
-project keeps planning notes, marked as proposals, or in the work directory
-when it has none. Extract the facts an accepted chapter establishes with
-`resources/fact-extraction.md`.
+chapters and sessions can reuse it. Story pages built on ideas nobody has said
+yes to go in a draft (`/creative-writing-skills:draft-separately`), critique reports stay
+in the work directory, and brainstorm options and proposals go where the project
+keeps planning notes, or in the work directory when it has none. Extract the
+facts an accepted chapter establishes with `resources/fact-extraction.md`.
 
 The work directory is the project's own work location if it has one, else the
 session's work directory if your runtime provides one, else `work/` in the
@@ -156,7 +156,7 @@ under whatever name fits the project):
 work/
   status.md              # current-state note: chapters, critique rounds, open questions, trials
   outline/               # arc- or book-level outlines; chapter outlines go in .context/ beside the chapter
-  drafts/                # draft iterations (v1, v2, etc.)
+  drafts/<name>/         # one folder per draft, laid out like the project (not in Meridian Flow)
   critique-reports/      # critic output for each round
   brainstorm/            # brainstorm captures and synthesis
 ```

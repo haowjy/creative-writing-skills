@@ -26,7 +26,7 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   when it spawns, in about three sentences: when to spawn it, what to pass, what
   comes back. The detail of what to pass, and what each agent may know, has one home, `skills/story-memory/resources/story-context.md`;
   descriptions point there. `kb-lead` belongs to `meridian-base`, so its fiction
-  brief is in `/story-workflow` § Record Accepted Work and Present.
+  brief is in `/story-workflow` § Record and Present.
 - **Meridian Flow overrides & model aliases.** Agent `models:` lists use
   Meridian model aliases (resolved via `meridian mars models aliases`).
   `reader-sim` declares `harness-overrides: { meridian-flow: { read: prose } }`

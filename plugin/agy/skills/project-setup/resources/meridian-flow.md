@@ -26,8 +26,8 @@ When `project-setup` is run inside an existing Flow Space:
   spoiler-free project conventions, chapter-write permissions, and early
   `kb/vocab.md` terms. Merge updates into the starter `AGENTS.md` without
   overwriting Flow's structure.
-- **Do not create `work/` or `scratch/` folders:** Flow auto-manages
-  `.meridian/scratch/`, and review reads leave inline comments out.
+- **Do not create `work/`, `scratch/`, or `drafts/` folders:** Flow auto-manages
+  `.meridian/scratch/` and has its own drafts (`/draft-separately`), and review reads leave inline comments out.
 
 ## First Creative Step
 

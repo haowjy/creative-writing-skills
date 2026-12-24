@@ -16,7 +16,9 @@ assumed when the brief didn't tell you):
     payoff elsewhere)? Judge quiet chapters beside neighbors.
   - *Causal grounding and practicality:* audit off-POV actors, obstacles,
     guards, bystanders, and logistics as if not cooperating with the scene's
-    mood. Flag causal gaps and causeless effects (skipped mechanisms between A
+    mood. For each turn, in an outline too, ask what the easy way out was
+    (knock, ask, leave) and why nobody took it: the real answer often makes a
+    better scene. Flag causal gaps and causeless effects (skipped mechanisms between A
     and B), trait–behavior or setting–event clashes (a character or setting
     violating its own established constraints), and world-model-breaking
     endings or ass-pulls (inventing a new cause or substitute profundity

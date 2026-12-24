@@ -196,7 +196,7 @@ flowchart TB
     Critic --> Lead
     Reader --> Lead
 
-    Lead --> KB["kb-lead + /story-memory (accepted work)"]
+    Lead --> KB["kb-lead + /story-memory (story pages)"]
 ```
 
 ### Active Agents
@@ -234,6 +234,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 | `worldbuilding` | Three world-fact states (established, withheld, open), explication & values contracts, concrete cultural/socioeconomic beliefs over bare labels, `common-knowledge.md` boundaries, consequence tests, offstage faction moves, ways to choose names and titles (`names-and-titles.md`), and linked working placeholder names |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
 | `rethink-spine` | Whole-stack story spine teardown mode-shift: fresh high-level `critic` + blind `reader-sim`, bedrock vs. inherited scaffolding, and 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
+| `draft-separately` | Which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat; loaded by `muse`, `spark`, and `press` |
 | `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), and [three-primitive chapter notes](#durable-memory--chapter-note-flow) + `clean_read.py` / `comment.py` (`resources/chapter-notes.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
@@ -248,8 +249,13 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 
 ## Durable Memory & Chapter Note Flow
 
-- **Working space vs. durable KB:** Unaccepted drafts, brainstorms, trial
-  directions, and critique reports stay in the work directory; chapter outlines
+- **Drafting separately:** work full of the agent's own choices happens in a named
+  draft that sits over the author's pages, and one yes takes the chapter, its
+  notes, and its story pages together (`/draft-separately`). In
+  Meridian Flow that is a Flow draft and Apply; on disk it is a folder laid out
+  like the project.
+- **Working space vs. durable KB:** Brainstorms, state notes, and critique
+  reports stay in the work directory; chapter outlines
   live in `.context/` beside their chapters (or the project's outline folder);
   `kb/` holds only accepted canon, character state, style files, vocab, durable
   non-canon `research/`, and logged craft issues.
