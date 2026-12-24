@@ -36,8 +36,8 @@ expense of the others breaks the page:
 Load only the resource the pass needs:
 
 - `resources/prose-modes.md`: production modes (fresh draft, revision, cold
-  redraft, bridge, alternate take, line polish) and inline comments (beat
-  comments while drafting, paragraph comments on finished prose, linking).
+  redraft, bridge, alternate take, line polish) and inline comments (chapter,
+  beat, and paragraph comments, linking).
   Read its opening rules and the section for your pass before writing.
 - `resources/pov-and-prose.md`: POV contracts (limited, multi-focal,
   omniscient, retrospective), psychic distance, exposition and withholding,

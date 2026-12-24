@@ -64,13 +64,15 @@ the comment early.
     each beat first (on an exploratory pass, add the comments right after
     drafting), cut dead stretches, and update the comments afterward.
   - **On a revision or line polish:** read each beat's comment *before* editing
-    so you see what it protects; comment or update only the beats you write or
-    change, delete comments of cut beats, and leave untouched beats intact.
-- **Above the paragraphs, once the author is happy with the draft:** check every
-  phrase for a job, and in prose you own, cut or replace wording that has none
-  ("adds rhythm" alone isn't a job). Keep that check to yourself, and comment
-  with what the author or a later reviser would want to know about the
-  paragraph. Skip one whose job is obvious.
+    so you see what it protects; comment or update only the beats and paragraphs
+    you write or change, delete the comments of what you cut, and leave the rest
+    intact.
+- **Above each paragraph, one for the paragraph,** from the first draft on: why
+  it's there and why it's worded that way, so the author can follow your choices
+  as they read. A quick run of one-line paragraphs, such as back-and-forth
+  dialogue, can share one. Check every phrase for a job as you go, and in prose
+  you own, cut or replace wording that has none ("adds rhythm" alone isn't a
+  job). When the wording changes, update its comment.
 - **Say what's fragile.** Where smoothing a line would give something away or
   break a later payoff, say so. Leave TKs and
   cut prose in a comment at the spot they belong to.

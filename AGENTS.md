@@ -55,7 +55,7 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   reader already doing for you?"). It is an untested hypothesis on whether a
   question triggers a better self-check than a statement; keep it until a
   side-by-side comparison settles it.
-- **Chapter `.context/` notes first, per-beat inline comments, and entity/context cross-linking are intentionally prescriptive**
+- **Chapter `.context/` notes first, beat and paragraph inline comments, and entity/context cross-linking are intentionally prescriptive**
   (`skills/story-workflow/SKILL.md`, `skills/writing-loop/SKILL.md`,
   `skills/creative-writing-craft/resources/prose-modes.md`,
   `skills/story-memory/resources/chapter-notes.md`,
@@ -71,8 +71,9 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   header comment under `# Title`, one comment above each beat (letting prose
   discovery win within confirmed beats and updating comments + fragile-line
   guards afterward; an exploratory pass may add its beat comments right after
-  drafting; paragraph comments come once the author is happy with the draft,
-  never on a first draft, and only where the job isn't obvious), higher-level
+  drafting), one comment above each paragraph from the first draft on (the
+  author reads them to follow the choices while deciding whether they like the
+  chapter, so don't hold them back until it's settled), higher-level
   entities always linked on first mention in prose (unless revealing an unrevealed
   identity) with structural/note links inside comments, and secret/future-twist
   links kept in `.context/` notes so POV-limited writers never see them. Prescribe where

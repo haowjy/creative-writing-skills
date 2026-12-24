@@ -256,7 +256,8 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 - **Three note primitives (`/story-memory`):** Inline comments (`<!-- ... -->`
   / `%% ... %%`) hold a top-of-chapter header comment under `# Title` (outline,
   chapter notes, POV/setting/style links) plus one folded block **above** each
-  beat naming its job, links, and fragile-line guards, and are stripped
+  beat and each paragraph saying why it's there, with links and fragile-line
+  guards, and are stripped
   automatically in Meridian Flow (`read: prose` on `reader-sim`, `read: focus`
   on `critic`) or via `clean_read.py` before `reader-sim`, `critic`, or
   `ai-checker`; `.context/` holds chapter- or folder-level working notes

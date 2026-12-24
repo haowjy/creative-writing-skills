@@ -131,11 +131,6 @@ showing the author first (`§ Show Each Draft`).
 
 ## Record Accepted Work and Present
 
-When the author is happy with a chapter's draft, add its paragraph comments
-(`/creative-writing-craft` `resources/prose-modes.md`) and carry straight on,
-listing any wording you changed, old beside new. In an `/arc-loop`, wait until
-they accept the drafted chapters.
-
 When the author accepts a chapter, record what it establishes (`/story-memory`),
 keeping style notes, prose baselines, and recurring craft issues apart from
 canon. Place the chapter, with its `.context/` notes, where the project allows
