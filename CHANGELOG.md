@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.17.22] - 2026-12-24
+
+- writing-principles: fit the style to the page, and don't open paragraphs by summing up
+- feat(creative-writing-craft): give every paragraph an inline comment from the first draft
+- feat(creative-writing-craft): paragraph comments say only what the paragraph doesn't show
+
 ## [0.17.21] - 2026-12-24
 
 - writing-principles: fit the style to the page, and don't open paragraphs by summing up
