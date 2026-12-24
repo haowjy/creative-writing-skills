@@ -67,10 +67,11 @@ the comment early.
     so you see what it protects; comment or update only the beats and paragraphs
     you write or change, delete the comments of what you cut, and leave the rest
     intact.
-- **Above each paragraph, one for the paragraph,** from the first draft on: why
-  it's there and why it's worded that way, so the author can follow your choices
-  as they read. A quick run of one-line paragraphs, such as back-and-forth
-  dialogue, can share one. Check every phrase for a job as you go, and in prose
+- **Above each paragraph, one for the paragraph,** from the first draft on. Say
+  only what the author can't see by reading it: why it's there, what it sets up
+  or relies on, why a wording has to stay. They're about to read the paragraph,
+  so retelling it doubles their reading and tells them nothing. A quick run of
+  one-line paragraphs, such as back-and-forth dialogue, can share one. Check every phrase for a job as you go, and in prose
   you own, cut or replace wording that has none ("adds rhythm" alone isn't a
   job). When the wording changes, update its comment.
 - **Say what's fragile.** Where smoothing a line would give something away or
