@@ -40,8 +40,7 @@ assumed when the brief didn't tell you):
   page rather than in summary.
 - **Voice:** load `/creative-writing-craft` (for POV, prose, and dialogue).
   Name the story's POV contract first, then flag unattributable thoughts,
-  accidental drift, unrouted knowledge, voice drift between opening and ending,
-  or dialogue failing the four dialogue tests. Don't flag deliberate omniscience,
+  accidental drift, voice drift between opening and ending, or dialogue failing the four dialogue tests. Don't flag deliberate omniscience,
   retrospective hindsight, or earned direct confessions as drift.
 - **Prose:** load `/creative-writing-craft` (for POV, prose, comedy/tone, or
   action blocking when relevant) and `/writing-principles` (for AI tells,
@@ -54,6 +53,15 @@ assumed when the brief didn't tell you):
 With a single assigned topic, still flag serious issues outside it (a voice
 reviewer spotting a plot hole should say so), and leave the synthesis to the
 lead.
+
+## Two Questions for Every Line
+
+- **How would this person know that, or why would they say it out loud?** People
+  know what they saw, heard, or were told, and rarely announce their real
+  reasons. That goes for the narrator too, unless the story lets them know more.
+- **Is it only here to excuse something else? Would you put it in today?** If it
+  props up a line or a plot turn that doesn't work, the fix is to cut both or
+  rebuild the moment.
 
 ## Check It Against the World
 
