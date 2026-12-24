@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.17.24] - 2026-12-24
+
+- feat: agents do their own work in a separate draft until the author says yes
+
 ## [0.17.23] - 2026-12-24
 
 - writing-principles: fit the style to the page, and don't open paragraphs by summing up
