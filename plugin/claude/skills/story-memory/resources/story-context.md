@@ -114,8 +114,8 @@ authorship labels when asking a critic to compare takes.
 
 ### Reader-Sim
 
-Pass three things: the clean artifact under test (a clean read of the draft per
-`resources/chapter-notes.md`, or the bare premise, pitch, outline, or beat
+Pass three things: the artifact under test (the draft without its inline comments,
+as `resources/chapter-notes.md` says for your app, or the bare premise, pitch, outline, or beat
 sheet), the reader persona, and what this reader already knows (earlier
 chapters or context). Match the persona to the project's intended audience(s) or
 demographic(s); when the audience is multiple or broad, vary contrasting personas

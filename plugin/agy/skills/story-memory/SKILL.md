@@ -66,9 +66,14 @@ Keep the three chapter note kinds separate: inline comments (`<!-- ... -->` or
 working notes, and `.comments/` margin threads. Follow `/worldbuilding` § Names
 and Working Placeholders for unchosen names.
 
-Open `resources/chapter-notes.md` when setting up chapter notes and links,
-giving a reviewer a chapter without its comments, leaving margin comments, or
-checking Meridian Flow note and link conventions.
+A blind reader or a critic reads a chapter without its inline comments. **In
+Meridian Flow, pass the chapter's own path and make no copy:** the `read` tool
+hides the comments from `reader-sim` and `critic` by itself. Everywhere else, pass
+a copy made with `clean_read.py`.
+
+Open `resources/chapter-notes.md` before making that copy, giving another agent a
+chapter without its comments, setting up chapter notes and links, leaving margin
+comments, or checking Meridian Flow note and link conventions.
 
 ## Keep It Linked and Findable
 
