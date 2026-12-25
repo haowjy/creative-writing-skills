@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- fix(story-memory, reader-sim, critic): in Meridian Flow, a blind reader or critic gets the chapter itself, whose read hides the author's inline comments, instead of a stripped copy
+- fix(story-review, reader-sim): a skipped paragraph number is a hidden comment, not missing story, and reviewers keep out of the shell
+
 ## [0.17.24] - 2026-12-24
 
 - feat: agents do their own work in a separate draft until the author says yes
