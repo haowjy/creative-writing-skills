@@ -27,9 +27,10 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   comes back. The detail of what to pass, and what each agent may know, has one home, `skills/story-memory/resources/story-context.md`;
   descriptions point there. `kb-lead` belongs to `meridian-base`, so its fiction
   brief is in `/story-workflow` § Record and Present.
-- **Meridian Flow overrides & model aliases.** Agent `models:` lists use
-  Meridian model aliases (resolved via `meridian mars models aliases`).
-  `reader-sim` declares `harness-overrides: { meridian-flow: { read: prose } }`
+- **Model names (`opus`, `neon`) and their descriptions come from [meridian-base-models](https://github.com/haowjy/meridian-base-models)**,
+  through meridian-base. Add a model or change its description there (`../meridian-base-models/AGENTS.md`), never
+  in a `[models]` table here.
+- **Meridian Flow overrides.** `reader-sim` declares `harness-overrides: { meridian-flow: { read: prose } }`
   (stripping inline comments and internal KB links for blind reads) and `critic`
   declares `harness-overrides: { meridian-flow: { read: focus } }` (stripping
   inline comments while keeping internal KB links visible for continuity

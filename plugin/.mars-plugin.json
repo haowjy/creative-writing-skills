@@ -10,8 +10,12 @@
       "commit": "a7049463d3f116d130491a0c07cfd4fb9229f8ac"
     },
     "meridian-base": {
-      "version": "0.35.9",
-      "commit": "fea8d3d9aad847f570a27b469b60c69b4673e82b"
+      "version": "0.35.10",
+      "commit": "6ee7faed305b9f455cc01aa98f82b4ed64255268"
+    },
+    "meridian-base-models": {
+      "version": "0.1.0",
+      "commit": "8b2c92e32ee8897f3bd8b8c084c053016f4bc45e"
     },
     "writing-sync": {
       "version": "0.2.1",
