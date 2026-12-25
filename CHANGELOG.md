@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.26] - 2026-12-25
+
 - `rethink-spine` now sets `model-invocable: false` (remains in `available` on `critic`, `muse`, and `spark`).
 - Added `correct` and `qi-layer` to `available` on `muse`, `spark`, and `press` (plus `knowledge-layers` on `muse` and `spark`), and `media-production` + `screen-and-sound-craft` to `available` on `muse` and `spark`.
 - Set `[package].repository` and rebuilt `plugin/` with Mars 0.52.3 so manifests emit `repository` and `.mars-provenance.json` maps bundled skills and agents to their source packages.
