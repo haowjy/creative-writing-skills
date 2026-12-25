@@ -57,13 +57,12 @@ Work in one separate draft from the first version to the last, and leave the
 author's own pages alone until they say yes (`/draft-separately`). Before you hand it back, bring the story pages it changes up to date in
 the same draft.
 
-Log each spawn and its reason in a state note in the work directory, prep clean
-copies of the same version before every review round, and don't edit the
-artifact while reviews are out:
+Log each spawn and its reason in a state note in the work directory, give every
+reviewer in a round the same version, and don't edit the artifact while reviews
+are out:
 
-- **Chapter or scene prose:** clean copies of the same version (`prose` mode
-  for blind `reader-sim`, `focus` mode for `critic`, which follows the links to
-  check facts; `/story-memory` `resources/chapter-notes.md`). When a
+- **Chapter or scene prose:** a clean read (`prose` for blind `reader-sim`, `focus`
+  for `critic`, which follows the links to check facts; `/story-memory` `resources/chapter-notes.md`). When a
   review calls a reaction stiff or plot-forced, run `character-sim` before
   repairing it.
 - **Outline or beat sheet:** a stripped copy to blind `reader-sim`, the full

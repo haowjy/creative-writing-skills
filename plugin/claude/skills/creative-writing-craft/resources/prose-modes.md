@@ -92,7 +92,7 @@ the comment early.
   comments, so later POV-limited writers never see them.
 
 `/creative-writing-skills:story-memory` (`resources/chapter-notes.md`) covers note placement, margin
-threads, and clean copies.
+threads, and clean reads.
 
 ## Fresh Draft
 

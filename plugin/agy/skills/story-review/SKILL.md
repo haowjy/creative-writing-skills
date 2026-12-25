@@ -34,9 +34,9 @@ author and the writer. For a first-time reader's criticism, use `/reader-sim`.
 Your notes file holds every finding, by topic. The memo says what you covered
 and the story style you judged by, ranks what matters most, and links to the
 notes. On a chapter, a finding about a passage also goes on that passage as a
-margin comment (`/story-memory` `resources/chapter-notes.md`). Work from your
-clean copy, and leave earlier comments and critics' notes unread so the judgment
-is your own.
+margin comment (`/story-memory` `resources/chapter-notes.md`). Work from the
+clean read you were given, and leave earlier comments and critics' notes unread
+so the judgment is your own.
 
 ## Edit Levels
 

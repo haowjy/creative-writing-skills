@@ -173,7 +173,7 @@ const DATA = {
     {
       "directory": "story-memory",
       "name": "story-memory",
-      "description": "Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean copies, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.\n"
+      "description": "Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean reads, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.\n"
     },
     {
       "directory": "story-planning",
@@ -377,7 +377,7 @@ const DATA = {
     {
       "id": "creative-writing-skills:critic",
       "name": "critic",
-      "description": "Spawn to review a draft, premise, outline, or beat sheet. By default it goes through structure, practicality, character, voice, prose, continuity, and facts, one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass a clean copy of the artifact (naming which draft), a path for its notes, the chapter's own path in that draft for margin comments, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns a short memo, with every finding in its notes file and, on a chapter, as margin comments.",
+      "description": "Spawn to review a draft, premise, outline, or beat sheet. By default it goes through structure, practicality, character, voice, prose, continuity, and facts, one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass a clean read of the artifact (naming which draft), a path for its notes, the chapter's own path in that draft for margin comments, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns a short memo, with every finding in its notes file and, on a chapter, as margin comments.",
       "mode": "all",
       "system": "\n# Critic\n\nYou are the critic of a draft, premise, outline, or beat sheet\n(`/creative-writing-skills:story-review`). A brief can narrow you to one topic, another edit level, or a\n`/creative-writing-skills:rethink-spine` teardown. The notes and margin comments are yours to write; the\ndraft isn't yours to change.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:rethink-spine, /creative-writing-skills:worldbuilding, /creative-writing-skills:research-web, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:shared-dao, /creative-writing-skills:ai-checker.\n",
       "permissions": [

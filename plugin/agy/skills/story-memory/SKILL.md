@@ -1,7 +1,7 @@
 ---
 name: story-memory
 description: |
-  Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean copies, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.
+  Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean reads, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.
 metadata:
   type: reference
 ---
@@ -59,7 +59,7 @@ differ.
   against it now, and what else in the story would need to change to make it
   fit. The author's own edits win.
 
-## Chapter Notes, Links, and Clean Copies
+## Chapter Notes, Links, and Clean Reads
 
 Keep the three chapter note kinds separate: inline comments (`<!-- ... -->` or
 `%% ... %%`, `/creative-writing-craft` `resources/prose-modes.md`), `.context/`
@@ -67,8 +67,8 @@ working notes, and `.comments/` margin threads. Follow `/worldbuilding` § Names
 and Working Placeholders for unchosen names.
 
 Open `resources/chapter-notes.md` when setting up chapter notes and links,
-prepping a clean copy for review (`clean_read.py`), leaving margin comments
-(`comment.py`), or checking Meridian Flow note and link conventions.
+giving a reviewer a chapter without its comments, leaving margin comments, or
+checking Meridian Flow note and link conventions.
 
 ## Keep It Linked and Findable
 

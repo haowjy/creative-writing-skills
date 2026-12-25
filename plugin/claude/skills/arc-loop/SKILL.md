@@ -86,10 +86,11 @@ Rules while drafting forward:
   in `.context/` beside it (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`), and
   copy only its POV-safe beats into the writer's brief.
 - **POV-clean writer briefs:** brief each chapter's `writer` per `/creative-writing-skills:story-memory`
-  from settled `kb/`, `prose`-mode clean copies of the chosen Chapter 1 pilot
-  (voice anchor) and the prior chapter, and relevant lines **copied from** the
-  ledger (never pass the ledger or Blueprint path). Give exact link targets for
-  any entity to link and tell `writer` not to open those pages.
+  from settled `kb/`, `prose` clean reads (`/creative-writing-skills:story-memory`
+  `resources/chapter-notes.md`) of the chosen Chapter 1 pilot (voice anchor) and
+  the prior chapter, and relevant lines **copied from** the ledger (never pass
+  the ledger or Blueprint path). Give exact link targets for any entity to link
+  and tell `writer` not to open those pages.
 - **Undecided lore and placeholder names:** write around undecided facts when
   you can; otherwise use the smallest working default, mark it in the ledger as
   yours, and list it in the decision map. For unchosen names, follow

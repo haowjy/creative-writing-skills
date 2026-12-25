@@ -1,4 +1,4 @@
-# Chapter Notes, Clean Copies, and Margin Comments
+# Chapter Notes, Clean Reads, and Margin Comments
 
 Meridian Flow and local Markdown repos share three kinds of chapter note. Keep
 each in its own place (durable cross-chapter facts still graduate to `kb/`, not
@@ -23,31 +23,41 @@ each in its own place (durable cross-chapter facts still graduate to `kb/`, not
   Flow, those are the links a checker can see), and update existing notes as the
   draft changes instead of adding a set per version.
 
-## Reading Clean Copies and Adding Margin Comments
+## Clean Reads
 
-Run these from the `story-memory` folder named when the skill loaded
-(`<skill-folder>`):
+A blind reader, a critic, and a POV-limited writer read a chapter without its
+inline comments. Use **`prose`** (comments out, internal links as plain text) for
+`reader-sim`, a craft, voice, or structure `critic`, `ai-checker`, and
+publishing; use **`focus`** (comments out, links kept) for an editorial or
+continuity `critic` or a `cold-reader`.
+
+**In Meridian Flow, pass the chapter's own path, in its draft, and make no clean
+copy.** The `read` tool leaves the comments out: `reader-sim` gets `prose` and
+`critic` gets `focus` by themselves. When another agent needs a clean read, or a
+`critic` needs `prose`, name the `format` in its brief. Have them open chapters
+with `read`, never the shell, which shows the comments.
+
+**Everywhere else,** make a throwaway copy with `clean_read.py`, in the
+`story-memory` folder named when the skill loaded (`<skill-folder>`), and pass
+the copy so the reviewer never opens the noted file. Fixes go into the noted
+chapter.
 
 ```bash
-python3 <skill-folder>/resources/clean_read.py ch01.md                                             # print prose view to stdout (default: strips notes, unwraps internal .md links)
-python3 <skill-folder>/resources/clean_read.py --mode focus ch01.md                                # print focus view to stdout (strips notes, keeps internal links)
-python3 <skill-folder>/resources/clean_read.py ch01.md -o <work-dir>/review/ch01.md                # write a throwaway clean copy (-o) for reader-sim, critic, or ai-checker
+python3 <skill-folder>/resources/clean_read.py ch01.md                                # prose, printed, to read it yourself
+python3 <skill-folder>/resources/clean_read.py --mode focus ch01.md                   # focus, printed
+python3 <skill-folder>/resources/clean_read.py ch01.md -o <work-dir>/review/ch01.md   # a copy to pass on
+```
+
+## Margin Comments
+
+Meridian Flow has a `comment` tool. Everywhere else, use `comment.py` (`-h`
+covers listing, replying, and resolving):
+
+```bash
 uv run <skill-folder>/resources/comment.py add ch01.md --quote "exact words" --body "Is he too cruel here?" --author muse
 ```
 
-- Print to stdout to read a noted chapter clean yourself; use **`-o`** to write
-  a throwaway clean file when passing a chapter to blind `reader-sim` (so it
-  never opens the raw noted file), `ai-checker`, or a parallel review council.
-- Use **`prose` mode** (default) for `reader-sim`, craft/voice/structure
-  `critic`, `ai-checker`, and publishing; use **`focus` mode** when an editorial
-  or continuity `critic` or a `cold-reader` needs clean text while still seeing
-  where links point.
-- The clean copy is thrown away after the review; fixes go into the noted
-  chapter.
-- `comment.py -h` covers listing, replying, and resolving. Copy quotes from
-  within one paragraph. Read open comments before revising a
+- Copy quotes from within one paragraph. Read open comments before revising a
   chapter.
 - A comment stays open until it's dealt with. Whoever fixes it replies with what
   changed and resolves it; one that needs the author's decision stays open.
-- Meridian Flow needs neither script: it has a built-in `comment` tool and reads
-  `reader-sim` in `prose` mode and `critic` in `focus` mode automatically.
