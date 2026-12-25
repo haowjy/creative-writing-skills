@@ -18,8 +18,8 @@ tolerance for ambiguity, and what this reader knows or should not know.
 Reserve *blind* for a fresh context given only the artifact under test (prose
 without its inline comments, or the bare pitch/outline/beat sheet itself), persona, and stated
 knowledge boundary. A blind read never gets author intent, your doubts, chat
-history, or inline drafting notes (skipped paragraph numbers mark where a read
-hid some; leave them hidden) — and when testing prose, never the outline
+history, or inline drafting notes (a skipped paragraph number is a hidden note,
+not missing story: don't open it, and don't open the draft in the shell) — and when testing prose, never the outline
 or beat sheet either. If author intent or drafting notes are already in
 context, restart in a clean context; if you cannot, label the report
 **non-blind**.

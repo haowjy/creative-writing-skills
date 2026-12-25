@@ -35,10 +35,12 @@ Your notes file holds every finding, by topic. The memo says what you covered
 and the story style you judged by, ranks what matters most, and links to the
 notes. On a chapter, a finding about a passage also goes on that passage as a
 margin comment (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`). Leave the author's
-inline comments, earlier margin comments and critics' notes unread, so the judgment is
-your own. In Meridian Flow your `read` hides inline comments, and skipped
-paragraph numbers mark where they were: don't open the chapter as `full` or in the
-shell to see them, unless your brief asks you to check the comments themselves.
+inline comments (`<!-- ... -->`, `%% ... %%`), earlier margin comments and critics' notes
+unread, so the judgment is your own. In Meridian Flow, open chapters only with
+`read`, which hides inline comments and says how many it left out: a skipped
+paragraph number is a comment, not missing story. The shell and `full` show them, so
+use neither on a chapter, counts included, unless your brief asks you to check the
+comments themselves.
 
 ## Edit Levels
 
