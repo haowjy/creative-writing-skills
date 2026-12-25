@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The bundled `websearch`, `webfetch` and `research-web` skills (meridian-base 0.35.12) use the built-in web search and page fetch first.
+
 ## [0.17.27] - 2026-12-25
 
 - Updated default model order for `writer` (`neon` -> `opus` -> `astra`, `carbon` on request), `critic` (`opus` -> `neon` -> `astra`, `carbon` on request), and `reader-sim` (`astra` -> `opus` -> `neon`).
