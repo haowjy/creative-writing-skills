@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "mars_version": "0.52.1",
+  "mars_version": "0.51.0",
   "plugin_name": "creative-writing-skills",
   "version": "0.17.24",
   "inputs_hash": "sha256:ea6ff06ea768e64d58616f1f7b6498396d11647f52ece320359d84d82b740fde",
