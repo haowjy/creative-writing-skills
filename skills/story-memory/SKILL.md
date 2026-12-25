@@ -28,7 +28,7 @@ differ.
   chapter changes go in its draft (`/draft-separately`).
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the
   project's planning notes, marked as proposals. The work directory keeps the
-  state note, reviews, and clean copies.
+  state note and reviews.
 - **External research and inspiration** (real-world history, primary sources,
   legends, domain mechanics, comparable works) live durably in the project's
   research folder (`research/` inside the story-notes folder, `kb/research/` in

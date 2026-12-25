@@ -2,7 +2,7 @@
 
 Meridian Flow runs this package inside a Space with built-in UI onboarding,
 agent routing, auto-managed scratch space (`.meridian/scratch/`), margin
-comments, and automatic prose-only reads for `reader-sim` and `critic`.
+comments, and automatic clean reads for `reader-sim` and `critic`.
 
 ## Adapting to a Flow-Onboarded Space
 

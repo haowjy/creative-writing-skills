@@ -27,9 +27,10 @@ each in its own place (durable cross-chapter facts still graduate to `kb/`, not
 
 A blind reader, a critic, and a POV-limited writer read a chapter without its
 inline comments. Use **`prose`** (comments out, internal links as plain text) for
-`reader-sim`, a craft, voice, or structure `critic`, `ai-checker`, and
-publishing; use **`focus`** (comments out, links kept) for an editorial or
-continuity `critic` or a `cold-reader`.
+`reader-sim`, a craft, voice, or structure `critic`, a POV-limited `writer`
+reading neighboring chapters, `ai-checker`, and publishing; use **`focus`**
+(comments out, links kept) for an editorial or continuity `critic` or a
+`cold-reader`.
 
 **In Meridian Flow, pass the chapter's own path, in its draft, and make no clean
 copy.** The `read` tool leaves the comments out: `reader-sim` gets `prose` and
