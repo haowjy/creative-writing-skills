@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.27] - 2026-12-25
+
 - Updated default model order for `writer` (`neon` -> `opus` -> `astra`, `carbon` on request), `critic` (`opus` -> `neon` -> `astra`, `carbon` on request), and `reader-sim` (`astra` -> `opus` -> `neon`).
 
 ## [0.17.26] - 2026-12-25
