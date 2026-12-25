@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "mars_version": "0.52.3",
+  "mars_version": "0.53.3",
   "plugin_name": "creative-writing-skills",
   "version": "0.17.26",
-  "inputs_hash": "sha256:e2a9dabb7a7c38034883d5a6331762522991058719ee743570a1a3ed9cc03a38",
+  "inputs_hash": "sha256:9c4f48998b4b904aa327b5d3c06e6ee9015d332702ff5edad8b0d73fdf215a4a",
   "dependencies": {
     "ai-checker": {
       "version": "0.1.1",
@@ -14,8 +14,8 @@
       "commit": "a9992bcd2d0388d0f0320a13495ab337d5d3b8b1"
     },
     "meridian-base-models": {
-      "version": "0.1.0",
-      "commit": "8b2c92e32ee8897f3bd8b8c084c053016f4bc45e"
+      "version": "0.1.1",
+      "commit": "c408fee62025ef99587875e995c260c341f6ddc2"
     },
     "writing-sync": {
       "version": "0.2.1",

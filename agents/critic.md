@@ -4,7 +4,8 @@ description: "Spawn to review a draft, premise, outline, or beat sheet. By defau
 models:
   - {model: opus, when: "Editorial taste, voice fit, and developmental judgment; watch safeguard refusals on dark scenes (Anthropic)."}
   - {model: neon, when: "Continuity, literal-sense, practicality, and step-back structural audits; holds its ground on dark scenes (Google)."}
-  - {model: astra, no-fallback: true, when: "Adversarial plot-hole, timeline, mystery, and magic-rule stress tests; pushes back hardest, high cost (OpenAI)."}
+  - {model: astra, when: "Plot holes, timelines, mystery, and magic-rule stress tests; pushes back hardest, high cost (OpenAI)."}
+  - {model: carbon, no-fallback: true, when: "On request, high cost: reading a whole book at once. Check its outside facts (Google)."}
   - {model: glm, when: "Blunt open-weight cross-family critique; verify external factual claims (open-weight)."}
   - {model: fable, no-fallback: true, when: "Deepest whole-arc and premise gut check, least prone to flattery; slow and expensive, watch dark-scene refusals (Anthropic)."}
   - {model: grok, no-fallback: true, when: "Bluntest anti-flattery first-pass editorial read; gives up valid notes when argued with (xAI)."}

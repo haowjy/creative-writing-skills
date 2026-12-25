@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Updated default model order for `writer` (`neon` -> `opus` -> `astra`, `carbon` on request), `critic` (`opus` -> `neon` -> `astra`, `carbon` on request), and `reader-sim` (`astra` -> `opus` -> `neon`).
+
 ## [0.17.26] - 2026-12-25
 
 - `rethink-spine` now sets `model-invocable: false` (remains in `available` on `critic`, `muse`, and `spark`).
