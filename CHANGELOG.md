@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- `rethink-spine` now sets `model-invocable: false` (remains in `available` on `critic`, `muse`, and `spark`).
+- Added `correct` and `qi-layer` to `available` on `muse`, `spark`, and `press` (plus `knowledge-layers` on `muse` and `spark`), and `media-production` + `screen-and-sound-craft` to `available` on `muse` and `spark`.
+- Set `[package].repository` and rebuilt `plugin/` with Mars 0.52.3 so manifests emit `repository` and `.mars-provenance.json` maps bundled skills and agents to their source packages.
+
 ## [0.17.25] - 2026-12-25
 
 - fix(story-memory, reader-sim, critic): in Meridian Flow, a blind reader or critic gets the chapter itself, whose read hides the author's inline comments, instead of a stripped copy

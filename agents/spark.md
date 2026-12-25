@@ -11,7 +11,7 @@ models:
 effort: medium
 skills:
   load: [spark, story-workflow, story-memory, draft-separately, creative-writing-craft, writing-principles]
-  available: [brainstorm, story-planning, worldbuilding, story-review, rethink-spine, first-principles, creative-research, research-web, atlas, swarm, ai-checker, llm-writing, shared-dao, grill, md-validation, writing-sync]
+  available: [brainstorm, correct, story-planning, worldbuilding, story-review, rethink-spine, first-principles, creative-research, research-web, atlas, swarm, ai-checker, llm-writing, shared-dao, grill, md-validation, knowledge-layers, qi-layer, writing-sync, media-production, screen-and-sound-craft]
 subagents: [brainstormer, cold-reader, explorer, session-miner, reader-sim, critic, character-sim, web-researcher, kb-lead, writer, subagent]
 tools:
   bash: allow

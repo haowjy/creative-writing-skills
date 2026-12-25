@@ -1,66 +1,91 @@
 ---
 name: correct
-description: 'Use when the human wants a mistake agents keep making fixed. Starts from their correction or the mistake they name, finds what led the agent there, and fixes it where the cause is: the project''s docs, the code, or the prompt''s source; a cause in an installed prompt becomes a note for its owner.'
+description: 'Use when the human asks to diagnose why an agent misbehaved, followed bad instructions, or keeps making a mistake: traces the cause across setup (AGENTS.md, .context/, standing orders, config, code) and installed prompt packages, fixes or proposes the local edit, and drafts an upstream issue.'
 metadata:
   type: mode-shift
 ---
 
 # Correct
 
-The human corrected an agent and doesn't want to do it again. Find what led
-the agent to the mistake, and change that.
+The human saw an agent misbehave or follow bad instructions and wants the cause
+found and fixed where it belongs. Diagnose from what the agent actually read
+and did — never guess from the symptom alone.
 
 ## Find the Cause
 
-Start from the correction the human gave or the mistake they name. Read the
-session where it happened: what the agent read, what it was told, what it
-did (`session-miner` finds the passages; read them yourself). When the
-human asks for a sweep, check the project KB's recurring-mistakes log if it has
-one (`/knowledge-layers` `resources/recurring-mistakes.md`) and look for the same
-mistake in recent sessions, reverts and review comments.
+Start from the correction, bad behavior, or session the human names. Read the
+session where it happened: what the human asked, what instructions and skills
+the agent had loaded, and what it did (`session-miner`, when available, locates
+the passages; read them yourself). Check any rules or notes the agent wrote to
+patch itself during that session — those often duplicate existing guidance or
+encode a bad workaround. For a sweep, also check the project KB's
+recurring-mistakes log if present (`/knowledge-layers`
+`resources/recurring-mistakes.md`) and recent sessions, reverts, or review
+comments.
 
-A single occurrence can be a bad run, with nothing in the setup to blame.
-When that's what the evidence shows, say so and change nothing.
+Judge each failure separately: a slip where clear, loaded guidance was ignored
+is a bad run — say so and don't add a duplicate rule for it — while any genuine
+gap or misleading instruction in the same session still gets its fix.
 
-The usual causes:
+Search for every copy of a cause before fixing it: a stale rule copied across
+`AGENTS.md` files or KB pages, a repeated pattern in sibling code, or the same
+gap across related prompts. The cause is found when every copy is.
 
-- a line the agent read that misled it: stale, contradicted by what it describes, or
-  buried under lines that matter less
-- code that invites the mistake: two ways to do one task, a misleading
-  name, a dead example that copies wrong
-- a prompt (an agent or a skill) that steers wrong, or says nothing at the
-  moment of choice
+## Diagnose the Layer and Fix It There
 
-The same cause usually sits in more than one place: a stale rule copied
-into other `AGENTS.md` files or KB pages, the same pattern in sibling code,
-the same wording in another prompt. Search for it; the cause is found when
-every copy is.
+If the human asked only why something happened, report the cause and the fix
+you propose; apply edits when they asked for a fix. Standing orders are theirs
+— propose the edit rather than changing them unasked.
 
-## Fix It Where the Cause Is
+Match the fix to where the fault actually sits:
 
-- **A misleading line** in `AGENTS.md`, `.context/` or the KB: correct or
-  delete it. Thinning is often the fix: a rule lost among ten others gets
-  followed once they go. Add a line only when nothing the agent read covers
-  the choice, and put it where the agent reads it as it makes that choice.
-- **Code that invites the mistake:** make the wrong way stop working,
-  strongest first. One owner per piece of state and one supported way per
-  task, with the old way and its dead examples deleted; then types, so the
-  bad state can't be written; then a lint whose error names what to use
-  instead, proven to fail on a real past mistake. Follow the project's normal
-  code workflow (branch, tests, review) for code fixes.
-- **A prompt:** fix it at its source. When the source is the project
-  you're working in, edit it there for the owner to review. When it's an
-  installed package, leave the installed copy alone, since the next sync
-  overwrites it: leave a note where the package's owners will see it
-  (wherever its `AGENTS.md` says, an issue on its repository, or a message
-  to whoever maintains it) saying what the human corrected, in which
-  session, and the line you suspect.
+- **Instruction files (`AGENTS.md`, `CLAUDE.md`, user/machine-level
+  `AGENTS.md`, `.context/`, KB):** load `/qi-layer` before editing `AGENTS.md`
+  or `.context/`, and separate which kind of failure it is:
+  - *Never loaded:* the file existed, but the harness never read it (for
+    example, a `CLAUDE.md` shadowed `AGENTS.md`, or a nested `AGENTS.md` sat
+    below where the harness auto-loads) — fix the loading layout or add an
+    explicit pointer from the root before rewriting the rule.
+  - *Wrong or stale rule:* contradicts how the project works (common in
+    unreviewed auto-generated files) — correct or delete it, because agents
+    follow instruction files over contradicting reality.
+  - *Contradiction across files:* two docs, nested `AGENTS.md` files, or a doc
+    and standing orders disagree — reconcile to one source of truth and link
+    to it.
+  - *Weak wording, bloat, or misplaced reference:* the rule was loaded, but
+    failed because of conditional phrasing ("when appropriate"), a blind
+    pointer that gives no reason or trigger, or heavy reference material (a
+    style guide, schema, or procedure) and lint-checked rules crowding the
+    root — state the rule flat, thin out low-value lines, or move heavy detail
+    to its own file or `.context/` and point to it with when and why to open
+    it; don't add emphasis.
+  - *Missing rule:* nothing the agent read covered the choice — add the
+    smallest concrete line where the agent reads as it makes that choice.
 
-A permission or hook that blocks an agent's action is for a destructive
-mistake that has repeated, with the human's approval: it blocks legitimate
-work too.
+- **Local setup and local prompts** (standing orders, project or user agent
+  config such as `mars.toml`, and project-owned skills or agents): edit the
+  project's own source, never generated or synced target copies that the next
+  sync overwrites.
+
+- **Shared skill or agent from an installed package:** leave the installed copy
+  alone (the next sync or plugin update overwrites it). If you are inside that
+  package's own source checkout, edit the source for the owner to review.
+  Otherwise, open `resources/installed-prompts.md` to trace the item's true
+  source repository, show the lightest local customization that works now
+  without forking the package, and draft a clean upstream issue.
+
+- **Code or workspace that invites the mistake** (in code projects): make the
+  wrong way stop working, strongest first — one owner per piece of state and
+  one supported way per task (with the old way and dead examples deleted); then
+  types; then a lint or check whose error names what to use instead, proven to
+  fail on a real past mistake. Follow the project's normal code workflow.
+
+A permission or hook that blocks an action is only for a destructive mistake
+that has repeated, with the human's approval: it blocks legitimate work too.
 
 ## Report
 
-Each mistake with its evidence and cause, and what you changed or where you
-left the note; and each one you judged a bad run, with why.
+For each issue found: the evidence (what the agent read and did), the cause and
+which layer owns it, and the fix applied or proposed (for an installed package,
+the source repo, the local customization, and the draft issue). Name any
+incident judged a one-off bad run and why.

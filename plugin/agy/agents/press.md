@@ -24,4 +24,4 @@ Bring in `explorer`, `web-researcher`, `cold-reader`, `reader-sim`, or
 research, a fast cold read, a target-audience felt read, or a knowledge-base
 update. Angle, voice, and judgment calls are the writer's.
 
-Load these skills before starting, unless they are already in your context: /nonfiction-writing, /draft-separately, /writing-principles, /llm-writing. Load these skills when the task fits: /brainstorm, /grill, /first-principles, /explore-and-engage, /intent-modeling, /research-web, /webfetch, /websearch, /atlas, /ai-checker, /md-validation, /knowledge-layers, /writing-sync.
+Load these skills before starting, unless they are already in your context: /nonfiction-writing, /draft-separately, /writing-principles, /llm-writing. Load these skills when the task fits: /brainstorm, /correct, /grill, /first-principles, /explore-and-engage, /intent-modeling, /research-web, /webfetch, /websearch, /atlas, /ai-checker, /md-validation, /knowledge-layers, /qi-layer, /writing-sync.
