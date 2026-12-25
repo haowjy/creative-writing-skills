@@ -1,9 +1,8 @@
 # TinyFish: a hosted backup search and fetch
 
 `tinyfish` is a hosted search and page-fetch service with its own CLI. Use it as a backup when
-SearXNG is down or `wfetch` has run out of methods on a public page, not as the default: every
-call is billed to the user's TinyFish account. Use it only where `tinyfish auth status` shows a
-key.
+SearXNG is down or `wfetch` has run out of methods on a public page. Use it only where
+`tinyfish auth status` shows a key.
 
 ```bash
 tinyfish search query "your query" --pretty                     # 10 results: title, URL, snippet
@@ -15,8 +14,9 @@ tinyfish wallet status --pretty                                   # balance and 
 
 Without `--pretty` the output is JSON (`.results[]` with `title`, `url`, and `snippet` or `text`).
 
-Search and fetch cost fractions of a cent per call (`tinyfish wallet status` lists current
-prices); check the balance before a large batch. `agent`, `research`, `dataset` and `monitor` cost
+On the free Hobby plan, search and fetch cost nothing up to an allowance the whole account
+shares; past it, or past the per-minute limit, calls return `429`. On the Builder plan every call
+is billed (`tinyfish wallet status` lists prices). Space out a large batch. `agent`, `research`, `dataset` and `monitor` cost
 cents to dollars per run: use them only when the user asks.
 
 ## Setup

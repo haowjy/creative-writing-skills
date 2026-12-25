@@ -1,11 +1,13 @@
 ---
 name: websearch
-description: 'Load when you need web search and the harness has none, or its results are blocked or thin: `wsearch` through SearXNG.'
+description: 'Use your built-in web search first. Load when you have none, or its results came back blocked or thin: `wsearch` through SearXNG.'
 metadata:
   type: reference
 ---
 
 # Web Search
+
+If you have a built-in web search, use it first. `wsearch` shares rate limits and monthly credits with every other agent on the machine, so keep it for when the built-in search is missing, blocked or thin.
 
 ```bash
 wsearch "rust async runtime comparison"

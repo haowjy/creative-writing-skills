@@ -1,11 +1,13 @@
 ---
 name: webfetch
-description: 'Load when you need a page''s content and the harness can''t fetch it (no fetch tool, blocked, or nearly empty): `wfetch` renders JavaScript and escalates past blocks.'
+description: 'Use your built-in page fetch first. Load when you have none, its result came back blocked or nearly empty, or you need the page''s exact text: `wfetch` renders JavaScript and escalates past blocks.'
 metadata:
   type: reference
 ---
 
 # Web Fetch
+
+If you have a built-in page fetch, use it first. Use `wfetch` when it is missing, blocked or nearly empty, or when you need the page's exact text and it returns a summary.
 
 ```bash
 wfetch <url>            # markdown, JavaScript rendered

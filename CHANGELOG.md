@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.28] - 2026-12-25
+
 - The bundled `websearch`, `webfetch` and `research-web` skills (meridian-base 0.35.12) use the built-in web search and page fetch first.
 
 ## [0.17.27] - 2026-12-25
