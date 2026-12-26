@@ -1,7 +1,13 @@
 # What People Are Into Right Now
 
 For a picture of the current moment: what is popular, what people are joking or arguing about, what
-readers are tired of. Every source shows one crowd, so take several and say whose view each is.
+readers are tired of. Every source shows one crowd, mostly young and online, so take several and say
+whose view each is. The sources below are a start: search for more that fit the culture and crowd
+you need. For how the rest of a society lives, use `society.md`.
+
+Name the thing itself, not its category. "Nostalgia is up" is no use. This is: "people lip-sync
+Gwyneth Paltrow's flat 'Not really' when their big news gets a shrug". Take one culture at a time, in
+its own language.
 
 ## Open feeds
 
@@ -18,21 +24,29 @@ Published for reading by programs, no key needed. Read each with `wfetch --no-ca
   a one-line description and category.
 - **Mastodon**: `https://mastodon.social/api/v1/trends/tags` and `/api/v1/trends/links`.
 
-## Closed platforms
+## People who track it
+
+Most countries have someone explaining new memes and slang. For example, Hello Fellow Kids and Know
+Your Meme (English), Trend A Word (Korean, `https://maily.so/trendaword`), the year-end ネット流行語100
+(Japanese). Marketing blogs list TikTok formats week by week, but often invent the sample captions.
+
+## Platforms
 
 - **TikTok**: <https://ads.tiktok.com/business/creativecenter/trends/home/pc/en> is its official
-  list of trending hashtags and videos. Agents get only a few entries, and the site bars AI
-  crawlers, so give the user the link to browse. Its trends often reach Instagram later.
-- **Instagram, YouTube, Pinterest, X**: their official lists don't load for agents. A third-party
+  list of trending hashtags and videos. If you can't open it, give the
+  user the link. Its trends often reach Instagram later.
+- **Instagram, YouTube, Pinterest, X**: use their official lists. A third-party
   roundup is a lead: label it `snippet` and name the roundup.
 - **Reddit and X opinion**: `social.md`.
 
 ## Stories
 
 - **Royal Road** (`/fictions/rising-stars`, `/fictions/best-rated`) and **Webnovel**
-  (`/ranking/novel/all_time/power_rank`) show what serial readers pick now. On Royal Road, read
-  rankings and story pages, one at a time; its `robots.txt` closes chapters and forums to AI
-  assistants.
+  (`/ranking/novel/monthly/power_rank` for this month's new books) show what serial readers pick
+  now. On Royal Road, read rankings and story pages, one at a time; its `robots.txt` closes chapters
+  and forums to AI assistants.
+- **Shōsetsuka ni Narō** (`https://yomou.syosetu.com/rank/list/type/monthly_total/`) and **Kakuyomu**
+  (`https://kakuyomu.jp/rankings/all/monthly`): Japan's web novels, with full blurbs.
 - What readers are tired of shows in discussion, not in rankings: search Reddit for it.
 
 ## Reading it

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "mars_version": "0.53.3",
+  "mars_version": "0.53.6",
   "plugin_name": "creative-writing-skills",
-  "version": "0.17.32",
+  "version": "0.17.33",
   "inputs_hash": "sha256:27f0b9e14325794d6ffad4cb4cde82b6b2247684e03d924d92326e92d46080ce",
   "dependencies": {
     "ai-checker": {
@@ -10,8 +10,8 @@
       "commit": "a7049463d3f116d130491a0c07cfd4fb9229f8ac"
     },
     "meridian-base": {
-      "version": "0.35.13",
-      "commit": "fa1858a58136fe9b6bdc672e5e9ea7128c9716cc"
+      "version": "0.35.14",
+      "commit": "22d6393566df2ab5c8762be30fc5bf7ae4a6cce4"
     },
     "meridian-base-models": {
       "version": "0.1.1",
@@ -23,7 +23,7 @@
     }
   },
   "files": {
-    "agy/.mars-provenance.json": "sha256:20c0c0be9ef0f2cd933b5add17f254d70c7901645fa6f6959a734159338fdb3b",
+    "agy/.mars-provenance.json": "sha256:f25c30e78b64ec67a9659b14413010daf62acbe3ad528d80677dfdc6df379440",
     "agy/agents/brainstormer.md": "sha256:9c01278590681518e8333092a3840ef0acad96f12b2beb1b69015e9cc96d7484",
     "agy/agents/character-sim.md": "sha256:4502025ebd246712c43937ad297b8191c238e55b4946a42a0c24dd90d39c72e6",
     "agy/agents/cold-reader.md": "sha256:13ad9d0c197021c3dc3a00739f5c4827e7b576adb96022c9f988978da946d8c3",
@@ -38,7 +38,7 @@
     "agy/agents/subagent.md": "sha256:8ba661fe2b46599baa080ca45d2a4a997fd6f6087f3f40bf8a18cd0b918ff044",
     "agy/agents/web-researcher.md": "sha256:9c8ef82aefef8ad0645977fdb5157a9c53d74a1b7f402708f11a0b28648ad458",
     "agy/agents/writer.md": "sha256:be88c2048a617d0f9a4008d81f6ae604a4ebe3aa75d0cd8b308482e7f3c3c668",
-    "agy/plugin.json": "sha256:1632c5736ae88706b84f063e9ce59f879d3dcadc11e3e9fb9caf6fffaa530aa1",
+    "agy/plugin.json": "sha256:709a4a2b743a831f7b2523e41641be8389c1801a9be5cf97571e8106d7153fa9",
     "agy/skills/ai-checker/.gitignore": "sha256:4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
     "agy/skills/ai-checker/SKILL.md": "sha256:d60e82c0d413dc13399261a9fb5c84c1ed927ede761b43ef894794bcde07f8d5",
     "agy/skills/ai-checker/resources/meld.md": "sha256:0c5607d8793c4251f578bc6e583ef5f3718f3a53af44007c0642c00f4e1f6855",
@@ -174,14 +174,15 @@
     "agy/skills/reader-sim/SKILL.md": "sha256:34abc1341f4e030257990f91e6ed050874a47fe6ac96a45354bb0356c85f4bda",
     "agy/skills/reader-sim/resources/fiction.md": "sha256:c890a49ba90853b1b144a6960bdf4d2c7acf3d3c14639fb0044013ee99e5bbba",
     "agy/skills/reader-sim/resources/nonfiction.md": "sha256:7820b41217260a8c4534e2e920c23d232ccea9fad37eaa9e944060c31fcb5ea6",
-    "agy/skills/research-web/SKILL.md": "sha256:cf5111cfed806711dbb3454d28b76cbb07e05a6deb59af6490ccecef361b4a41",
+    "agy/skills/research-web/SKILL.md": "sha256:59b731325d14a66d8512b72a75f3ef04e39c138088cbb4e7e3ef28d178981b84",
     "agy/skills/research-web/resources/archives.md": "sha256:13ae3d3f1bd1eea225bbd08a67b4d349b3e8b51d9f695c775c08288e7c22003f",
     "agy/skills/research-web/resources/deep-research.md": "sha256:32901f364b9f8df61c02ab6ac82b45121e1c1ce4dd82449d14b902f2eb24af1b",
     "agy/skills/research-web/resources/literature-review.md": "sha256:65229aaa0080daaf09677782f129c5547d998a154cac585f19a6b94d3ca0b5ff",
     "agy/skills/research-web/resources/model-behavior.md": "sha256:e48a7140ee404e83ea2efe5aa605acd4d1a31ffc6be089194dc5bc927268dce6",
     "agy/skills/research-web/resources/social.md": "sha256:1ef2b852ce866c1bead99fbba8e24f6f1e5485a84f93589dd64eac6a8f80e35f",
+    "agy/skills/research-web/resources/society.md": "sha256:b1108036ac7ca506933f930d500a1c26717b7e7befefb1eda97e0c8abd674203",
     "agy/skills/research-web/resources/software.md": "sha256:5ec34c9305ff0ea3f96193e27adc12b7f007b6c45b1b4d2f9896f7cd1fec048e",
-    "agy/skills/research-web/resources/trends.md": "sha256:9eeed2aa3727e6f206acfb1af8bfdf9bae915eb896604fc8efff0803a80c29ac",
+    "agy/skills/research-web/resources/trends.md": "sha256:07e412c5f818216edf61fd8124cb1ce2646210cea52698763077931345f94cf1",
     "agy/skills/rethink-spine/SKILL.md": "sha256:a57929e1dfb74ea28982c41d3ca5d73c94bf74a8f6bb50909b4ef3c0ac450572",
     "agy/skills/scene-blocking/SKILL.md": "sha256:4ae2f8da2ed96c2cb3a65817c665de3c99adecb2cd843639e940aa113afbfa96",
     "agy/skills/scene-blocking/resources/baku.md": "sha256:45fa10f4feab2e84542ee4501cf727729fa5706316163ced19ab4221f84603bf",
@@ -379,8 +380,8 @@
     "agy/skills/writing-sync/tests/test_unchanged.py": "sha256:9a995015896c35d1a2ed9e12df0b1ae5e3f345dd25d8005dcb83a009f11cfb07",
     "agy/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9",
     "agy/skills/zoom-out/SKILL.md": "sha256:a38ddbc4ff33148490d9a6cbde20221ff4035613a9c3d739f3b40c3903b94431",
-    "claude/.claude-plugin/plugin.json": "sha256:1632c5736ae88706b84f063e9ce59f879d3dcadc11e3e9fb9caf6fffaa530aa1",
-    "claude/.mars-provenance.json": "sha256:20c0c0be9ef0f2cd933b5add17f254d70c7901645fa6f6959a734159338fdb3b",
+    "claude/.claude-plugin/plugin.json": "sha256:709a4a2b743a831f7b2523e41641be8389c1801a9be5cf97571e8106d7153fa9",
+    "claude/.mars-provenance.json": "sha256:f25c30e78b64ec67a9659b14413010daf62acbe3ad528d80677dfdc6df379440",
     "claude/agents/brainstormer.md": "sha256:ac80b8de43a1d1b74f3e95f83a82a29f06df43e05fa26d5ea6a08c6bc6c34af8",
     "claude/agents/character-sim.md": "sha256:b0f8afb42c354def39f1e20522feb4da4db6311c5154a28454754d7c1567773c",
     "claude/agents/cold-reader.md": "sha256:48d00cb3dbb79dc4061cc95b3177200c19aa8f297a5104fc3c38b98ae07a0ec2",
@@ -530,14 +531,15 @@
     "claude/skills/reader-sim/SKILL.md": "sha256:34abc1341f4e030257990f91e6ed050874a47fe6ac96a45354bb0356c85f4bda",
     "claude/skills/reader-sim/resources/fiction.md": "sha256:c890a49ba90853b1b144a6960bdf4d2c7acf3d3c14639fb0044013ee99e5bbba",
     "claude/skills/reader-sim/resources/nonfiction.md": "sha256:7820b41217260a8c4534e2e920c23d232ccea9fad37eaa9e944060c31fcb5ea6",
-    "claude/skills/research-web/SKILL.md": "sha256:cf5111cfed806711dbb3454d28b76cbb07e05a6deb59af6490ccecef361b4a41",
+    "claude/skills/research-web/SKILL.md": "sha256:59b731325d14a66d8512b72a75f3ef04e39c138088cbb4e7e3ef28d178981b84",
     "claude/skills/research-web/resources/archives.md": "sha256:13ae3d3f1bd1eea225bbd08a67b4d349b3e8b51d9f695c775c08288e7c22003f",
     "claude/skills/research-web/resources/deep-research.md": "sha256:32901f364b9f8df61c02ab6ac82b45121e1c1ce4dd82449d14b902f2eb24af1b",
     "claude/skills/research-web/resources/literature-review.md": "sha256:65229aaa0080daaf09677782f129c5547d998a154cac585f19a6b94d3ca0b5ff",
     "claude/skills/research-web/resources/model-behavior.md": "sha256:e48a7140ee404e83ea2efe5aa605acd4d1a31ffc6be089194dc5bc927268dce6",
     "claude/skills/research-web/resources/social.md": "sha256:1ef2b852ce866c1bead99fbba8e24f6f1e5485a84f93589dd64eac6a8f80e35f",
+    "claude/skills/research-web/resources/society.md": "sha256:b1108036ac7ca506933f930d500a1c26717b7e7befefb1eda97e0c8abd674203",
     "claude/skills/research-web/resources/software.md": "sha256:5ec34c9305ff0ea3f96193e27adc12b7f007b6c45b1b4d2f9896f7cd1fec048e",
-    "claude/skills/research-web/resources/trends.md": "sha256:9eeed2aa3727e6f206acfb1af8bfdf9bae915eb896604fc8efff0803a80c29ac",
+    "claude/skills/research-web/resources/trends.md": "sha256:07e412c5f818216edf61fd8124cb1ce2646210cea52698763077931345f94cf1",
     "claude/skills/rethink-spine/SKILL.md": "sha256:d7cb36d4bae7657efeadf4a1c54fc557028c2f741f8e5c39a2778fd665b85577",
     "claude/skills/scene-blocking/SKILL.md": "sha256:abeae8180c1f789f85c21086ab18dc3f274a09074396f1951849ceea0210feae",
     "claude/skills/scene-blocking/resources/baku.md": "sha256:45fa10f4feab2e84542ee4501cf727729fa5706316163ced19ab4221f84603bf",
@@ -735,9 +737,9 @@
     "claude/skills/writing-sync/tests/test_unchanged.py": "sha256:9a995015896c35d1a2ed9e12df0b1ae5e3f345dd25d8005dcb83a009f11cfb07",
     "claude/skills/writing-sync/uv.lock": "sha256:fb68b9c104c1c15bca6dbe31e4468b3d463ba7da1c0b2cbe059159dfa8fa1eb9",
     "claude/skills/zoom-out/SKILL.md": "sha256:69ab6be00bb36c8184e1a69a9328dde98ee4f9e1d1d35bd937646d3afd06159d",
-    "opencode/.mars-provenance.json": "sha256:20c0c0be9ef0f2cd933b5add17f254d70c7901645fa6f6959a734159338fdb3b",
+    "opencode/.mars-provenance.json": "sha256:f25c30e78b64ec67a9659b14413010daf62acbe3ad528d80677dfdc6df379440",
     "opencode/index.mjs": "sha256:eba5cdf190f1bb22de590e9698f20c43f0b178edcf0dafab6aa75756b5363a81",
-    "opencode/package.json": "sha256:3697b58451387840d8c342d4573889d47d0dd76c43133fb615e1c0203895b001",
+    "opencode/package.json": "sha256:eff5e348a077daf1dae7609268c141dc653a1995c207259df69c162e2d954bb5",
     "opencode/skills/ai-checker/.gitignore": "sha256:4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
     "opencode/skills/ai-checker/SKILL.md": "sha256:d60e82c0d413dc13399261a9fb5c84c1ed927ede761b43ef894794bcde07f8d5",
     "opencode/skills/ai-checker/resources/meld.md": "sha256:0c5607d8793c4251f578bc6e583ef5f3718f3a53af44007c0642c00f4e1f6855",
@@ -873,14 +875,15 @@
     "opencode/skills/reader-sim/SKILL.md": "sha256:34abc1341f4e030257990f91e6ed050874a47fe6ac96a45354bb0356c85f4bda",
     "opencode/skills/reader-sim/resources/fiction.md": "sha256:c890a49ba90853b1b144a6960bdf4d2c7acf3d3c14639fb0044013ee99e5bbba",
     "opencode/skills/reader-sim/resources/nonfiction.md": "sha256:7820b41217260a8c4534e2e920c23d232ccea9fad37eaa9e944060c31fcb5ea6",
-    "opencode/skills/research-web/SKILL.md": "sha256:cf5111cfed806711dbb3454d28b76cbb07e05a6deb59af6490ccecef361b4a41",
+    "opencode/skills/research-web/SKILL.md": "sha256:59b731325d14a66d8512b72a75f3ef04e39c138088cbb4e7e3ef28d178981b84",
     "opencode/skills/research-web/resources/archives.md": "sha256:13ae3d3f1bd1eea225bbd08a67b4d349b3e8b51d9f695c775c08288e7c22003f",
     "opencode/skills/research-web/resources/deep-research.md": "sha256:32901f364b9f8df61c02ab6ac82b45121e1c1ce4dd82449d14b902f2eb24af1b",
     "opencode/skills/research-web/resources/literature-review.md": "sha256:65229aaa0080daaf09677782f129c5547d998a154cac585f19a6b94d3ca0b5ff",
     "opencode/skills/research-web/resources/model-behavior.md": "sha256:e48a7140ee404e83ea2efe5aa605acd4d1a31ffc6be089194dc5bc927268dce6",
     "opencode/skills/research-web/resources/social.md": "sha256:1ef2b852ce866c1bead99fbba8e24f6f1e5485a84f93589dd64eac6a8f80e35f",
+    "opencode/skills/research-web/resources/society.md": "sha256:b1108036ac7ca506933f930d500a1c26717b7e7befefb1eda97e0c8abd674203",
     "opencode/skills/research-web/resources/software.md": "sha256:5ec34c9305ff0ea3f96193e27adc12b7f007b6c45b1b4d2f9896f7cd1fec048e",
-    "opencode/skills/research-web/resources/trends.md": "sha256:9eeed2aa3727e6f206acfb1af8bfdf9bae915eb896604fc8efff0803a80c29ac",
+    "opencode/skills/research-web/resources/trends.md": "sha256:07e412c5f818216edf61fd8124cb1ce2646210cea52698763077931345f94cf1",
     "opencode/skills/rethink-spine/SKILL.md": "sha256:d7cb36d4bae7657efeadf4a1c54fc557028c2f741f8e5c39a2778fd665b85577",
     "opencode/skills/scene-blocking/SKILL.md": "sha256:4897f60bfc1f3e87b3ac36bd00a1f0b495a4f968d8a4d0ee4b6accd683cca952",
     "opencode/skills/scene-blocking/resources/baku.md": "sha256:45fa10f4feab2e84542ee4501cf727729fa5706316163ced19ab4221f84603bf",
@@ -1080,8 +1083,8 @@
     "opencode/skills/zoom-out/SKILL.md": "sha256:a38ddbc4ff33148490d9a6cbde20221ff4035613a9c3d739f3b40c3903b94431"
   },
   "root_files": {
-    ".claude-plugin/marketplace.json": "sha256:160a423ddaa8e22eeca120de1e5cdc767e0ae87dca45ab84e78cc770c241539f",
-    "package.json": "sha256:789ce331765d70988b13f3ed424f77cda65b602c3bd189ae2cb8c7386d908560"
+    ".claude-plugin/marketplace.json": "sha256:d89b5f427ab9e4dd95c8e548dd23c047f139d8d18a21f97239f742669b93de11",
+    "package.json": "sha256:3ef4bfb9854e6f2e12e925002e9be95aaa12505aaa0924e049d9af4ba91454a7"
   },
   "root_directories": [
     ".claude-plugin"

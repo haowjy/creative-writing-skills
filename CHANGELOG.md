@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.33] - 2026-12-26
+
 - The bundled `research-web` (meridian-base 0.35.14) covers how people live, by country, age and class, and names specific trends instead of categories.
 
 ## [0.17.32] - 2026-12-26

@@ -21,7 +21,8 @@ Open the resource that matches the question before your first search:
 - Papers: `resources/literature-review.md`
 - How a model or prompting technique behaves: `resources/model-behavior.md`
 - Forums and social platforms: `resources/social.md`
-- What is popular or trending now, and the current mood: `resources/trends.md`
+- What is popular or trending online now: `resources/trends.md`
+- How people live and what they argue about, by country, age and class (social trends): `resources/society.md`
 - Software docs and versions: `resources/software.md`
 - Archives and primary sources: `resources/archives.md`
 
