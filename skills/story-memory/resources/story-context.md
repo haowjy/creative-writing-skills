@@ -1,9 +1,6 @@
 # Story Context
 
-What to pass when you hand story work to another agent. Too little, and the
-writer invents facts that contradict canon or the critic misses a continuity
-break in a chapter it never saw. Too much, and secrets leak into the prose, a
-blind reader learns the plan, and brainstorms settle into what already exists.
+What to pass when you hand story work to another agent.
 
 ## Ways to Pass Context
 
@@ -30,8 +27,8 @@ Enough to stay in voice and on canon:
   as pushing the plot or an easy evening with the cast. Give no word count
   unless the author asked for one: a writer told a length writes to the number,
   not the scene.
-- **Effect and open calls:** what the prose should do to a reader, what to leave
-  ambiguous, and which parts of the plan are still trials.
+- **Effect and undecided choices:** what the prose should do to a reader, what
+  to leave ambiguous, and which parts of the plan are still trials.
 - **Inline comments and links:** follow `/creative-writing-craft`
   `resources/prose-modes.md` and `resources/chapter-notes.md`. For a revision,
   pass the chapter with its comments, so the writer sees the reasons in
@@ -70,22 +67,22 @@ to load `/character-sim` or `/worldbuilding`, whose lookup rules can send it
 into files you left out on purpose.
 
 Check what else the agent will see: inherited history, project instructions
-that load by themselves (`AGENTS.md`), and memory. Moving to an empty working
-folder does **not** stop most harnesses from injecting the project's
-`AGENTS.md`, so keeping plot summaries, twists, and hidden facts out of
-`AGENTS.md` is required for POV-isolated drafting — and for blind `reader-sim`
-outside Meridian Flow (Meridian Flow skips auto-loaded `AGENTS.md` for
-`reader-sim` and `character-sim`). Otherwise run the pass outside the project
-or label the output **not POV-isolated** / **non-blind**. Other drafts can
-simply be told where to look for background.
+that load by themselves (`AGENTS.md`), and memory. Most harnesses still inject
+the project's `AGENTS.md` regardless of working directory, so keep plot
+summaries, twists, and hidden facts out of `AGENTS.md` for POV-isolated
+drafting — and for blind `reader-sim` outside Meridian Flow (Meridian Flow
+skips auto-loaded `AGENTS.md` for `reader-sim` and `character-sim`). If
+`AGENTS.md` contains spoilers the agent must not see, run the pass outside the
+project or label the output **not POV-isolated** / **non-blind**. Drafts that
+don't need isolation can simply be told where to look for background.
 
 ### Critics
 
-A clean read of the draft (by name; `resources/chapter-notes.md`), or the
-premise, outline, or beat sheet, plus what
-this critic judges it against (all of it, unless the brief narrows the review to
-one topic), a fresh path for its notes, and, for a chapter, the chapter's own
-path in that draft for margin comments:
+The draft without its inline comments (as `resources/chapter-notes.md` says for
+your app) — or the premise, outline, or beat sheet — plus what this critic
+judges it against (all of it, unless the brief narrows the review to one
+topic), a fresh path for its notes, and, for a chapter, the chapter's own path
+in that draft for margin comments:
 
 - **Scene brief or outline** (for prose drafts) and the **author's intent**, to
   check whether the work did what it set out to do. Say when a chapter is meant
@@ -123,16 +120,13 @@ chapters or context). Match the persona to the project's intended audience(s) or
 demographic(s); when the audience is multiple or broad, vary contrasting personas
 across passes instead of averaging them. For an outline or beat sheet, pass a stripped copy
 holding only what happens, in order — cut scene purpose, intended reader
-questions, withheld facts, and confirmed/trial marks. Author intent, writer
-rationales, chat history, margin comments, prior review scores, round numbers, or
-verdicts stay out, and so does the doubt that made you run it — and when testing prose,
-outlines and beat sheets stay out too: a reader told what to look for is no
-longer blind. The value of the read is the gap between what you meant and what
-a stranger found, and a reader who knows the plan closes that gap for you.
-Check the doubt against its report yourself (load `/story-review` for weighing
-`reader-sim` signal). Outside Meridian Flow (where `reader-sim` skips
-auto-loaded `AGENTS.md`), check what else it will see (including injected
-`AGENTS.md`), as for writers above.
+questions, withheld facts, and confirmed/trial marks. Author intent, writer rationales, chat history, margin comments, prior review
+scores, round numbers, and verdicts stay out, and so does the doubt that made
+you run it — and when testing prose, outlines and beat sheets stay out too: a
+reader told what to look for is no longer blind. Check the doubt against its
+report yourself (load `/story-review` for weighing `reader-sim` signal).
+Outside Meridian Flow, `reader-sim` does not skip auto-loaded `AGENTS.md`, so
+check what else it will see as for writers above.
 
 ### Character-Sim
 

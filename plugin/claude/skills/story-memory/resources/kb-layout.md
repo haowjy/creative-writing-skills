@@ -97,10 +97,9 @@ example `../characters/<name>.md`).
 
 ### Starting Front Pages
 
-Adapt these basics to whatever layout and conventions the author wants — don't
-pre-fill empty sections or copy skill rules into `AGENTS.md`. A prose folder
-(`manuscript/`, `chapters/`) only needs its own `AGENTS.md` when the project
-has rules specific to that folder.
+Don't pre-fill empty sections or copy skill rules into `AGENTS.md`. A prose
+folder (`manuscript/`, `chapters/`) only needs its own `AGENTS.md` when the
+project has rules specific to that folder.
 
 Root `AGENTS.md`:
 
@@ -139,7 +138,7 @@ Write pages that work in isolation:
 - **Self-contained**: enough context that a reader doesn't need three
   other pages first
 - **Scannable**: headers, bullets, tables. Bold key terms on first use.
-- **Concrete**: specific quotes, chapter references, scene citations
+- **Concrete**: specific story quotes, chapter references, scene citations
 - **Current**: update when the story invalidates or extends what's here
 
 ## Vocab Pages
@@ -157,7 +156,7 @@ Each entry should include:
 - **Related pages**: the wiki or canon pages the term governs
 
 Resolve conflicts early. If two terms seem to name the same thing, pick the
-canonical form with the author or flag it in the report instead of carrying
+canonical form with the author or flag it in your reply instead of carrying
 both forward silently.
 
 ## When to Create vs Update
@@ -201,5 +200,6 @@ work/
 ```
 
 The author's direct edits are authoritative: when yours would conflict with
-theirs, say so instead of overwriting. Without a filesystem, return KB updates
-and the current-state note as text for the author to save.
+theirs, say so instead of overwriting. On hosts without file tools
+(claude.ai chat), return KB updates and the current-state note as text for the
+author to save.

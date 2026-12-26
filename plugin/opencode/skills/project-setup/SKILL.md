@@ -68,10 +68,10 @@ folders when already underway:
   - *Starting fresh (no samples yet):* capture rough voice feel (POV, tense,
     register, touchstones) and plan a short early voice-calibration scene so
     `kb/styles/` grows from real prose rather than abstract adjectives.
-- **Non-fiction / Article (`press`):** draft in `Draft.md` or `drafts/`,
+- **Non-fiction (`article`):** draft in `Draft.md` or `drafts/`,
   sourced research notes in `research/` (skip fiction folders like
   `characters/` and `timeline/`). Read any existing pieces for voice matching
-  and pair with `/creative-writing-skills:nonfiction-writing` (or `press`).
+  and pair with `/creative-writing-skills:nonfiction-writing` (or the `press` agent).
 - **World or setting:** `kb/characters/`, `kb/places/`, `kb/factions/`,
   `kb/timeline/`, `kb/rules/` (or adopt existing world folders), paired with
   `/creative-writing-skills:worldbuilding` to set explication and values contracts and any
@@ -86,8 +86,8 @@ the author?).
 
 Merge into (or draft) the project's instruction file (`AGENTS.md`, or an
 existing `CLAUDE.md`), keeping durable writer preferences distinct from
-project-specific conventions. Start with the basics and adapt to the author's
-setup — don't add empty placeholder sections or copy skill rules into it. Cover:
+project-specific conventions. Don't add empty placeholder sections or copy
+skill rules into it. Cover:
 
 - **About the writer** (skip if already stored in a personal/user `AGENTS.md`,
   as in Meridian Flow): experience, working style, and where they want help.
@@ -97,11 +97,11 @@ setup — don't add empty placeholder sections or copy skill rules into it. Cove
   `reader-sim` runs.
 - **About this project (spoiler-free):** kind of work, stage, intended
   audience(s) or demographic(s), and at most a back-cover blurb. Keep
-  `AGENTS.md` free of arc summaries, late-book plot
-  twists, and hidden antagonist secrets, because most agents — including
-  POV-scoped writers and critics (and blind `reader-sim` outside Meridian Flow)
-  — receive it automatically even from an empty working folder. Store plot overviews and hidden secrets in dedicated KB
-  or work files instead.
+  `AGENTS.md` free of arc summaries, late-book plot twists, and hidden
+  antagonist secrets, because most agents — including POV-scoped writers and
+  critics (and blind `reader-sim` outside Meridian Flow) — receive it
+  automatically. Store plot overviews and hidden secrets in dedicated KB or
+  work files instead.
 - **Layout, write boundary, style & vocab:** where prose and notes/KB live,
   who moves accepted drafts into the prose folder, active style files
   (`kb/styles/`) or voice goals, naming/POV conventions, and early canonical
@@ -126,8 +126,8 @@ git and optional source tags for planning notes, following
 `resources/local-projects.md`.
 
 Once approved, create only what's missing, and never overwrite the author's
-own decisions. On hosts without a filesystem (claude.ai), return
-the files as text to save.
+own decisions. On hosts without file tools (claude.ai chat), return the files
+as text to save.
 
 ## 4. Warm Handoff into the First Writing Step
 
@@ -144,6 +144,6 @@ how to continue in their environment:
   turn on `creative-writing-muse` for fiction or `nonfiction-writing` for
   non-fiction.
 
-Then open the creative door directly (*"Anything else I should know? Your idea,
-your style, where you're stuck"*) and move straight into their first real
+Then ask what they want to tackle first (*"Anything else I should know? Your
+idea, your style, where you're stuck"*) and move straight into their first real
 writing step.

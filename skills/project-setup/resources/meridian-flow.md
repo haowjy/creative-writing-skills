@@ -1,18 +1,13 @@
 # Meridian Flow
 
-Meridian Flow runs this package inside a Space with built-in UI onboarding,
-agent routing, auto-managed scratch space (`.meridian/scratch/`), margin
-comments, automatic clean reads for `reader-sim` and `critic`, and no
-auto-loaded `AGENTS.md` for `reader-sim` and `character-sim`.
-
 ## Adapting to a Flow-Onboarded Space
 
-Flow's built-in onboarding already collects the five onboarding answers
-(writing personal preferences to the user's Personal Space `AGENTS.md` and
-project details to the Space's root `AGENTS.md`) and scaffolds the matching
-template (`book`: `manuscript/` + `kb/`; `article`: `Draft.md` + `kb/research/`;
-`world`: `kb/characters/`, `kb/places/`, `kb/factions/`, `kb/timeline/`, `kb/rules/`;
-`script`: `episodes/` + `kb/`).
+Flow's built-in onboarding already collects every intake signal in `SKILL.md`
+except intended audience (writing personal preferences to the user's Personal
+Space `AGENTS.md` and project details to the Space's root `AGENTS.md`) and
+scaffolds the matching template (`book`: `manuscript/` + `kb/`; `article`:
+`Draft.md` + `kb/research/`; `world`: `kb/characters/`, `kb/places/`,
+`kb/factions/`, `kb/timeline/`, `kb/rules/`; `script`: `episodes/` + `kb/`).
 
 When `project-setup` is run inside an existing Flow Space:
 
@@ -24,11 +19,12 @@ When `project-setup` is run inside an existing Flow Space:
   audience(s) or demographic(s) (in the Space's `AGENTS.md`), optional author
   demographic or lived background (in `kb/styles/` or Personal Space `AGENTS.md`
   so blind `reader-sim` stays clean), voice samples and `kb/styles/` generation,
-  spoiler-free project conventions, chapter-write permissions, and early
-  `kb/vocab.md` terms. Merge updates into the starter `AGENTS.md` without
-  overwriting Flow's structure.
+  spoiler-free project conventions, who moves accepted drafts into the prose
+  folder, and early `kb/vocab.md` terms. Merge updates into the starter
+  `AGENTS.md` without overwriting Flow's structure.
 - **Do not create `work/`, `scratch/`, or `drafts/` folders:** Flow auto-manages
-  `.meridian/scratch/` and has its own drafts (`/draft-separately`), and review reads leave inline comments out.
+  `.meridian/scratch/` and has its own drafts (`/draft-separately`), and review
+  reads leave inline comments out.
 
 ## First Creative Step
 

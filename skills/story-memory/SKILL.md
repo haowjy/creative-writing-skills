@@ -26,13 +26,13 @@ differ.
   folders live in `AGENTS.md` when unrecorded or moved.
 - **Keep root `AGENTS.md` short, current, and spoiler-free.** Record lasting
   project-wide direction and conventions the author sets (audience, feel,
-  POV/spelling rules, per-project boundaries, links to active style or vocab
-  files), rewriting or deleting lines when they change their mind and deferring
-  to whatever structure they want. Keep story canon, character/world facts, and
-  plot twists in the story notes, not root `AGENTS.md`, because most agents load
-  it automatically, including ones that draft or critique.
-- **Canon holds only what the author accepted.** Story pages an unaccepted
-  chapter changes go in its draft (`/draft-separately`).
+  POV/spelling rules, content or write boundaries, links to active style or
+  vocab files), rewriting or deleting lines when they change their mind. Keep
+  story canon, character/world facts, and plot twists in the story notes, not
+  root `AGENTS.md`, because most agents load it automatically, including ones
+  that draft or critique.
+- **Canon holds only what the author accepted.** Keep canon edits driven by an
+  unaccepted chapter in that chapter's draft (`/draft-separately`).
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the
   project's planning notes, marked as proposals. The work directory keeps the
   state note and reviews.
@@ -56,9 +56,9 @@ differ.
   "decided"), and give their reason if they gave one. When they change their
   mind, rewrite or delete the line. A reaction to one scene isn't a rule for the
   story. What they've decided goes on the page for its character, place, or arc;
-  maybes and trials go in the planning note that page links to. Leave out quotes
-  and session IDs, and link to their message where that link will still open
-  later.
+  maybes and trials go in the planning note that page links to. Leave out chat
+  quotes and session IDs, and link to their message where that link will still
+  open later.
 - **Keep the conversation out of the page.** Call them "the author", never by
   name. Check what you wrote against `/llm-writing` § Conversational Bleed. Once the author has moved on from a
   reference page you added or rewrote, have a `cold-reader` read it
@@ -102,9 +102,11 @@ comments, or checking Meridian Flow note and link conventions.
 ## Context Scoping
 
 Leave secrets and facts the POV character (or the narrator, in omniscient or
-retrospective stories) shouldn't know yet out of writer briefs, and keep outlines,
-intent, and prior review scores out of blind `reader-sim` and fresh `critic`
-briefs. Open `resources/story-context.md` before briefing any subagent.
+retrospective stories) shouldn't know yet out of writer briefs. Keep outlines
+and author intent out of blind `reader-sim` briefs, and keep prior review
+scores, verdicts, and notes on the same artifact out of both `reader-sim` and
+fresh `critic` briefs. Open `resources/story-context.md` before briefing any
+subagent.
 
 ## Resources
 
