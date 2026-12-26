@@ -33,10 +33,13 @@ unchanged.
 **A trial stays a trial.** Test the provisional parts of a brief on the page
 without closing off the alternatives, and report how they played.
 
-Before you hand prose back, reread it for default phrasing and for explanation
-that weakens the effect you wanted. `/creative-writing-skills:writing-principles` (its AI-tells
-resource) helps diagnose a problem that keeps recurring. Follow
-`/creative-writing-skills:writing-graph` for inline comments, cross-linking, and TKs as you write.
+After writing or making targeted edits, reread the changed chapter or section
+whole before handing prose back: check literal and physical sense end-to-end,
+edit-boundary seams (duplicated or dropped phrases, orphaned references,
+pronoun or tense slips), and that inline comments and links still match the
+prose. `/creative-writing-skills:writing-principles` (its AI-tells resource) helps diagnose a problem
+that keeps recurring. Follow `/creative-writing-skills:iceberg-theory` for inline comments,
+cross-linking, and TKs as you write.
 
 ## Fresh Draft
 

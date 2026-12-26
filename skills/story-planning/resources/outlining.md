@@ -37,35 +37,37 @@ information inside a scene already doing work.
 ## Writing an Outline
 
 An outline is a blueprint a writer drafts from: specific enough to build on,
-loose enough to leave sentence craft to the draft. Write structure, not prose.
-Read existing outlines, character state, timeline, and prior chapters first so
-new beats don't contradict established canon.
+loose enough to leave sentence craft to the draft. Write terse structural
+events, never pre-drafted prose. Read existing outlines, character state,
+timeline, and prior chapters first so new beats don't contradict established
+canon.
 
-Each beat carries:
+Keep planning depth bounded to at most **two levels above prose**:
 
-- What the scene is for (what it gives the reader, and its pacing style where
-  it differs from the outline's default)
-- What happens, in order, with the emotional register and trajectory
-- Character state going in and going out (what changed, if anything)
-- Information the reader gains, what stays withheld, and what the reader knows
-  that the characters don't
-- Intended reader questions, where the scene runs on curiosity or suspense (so
-  blind `reader-sim` can be compared against what you meant)
-- Setup and payoff links to other scenes
-- Confirmed vs. trial status for anything provisional, so a writer never treats
-  a trial as settled canon
+1. **Partial book or arc spine (ending optional):** major turns, character
+   trajectories, and world invariants across chapters, written only as far as
+   the author knows it.
+2. **Chapter and scene beats (written just-in-time before drafting the
+   chapter):** what happens in each scene, in order. **Stop outlining here** —
+   never recurse into sub-beats or paragraph-by-paragraph plans, which turn the
+   draft into a mechanical checklist and crowd out live discovery.
 
-Use inline Mermaid diagrams where they clarify tangled dependencies.
+Follow `/iceberg-theory` § Inline Comments on outlines: terse events in order
+with entity/KB links on the surface; beat jobs, pacing style, character state
+in/out, withheld facts, intended reader questions, setup/payoff links, and
+confirmed vs. trial status in inline comments above each act, chapter, or beat
+(with dependency diagrams and setup/payoff lists in a separate `.context/`
+note).
 
-**Make beats and setup/payoff threads linkable.** Give each beat and
-setup/payoff thread its own short heading, and keep the wording stable: inline
-comments in the chapter link to the heading's slug (`#the-locked-door`). If you
-rename a heading, update the links (`/writing-graph`).
+**Make beats linkable.** Give each beat its own short heading, named for what
+happens (not what it sets up), and keep the wording stable: inline comments in
+the chapter link to the heading's slug (`#the-locked-door`). If you rename a
+heading, update the links (`/iceberg-theory`).
 Default to Markdown outlines (`.context/<ch>-outline.md` or the project's
-outline folder), formatted to attach per `/writing-graph`; where `/atlas` is installed and the chapter is
+outline folder), formatted to attach per `/iceberg-theory`; where `/atlas` is installed and the chapter is
 structurally dense or the author asks for a browsable visual map, build a
 `.context/<ch>-outline.html` atlas with `{#id}` cards for beats and
-setup/payoff threads.
+setup/payoff threads (pass `reader-sim` the Markdown outline, not the atlas).
 
 **Premise and practicality check:** before handing beats to a writer, test that
 off-POV actors, obstacles, and logistics hold up under skeptical scrutiny

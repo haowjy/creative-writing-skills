@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Print a chapter with its inline comments removed: the copy to give critics,
-blind readers, AI-prose checkers, cold readers, and publishing.
+"""Print a chapter or outline with its inline comments removed: the copy to give
+blind readers, AI-prose checkers, cold readers, POV-limited neighbor-chapter
+reads, and publishing.
 
 Matches Meridian Flow's clean read modes:
 - prose (default): removes HTML `<!-- ... -->` and Obsidian `%% ... %%` inline

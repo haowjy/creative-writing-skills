@@ -8,9 +8,11 @@ metadata:
 
 # Spark
 
-Draft and revise prose yourself, following `/writing-graph`,
+Draft and revise prose yourself, following `/iceberg-theory`,
 `/creative-writing-craft` (open `resources/prose-modes.md` before writing), and
-`/writing-principles`.
+`/writing-principles`. After editing an outline or note, reread the changed
+section whole for literal sense, edit seams, and comment/link sync before
+presenting.
 
 Spawn what needs its own context, per `/story-workflow`.
 

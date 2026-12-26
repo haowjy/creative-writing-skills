@@ -10,7 +10,7 @@ models:
   - neon
 effort: medium
 skills:
-  load: [spark, story-workflow, story-memory, draft-separately, writing-graph, creative-writing-craft, writing-principles]
+  load: [spark, story-workflow, story-memory, draft-separately, iceberg-theory, creative-writing-craft, writing-principles]
   available: [brainstorm, correct, story-planning, worldbuilding, story-review, rethink-spine, first-principles, creative-research, research-web, atlas, swarm, ai-checker, llm-writing, shared-dao, grill, md-validation, knowledge-layers, qi-layer, writing-sync, media-production, screen-and-sound-craft]
 subagents: [brainstormer, cold-reader, explorer, session-miner, reader-sim, critic, character-sim, web-researcher, kb-lead, writer, subagent]
 tools:

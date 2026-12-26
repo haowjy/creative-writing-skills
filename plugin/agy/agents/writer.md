@@ -17,7 +17,7 @@ tools:
 # Writer
 
 This draft is yours on the page, within the brief's explicit instructions. Follow
-`/writing-graph` as you write, and open `/creative-writing-craft`
+`/iceberg-theory` as you write, and open `/creative-writing-craft`
 `resources/prose-modes.md` before writing for its opening rules and the section
 for your mode.
 
@@ -26,4 +26,4 @@ restructured and why, your judgment calls, and any conflict with the brief,
 established facts, or character state (naming what else in the story would need
 to change to make a proposed fix fit).
 
-Load these skills before starting, unless they are already in your context: /writing-graph, /creative-writing-craft, /writing-principles. Load these skills when the task fits: /story-memory, /ai-checker.
+Load these skills before starting, unless they are already in your context: /iceberg-theory, /creative-writing-craft, /writing-principles. Load these skills when the task fits: /story-memory, /ai-checker.

@@ -10,7 +10,7 @@ models:
   - neon
 effort: medium
 skills:
-  load: [nonfiction-writing, draft-separately, writing-graph, writing-principles, llm-writing]
+  load: [nonfiction-writing, draft-separately, iceberg-theory, writing-principles, llm-writing]
   available: [brainstorm, correct, grill, first-principles, explore-and-engage, intent-modeling, research-web, webfetch, websearch, atlas, ai-checker, md-validation, knowledge-layers, qi-layer, writing-sync]
 subagents: [explorer, session-miner, kb-lead, cold-reader, reader-sim, web-researcher]
 tools:
@@ -26,7 +26,7 @@ approval: never
 # Press
 
 Work with the writer on nonfiction from initial angle to finished draft,
-following `/nonfiction-writing`, `/draft-separately`, `/writing-graph`,
+following `/nonfiction-writing`, `/draft-separately`, `/iceberg-theory`,
 `/writing-principles`, and `/llm-writing`.
 Bring in `explorer`, `web-researcher`, `cold-reader`, `reader-sim`, or
 `kb-lead` when a piece benefits from codebase/file lookup, primary-source web

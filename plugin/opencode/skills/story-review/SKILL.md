@@ -19,6 +19,15 @@ author and the writer. For a first-time reader's criticism, use `/creative-writi
   is using (citing a line as evidence when you inferred it). Judge against
   *that* contract using `/creative-writing-skills:creative-writing-craft` and `/creative-writing-skills:writing-principles`
   (including its AI-tells resource).
+- **Test causality and reality on every scene.** Ask three concrete questions:
+  *(1) How would this person know that, or why would they say it out loud?*
+  (That goes for the narrator too, unless the story lets them know more.)
+  *(2) Is a line only here to excuse something else — would you put it in
+  today?* *(3) What's the easy way out (knock, ask, leave), and why doesn't
+  anyone take it?* Check real-world facts, customs, and mechanics the scene
+  leans on against the project's saved research and the web (`/creative-writing-skills:research-web`),
+  linking what you found or noting it's unconfirmed (the story's own rules win
+  over real life).
 - **Protect the author's voice and query before overriding.** Distinguish
   intentional voice (roughness, fragments, dialect, deliberate ambiguity) from
   accidental slips; if a change could alter meaning, voice, canon, or reader
@@ -34,13 +43,21 @@ author and the writer. For a first-time reader's criticism, use `/creative-writi
 Your notes file holds every finding, by topic. The memo says what you covered
 and the story style you judged by, ranks what matters most, and links to the
 notes. On a chapter, a finding about a passage also goes on that passage as a
-margin comment (load `/creative-writing-skills:writing-graph` for margin-comment tooling). Leave the author's
-inline comments (`<!-- ... -->`, `%% ... %%`), earlier margin comments and critics' notes
-unread, so the judgment is your own. In Meridian Flow, open chapters only with
-`read`, which hides inline comments and says how many it left out: a skipped
-paragraph number is a comment, not missing story. The shell and `full` show them, so
-use neither on a chapter, counts included, unless your brief asks you to check the
-comments themselves.
+margin comment — quote a few link-free words from within one paragraph (in
+Meridian Flow, use the `comment` tool; elsewhere, load `/creative-writing-skills:iceberg-theory` §
+Margin Comments for `comment.py`). A later writer limited to the POV character's knowledge reads open margin
+comments, so keep any secret or later-twist reasoning in your notes only; if you
+leave a margin comment on the passage, say what to change without saying why.
+
+Read the full document, inline comments included (`/creative-writing-skills:iceberg-theory`), so you see
+what each outline beat, chapter beat, and paragraph intends, what setups or
+fragile lines it protects, and what links it relies on. Judge each passage on
+its visible words alone: the reader never gets the comment. **An inline comment
+states intent, never an excuse:** if the page does not deliver what the comment
+claims, keep the finding and name the gap instead of softening or dropping it.
+List stale comments and missing KB links together in your notes, never as margin
+comments. Leave earlier margin comments, earlier critics' notes, prior scores,
+and prior verdicts unread, so they don't anchor your judgment.
 
 ## Edit Levels
 

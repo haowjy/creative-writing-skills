@@ -99,10 +99,14 @@ ask: after a line edit, extra catches fit in a line.
 Before drafting a planned chapter or major scene, make sure it has a beat
 outline: use the existing one, or research it (§ Research the Story) and write
 it in the chapter's `.context/` note first (`/creative-writing-skills:story-planning`
-`resources/outlining.md`, `/creative-writing-skills:writing-graph`). Go
+`resources/outlining.md`, `/creative-writing-skills:iceberg-theory`). When the author is planning a book
+or arc, outline that first, only as far as they know it, and run its independent
+checks before expanding it into chapters. Stop outlining at terse scene beats —
+never pre-draft prose or expand into paragraph-by-paragraph checklists. Go
 straight on to the draft unless the outline needs a choice only the author can
-make; mark beats you chose as trials. After reading the draft, update the
-outline to match what you keep.
+make; mark beats you chose as trials. After reading the draft, fold what the
+chapter discovered and any retroactive setups ("retro-plants") back into the
+outline.
 
 Always hand prose to a fresh-context `writer` when a clean context is the point:
 cold redrafts that shouldn't be pulled back toward the old draft, scenes where
@@ -122,11 +126,17 @@ plot-forced or a relationship feels flat.
 
 ## Independent Checks and Stuck Loops
 
-Open `resources/review-and-stuck.md` before commissioning independent checks
-(blind `reader-sim`, `critic`, `character-sim`) or when work is stuck (two
-rejected takes, a blind-reader miss you already revised for, ideas circling one
-axis, or excuses piling up). Never rewrite from a check's findings without
-showing the author first (`§ Show Each Draft`).
+Spawn blind `reader-sim` (`prose` clean read) and `critic` (full artifact,
+inline comments included) proactively on premises, arc outlines, story-turning
+chapter outlines, and substantial new prose — and skip spawns on routine chapter
+outlines and minor line tweaks. Open `resources/review-and-stuck.md` for model
+pairing, weighing reports, and stuck-loop moves (two rejected takes, a
+blind-reader miss you already revised for, ideas circling one axis, or excuses
+piling up). In a draft you haven't shown yet, fix unambiguous mechanical or literal defects
+a check caught (typos, edit-boundary seams, broken links, or literal
+contradictions with one clear fix) and report what you fixed in a line; leave
+every rewrite touching taste, voice, structure, or canon for the author's call
+(`§ Show Each Draft`).
 
 ## Record and Present
 
@@ -139,5 +149,5 @@ draft and the pages, and have it touch nothing else.
 
 When showing a draft, say where it is, what changed and what to look at, then the
 calls waiting on them—and in Meridian Flow (or projects that use `.comments/` margin
-threads), anchor each call on its line as a margin comment too (`/creative-writing-skills:writing-graph`).
+threads), anchor each call on its line as a margin comment too (`/creative-writing-skills:iceberg-theory`).
 If the draft changes recorded character state, say so.

@@ -34,8 +34,8 @@ human writing cognition and book publishing already solve it.
   `reader-sim` into separate sessions turns self-review into external review.
 - **Draft first, evaluate second:** David Galbraith's dual-process model shows
   discovery drafting conflicts with rhetorical evaluation. `writer` commits to
-  a full take in flow without second-guessing every clause; `critic` and
-  `reader-sim` evaluate the clean result afterward.
+  a full take in flow without second-guessing every clause; `critic` (full, with
+  inline comments) and `reader-sim` (clean prose) evaluate the result afterward.
 
 ### 2. Information Firewalls
 
@@ -207,7 +207,7 @@ flowchart TB
 | `spark` | Solo-drafting fiction partner: drafts and revises prose inline via `/spark` while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) |
 | `press` | Nonfiction partner across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces |
 | `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
-| `critic` | Reviews a clean draft, premise, outline, or beat sheet, one topic at a time (structure, character, voice, prose, continuity, facts), writing notes and margin comments as it goes; a brief can narrow it to one topic or edit level |
+| `critic` | Reviews a full draft, premise, outline, or beat sheet (with inline comments intact), one topic at a time (structure, character, voice, prose, continuity, facts, and intent vs. execution), writing notes and margin comments as it goes; a brief can narrow it to one topic or edit level |
 | `reader-sim` | Blind critic strictly from the reader's point of view: first read of a draft, bare pitch, or stripped outline as a target persona (zero craft/AI-tell skills, zero intent or doubts) |
 | `character-sim` | In-character conversation for voice discovery and relationship testing |
 | `brainstormer` | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning` + `/worldbuilding`, web search enabled) |
@@ -235,7 +235,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
 | `rethink-spine` | Whole-stack story spine teardown mode-shift: fresh high-level `critic` + blind `reader-sim`, bedrock vs. inherited scaffolding, and 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
 | `draft-separately` | Which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat; loaded by `muse`, `spark`, and `press` |
-| `writing-graph` | Inline comments justifying beats, paragraphs, and wording choices as you write, cross-linking across prose and notes, [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
+| `iceberg-theory` | Inline comments recording what sits beneath each outline beat, draft beat, and paragraph, progressive-disclosure links across text and notes (stripped on clean reads for blind `reader-sim` and publishing; read `full` by `critic`), [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
 | `story-memory` | Durable KB layout, fact extraction, and POV/narrator & anti-anchoring brief rules (`resources/story-context.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
@@ -260,14 +260,16 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
   live in `.context/` beside their chapters (or the project's outline folder);
   `kb/` holds only accepted canon, character state, style files, vocab, durable
   non-canon `research/`, and logged craft issues.
-- **Three note primitives (`/writing-graph`):** Inline comments (`<!-- ... -->`
-  / `%% ... %%`) hold a top-of-chapter header comment under `# Title` (outline,
-  chapter notes, POV/setting/style links) plus one folded block **above** each
-  beat and each paragraph saying why it's there, with links and fragile-line
-  guards, and are stripped
-  automatically in Meridian Flow (`read: prose` on `reader-sim`, `read: focus`
-  on `critic`) or via `clean_read.py` before `reader-sim`, `critic`, or
-  `ai-checker`; `.context/` holds chapter- or folder-level working notes
-  written before drafting (outlines, secret/forward plan links, research,
+- **Three note primitives (`/iceberg-theory`):** Inline comments (`<!-- ... -->`
+  / `%% ... %%`) hold outline/pitch rationale above each act, chapter, or beat
+  (keeping visible outline text to terse events in order), plus in drafts a
+  top-of-chapter header comment under `# Title` (outline, chapter notes,
+  POV/setting/style links) and one folded block **above** each beat and each
+  paragraph saying why it's there, with links and fragile-line guards. They are
+  stripped automatically in Meridian Flow (`read: prose` on `reader-sim`) or
+  via `clean_read.py` before `reader-sim`, `cold-reader`, POV-limited
+  neighbor-chapter reads, or `ai-checker`, while `critic` reads `full` to audit
+  intent against execution; `.context/` holds chapter- or folder-level working
+  notes written before drafting (outlines, secret/forward plan links, research,
   spatial blocking maps); margin comments (`comment.py` or Flow's comment tool)
-  hold open author questions.
+  hold open author questions and passage critiques.

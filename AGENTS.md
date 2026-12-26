@@ -31,15 +31,14 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   through meridian-base. Add a model or change its description there (`../meridian-base-models/AGENTS.md`), never
   in a `[models]` table here.
 - **Meridian Flow overrides.** `reader-sim` declares `harness-overrides: { meridian-flow: { read: prose, load-agents-md: false } }`
-  (stripping inline comments and internal KB links for blind reads, and skipping
-  auto-loaded `AGENTS.md` files), `character-sim` declares
+  (stripping inline comments and internal KB links for blind reads on chapters,
+  outlines, and pitches, and skipping auto-loaded `AGENTS.md` files), and
+  `character-sim` declares
   `harness-overrides: { meridian-flow: { load-agents-md: false } }`
-  (keeping author preferences and project meta-rules out of in-character runs),
-  and `critic` declares
-  `harness-overrides: { meridian-flow: { read: focus } }`
-  (stripping inline comments while keeping internal KB links visible for continuity
-  reviews); Mars preserves this key without emitting it into CLI harness
-  configs.
+  (keeping author preferences and project meta-rules out of in-character runs);
+  `critic` reads `full` (default) so it sees iceberg outlines, fragile-line
+  guards, and intent vs. execution. Mars preserves this key without emitting it
+  into CLI harness configs.
 - **`plugin/` and the root catalogs are Mars output.** `meridian mars build plugin`
   writes `plugin/`, `.claude-plugin/`, `.cursor-plugin/` and `package.json` from the
   source and the published dependency graph; commit them with the source change that
@@ -61,30 +60,19 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   question triggers a better self-check than a statement; keep it until a
   side-by-side comparison settles it.
 - **Chapter `.context/` notes first, beat and paragraph inline comments, and entity/context cross-linking are intentionally prescriptive**
-  (`skills/writing-graph/SKILL.md`,
-  `skills/writing-graph/resources/inline-comments.md`,
-  `skills/writing-graph/resources/notes-and-tools.md`,
-  `skills/story-workflow/SKILL.md`, `skills/writing-loop/SKILL.md`,
-  `skills/story-planning/resources/outlining.md`). Do not loosen them back to
-  "comment only when non-obvious": the point is that pacing drags get caught in
-  the chapter's `.context/` beat note (or beat-comment skeleton) before prose is
-  written, and both the author and later models always see the original intent
-  behind every beat — which outline beat it serves, what it sets up or pays off,
-  what entities and kb/canon it relies on, and what fragile wording it protects
-  — instead of losing those reasons across sessions and revisions. Keep the
-  boundary where it sits: chapter `.context/` beat note first (with
-  `For [Chapter N]` in the first body paragraph below `# Title`), top-of-chapter
-  header comment under `# Title`, one comment above each beat (letting prose
-  discovery win within confirmed beats and updating comments + fragile-line
-  guards afterward; an exploratory pass may add its beat comments right after
-  drafting), one comment above each paragraph from the first draft on (the
-  author reads them to follow the choices while deciding whether they like the
-  chapter, so don't hold them back until it's settled), higher-level
-  entities always linked on first mention in prose (unless revealing an unrevealed
-  identity) with structural/note links inside comments, and secret/future-twist
-  links kept in `.context/` notes so POV-limited writers never see them. Prescribe where
-  comments go and what they're for, never their wording or layout: agents fill
-  in a set format line by line, and the author can't read the result.
+  (`skills/iceberg-theory/SKILL.md`, `skills/story-workflow/SKILL.md`,
+  `skills/writing-loop/SKILL.md`, `skills/story-planning/resources/outlining.md`).
+  Do not loosen them back to "comment only when non-obvious": the point is that
+  pacing drags get caught before prose is written, and both the author and later
+  models always see the original intent, setups/payoffs, relied-on canon, and
+  fragile-wording guards across sessions and revisions. Keep the boundary where
+  it sits: terse surface outlines in `.context/` (`For [Chapter N]` below `#
+  Title`, stopping at scene beats), top-of-chapter plus per-beat and
+  per-paragraph comments from the first draft on, first-mention entity links in
+  prose with note/structural links inside comments, and secrets/future twists
+  (stated or linked) in `.context/` secret notes only. Prescribe where comments
+  go and what they're for, never their wording or layout: agents copy a set
+  format line by line and produce unreadable notes.
 
 ## Commands
 

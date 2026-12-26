@@ -1,6 +1,6 @@
 ---
 name: critic
-description: "Spawn to review a draft, premise, outline, or beat sheet. By default it goes through structure, practicality, character, voice, prose, continuity, and facts, one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass the artifact (in Meridian Flow, a chapter's own path in its draft: its read hides the inline comments, so make no copy), a path for its notes, the chapter's own path for margin comments if you passed a copy, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web. Returns a short memo, with every finding in its notes file and, on a chapter, as margin comments."
+description: "Spawn to review a draft, premise, outline, or beat sheet. By default it goes through structure, practicality, character, voice, prose, continuity, and facts, one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass the full artifact with its inline comments intact (in a draft, its path in that draft), a path for its notes, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web, and audits whether the page delivers what its inline comments claim. Returns a short memo, with every finding in its notes file and, on a chapter, passage findings as margin comments."
 models:
   - {model: opus, when: "Editorial taste, voice fit, and developmental judgment; watch safeguard refusals on dark scenes (Anthropic)."}
   - {model: neon, when: "Continuity, literal-sense, practicality, and step-back structural audits; holds its ground on dark scenes (Google)."}
@@ -12,7 +12,7 @@ models:
 effort: medium
 skills:
   load: [story-review, writing-principles]
-  available: [writing-graph, story-memory, creative-writing-craft, rethink-spine, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
+  available: [iceberg-theory, story-memory, creative-writing-craft, rethink-spine, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
 tools:
   bash: allow
   read: allow
@@ -28,9 +28,6 @@ tools:
   'bash(git clean:*)': deny
 sandbox: danger-full-access
 approval: never
-harness-overrides:
-  meridian-flow:
-    read: focus
 ---
 
 # Critic

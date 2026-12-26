@@ -73,7 +73,7 @@ differ.
 ## Chapter Notes, Links, and Clean Reads
 
 Inline comments, cross-linking, `.context/` working notes, clean reads, and
-margin comments live in `/writing-graph`. Follow `/worldbuilding` § Names and
+margin comments live in `/iceberg-theory`. Follow `/worldbuilding` § Names and
 Working Placeholders for unchosen names.
 
 ## Keep It Linked and Findable

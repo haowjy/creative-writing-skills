@@ -22,15 +22,16 @@ Enough to stay in voice and on canon:
 
 - **The draft to write in** (`/draft-separately`) and the chapter's path in it.
 - **Scene brief or outline:** the chapter's `.context/` beat/outline note (when
-  POV-safe, or POV-safe excerpts when limited) with what happens, the beats to
-  hit (marking which ones the author confirmed), and what the scene is for, such
-  as pushing the plot or an easy evening with the cast. Give no word count
-  unless the author asked for one: a writer told a length writes to the number,
-  not the scene.
+  POV-safe; if its inline comments carry withheld facts or future twists, copy
+  only POV-safe beats into the brief instead of passing the file) with what
+  happens, the beats to hit (marking which ones the author confirmed), and what
+  the scene is for, such as pushing the plot or an easy evening with the cast.
+  Give no word count unless the author asked for one: a writer told a length
+  writes to the number, not the scene.
 - **Effect and undecided choices:** what the prose should do to a reader, what
   to leave ambiguous, and which parts of the plan are still trials.
-- **Inline comments and links:** follow `/writing-graph` (and its
-  `resources/inline-comments.md` for POV-limited links). For a revision,
+- **Inline comments and links:** follow `/iceberg-theory` (including its
+  POV-limited linking and concealed-identity rules). For a revision,
   pass the chapter with its comments, so the writer sees the reasons in
   them. When passing excerpts instead of full project files, list exact relative link targets for entities, notes, or safe outline beats,
   and tell a POV-limited writer (on drafts and revisions alike) not to open
@@ -43,8 +44,7 @@ Enough to stay in voice and on canon:
   is hiding what.
 - **Continuity anchors:** the chapter or scene just before, plus the specific
   chapters that establish facts this scene uses. For a POV-limited writer, pass
-  neighboring chapters as `prose` clean reads (`/writing-graph`
-  `resources/notes-and-tools.md`) so their inline comments cannot leak secrets.
+  neighboring chapters as `prose` clean reads (`/iceberg-theory`) so their inline comments cannot leak secrets.
 - **Vocab:** the entries for invented terms, faction and magic names, titles, and
   relationship labels the scene uses. Pass them rather than sending the writer
   to `/shared-dao`, whose lookups can reach terms the POV character hasn't
@@ -78,11 +78,11 @@ don't need isolation can simply be told where to look for background.
 
 ### Critics
 
-The draft without its inline comments (as `/writing-graph` says for
-your app) — or the premise, outline, or beat sheet — plus what this critic
-judges it against (all of it, unless the brief narrows the review to one
-topic), a fresh path for its notes, and, for a chapter, the chapter's own path
-in that draft for margin comments:
+The full draft, premise, outline, or beat sheet **with its inline comments
+intact** (in a draft, its path in that draft — no clean copy needed, so `critic`
+sees outline metadata, fragile-line guards, and what the comments claim the page
+does), plus what this critic judges it against (all of it, unless the brief
+narrows the review to one topic) and a fresh path for its notes:
 
 - **Scene brief or outline** (for prose drafts) and the **author's intent**, to
   check whether the work did what it set out to do. Say when a chapter is meant
@@ -102,7 +102,7 @@ in that draft for margin comments:
 
 Name the skills the review needs: `/creative-writing-craft` for structure,
 prose, voice, editorial review, developmental, or line edits; `/rethink-spine` for a
-whole-stack foundation teardown (pass the clean draft, kb, outlines, plans, and
+whole-stack foundation teardown (pass the draft, kb, outlines, plans, and
 the author's goal, with explicit license to challenge the premise and skip line
 edits — leaving out your own diagnosis and leaned-toward directions);
 `/worldbuilding` when auditing world contracts, social/cultural priors, or
@@ -113,20 +113,24 @@ authorship labels when asking a critic to compare takes.
 
 ### Reader-Sim
 
-Pass three things: the artifact under test (the draft without its inline comments,
-as `/writing-graph` says for your app, or the bare premise, pitch, outline, or beat
-sheet), the reader persona, and what this reader already knows (earlier
-chapters or context). Match the persona to the project's intended audience(s) or
-demographic(s); when the audience is multiple or broad, vary contrasting personas
-across passes instead of averaging them. For an outline or beat sheet, pass a stripped copy
-holding only what happens, in order — cut scene purpose, intended reader
-questions, withheld facts, and confirmed/trial marks. Author intent, writer rationales, chat history, margin comments, prior review
-scores, round numbers, and verdicts stay out, and so does the doubt that made
-you run it — and when testing prose, outlines and beat sheets stay out too: a
-reader told what to look for is no longer blind. Check the doubt against its
-report yourself (load `/story-review` for weighing `reader-sim` signal).
-Outside Meridian Flow, `reader-sim` does not skip auto-loaded `AGENTS.md`, so
-check what else it will see as for writers above.
+Pass three things: the artifact under test as a `prose` clean read (draft,
+premise, outline, or beat sheet without its inline comments or internal links,
+as `/iceberg-theory` says for your app), the reader persona, and what this
+reader already knows (earlier chapters or context). Match the persona to the
+project's intended audience(s) or demographic(s); when the audience is multiple
+or broad, vary contrasting personas across passes instead of averaging them.
+When an outline or beat sheet follows `/iceberg-theory` (events on the surface,
+rationale and metadata in inline comments), `prose` strips it automatically; if
+an outline puts scene purpose, intended reader questions, withheld facts, or
+confirmed/trial marks in visible text, pass a stripped copy holding only what
+happens in order. Author intent, writer rationales, chat
+history, margin comments, prior review scores, round numbers, and verdicts stay
+out, and so does the doubt that made you run it — and when testing prose,
+outlines and beat sheets stay out too: a reader told what to look for is no
+longer blind. Check the doubt against its report yourself (load `/story-review`
+for weighing `reader-sim` signal). Outside Meridian Flow, `reader-sim` does not
+skip auto-loaded `AGENTS.md`, so check what else it will see as for writers
+above.
 
 ### Character-Sim
 

@@ -54,7 +54,7 @@ Models lose spatial continuity in raw prose: multi-hop relative positions drift,
 invented exact distances contradict themselves, and long exchanges drop held
 objects, pinned limbs, or blocked sightlines. Write and maintain this backstage
 blocking in a linked chapter working note (for example
-`.context/<chapter>-blocking.md`, `/creative-writing-skills:writing-graph`)
+`.context/<chapter>-blocking.md`, `/creative-writing-skills:iceberg-theory`)
 so it stays out of the finished prose, survives across sessions, and can be
 checked during revision or continuity review (a spawned `writer` writes that
 file only when the brief names its path, otherwise returning the blocking map

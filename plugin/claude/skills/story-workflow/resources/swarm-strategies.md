@@ -18,7 +18,8 @@ leave audible seams and drifting facts.
   them first (voice fidelity, reader pull, causal clarity), so the choice isn't
   made by whichever take you read last.
 - **Partition (review council):** blind `reader-sim` runs and `critic` lanes
-  read the same clean draft in parallel. The readers differ by persona and get
+  read the same version of the draft in parallel (`reader-sim` as a `prose`
+  clean read, `critic` in full). The readers differ by persona and get
   no question, since a question tells them what to look for; each `critic` gets
   a different one (causality and grounding, voice and prose, continuity across
   the KB). Repeating one question on another provider's model buys a second
@@ -39,8 +40,8 @@ leave audible seams and drifting facts.
   clean draft, the persona, and what that reader knows (`/creative-writing-skills:story-memory`).
   Critics are briefed on the author's intent.
 - **`reader-sim` can't write files,** so collect its returned reports into the
-  ledger yourself. Give each `critic` its own notes
-  file and no chapter path, so parallel critics don't pile up margin comments.
+  ledger yourself. Give each `critic` its own notes file and tell it to leave no
+  margin comments, so parallel critics don't pile them up.
 - **Each `writer` in a race gets its own draft** (`/creative-writing-skills:draft-separately`).
   Workers splitting one change across chapters, as in a cast
   rename, share a draft and each own different chapters.

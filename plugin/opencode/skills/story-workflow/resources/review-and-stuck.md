@@ -2,33 +2,17 @@
 
 ## Independent Checks (Premises, Outlines, and Drafts)
 
-- **When to spawn:** proactively before committing to a premise, an arc
-  outline, or a chapter outline that turns the story (a routine chapter outline
-  goes straight to draft, and the draft gets the check), and on substantial new
-  prose before showing it to the author — plus whenever a character move feels
-  plot-forced or a scene's tension feels flat. After the author's notes, check
-  again only if the revision changed a turn, the premise, or the structure. Skip
-  spawns on minor line tweaks, typos, or rough exploratory first tries where the
-  author just wants to hear a voice.
-- **Who to spawn:**
-  - Blind `reader-sim` on the bare pitch, stripped beat sheet, stripped outline,
-    or clean draft (`/creative-writing-skills:story-memory` `resources/story-context.md`) for felt
-    experience and *"wait, why?"* skeptical snags. Use `reader-sim` rather than
-    `cold-reader` for fiction pitches and prose (`cold-reader` is for KB and reference docs).
-  - `critic` for structure, causality, practicality (physics, geography,
-    logistics, off-POV incentives), behavioral grounding, voice, prose,
-    continuity, and facts.
-  - `character-sim` for in-character voice, motive, and relationship tests
-    (when: `/creative-writing-skills:story-workflow` § Produce).
-  - `explorer` for existing durable docs, KB, canon, prior decisions, and saved
-    research, and `/creative-writing-skills:creative-research` (directly or via `web-researcher`s) for
-    contradictions between the pitch's assumptions and the real world or a known
-    work (when: `/creative-writing-skills:story-workflow` § Research the Story).
-- **Tell, don't ask — and don't silently loop:** say in a line what you ran and
-  fold your synthesis into what you present; the author gets your read, not a
-  raw dump of reports. Do not chain silent rewrite-and-recheck loops without the
-  author (`/creative-writing-skills:story-workflow` § Show Each Draft): show the draft with what the check caught and
-  wait for their call.
+- **When to check again or skip:** after the author's notes, check again only if
+  the revision changed a turn, the premise, or the structure. Skip spawns on
+  rough exploratory first tries where the author just wants to hear a voice (and
+  on routine chapter outlines or minor line tweaks, per `/creative-writing-skills:story-workflow`).
+- **Choosing the right reader:** use blind `reader-sim` rather than `cold-reader`
+  for fiction pitches, outlines, and prose (`cold-reader` is for KB and
+  reference docs), briefed per `/creative-writing-skills:story-memory` `resources/story-context.md`.
+- **Tell, don't ask:** say in a line what you ran and fold your synthesis into
+  what you present; the author gets your read, not a raw dump of reports. Do not
+  chain silent rewrite-and-recheck loops (`/creative-writing-skills:story-workflow` § Independent Checks
+  and Stuck Loops, § Show Each Draft).
 - **Model choice and second opinions:** for premise reality checks, prefer a
   cross-family, literal-snag model from `reader-sim` or `critic`'s model list
   rather than checking a poetic pitch with the same model family that generated

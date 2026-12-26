@@ -69,7 +69,7 @@ differ.
 ## Chapter Notes, Links, and Clean Reads
 
 Inline comments, cross-linking, `.context/` working notes, clean reads, and
-margin comments live in `/creative-writing-skills:writing-graph`. Follow `/creative-writing-skills:worldbuilding` § Names and
+margin comments live in `/creative-writing-skills:iceberg-theory`. Follow `/creative-writing-skills:worldbuilding` § Names and
 Working Placeholders for unchosen names.
 
 ## Keep It Linked and Findable

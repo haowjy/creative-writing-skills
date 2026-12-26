@@ -9,7 +9,7 @@ models:
   - sol
   - {model: fable, no-fallback: true}
 skills:
-  load: [creative-writing-muse, story-workflow, story-memory, draft-separately, writing-graph, writing-principles]
+  load: [creative-writing-muse, story-workflow, story-memory, draft-separately, iceberg-theory, writing-principles]
   available: [brainstorm, correct, story-planning, worldbuilding, creative-writing-craft, atlas, llm-writing, swarm, story-review, rethink-spine, first-principles, creative-research, research-web, shared-dao, grill, ai-checker, md-validation, knowledge-layers, qi-layer, writing-sync, media-production, screen-and-sound-craft]
 subagents: [brainstormer, character-sim, cold-reader, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:

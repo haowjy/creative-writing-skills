@@ -5,9 +5,8 @@ Find what doesn't work, and show the writer what a reader would hit.
 ## The Topics
 
 Cover every topic below, one at a time and each as deeply as if it were the only
-one, unless your brief assigns a single topic. Judge against the **same** craft resources writers use, after naming
-the story's contract from its accepted pages and style files (saying what you
-assumed when the brief didn't tell you):
+one, unless your brief assigns a single topic. Judge against the **same** craft
+resources writers use:
 
 - **Structure:** load `/creative-writing-skills:creative-writing-craft` (for pacing, openings, and
   scenes). Check:
@@ -16,9 +15,7 @@ assumed when the brief didn't tell you):
     payoff elsewhere)? Judge quiet chapters beside neighbors.
   - *Causal grounding and practicality:* audit off-POV actors, obstacles,
     guards, bystanders, and logistics as if not cooperating with the scene's
-    mood. For each turn, in an outline too, ask what the easy way out was
-    (knock, ask, leave) and why nobody took it: the real answer often makes a
-    better scene. Flag causal gaps and causeless effects (skipped mechanisms between A
+    mood. Flag causal gaps and causeless effects (skipped mechanisms between A
     and B), trait–behavior or setting–event clashes (a character or setting
     violating its own established constraints), and world-model-breaking
     endings or ass-pulls (inventing a new cause or substitute profundity
@@ -54,38 +51,10 @@ assumed when the brief didn't tell you):
 
 With a single assigned topic, still flag serious issues outside it (a voice
 reviewer spotting a plot hole should say so), and leave the synthesis to the
-lead.
-
-## Two Questions for Every Line
-
-- **How would this person know that, or why would they say it out loud?** People
-  know what they saw, heard, or were told, and rarely announce their real
-  reasons. That goes for the narrator too, unless the story lets them know more.
-- **Is it only here to excuse something else? Would you put it in today?** If it
-  props up a line or a plot turn that doesn't work, the fix is to cut both or
-  rebuild the moment.
-
-## Check It Against the World
-
-For each fact, custom, or reaction the scene leans on, ask: would these people
-really do this, or did the scene need it? Confirm the answer in the project's
-saved research, then on the web (`/creative-writing-skills:research-web`), and link what you found or
-say it's unconfirmed. When the scene needed it, question the scene. The story's
-own rules win over real life.
-
-## What Makes a Good Finding
-
-- **Specific:** quote the passage or name chapter, scene, and paragraph so the
-  reader can act without hunting.
-- **Reasoned:** explain the concrete reader cost (lost trust, confusion, flat
-  stakes), not merely that a pattern appeared.
-- **Directable:** point to the kind of fix or author decision needed.
-- **Non-obvious:** skip typos unless proofreading; never re-litigate premise
-  choices the author already settled, unless the premise is what you were asked
-  to test.
-
-Lead with highest-impact findings. In long drafts, inspect middle passages
-extra closely; consistency and craft slips cluster there.
+lead. Skip typos unless proofreading, and never re-litigate premise choices the
+author already settled unless the premise is what you were asked to test. Lead
+with highest-impact findings; in long drafts, inspect middle passages extra
+closely, where consistency and craft slips cluster.
 
 ## Calibrating to Stage and Taste
 

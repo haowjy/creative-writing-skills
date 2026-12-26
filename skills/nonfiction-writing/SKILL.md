@@ -16,7 +16,7 @@ For articles, essays, profiles, speeches, explainers, tutorials, reviews, and
 research pieces. Pairs with `/writing-principles` (its nonfiction resource for
 reader trust and empirical AI tells) and `/llm-writing` for reader framing and
 plain word choice, `/draft-separately` for what goes in a draft and what goes
-straight onto the writer's page, and `/writing-graph` for inline comments,
+straight onto the writer's page, and `/iceberg-theory` for inline comments,
 cross-linking, clean reads, and margin comments. Start from what the writer brought (research,
 framing, lived material, or a draft to write or review) and stop when it's done.
 
@@ -93,10 +93,15 @@ wasted. Check the failure mode that breaks the kind of piece you're writing:
 - **Criticism and review:** balanced pros-and-cons without quoting or pointing
   closely at the work itself.
 
+After drafting or making targeted edits to a draft or outline, reread the
+changed section whole for logical and factual sense, edit-boundary seams
+(duplicated phrases, orphaned references, broken links), and inline-comment
+sync before handing it back.
+
 ## Fresh Eyes
 
 You can't read your own draft as a stranger would. Pass a fresh reader clean
-prose (`/writing-graph`) without prior scores, round numbers, or your defense of why it works. Run
+prose (`/iceberg-theory`) without prior scores, round numbers, or your defense of why it works. Run
 the outside read whose question you need answered:
 
 - `cold-reader` finds where a stranger stops following, and wording that only

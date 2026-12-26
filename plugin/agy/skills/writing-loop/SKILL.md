@@ -30,15 +30,19 @@ anything**:
   for ideas, the artifact is the list they'll pick from.
 - **Pre-flight check:** for nonfiction, settle the reader job and five levers
   (`/nonfiction-writing`). For new fiction prose, make sure the beat outline
-  exists (`/story-workflow` § Produce). If no independent reader has tested it,
-  run a blind `reader-sim` on the stripped beats and a `critic` free to
-  challenge the foundation before any prose is drafted. Research the
-  chapter (`/story-workflow` § Research the Story), run `character-sim` where
-  its § Produce calls for it, and carry what they show into the outline and the draft's brief. Fix what sits
-  inside open drafting room, and list those fixes alongside any other foundation
-  objections in the handback. Pre-flight runs once, outside the round cap. When
-  the artifact is itself an outline or premise, skip it: the first review round
-  does this job.
+  exists (`/story-workflow` § Produce), stopping outline expansion at terse
+  scene beats (never paragraph plans or pre-drafted prose). If no independent
+  reader has tested the outline yet (whether an arc outline you are expanding
+  into beats or a chapter beat outline), run one pre-flight check — blind
+  `reader-sim` (`prose` clean read) and `critic` (full outline with inline
+  comments, free to challenge the foundation) — before drafting prose; don't
+  stack separate review passes at every planning level. Research the chapter
+  (`/story-workflow` § Research the Story), run `character-sim` where its
+  § Produce calls for it, and carry what they show into the outline and the
+  draft's brief. Fix what sits inside open drafting room, and list those fixes
+  alongside any other foundation objections in the handback. Pre-flight runs
+  once, outside the round cap. When the artifact is itself an outline or
+  premise, skip it: the first review round does this job.
 - **Review coverage and round cap:** name each agent you are running by its real
   name (such as `reader-sim`), with its question and model (using
   cross-family models where distinct perspectives help), and the round cap (what
@@ -61,15 +65,15 @@ Log each spawn and its reason in a state note in the work directory, give every
 reviewer in a round the same version, and don't edit the artifact while reviews
 are out:
 
-- **Chapter or scene prose:** a clean read (`prose` for blind `reader-sim`, `focus`
-  for `critic`, which follows the links to check facts; `/writing-graph` `resources/notes-and-tools.md`). When a
-  review calls a reaction stiff or plot-forced, run `character-sim` before
-  repairing it.
-- **Outline or beat sheet:** a stripped copy to blind `reader-sim`, the full
-  outline to `critic` (`/story-memory` `resources/story-context.md`), and
-  `character-sim` where `/story-workflow` § Produce calls for it.
-- **Premise or pitch:** the bare pitch (no intended effect, planned twists, or
-  notes) to blind `reader-sim`, the full version to `critic`.
+- **Chapter or scene prose:** a `prose` clean read for blind `reader-sim`, and
+  the full chapter with inline comments for `critic` (`/iceberg-theory`). When a review calls a reaction stiff or
+  plot-forced, run `character-sim` before repairing it.
+- **Outline or beat sheet:** a `prose` clean read for blind `reader-sim`, the
+  full outline with inline comments for `critic` (`/story-memory`
+  `resources/story-context.md`), and `character-sim` where `/story-workflow`
+  § Produce calls for it.
+- **Premise or pitch:** a `prose` clean read for blind `reader-sim`, the full
+  version with inline comments for `critic`.
 - **World or character doc:** `critic` with `/worldbuilding` and the canon it
   touches; add `character-sim` when voice or motive is in question.
 - **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
