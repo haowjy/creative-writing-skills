@@ -1,21 +1,20 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["curl_cffi>=0.7.0", "trafilatura>=1.12.0", "certifi"]
+# dependencies = ["curl_cffi>=0.7.0", "trafilatura>=1.12.0", "certifi", "lxml", "markdownify>=1.0.0"]
 # ///
-"""Fetch a URL as markdown, rendering JavaScript by default.
+"""Fetch a URL as markdown, rendering JavaScript only when the page needs it.
 
-Methods, in escalation order. `--strategy` picks the STARTING method; a *block*
-at any method escalates to the next one:
-  http     curl_cffi (Chrome TLS impersonation) + trafilatura   fast, no JS
-  browser  headless Chromium via Playwright                    runs JS; per-site profile persists
-  stealth  FlareSolverr                                        solves Cloudflare challenges
-  jina     r.jina.ai                                           free; different IP and renders JS
-
-`auto` (default) starts at browser; `fast` starts at http.
+Methods, in escalation order. A block, or a page with almost no text, moves to the next
+one, and a short plain page is rendered too in case it was only a shell; `--strategy` picks the STARTING method:
+  http      curl_cffi (Chrome TLS impersonation)       fast, no JS; `auto` and `fast` start here
+  browser   headless Chromium via Playwright           runs JS; per-site profile persists
+  stealth   FlareSolverr                               solves Cloudflare challenges
+  jina      r.jina.ai                                  free; different IP and renders JS
+  tinyfish  api.fetch.tinyfish.ai                      only with a key; different IP and renders JS
 
 Usage:
-  fetch <url> [--strategy auto|fast|browser|stealth|jina] [--min-chars N]
+  fetch <url> [--strategy auto|fast|browser|stealth|jina|tinyfish] [--min-chars N]
               [--raw] [--json] [--no-cache] [--max-age S] [--min-interval S]
   fetch --gc
 """
@@ -26,6 +25,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -39,8 +39,17 @@ warnings.filterwarnings("ignore", message="SOCKS support")  # urllib3 noise on e
 import certifi
 import trafilatura
 from curl_cffi import requests as cr
+from lxml import etree
+from lxml import html as lxml_html
+from markdownify import markdownify
 
 MIN_CHARS = 400
+# trafilatura keeps over half of an article's visible text, but on lists, indexes and
+# storefronts it can keep one stray link. Below this share, convert the whole page.
+MIN_COVERAGE = 0.3
+# A JavaScript app often serves a short shell (title, description, menu) that reads like a
+# page. Render anything shorter than this too, and keep whichever is longer.
+SHELL_CHARS = 2000
 CACHE_DIR = os.path.join(
     os.environ.get("XDG_CACHE_HOME", os.path.join(os.path.expanduser("~"), ".cache")),
     "webfetch",
@@ -57,11 +66,14 @@ MAX_CACHE_MB = int(os.environ.get("WEBFETCH_MAX_MB", "500"))
 GC_INTERVAL = 3600
 RENDER_JS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "render.cjs")
 
-METHODS = ("http", "browser", "stealth", "jina")
-# Hosts whose terms forbid automated website downloads, that block the IP, and that offer
-# an API instead. Stealth is never tried on them; use their API or report blocked.
-NO_STEALTH = ("arxiv.org", "ncbi.nlm.nih.gov", "europepmc.org")
-START = {"auto": "browser", "fast": "http", "browser": "browser", "stealth": "stealth", "jina": "jina"}
+METHODS = ("http", "browser", "stealth", "jina", "tinyfish")
+# Hosts whose terms forbid automated website downloads and that block them. Stealth and
+# TinyFish would work around that block, so they are never tried here.
+NO_STEALTH = (
+    "arxiv.org", "ncbi.nlm.nih.gov", "europepmc.org",
+    "reddit.com", "redd.it", "x.com", "twitter.com",
+)
+START = {"auto": "http", "fast": "http", **{m: m for m in METHODS if m != "http"}}
 
 CF_MARKERS = (
     "just a moment",
@@ -73,6 +85,15 @@ CF_MARKERS = (
     "ddos protection by",
     "please enable js",
     "verify you are human",
+    "blocked by network security",
+)
+# Login walls and script errors served as a page. Ordinary articles use these phrases
+# too, so they count only when there is little other text.
+WALL_CHARS = 2500
+WALL_MARKERS = (
+    "something went wrong",
+    "javascript is disabled in this browser",
+    "accounts are required to access old reddit",
 )
 
 
@@ -245,10 +266,31 @@ def gc(force=False):
         log(f"[gc] removed {removed} stale cache entr{'y' if removed == 1 else 'ies'}")
 
 
+# Page furniture, not content. Hidden elements go too: they hold menus and dialogs.
+FURNITURE = (
+    "//script|//style|//noscript|//template|//svg|//head|//iframe|//nav|//footer|//aside"
+    "|//*[@role='navigation']|//*[@hidden]|//*[@aria-hidden='true']|//comment()"
+)
+
+
+def page_body(html: str):
+    """The page's element tree without its furniture, or None if it can't be parsed."""
+    try:
+        tree = lxml_html.document_fromstring(
+            html.encode("utf-8", "replace"), parser=lxml_html.HTMLParser(encoding="utf-8")
+        )
+    except (etree.LxmlError, ValueError):
+        return None
+    for el in tree.xpath(FURNITURE):
+        if el.getparent() is not None:
+            el.drop_tree()
+    return tree
+
+
 def extract(html: str) -> str:
     if not html:
         return ""
-    return (
+    article = (
         trafilatura.extract(
             html,
             output_format="markdown",
@@ -258,6 +300,20 @@ def extract(html: str) -> str:
         )
         or ""
     )
+    body = page_body(html)
+    if body is None:
+        return article
+    visible = " ".join(body.text_content().split())
+    if len(article) >= MIN_COVERAGE * len(visible):
+        return article
+    try:
+        page = markdownify(
+            etree.tostring(body, encoding="unicode", method="html"), strip=["img"], heading_style="ATX"
+        )
+    except RecursionError:  # absurdly deep markup
+        return visible
+    page = re.sub(r"[ \t]+\n", "\n", page)
+    return re.sub(r"\n{3,}", "\n\n", page).strip()
 
 
 def classify(status, html, text, min_chars=MIN_CHARS, raw=False) -> str:
@@ -265,13 +321,17 @@ def classify(status, html, text, min_chars=MIN_CHARS, raw=False) -> str:
     a dead link or a server error will not be fixed by trying another method."""
     if status in (404, 410):
         return "dead"
-    if status and status >= 500:
-        return "error"
     if status in (401, 403, 429):
         return "blocked"
-    low = (html or "")[:50000].lower()
+    # The text's opening too: a hosted reader returns no HTML, and inlined styles can push a
+    # block page's message far down it.
+    low = ((html or "")[:50000] + text[:500]).lower()
     if any(m in low for m in CF_MARKERS):
         return "blocked"
+    if len(text) < WALL_CHARS and any(m in text.lower() for m in WALL_MARKERS):
+        return "blocked"
+    if status and status >= 500:
+        return "error"
     if raw:  # --raw wants the body itself; a short extraction is not a failure
         return "ok"
     body = text.strip()
@@ -297,7 +357,12 @@ def browser_available() -> bool:
 
 def run_http(url):
     r = cr.get(url, impersonate="chrome", timeout=30, allow_redirects=True, verify=certifi.where())
-    return r.status_code, r.text, extract(r.text)
+    kind = r.headers.get("content-type", "").split(";")[0].strip().lower()
+    if not kind or "html" in kind:
+        return r.status_code, r.text, extract(r.text)
+    if kind.startswith("text/") or kind.endswith(("json", "xml", "yaml", "javascript")):
+        return r.status_code, None, r.text  # already text: nothing to extract or render
+    raise RuntimeError(f"not a text page ({kind})")
 
 
 def run_browser(url):
@@ -341,7 +406,36 @@ def run_jina(url):
     r = cr.get("https://r.jina.ai/" + url, headers=headers, timeout=60)
     if "AbuseAlleviationError" in r.text:
         raise RuntimeError("domain blocked by Jina")
-    return r.status_code, None, r.text
+    # Jina answers 200 whatever the page did, and reports the page's own status in the text.
+    m = re.search(r"^Warning: Target URL returned error (\d{3})", r.text[:2000], re.M)
+    return int(m[1]) if m else r.status_code, None, r.text
+
+
+def tinyfish_key() -> str | None:
+    key = _config_value("TINYFISH_API_KEY")
+    if key:
+        return key
+    try:  # where `tinyfish auth set` saves it
+        with open(os.path.expanduser("~/.tinyfish/config.json"), encoding="utf-8") as f:
+            return json.load(f).get("api_key")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def run_tinyfish(url, key):
+    r = cr.post(
+        "https://api.fetch.tinyfish.ai",
+        headers={"X-API-Key": key},
+        json={"urls": [url], "format": "markdown"},
+        timeout=150,
+    )
+    if r.status_code != 200:  # our request failed, not the page
+        raise RuntimeError(f"TinyFish returned {r.status_code}")
+    data = r.json()
+    if not data.get("results"):
+        err = (data.get("errors") or [{}])[0]
+        raise RuntimeError(f"TinyFish: {err.get('error', 'no result')}")
+    return 200, None, data["results"][0].get("text") or ""
 
 
 def flaresolverr_reachable(base) -> bool:
@@ -374,11 +468,11 @@ def emit(res, a, cached=False):
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Fetch a URL as markdown, rendering JS by default.")
+    ap = argparse.ArgumentParser(description="Fetch a URL as markdown, rendering JS when the page needs it.")
     ap.add_argument("url", nargs="?")
     ap.add_argument("--gc", action="store_true", help="evict stale cache entries and exit")
     ap.add_argument("--strategy", choices=list(START), default="auto",
-                    help="starting method (default auto = browser)")
+                    help="starting method (default auto = http; browser forces rendering)")
     ap.add_argument("--min-chars", type=int, default=MIN_CHARS)
     ap.add_argument("--raw", action="store_true", help="print raw HTML instead of extracted text")
     ap.add_argument("--json", action="store_true", help="emit JSON metadata instead of text")
@@ -414,23 +508,33 @@ def main() -> int:
         log("[browser] Playwright unavailable -- starting at http")
         start = "http"
 
+    tf_key = tinyfish_key()
     runners = {
         "http": lambda: run_http(a.url),
         "browser": lambda: run_browser(a.url),
         "stealth": lambda: run_stealth(a.url, fsvr),
         "jina": lambda: run_jina(a.url),
+        "tinyfish": lambda: run_tinyfish(a.url, tf_key),
     }
 
     result = {"url": a.url, "strategy": a.strategy, "method": None, "status": None, "text": "", "html": None}
     blocked = False
+    short = None  # a plain fetch that may be only a page's shell
+
+    host = urlsplit(a.url).hostname or ""
+    no_stealth = any(host == h or host.endswith("." + h) for h in NO_STEALTH)
 
     for name in METHODS[METHODS.index(start):]:
-        host = urlsplit(a.url).hostname or ""
-        if name == "stealth" and any(host == h or host.endswith("." + h) for h in NO_STEALTH):
-            log(f"[stealth] not used on {host}: its terms forbid it (use its API, or report blocked)")
+        if short and name not in ("browser", "stealth"):
+            break
+        if name in ("stealth", "tinyfish") and no_stealth:
+            log(f"[{name}] not used on {host}: its terms forbid it (see /webfetch for other ways in, or report blocked)")
             continue
         if name == "stealth" and not flaresolverr_reachable(fsvr):
             log("[stealth] FlareSolverr not reachable (skipping)")
+            continue
+        if name == "tinyfish" and not tf_key:
+            log("[tinyfish] no API key (skipping)")
             continue
         try:
             status, html, text = runners[name]()
@@ -438,8 +542,20 @@ def main() -> int:
             log(f"[{name}] failed: {type(e).__name__}: {e}")
             continue
         log(f"[{name}] http={status} html={len(html or '')}b text={len(text)}b")
-        verdict = classify(status, html, text, min_chars=a.min_chars, raw=a.raw)
-        if verdict in ("dead", "error"):
+        if name == "http":
+            # Plain text and JSON are complete at any length. HTML must hold real text even
+            # for --raw, or a page's unrendered shell would pass for the page.
+            verdict = classify(status, html, text, min_chars=1 if html is None else a.min_chars)
+        else:
+            verdict = classify(status, html, text, min_chars=a.min_chars, raw=a.raw)
+        if name == "http" and verdict == "ok" and html is not None and len(text) < SHELL_CHARS:
+            log("[http] short -- rendering it too")
+            short = {"method": name, "status": status, "text": text, "html": html}
+            continue
+        if short and verdict != "blocked" and len(text) <= len(short["text"]):
+            break
+        # Some sites answer 5xx only to clients that aren't browsers.
+        if verdict == "dead" or (verdict == "error" and name != "http"):
             log(f"[{name}] {verdict} -- not escalating (another method cannot fix it)")
             return 2
         if verdict == "blocked":
@@ -451,6 +567,9 @@ def main() -> int:
             break
         log(f"[{name}] {verdict} -- escalating")
 
+    if result["method"] is None and short:
+        log("[http] kept: rendering found no more")
+        result.update(short)
     if result["method"] is None:
         log("all methods failed -- see /webfetch for agent-reach and archives")
         return 2

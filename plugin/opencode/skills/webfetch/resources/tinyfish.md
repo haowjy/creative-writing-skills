@@ -1,8 +1,8 @@
 # TinyFish: a hosted backup search and fetch
 
 `tinyfish` is a hosted search and page-fetch service with its own CLI. Use it as a backup when
-SearXNG is down or `wfetch` has run out of methods on a public page. Use it only where
-`tinyfish auth status` shows a key.
+SearXNG is down. `wfetch` already tries it last wherever a key is set (`tinyfish auth status`), so
+don't repeat a fetch by hand after `wfetch` fails.
 
 ```bash
 tinyfish search query "your query" --pretty                     # 10 results: title, URL, snippet

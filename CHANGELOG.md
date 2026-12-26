@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.29] - 2026-12-26
+
 - `creative-research`: for a story set now, or to judge worn-out tropes, looks at what people are into right now, using meridian-base's new trends page.
 - The bundled `webfetch` reads Royal Road and Webnovel lists in full and in seconds, and Reddit questions go to an OpenAI model's search.
 

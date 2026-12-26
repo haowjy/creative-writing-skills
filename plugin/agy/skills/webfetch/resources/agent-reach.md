@@ -30,4 +30,6 @@ Default channels: `web`, `youtube`, `github`, `v2ex`, `bilibili`. Optional: `xia
 
 `agent-reach login <channel>` opens a browser window for the user, so only the user runs it, never an agent. First use can copy that site's login from the user's Chrome. Keys go in `agent-reach configure <key>` in the user's terminal.
 
+Reddit and X forbid automated access and can suspend the signed-in account: `/research-web` `resources/social.md` says what to use first.
+
 Social channels break when platforms change their anti-bot rules. Report that as a named blocker.

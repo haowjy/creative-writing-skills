@@ -40,6 +40,8 @@ fi
 # fetch.py's own page/throttle cache uses XDG_CACHE_HOME. Move it with uv when
 # the default root is also read-only; preserve an explicitly writable XDG path.
 if [ -z "${XDG_CACHE_HOME:-}" ] && ! can_write_dir "$cache_root/webfetch"; then
+  # Playwright also looks for its browsers under XDG_CACHE_HOME: keep it on the real ones.
+  [ ! -d "$cache_root/ms-playwright" ] || export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$cache_root/ms-playwright}"
   export XDG_CACHE_HOME="${TMPDIR:-/tmp}/wfetch-cache-${UID:-$(id -u)}"
   mkdir -p "$XDG_CACHE_HOME"
 fi
