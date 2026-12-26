@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.34] - 2026-12-26
+
 - feat(writing-graph): extract inline comments, cross-linking, `.context/` working notes, clean reads, and margin comments (`clean_read.py`, `comment.py`) out of `creative-writing-craft` and `story-memory` into a dedicated `writing-graph` skill loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`).
 
 ## [0.17.33] - 2026-12-26
