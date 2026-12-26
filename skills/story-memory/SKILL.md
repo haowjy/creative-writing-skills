@@ -29,8 +29,8 @@ differ.
   POV/spelling rules, per-project boundaries, links to active style or vocab
   files), rewriting or deleting lines when they change their mind and deferring
   to whatever structure they want. Keep story canon, character/world facts, and
-  plot twists in the story notes, not root `AGENTS.md`, because drafting agents
-  and blind readers can load it automatically.
+  plot twists in the story notes, not root `AGENTS.md`, because most agents load
+  it automatically, including ones that draft or critique.
 - **Canon holds only what the author accepted.** Story pages an unaccepted
   chapter changes go in its draft (`/draft-separately`).
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the

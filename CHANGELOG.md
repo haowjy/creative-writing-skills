@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- fix(story-memory, project-setup): say most agents (including drafting and critique) load root `AGENTS.md` rather than every agent or blind readers, now that `reader-sim` and `character-sim` skip auto-loaded `AGENTS.md` in Meridian Flow.
+
 ## [0.17.30] - 2026-12-26
 
 - feat(story-memory, project-setup): keep root `AGENTS.md` short, current, and spoiler-free; list `kb/AGENTS.md` and `kb/README.md` in `kb-layout.md` with minimal starting examples, have `project-setup` create the notes folder's `AGENTS.md`, and pass author content/language limits to `character-sim`.

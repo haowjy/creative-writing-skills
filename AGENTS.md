@@ -32,10 +32,10 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   in a `[models]` table here.
 - **Meridian Flow overrides.** `reader-sim` declares `harness-overrides: { meridian-flow: { read: prose, load-agents-md: false } }`
   (stripping inline comments and internal KB links for blind reads, and skipping
-  auto-loaded `AGENTS.md` files once Flow reads the key), `character-sim` declares
+  auto-loaded `AGENTS.md` files), `character-sim` declares
   `harness-overrides: { meridian-flow: { load-agents-md: false } }`
-  (keeping author preferences and project meta-rules out of in-character runs
-  once Flow reads the key), and `critic` declares
+  (keeping author preferences and project meta-rules out of in-character runs),
+  and `critic` declares
   `harness-overrides: { meridian-flow: { read: focus } }`
   (stripping inline comments while keeping internal KB links visible for continuity
   reviews); Mars preserves this key without emitting it into CLI harness

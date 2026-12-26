@@ -99,9 +99,9 @@ setup — don't add empty placeholder sections or copy skill rules into it. Cove
 - **About this project (spoiler-free):** kind of work, stage, intended
   audience(s) or demographic(s), and at most a back-cover blurb. Keep
   `AGENTS.md` free of arc summaries, late-book plot
-  twists, and hidden antagonist secrets, because every agent (including blind
-  `reader-sim` and POV-scoped writers) receives it automatically even from an
-  empty working folder. Store plot overviews and hidden secrets in dedicated KB
+  twists, and hidden antagonist secrets, because most agents — including
+  POV-scoped writers and critics (and blind `reader-sim` outside Meridian Flow)
+  — receive it automatically even from an empty working folder. Store plot overviews and hidden secrets in dedicated KB
   or work files instead.
 - **Layout, write boundary, style & vocab:** where prose and notes/KB live,
   who moves accepted drafts into the prose folder, active style files

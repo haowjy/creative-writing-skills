@@ -73,9 +73,11 @@ Check what else the agent will see: inherited history, project instructions
 that load by themselves (`AGENTS.md`), and memory. Moving to an empty working
 folder does **not** stop most harnesses from injecting the project's
 `AGENTS.md`, so keeping plot summaries, twists, and hidden facts out of
-`AGENTS.md` is required for both POV-isolated drafting and blind `reader-sim`
-inside a repo; otherwise run the pass outside the project or label the output
-**not POV-isolated** / **non-blind**. Other drafts can simply be told where to look for background.
+`AGENTS.md` is required for POV-isolated drafting — and for blind `reader-sim`
+outside Meridian Flow (Meridian Flow skips auto-loaded `AGENTS.md` for
+`reader-sim` and `character-sim`). Otherwise run the pass outside the project
+or label the output **not POV-isolated** / **non-blind**. Other drafts can
+simply be told where to look for background.
 
 ### Critics
 
@@ -128,7 +130,8 @@ outlines and beat sheets stay out too: a reader told what to look for is no
 longer blind. The value of the read is the gap between what you meant and what
 a stranger found, and a reader who knows the plan closes that gap for you.
 Check the doubt against its report yourself (load `/creative-writing-skills:story-review` for weighing
-`reader-sim` signal). Check what else it will see (including injected
+`reader-sim` signal). Outside Meridian Flow (where `reader-sim` skips
+auto-loaded `AGENTS.md`), check what else it will see (including injected
 `AGENTS.md`), as for writers above.
 
 ### Character-Sim

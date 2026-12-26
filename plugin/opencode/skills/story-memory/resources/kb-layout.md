@@ -109,7 +109,7 @@ Root `AGENTS.md`:
 
 Chapters live in `manuscript/`, one file per chapter in reading order. Story notes live in `kb/` (see `kb/AGENTS.md`).
 
-Keep story canon, character/world facts, and plot twists in `kb/`, not here — every agent loads this file, including ones that draft or read blind.
+Keep story canon, character/world facts, and plot twists in `kb/`, not here: most agents load this file, including ones that draft or critique.
 ```
 
 `kb/AGENTS.md`:
