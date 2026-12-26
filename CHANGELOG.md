@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.32] - 2026-12-26
+
 - fix(story-memory, project-setup): resolve `critic` brief contradiction on outlines/intent, fix the `reader-sim` auto-loaded `AGENTS.md` wording outside Meridian Flow, and tighten cold-read clarity and repetition across `story-memory` and `project-setup`.
 
 ## [0.17.31] - 2026-12-26
