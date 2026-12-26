@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- feat(story-memory, project-setup): keep root `AGENTS.md` short, current, and spoiler-free; list `kb/AGENTS.md` and `kb/README.md` in `kb-layout.md` with minimal starting examples, have `project-setup` create the notes folder's `AGENTS.md`, and pass author content/language limits to `character-sim`.
+- feat(reader-sim, character-sim): set `harness-overrides.meridian-flow.load-agents-md: false` (takes effect once Meridian Flow reads the key) so blind-reader and in-character runs skip auto-loaded `AGENTS.md` files.
+- fix(project-setup): align `resources/meridian-flow.md` template folders and default `book` agent with Meridian Flow.
+
 ## [0.17.29] - 2026-12-26
 
 - `creative-research`: for a story set now, or to judge worn-out tropes, looks at what people are into right now, using meridian-base's new trends page.

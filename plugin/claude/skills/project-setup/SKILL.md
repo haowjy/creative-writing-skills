@@ -73,10 +73,11 @@ folders when already underway:
   sourced research notes in `research/` (skip fiction folders like
   `characters/` and `timeline/`). Read any existing pieces for voice matching
   and pair with `/creative-writing-skills:nonfiction-writing` (or `press`).
-- **World or setting:** `characters/`, `places/`, `factions/`, `timeline/`,
-  `rules/` (or adopt existing world folders), paired with `/creative-writing-skills:worldbuilding` to
-  set explication and values contracts and any `common-knowledge.md` matrix.
-- **Script:** `episodes/` and `notes/`.
+- **World or setting:** `kb/characters/`, `kb/places/`, `kb/factions/`,
+  `kb/timeline/`, `kb/rules/` (or adopt existing world folders), paired with
+  `/creative-writing-skills:worldbuilding` to set explication and values contracts and any
+  `common-knowledge.md` matrix.
+- **Script:** `episodes/` and `kb/` (or existing `notes/`).
 
 ## 3. Quietly Settle `AGENTS.md` & Scratch Space
 
@@ -86,7 +87,8 @@ the author?).
 
 Merge into (or draft) the project's instruction file (`AGENTS.md`, or an
 existing `CLAUDE.md`), keeping durable writer preferences distinct from
-project-specific conventions:
+project-specific conventions. Start with the basics and adapt to the author's
+setup — don't add empty placeholder sections or copy skill rules into it. Cover:
 
 - **About the writer** (skip if already stored in a personal/user `AGENTS.md`,
   as in Meridian Flow): experience, working style, and where they want help.
@@ -105,6 +107,10 @@ project-specific conventions:
   who moves accepted drafts into the prose folder, active style files
   (`kb/styles/`) or voice goals, naming/POV conventions, and early canonical
   terms (`kb/vocab.md` at the KB root when named terms exist).
+
+For fiction projects with a story-notes folder, also create its `AGENTS.md`
+(`kb/AGENTS.md` in the default layout) using `/creative-writing-skills:story-memory`
+`resources/kb-layout.md` § Starting Front Pages.
 
 **Scratch / work space rule:**
 

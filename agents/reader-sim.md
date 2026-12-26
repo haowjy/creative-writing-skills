@@ -26,6 +26,7 @@ approval: never
 harness-overrides:
   meridian-flow:
     read: prose
+    load-agents-md: false
 ---
 
 # Reader Simulation

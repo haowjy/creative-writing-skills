@@ -20,6 +20,13 @@ differ.
   `lore/`, `world/`, outlines) and what the author calls them.
   `resources/kb-layout.md` is a starting layout when none exists; record where
   folders live in `AGENTS.md` when unrecorded or moved.
+- **Keep root `AGENTS.md` short, current, and spoiler-free.** Record lasting
+  project-wide direction and conventions the author sets (audience, feel,
+  POV/spelling rules, per-project boundaries, links to active style or vocab
+  files), rewriting or deleting lines when they change their mind and deferring
+  to whatever structure they want. Keep story canon, character/world facts, and
+  plot twists in the story notes, not root `AGENTS.md`, because drafting agents
+  and blind readers can load it automatically.
 - **Canon holds only what the author accepted.** Story pages an unaccepted
   chapter changes go in its draft (`/draft-separately`).
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the

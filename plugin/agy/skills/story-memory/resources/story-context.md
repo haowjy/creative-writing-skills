@@ -134,7 +134,8 @@ Check the doubt against its report yourself (load `/story-review` for weighing
 ### Character-Sim
 
 Pass the character, the story moment, their style and state files as of that
-moment, and the scenario or pressure they face. Leave out the planned outcome
+moment, any limits the author set on content or language, and the scenario or
+pressure they face. Leave out the planned outcome
 and your doubt about it: a sim told the character forgives him will forgive him.
 
 ### Brainstorming Passes

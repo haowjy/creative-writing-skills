@@ -28,6 +28,9 @@ tools:
   'bash(git clean:*)': deny
 sandbox: danger-full-access
 approval: never
+harness-overrides:
+  meridian-flow:
+    load-agents-md: false
 ---
 
 # Character Simulation

@@ -46,6 +46,8 @@ Starting layout for a new KB:
 
 ```text
 kb/
+  AGENTS.md                # agent routing & KB rules (what counts, non-obvious paths)
+  README.md                # author's browsable index of every page
   characters/
     <name>.md              # one file per character
   vocab.md                 # project-wide canonical terms
@@ -81,17 +83,54 @@ the location page for their home, the timeline entry for their arc, etc.
 The kb has two front pages, one per reader:
 
 - **`AGENTS.md`, for agents to navigate:** what counts as settled, which
-  folder wins when two disagree, where proposals go, and the routes file names
-  don't show ("what a villager would know: `world/common-knowledge.md`")
-  (`/qi-layer`). Harnesses load it at the start or when an agent begins work
-  in the folder, so an agent has it without searching; it loads every time,
-  so it carries routes, not a list of every page.
+  folder wins when two disagree, where proposals go, and a route line whenever a
+  page answers a question its filename doesn't show ("what a villager would know:
+  `world/common-knowledge.md`") (`/qi-layer`). Harnesses load it at the start or
+  when an agent begins work in the folder, so an agent has it without searching;
+  it loads every time, so it carries routes, not a list of every page.
 - **`README.md`, for the author:** the full browsable index, each page linked
-  with a line on what it covers. Update it, and any route in `AGENTS.md`,
-  when you add, rename, or remove a page.
+  with a line on what it covers. Create it when the first note lands, and update
+  it (and any route in `AGENTS.md`) when you add, rename, or remove a page.
 Browsable story maps built with `/atlas` live at `kb/atlas/*.html` (unless the
 project keeps atlases elsewhere) and link to story docs by relative path (for
 example `../characters/<name>.md`).
+
+### Starting Front Pages
+
+Adapt these basics to whatever layout and conventions the author wants — don't
+pre-fill empty sections or copy skill rules into `AGENTS.md`. A prose folder
+(`manuscript/`, `chapters/`) only needs its own `AGENTS.md` when the project
+has rules specific to that folder.
+
+Root `AGENTS.md`:
+
+```markdown
+# <Project Title>
+
+Chapters live in `manuscript/`, one file per chapter in reading order. Story notes live in `kb/` (see `kb/AGENTS.md`).
+
+Keep story canon, character/world facts, and plot twists in `kb/`, not here — every agent loads this file, including ones that draft or read blind.
+```
+
+`kb/AGENTS.md`:
+
+```markdown
+# Story notes (for agents)
+
+These pages hold spoilers. Give an agent drafting in a limited POV or reading blind only the facts it may know, not the pages.
+
+Accepted chapters and the author's decisions are canon. `research/` is reference material, never canon.
+
+`README.md` is the author's index: update it when you add, rename, or remove a page.
+```
+
+`kb/README.md`:
+
+```markdown
+# Story notes
+
+Every page in the notes and what it covers.
+```
 
 ### Readability
 
