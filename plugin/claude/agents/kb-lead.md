@@ -8,7 +8,6 @@ skills:
 - creative-writing-skills:qi-maintenance
 - creative-writing-skills:llm-writing
 disallowedTools:
-- NotebookEdit
 - AskUserQuestion
 effort: medium
 ---
@@ -34,4 +33,6 @@ Commit each version-controlled tree you touched, and leave pushing to your
 caller. Report what you changed, what the cold read flagged and what you did
 about it, then contradictions and gaps.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:knowledge-layers, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:work-artifacts, /creative-writing-skills:qi-layer, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:shared-workspace, /creative-writing-skills:md-validation.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:knowledge-layers, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing.
+
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:work-artifacts, /creative-writing-skills:qi-layer, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:shared-workspace, /creative-writing-skills:md-validation.

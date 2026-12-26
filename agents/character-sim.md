@@ -17,17 +17,12 @@ skills:
 tools:
   bash: allow
   read: allow
+  web: allow
+  agent: deny
   write: deny
   edit: deny
-  notebook: deny
   ask_user: deny
-  'bash(git revert:*)': deny
-  'bash(git checkout --:*)': deny
-  'bash(git restore:*)': deny
-  'bash(git reset --hard:*)': deny
-  'bash(git clean:*)': deny
-sandbox: danger-full-access
-approval: never
+sandbox: read-only
 harness-overrides:
   meridian-flow:
     load-agents-md: false

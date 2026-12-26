@@ -19,7 +19,7 @@ tools:
   write: allow
   edit: allow
   web: allow
-  notebook: deny
+  agent: deny
   ask_user: deny
   'bash(git revert:*)': deny
   'bash(git checkout --:*)': deny

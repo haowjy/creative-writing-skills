@@ -5,6 +5,9 @@ model: opus
 skills:
 - creative-writing-skills:character-sim
 disallowedTools:
+- Agent
+- SendMessage
+- ListAgents
 - Write
 - Edit
 - NotebookEdit
@@ -16,4 +19,6 @@ effort: high
 
 Use `/creative-writing-skills:character-sim`.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim.
+
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft.

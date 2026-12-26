@@ -5,6 +5,9 @@ model: opus
 skills:
 - creative-writing-skills:reader-sim
 disallowedTools:
+- Agent
+- SendMessage
+- ListAgents
 - Write
 - Edit
 - NotebookEdit

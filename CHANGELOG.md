@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Drop boilerplate `notebook: deny` from all agent profiles (clears `disallowedTools: [NotebookEdit]` from primary agents, and bundled `meridian-base 0.35.15` agents).
+- Add `agent: deny` to leaf workers (`writer`, `critic`, `reader-sim`, `character-sim`) and tighten `reader-sim` and `character-sim` to `sandbox: read-only` without `approval: never` (matching `cold-reader`, with explicit `web: allow` so built-in web tools stay allowed without prompting).
+- Rebuild `plugin/` with Mars `0.55.3` (`agy 1.6.4` tool list including `generate_image`, `generate_speech`, `generate_music`, `write_file`, `edit_file`, and separate passive paragraph for `skills.available`).
+
 ## [0.17.35] - 2026-12-26
 
 - feat(iceberg-theory): rename `writing-graph` to `iceberg-theory`, extend the iceberg surface + inline-comment convention to outlines and pitches (terse surface events in order so `prose` clean reads strip outlines automatically for blind `reader-sim`, rationale and metadata in inline comments), explain progressive-disclosure linking across text and notes (stripped by clean reads while keeping external URLs), and move the secret/future-twist guard (stated or linked) into Inline Comments.
