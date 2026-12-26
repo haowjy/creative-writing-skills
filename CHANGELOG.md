@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.35] - 2026-12-26
+
 - feat(iceberg-theory): rename `writing-graph` to `iceberg-theory`, extend the iceberg surface + inline-comment convention to outlines and pitches (terse surface events in order so `prose` clean reads strip outlines automatically for blind `reader-sim`, rationale and metadata in inline comments), explain progressive-disclosure linking across text and notes (stripped by clean reads while keeping external URLs), and move the secret/future-twist guard (stated or linked) into Inline Comments.
 - feat(critic, story-review): let `critic` read documents `full` (removing its Meridian Flow `read: focus` override) so it sees iceberg outlines, fragile-line guards, and intent vs. execution, with an explicit rule that an inline comment never excuses a page-level miss while earlier critics' notes and margin comments stay unread.
 - feat(story-workflow, story-planning, writing-loop): bound top-down planning to two levels above prose (partial arc spine when planning a book or arc, then just-in-time chapter/scene beats — routine chapters still go straight to draft), forbid pre-drafted prose or paragraph checklists in outlines, require a whole-file reread after writing or targeted edits for literal sense, seams, and comment/link sync, and let `muse`/`spark` fix unambiguous mechanical or literal defects in an unshown draft before presenting.
