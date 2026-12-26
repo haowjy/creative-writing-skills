@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- `creative-research`: for a story set now, or to judge worn-out tropes, looks at what people are into right now, using meridian-base's new trends page.
+- The bundled `webfetch` reads Royal Road and Webnovel lists in full and in seconds, and Reddit questions go to an OpenAI model's search.
+
 ## [0.17.28] - 2026-12-25
 
 - The bundled `websearch`, `webfetch` and `research-web` skills (meridian-base 0.35.12) use the built-in web search and page fetch first.

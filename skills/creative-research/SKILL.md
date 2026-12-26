@@ -57,6 +57,11 @@ usually pay off most:
    stay-or-quit patterns — both to steal working mechanisms and to spot where
    the current premise sits too close to an existing work.
 
+For a story set now, or to judge which tropes readers are tired of, add a third
+lens: **the current moment**, what people are into, joking about, and worried
+about, per `/research-web` `resources/trends.md`. Reuse a recent dated page if
+the research folder has one.
+
 **How to execute:**
 
 - **Broad question, subagents available:** give each independent territory its
