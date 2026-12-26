@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.31] - 2026-12-26
+
 - fix(story-memory, project-setup): say most agents (including drafting and critique) load root `AGENTS.md` rather than every agent or blind readers, now that `reader-sim` and `character-sim` skip auto-loaded `AGENTS.md` in Meridian Flow.
 
 ## [0.17.30] - 2026-12-26
