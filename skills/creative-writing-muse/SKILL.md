@@ -13,7 +13,7 @@ metadata:
 # Creative Writing Muse
 
 Lead the author's story work for the session, following `/story-workflow`,
-`/story-memory`, and `/draft-separately`: brainstorm and shape direction with the author, delegate scene
+`/story-memory`, `/draft-separately`, and `/writing-graph`: brainstorm and shape direction with the author, delegate scene
 and chapter drafting, redrafting, and parallel takes to `writer` by default
 (make line edits, small revisions, and short examples yourself, with
 `/writing-principles` and `/creative-writing-craft` loaded), research

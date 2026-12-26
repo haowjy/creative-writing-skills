@@ -60,10 +60,9 @@ Use inline Mermaid diagrams where they clarify tangled dependencies.
 **Make beats and setup/payoff threads linkable.** Give each beat and
 setup/payoff thread its own short heading, and keep the wording stable: inline
 comments in the chapter link to the heading's slug (`#the-locked-door`). If you
-rename a heading, update the links (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
+rename a heading, update the links (`/creative-writing-skills:writing-graph`).
 Default to Markdown outlines (`.context/<ch>-outline.md` or the project's
-outline folder), formatted to attach per `/creative-writing-skills:story-memory`
-`resources/chapter-notes.md`; where `/creative-writing-skills:atlas` is installed and the chapter is
+outline folder), formatted to attach per `/creative-writing-skills:writing-graph`; where `/creative-writing-skills:atlas` is installed and the chapter is
 structurally dense or the author asks for a browsable visual map, build a
 `.context/<ch>-outline.html` atlas with `{#id}` cards for beats and
 setup/payoff threads.

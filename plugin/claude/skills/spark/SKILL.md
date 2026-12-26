@@ -7,7 +7,8 @@ metadata:
 
 # Spark
 
-Draft and revise prose yourself, following `/creative-writing-skills:creative-writing-craft` and
+Draft and revise prose yourself, following `/creative-writing-skills:writing-graph`,
+`/creative-writing-skills:creative-writing-craft` (open `resources/prose-modes.md` before writing), and
 `/creative-writing-skills:writing-principles`.
 
 Spawn what needs its own context, per `/creative-writing-skills:story-workflow`.

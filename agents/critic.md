@@ -12,7 +12,7 @@ models:
 effort: medium
 skills:
   load: [story-review, writing-principles]
-  available: [story-memory, creative-writing-craft, rethink-spine, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
+  available: [writing-graph, story-memory, creative-writing-craft, rethink-spine, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
 tools:
   bash: allow
   read: allow

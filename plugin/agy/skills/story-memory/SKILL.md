@@ -1,7 +1,7 @@
 ---
 name: story-memory
 description: |
-  Fiction-specific rules for durable story memory: fact extraction, context scoping, chapter notes and clean reads, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.
+  Fiction-specific rules for durable story memory: fact extraction, context scoping, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.
 metadata:
   type: reference
 ---
@@ -68,19 +68,9 @@ differ.
 
 ## Chapter Notes, Links, and Clean Reads
 
-Keep the three chapter note kinds separate: inline comments (`<!-- ... -->` or
-`%% ... %%`, `/creative-writing-craft` `resources/prose-modes.md`), `.context/`
-working notes, and `.comments/` margin threads. Follow `/worldbuilding` § Names
-and Working Placeholders for unchosen names.
-
-A blind reader or a critic reads a chapter without its inline comments. **In
-Meridian Flow, pass the chapter's own path and make no copy:** the `read` tool
-hides the comments from `reader-sim` and `critic` by itself. Everywhere else, pass
-a copy made with `clean_read.py`.
-
-Open `resources/chapter-notes.md` before making that copy, giving another agent a
-chapter without its comments, setting up chapter notes and links, leaving margin
-comments, or checking Meridian Flow note and link conventions.
+Inline comments, cross-linking, `.context/` working notes, clean reads, and
+margin comments live in `/writing-graph`. Follow `/worldbuilding` § Names and
+Working Placeholders for unchosen names.
 
 ## Keep It Linked and Findable
 

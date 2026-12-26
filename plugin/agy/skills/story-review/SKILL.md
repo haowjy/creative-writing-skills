@@ -34,7 +34,7 @@ author and the writer. For a first-time reader's criticism, use `/reader-sim`.
 Your notes file holds every finding, by topic. The memo says what you covered
 and the story style you judged by, ranks what matters most, and links to the
 notes. On a chapter, a finding about a passage also goes on that passage as a
-margin comment (`/story-memory` `resources/chapter-notes.md`). Leave the author's
+margin comment (load `/writing-graph` for margin-comment tooling). Leave the author's
 inline comments (`<!-- ... -->`, `%% ... %%`), earlier margin comments and critics' notes
 unread, so the judgment is your own. In Meridian Flow, open chapters only with
 `read`, which hides inline comments and says how many it left out: a skipped

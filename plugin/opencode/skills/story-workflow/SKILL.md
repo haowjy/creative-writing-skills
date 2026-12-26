@@ -99,7 +99,7 @@ ask: after a line edit, extra catches fit in a line.
 Before drafting a planned chapter or major scene, make sure it has a beat
 outline: use the existing one, or research it (§ Research the Story) and write
 it in the chapter's `.context/` note first (`/creative-writing-skills:story-planning`
-`resources/outlining.md`, `/creative-writing-skills:story-memory` `resources/chapter-notes.md`). Go
+`resources/outlining.md`, `/creative-writing-skills:writing-graph`). Go
 straight on to the draft unless the outline needs a choice only the author can
 make; mark beats you chose as trials. After reading the draft, update the
 outline to match what you keep.
@@ -139,5 +139,5 @@ draft and the pages, and have it touch nothing else.
 
 When showing a draft, say where it is, what changed and what to look at, then the
 calls waiting on them—and in Meridian Flow (or projects that use `.comments/` margin
-threads), anchor each call on its line as a margin comment too (`/creative-writing-skills:story-memory`).
+threads), anchor each call on its line as a margin comment too (`/creative-writing-skills:writing-graph`).
 If the draft changes recorded character state, say so.

@@ -235,7 +235,8 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
 | `rethink-spine` | Whole-stack story spine teardown mode-shift: fresh high-level `critic` + blind `reader-sim`, bedrock vs. inherited scaffolding, and 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
 | `draft-separately` | Which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat; loaded by `muse`, `spark`, and `press` |
-| `story-memory` | Durable KB layout, fact extraction, POV/narrator & anti-anchoring brief rules (`resources/story-context.md`), and [three-primitive chapter notes](#durable-memory--chapter-note-flow) + `clean_read.py` / `comment.py` (`resources/chapter-notes.md`) |
+| `writing-graph` | Inline comments justifying beats, paragraphs, and wording choices as you write, cross-linking across prose and notes, [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
+| `story-memory` | Durable KB layout, fact extraction, and POV/narrator & anti-anchoring brief rules (`resources/story-context.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
 | `character-sim` | POV-scoped in-character voice and relationship testing |
@@ -259,7 +260,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
   live in `.context/` beside their chapters (or the project's outline folder);
   `kb/` holds only accepted canon, character state, style files, vocab, durable
   non-canon `research/`, and logged craft issues.
-- **Three note primitives (`/story-memory`):** Inline comments (`<!-- ... -->`
+- **Three note primitives (`/writing-graph`):** Inline comments (`<!-- ... -->`
   / `%% ... %%`) hold a top-of-chapter header comment under `# Title` (outline,
   chapter notes, POV/setting/style links) plus one folded block **above** each
   beat and each paragraph saying why it's there, with links and fragile-line

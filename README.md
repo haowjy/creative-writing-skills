@@ -90,7 +90,7 @@ First, add the skills to claude.ai. Pick one:
 - **Upload one plugin zip:** download `creative-writing-skills-plugin.zip` from the [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest), then **Customize** → **Personal plugins** → **"+"** → **Upload plugin**.
 - **Upload individual skills:** download the `.skill` files from the same release, then **Customize** → **Skills** → **"+"** → **Upload skill** for each one.
 
-Then start a chat, turn on **`creative-writing-muse`**, and describe what you want to write; it leads from there. Adding skills one at a time instead? Start with **creative-writing-muse** and **story-workflow**, which holds muse's method, then **writing-principles**, **creative-writing-craft**, **story-planning**, **worldbuilding**, **story-review**, and **story-memory**.
+Then start a chat, turn on **`creative-writing-muse`**, and describe what you want to write; it leads from there. Adding skills one at a time instead? Start with **creative-writing-muse** and **story-workflow**, which holds muse's method, then **writing-principles**, **draft-separately**, **writing-graph**, **creative-writing-craft**, **story-planning**, **worldbuilding**, **story-review**, and **story-memory**.
 
 Run **`project-setup`** once before writing. On claude.ai it gives you the `AGENTS.md`, kb layout, and style guidance as text to save in your project.
 
@@ -239,6 +239,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
 | **rethink-spine** | Mode-shift for tearing down and rebuilding a flat or heavily patched premise, arc, or chapter's spine: inspects the whole stack with a fresh high-level `critic` and blind `reader-sim`, separates author bedrock from inherited scaffolding, and brings 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
 | **draft-separately** | Keeps the agent's own work in a separate draft until you say yes, while changes you ask for go straight in |
+| **writing-graph** | Inline comments justifying beats, paragraphs, and wording choices as you write, cross-linking across prose and notes, `.context/` working notes, clean reads, and margin comments for critique and author calls |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
 | **story-workflow** | The shared story lifecycle: brainstorming and setting direction, producing drafts, raising problems unasked, showing each draft for your call, proactively spawning clean-context checks on premises, outlines, and drafts, keeping the kb in step with each draft, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
 | **writing-loop** | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, or nonfiction draft): states its plan and starts immediately, runs blind `reader-sim` and `critic`/`cold-reader` passes, repairs objective defects, and stops at taste, canon/direction calls, or the round cap |

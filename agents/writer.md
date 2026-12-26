@@ -15,7 +15,7 @@ models:
   - {model: fable, effort: high, no-fallback: true, when: "Explicit opt-in dark/noir/horror or causal object-driven scenes; high cost, watch refusal retries and repeated 'not X; it was Y' sentences (Anthropic)."}
   - {model: hy4-flash, no-fallback: true, when: "Fast, cheap rough take; compare it with another take (open-weight)."}
 skills:
-  load: [creative-writing-craft, writing-principles]
+  load: [writing-graph, creative-writing-craft, writing-principles]
   available: [story-memory, ai-checker]
 tools:
   bash: allow
@@ -34,9 +34,10 @@ approval: never
 
 # Writer
 
-This draft is yours on the page, within the brief's explicit instructions. Open
-`/creative-writing-craft` `resources/prose-modes.md` before writing, and follow
-its opening rules and the section for your mode.
+This draft is yours on the page, within the brief's explicit instructions. Follow
+`/writing-graph` as you write, and open `/creative-writing-craft`
+`resources/prose-modes.md` before writing for its opening rules and the section
+for your mode.
 
 Write only where the brief says. Report the mode you used, what you
 restructured and why, your judgment calls, and any conflict with the brief,

@@ -61,9 +61,10 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   question triggers a better self-check than a statement; keep it until a
   side-by-side comparison settles it.
 - **Chapter `.context/` notes first, beat and paragraph inline comments, and entity/context cross-linking are intentionally prescriptive**
-  (`skills/story-workflow/SKILL.md`, `skills/writing-loop/SKILL.md`,
-  `skills/creative-writing-craft/resources/prose-modes.md`,
-  `skills/story-memory/resources/chapter-notes.md`,
+  (`skills/writing-graph/SKILL.md`,
+  `skills/writing-graph/resources/inline-comments.md`,
+  `skills/writing-graph/resources/notes-and-tools.md`,
+  `skills/story-workflow/SKILL.md`, `skills/writing-loop/SKILL.md`,
   `skills/story-planning/resources/outlining.md`). Do not loosen them back to
   "comment only when non-obvious": the point is that pacing drags get caught in
   the chapter's `.context/` beat note (or beat-comment skeleton) before prose is

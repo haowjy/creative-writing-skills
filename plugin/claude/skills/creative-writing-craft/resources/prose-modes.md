@@ -35,64 +35,8 @@ without closing off the alternatives, and report how they played.
 
 Before you hand prose back, reread it for default phrasing and for explanation
 that weakens the effect you wanted. `/creative-writing-skills:writing-principles` (its AI-tells
-resource) helps diagnose a problem that keeps recurring.
-
-## Inline Comments
-
-Inline comments (`<!-- ... -->` or `%% ... %%`) tell the author, and whoever
-revises next, what a passage is for and what would break if it changed. Explain
-it the way you'd tell the author out loud. How you word one, how long it runs,
-and how it's laid out are yours. Never write `-->` inside a comment: it closes
-the comment early.
-
-- **Under `# Title`, one for the chapter:** what the chapter is for and what
-  holds all the way through it, with links to its `.context/` outline, its style
-  file, and its other non-secret notes. Never put a bare
-  `[Outline](.context/...)` link in prose outside a comment.
-- **Above each beat, one for the beat** (a run of short dialogue or action lines
-  is one beat): what it does for the chapter. If it doesn't move the plot on,
-  its real job may be voice, rest, tempo, company, texture, or planting. If you
-  can't name a job for a beat you wrote, cut or merge it; in prose outside your
-  brief, report it instead. Don't retell the lines or defend a theme ("this
-  shows his grief").
-  - **When drafting from a chapter `.context/` outline note:** draft freely
-    under beat comments linked to the outline's `#beat` headings. How a beat
-    plays, splits, or orders is yours, and so are trial beats; a confirmed beat
-    that no longer fits follows the TK-and-report rule above. Afterward, update
-    the comments to match the prose, and report where the draft left the outline.
-  - **When drafting without a separate chapter note:** put a line or two above
-    each beat first (on an exploratory pass, add the comments right after
-    drafting), cut dead stretches, and update the comments afterward.
-  - **On a revision or line polish:** read each beat's comment *before* editing
-    so you see what it protects; comment or update only the beats and paragraphs
-    you write or change, delete the comments of what you cut, and leave the rest
-    intact.
-- **Above each paragraph, one for the paragraph,** from the first draft on.
-  Say only what the author can't see by reading it: why it's there, what it
-  sets up or relies on, why a wording has to stay. They're about to read the
-  paragraph, so retelling it doubles their reading and tells them nothing. A
-  quick run of one-line paragraphs, such as back-and-forth dialogue, can share
-  one. Check every phrase for a job as you go, and in prose you own, cut or
-  replace wording that has none ("adds rhythm" alone isn't a job). When the
-  wording changes, update its comment.
-- **Say what's fragile.** Where smoothing a line would give something away or
-  break a later payoff, say so. Leave TKs and
-  cut prose in a comment at the spot they belong to.
-- **Link what you rely on.** In **prose**, link every entity with a project page
-  (character, place, faction, item, rule, or canonical term) on its first
-  mention, unless the link gives away an unrevealed identity. In **comments**,
-  link every outline beat, entity, setup and payoff, canon page, world rule,
-  style note, prior chapter, and non-secret plan the passage draws on. Use
-  relative paths that work from the chapter's real path, in a draft too
-  (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`).
-- **Under a POV-limited brief,** link only to targets the brief lists or project
-  files it passed (never throwaway work-dir excerpts), name anything else in
-  plain text, and don't open links already in the chapter. Keep secret and
-  future-twist links in the chapter's `.context/` note, never in inline
-  comments, so later POV-limited writers never see them.
-
-`/creative-writing-skills:story-memory` (`resources/chapter-notes.md`) covers note placement, margin
-threads, and clean reads.
+resource) helps diagnose a problem that keeps recurring. Follow
+`/creative-writing-skills:writing-graph` for inline comments, cross-linking, and TKs as you write.
 
 ## Fresh Draft
 

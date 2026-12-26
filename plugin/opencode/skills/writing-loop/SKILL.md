@@ -62,7 +62,7 @@ reviewer in a round the same version, and don't edit the artifact while reviews
 are out:
 
 - **Chapter or scene prose:** a clean read (`prose` for blind `reader-sim`, `focus`
-  for `critic`, which follows the links to check facts; `/creative-writing-skills:story-memory` `resources/chapter-notes.md`). When a
+  for `critic`, which follows the links to check facts; `/creative-writing-skills:writing-graph` `resources/notes-and-tools.md`). When a
   review calls a reaction stiff or plot-forced, run `character-sim` before
   repairing it.
 - **Outline or beat sheet:** a stripped copy to blind `reader-sim`, the full

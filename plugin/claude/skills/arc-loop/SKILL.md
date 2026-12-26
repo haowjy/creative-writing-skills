@@ -83,11 +83,11 @@ needs `/creative-writing-skills:arc-loop` invoked again):
 Rules while drafting forward:
 
 - **Short beat note per chapter:** before each chapter, write a short beat note
-  in `.context/` beside it (`/creative-writing-skills:story-memory` `resources/chapter-notes.md`), and
+  in `.context/` beside it (`/creative-writing-skills:writing-graph`), and
   copy only its POV-safe beats into the writer's brief.
 - **POV-clean writer briefs:** brief each chapter's `writer` per `/creative-writing-skills:story-memory`
-  from settled `kb/`, `prose` clean reads (`/creative-writing-skills:story-memory`
-  `resources/chapter-notes.md`) of the chosen Chapter 1 pilot (voice anchor) and
+  from settled `kb/`, `prose` clean reads (`/creative-writing-skills:writing-graph`
+  `resources/notes-and-tools.md`) of the chosen Chapter 1 pilot (voice anchor) and
   the prior chapter, and relevant lines **copied from** the ledger (never pass
   the ledger or Blueprint path). Give exact link targets for any entity to link
   and tell `writer` not to open those pages.

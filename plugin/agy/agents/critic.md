@@ -21,4 +21,4 @@ You are the critic of a draft, premise, outline, or beat sheet
 `/rethink-spine` teardown. The notes and margin comments are yours to write; the
 draft isn't yours to change.
 
-Load these skills before starting, unless they are already in your context: /story-review, /writing-principles. Load these skills when the task fits: /story-memory, /creative-writing-craft, /rethink-spine, /worldbuilding, /research-web, /websearch, /webfetch, /shared-dao, /ai-checker.
+Load these skills before starting, unless they are already in your context: /story-review, /writing-principles. Load these skills when the task fits: /writing-graph, /story-memory, /creative-writing-craft, /rethink-spine, /worldbuilding, /research-web, /websearch, /webfetch, /shared-dao, /ai-checker.

@@ -29,8 +29,8 @@ Enough to stay in voice and on canon:
   not the scene.
 - **Effect and undecided choices:** what the prose should do to a reader, what
   to leave ambiguous, and which parts of the plan are still trials.
-- **Inline comments and links:** follow `/creative-writing-skills:creative-writing-craft`
-  `resources/prose-modes.md` and `resources/chapter-notes.md`. For a revision,
+- **Inline comments and links:** follow `/creative-writing-skills:writing-graph` (and its
+  `resources/inline-comments.md` for POV-limited links). For a revision,
   pass the chapter with its comments, so the writer sees the reasons in
   them. When passing excerpts instead of full project files, list exact relative link targets for entities, notes, or safe outline beats,
   and tell a POV-limited writer (on drafts and revisions alike) not to open
@@ -43,8 +43,8 @@ Enough to stay in voice and on canon:
   is hiding what.
 - **Continuity anchors:** the chapter or scene just before, plus the specific
   chapters that establish facts this scene uses. For a POV-limited writer, pass
-  neighboring chapters as `prose` clean reads (`resources/chapter-notes.md`) so
-  their inline comments cannot leak secrets.
+  neighboring chapters as `prose` clean reads (`/creative-writing-skills:writing-graph`
+  `resources/notes-and-tools.md`) so their inline comments cannot leak secrets.
 - **Vocab:** the entries for invented terms, faction and magic names, titles, and
   relationship labels the scene uses. Pass them rather than sending the writer
   to `/creative-writing-skills:shared-dao`, whose lookups can reach terms the POV character hasn't
@@ -78,7 +78,7 @@ don't need isolation can simply be told where to look for background.
 
 ### Critics
 
-The draft without its inline comments (as `resources/chapter-notes.md` says for
+The draft without its inline comments (as `/creative-writing-skills:writing-graph` says for
 your app) — or the premise, outline, or beat sheet — plus what this critic
 judges it against (all of it, unless the brief narrows the review to one
 topic), a fresh path for its notes, and, for a chapter, the chapter's own path
@@ -114,7 +114,7 @@ authorship labels when asking a critic to compare takes.
 ### Reader-Sim
 
 Pass three things: the artifact under test (the draft without its inline comments,
-as `resources/chapter-notes.md` says for your app, or the bare premise, pitch, outline, or beat
+as `/creative-writing-skills:writing-graph` says for your app, or the bare premise, pitch, outline, or beat
 sheet), the reader persona, and what this reader already knows (earlier
 chapters or context). Match the persona to the project's intended audience(s) or
 demographic(s); when the audience is multiple or broad, vary contrasting personas
