@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.36] - 2026-12-26
+
 - Drop boilerplate `notebook: deny` from all agent profiles (clears `disallowedTools: [NotebookEdit]` from primary agents, and bundled `meridian-base 0.35.15` agents).
 - Add `agent: deny` to leaf workers (`writer`, `critic`, `reader-sim`, `character-sim`) and tighten `reader-sim` and `character-sim` to `sandbox: read-only` without `approval: never` (matching `cold-reader`, with explicit `web: allow` so built-in web tools stay allowed without prompting).
 - Rebuild `plugin/` with Mars `0.55.3` (`agy 1.6.4` tool list including `generate_image`, `generate_speech`, `generate_music`, `write_file`, `edit_file`, and separate passive paragraph for `skills.available`).
