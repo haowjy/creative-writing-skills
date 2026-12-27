@@ -1,5 +1,5 @@
 ---
-name: rethink-spine
+name: spine-rethink
 description: >
   Use when you're about to fix the same spot a second time or explain away an
   earlier choice, when a story stays flat after revision, or when the author
@@ -61,7 +61,7 @@ You anchor on what you helped build. When subagents are available, bring in
 fresh eyes before proposing directions (preferring cross-family, high-pushback
 models from their lists):
 
-- **High-level `critic` with `/rethink-spine` loaded:** brief per
+- **High-level `critic` with `/spine-rethink` loaded:** brief per
   `/story-memory` `resources/story-context.md` with explicit license to say
   "throw X out" and no line editing, leaving out your own diagnosis and the
   directions you are leaning toward.

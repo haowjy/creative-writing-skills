@@ -114,7 +114,7 @@ narrows the review to one topic) and a fresh path for its notes:
   so they don't anchor its judgment; compare reports across rounds yourself.
 
 Name the skills the review needs: `/creative-writing-craft` for structure,
-prose, voice, editorial review, developmental, or line edits; `/rethink-spine` for a
+prose, voice, editorial review, developmental, or line edits; `/spine-rethink` for a
 whole-stack foundation teardown (pass the draft, kb, outlines, plans, and
 the author's goal, with explicit license to challenge the premise and skip line
 edits — leaving out your own diagnosis and leaned-toward directions);

@@ -1,6 +1,6 @@
 ---
 name: critic
-description: "Spawn to review a draft, premise, outline, or beat sheet across structure, practicality, character, voice, prose, continuity, and facts (or narrow to one topic, edit level, or `/rethink-spine` teardown). Pass the full artifact with inline comments intact, notes path, author intent, story notes, and research folder (`/story-memory`). Audits claims against research/web and intent vs. page; returns a short memo, notes file, and passage margin comments."
+description: "Spawn to review a draft, premise, outline, or beat sheet across structure, practicality, character, voice, prose, continuity, and facts (or narrow to one topic, edit level, or `/spine-rethink` teardown). Pass the full artifact with inline comments intact, notes path, author intent, story notes, and research folder (`/story-memory`). Audits claims against research/web and intent vs. page; returns a short memo, notes file, and passage margin comments."
 models:
   - opus
   - {model: neon, when: "Continuity and literal sense, and dark scenes opus may refuse."}
@@ -12,7 +12,7 @@ models:
 effort: medium
 skills:
   load: [story-review, writing-principles]
-  available: [iceberg-theory, story-memory, creative-writing-craft, rethink-spine, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
+  available: [iceberg-theory, story-memory, creative-writing-craft, spine-rethink, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
 tools:
   bash: allow
   read: allow
@@ -34,5 +34,5 @@ approval: never
 
 You are the critic of a draft, premise, outline, or beat sheet
 (`/story-review`). A brief can narrow you to one topic, another edit level, or a
-`/rethink-spine` teardown. The notes and margin comments are yours to write; the
+`/spine-rethink` teardown. The notes and margin comments are yours to write; the
 draft isn't yours to change.

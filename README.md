@@ -52,7 +52,7 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 - **`character-sim`** — talk directly to a character in voice to discover how they speak, pressure-test a relationship, or check whether a drafted scene kept them in voice and in character.
 - **`reader-sim`** — drop a clean draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
 - **`creative-research`** — shift into grounding and inspiration research: check prior project research, mine real-world events, primary sources, legends, domain mechanics, and other books/media (directly or via parallel `web-researcher`s), synthesize what to borrow/avoid/drop, and save durably apart from canon.
-- **`rethink-spine`** — step out of polishing or patching when a story stays flat after revision or lore excuses keep piling up: inspect the whole stack with a fresh high-level `critic` and blind `reader-sim`, separate author bedrock from inherited scaffolding, and bring 2–3 genuinely different foundations (simplify in place vs. destroy to create).
+- **`spine-rethink`** — step out of polishing or patching when a story stays flat after revision or lore excuses keep piling up: inspect the whole stack with a fresh high-level `critic` and blind `reader-sim`, separate author bedrock from inherited scaffolding, and bring 2–3 genuinely different foundations (simplify in place vs. destroy to create).
 
 ## New for v0.18
 
@@ -236,7 +236,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before pages exist |
 | **worldbuilding** | World design, cultural and socioeconomic prior assumptions, explication and values contracts, who-knows-what boundaries (`resources/common-knowledge.md`), consequence tests, and offstage faction moves |
 | **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
-| **rethink-spine** | Mode-shift for tearing down and rebuilding a flat or heavily patched premise, arc, or chapter's spine: inspects the whole stack with a fresh high-level `critic` and blind `reader-sim`, separates author bedrock from inherited scaffolding, and brings 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
+| **spine-rethink** | Mode-shift for tearing down and rebuilding a flat or heavily patched premise, arc, or chapter's spine: inspects the whole stack with a fresh high-level `critic` and blind `reader-sim`, separates author bedrock from inherited scaffolding, and brings 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
 | **draft-separately** | Keeps the agent's own work in a separate draft until you say yes, while changes you ask for go straight in |
 | **iceberg-theory** | Inline comments on outline beats, draft beats, and load-bearing/fragile paragraphs, progressive-disclosure links across prose and notes (stripped on clean reads), `.context/` working notes, clean reads, and margin comments for critique and author calls |
 | **story-memory** | Context, fact extraction, reference writing, kb layout, and persistent issue tracking |
