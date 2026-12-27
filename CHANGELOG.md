@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.3] - 2026-12-27
+
 - docs(spine-rethink): update `# Rethink Spine` heading to `# Spine Rethink`.
 
 ## [0.18.2] - 2026-12-27
