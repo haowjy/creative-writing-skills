@@ -5,6 +5,8 @@
 
 Write fiction and nonfiction with AI that keeps your voice, tracks your continuity and sources, and gets better the more you use it. For fiction, `muse` is your delegating creative lead (and `spark` is the solo-drafting partner that writes prose inline while still spawning clean-context checks); for articles, essays, and research pieces, `press` keeps sourced research separate from drafts. Where your app runs agents, specialists take drafting, critique, blind reader reaction, and knowledge-base passes in sessions of their own.
 
+> Dedicated writing app built around these skills: **[Meridian Flow](https://www.meridian-flow.com)** *(coming soon)*.
+
 **What you get:**
 - **Brainstorm without committing**: explore plot options, character arcs, and world mechanics before deciding anything
 - **Write in your voice**: use `/style-creator` to build narrator voice guides, per-character voice sheets, and a book style sheet from your own prose samples, then draft new scenes that match
@@ -294,7 +296,7 @@ my-story/
 
 ## Advanced: Meridian & Meridian Flow
 
-[Meridian](https://github.com/haowjy/meridian-cli) is a command-line orchestrator that lets agents across Claude Code, Codex, OpenCode, Cursor, Antigravity, and Pi (the Pi coding agent) start each other and route lanes across different model providers (for example, sending a high-stakes critique to two model families whose blind spots differ). **Meridian Flow** builds on the same package in a dedicated writing Space with built-in UI onboarding, managed scratch space, margin comments, and automatic prose-only reads (`read: prose`) that strip inline drafting comments and internal links on `reader-sim` and `character-sim`.
+[Meridian](https://github.com/haowjy/meridian-cli) is a command-line orchestrator that lets agents across Claude Code, Codex, OpenCode, Cursor, Antigravity, and Pi (the Pi coding agent) start each other and route lanes across different model providers (for example, sending a high-stakes critique to two model families whose blind spots differ). **[Meridian Flow](https://www.meridian-flow.com)** *(coming soon)* builds on the same package in a dedicated writing Space with built-in UI onboarding, managed scratch space, margin comments, and automatic prose-only reads (`read: prose`) that strip inline drafting comments and internal links on `reader-sim` and `character-sim`.
 
 ```bash
 meridian mars add haowjy/creative-writing-skills
