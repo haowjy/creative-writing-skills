@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `writer`, `critic`, `reader-sim`, `brainstormer`, `character-sim`: `when` notes only where they change which model to pick, now that `meridian spawn subagents` prints them. How to brief around each model's habits moved to `/story-memory` `resources/story-context.md`.
+
 ## [0.17.38] - 2026-12-27
 
 - feat(reader-sim, character-sim, iceberg-theory, story-memory, arc-loop): default reader and character memory to `.context/` beside the chapters as `*-memory.md` (`ch01.reader-memory.md`, `ch01.<persona>-reader-memory.md`, `ch01.<character>-memory.md` with first-line `For [Chapter N](../<chapter file>)`, and `<arc>.reader-memory.md` with no `For` line), tell `/iceberg-theory` to leave `*-memory.md` files alone, flatten the sims' read limit to explicit briefed files only, and deduplicate the convention into `kb-layout.md`.

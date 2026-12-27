@@ -2,13 +2,13 @@
 name: critic
 description: "Spawn to review a draft, premise, outline, or beat sheet. By default it goes through structure, practicality, character, voice, prose, continuity, and facts, one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass the full artifact with its inline comments intact (in a draft, its path in that draft), a path for its notes, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web, and audits whether the page delivers what its inline comments claim. Returns a short memo, with every finding in its notes file and, on a chapter, passage findings as margin comments."
 models:
-  - {model: opus, when: "Editorial taste, voice fit, and developmental judgment; watch safeguard refusals on dark scenes (Anthropic)."}
-  - {model: neon, when: "Continuity, literal-sense, practicality, and step-back structural audits; holds its ground on dark scenes (Google)."}
-  - {model: astra, when: "Plot holes, timelines, mystery, and magic-rule stress tests; pushes back hardest, high cost (OpenAI)."}
-  - {model: carbon, no-fallback: true, when: "On request, high cost: reading a whole book at once. Check its outside facts (Google)."}
-  - {model: glm, when: "Blunt open-weight cross-family critique; verify external factual claims (open-weight)."}
-  - {model: fable, no-fallback: true, when: "Deepest whole-arc and premise gut check, least prone to flattery; slow and expensive, watch dark-scene refusals (Anthropic)."}
-  - {model: grok, no-fallback: true, when: "Bluntest anti-flattery first-pass editorial read; gives up valid notes when argued with (xAI)."}
+  - opus
+  - {model: neon, when: "Continuity and literal sense, and dark scenes opus may refuse."}
+  - {model: astra, when: "Plot holes, timelines, mysteries and magic rules; high cost."}
+  - {model: carbon, no-fallback: true, when: "Reading a whole book at once."}
+  - glm
+  - {model: fable, no-fallback: true, when: "A gut check of the whole arc or premise."}
+  - {model: grok, no-fallback: true, when: "The bluntest first read."}
 effort: medium
 skills:
   load: [story-review, writing-principles]
