@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Bundle `meridian-base` `0.35.17` (`kb-lead`/`/kb-capture` agent-retrieval optimization and `kb_metrics.py`, plus `wsearch` TinyFish fallback).
+- feat(project-setup, story-memory): suggest grouping longer manuscripts one level deep by whatever story unit fits the work (arcs, acts, parts, volumes, or contained stretches) so chapters and their `.context/` notes stay bounded instead of piling into one flat folder.
+- feat(reader-sim, character-sim, story-memory, arc-loop): add agent-maintained reader-memory and character-memory folders (kept outside `kb/` at whatever path fits the project, so `kb/AGENTS.md` never auto-loads into blind/POV runs; supports `.context/` notes with `For [Chapter N](...)` so Meridian Flow attaches them to chapters while briefs pass explicit paths only) — per-chapter entries written from scratch (replacing prior rounds without reading them), closed-arc rollups, recurring-persona subfolders, draft isolation before acceptance, no improvised events in character memory, and invalidation/sequential rebuild after accepted edits.
+- feat(agents): grant `write: allow` and `edit: allow` to `reader-sim` and `character-sim` under `sandbox: workspace-write` with `web: deny` and `network: deny` (enforcing offline shell on Claude and Codex while keeping `bash: allow` for Codex shell reads and Meridian Flow's `harness-overrides`).
+
 ## [0.17.36] - 2026-12-26
 
 - Drop boilerplate `notebook: deny` from all agent profiles (clears `disallowedTools: [NotebookEdit]` from primary agents, and bundled `meridian-base 0.35.15` agents).

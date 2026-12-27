@@ -14,7 +14,10 @@ When `project-setup` is run inside an existing Flow Space:
 - **Do not re-ask questions already answered** in Personal Space `AGENTS.md` or
   the Space's root `AGENTS.md`.
 - **Keep the Space's template folders** (`manuscript/`, `kb/`, `kb/research/`,
-  etc., or whatever the author renamed them to).
+  etc., or whatever the author renamed them to); for a longer novel or web
+  serial starting in a flat `manuscript/`, offer one grouping level inside it
+  (arcs, acts, parts, volumes, or contained stretches) so chapters and their
+  `.context/` notes stay manageable.
 - **Focus on what Flow's initial scaffold did not settle yet:** intended
   audience(s) or demographic(s) (in the Space's `AGENTS.md`), optional author
   demographic or lived background (in `kb/styles/` or Personal Space `AGENTS.md`

@@ -13,6 +13,9 @@ browser but not a plain fetch.
 | `jina` | Jina Reader, rendering from a different IP |
 | `tinyfish` | TinyFish, rendering from a different IP; only with a key (`tinyfish.md`), and never on the sites above |
 
+To change the order, set `WFETCH_ORDER` in the environment or in `~/.config/webfetch/env`, such as
+`WFETCH_ORDER=http,tinyfish,browser`; a name left out is off.
+
 A block (401/403/429, Cloudflare) or almost no text (`--min-chars`, 400) escalates to the next
 method. A plain page under 2,000 characters may be only a JavaScript app's shell, so `wfetch`
 renders it too and keeps the longer one. A 404/410 stops, and so

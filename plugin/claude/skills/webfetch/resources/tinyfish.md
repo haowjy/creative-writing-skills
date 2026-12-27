@@ -1,8 +1,9 @@
 # TinyFish: a hosted backup search and fetch
 
-`tinyfish` is a hosted search and page-fetch service with its own CLI. Use it as a backup when
-SearXNG is down. `wfetch` already tries it last wherever a key is set (`tinyfish auth status`), so
-don't repeat a fetch by hand after `wfetch` fails.
+`tinyfish` is a hosted search and page-fetch service with its own CLI. Wherever a key is set
+(`tinyfish auth status`), `wsearch` falls back to it when SearXNG is down or finds nothing, and
+`wfetch` tries it last, so don't repeat either by hand. Use the CLI for what they don't offer, such
+as `--include-domains` and `--highlights`.
 
 ```bash
 tinyfish search query "your query" --pretty                     # 10 results: title, URL, snippet
@@ -22,5 +23,6 @@ cents to dollars per run: use them only when the user asks.
 ## Setup
 
 `npm i -g @tiny-fish/cli`, then the user creates a key at <https://tinyfish.ai> and pipes it to
-`tinyfish auth set`. Don't run `tinyfish connect` or `config-claude`: they register an MCP server
+`tinyfish auth set`. `wsearch` and `wfetch` need only the key, not the CLI: they read
+`TINYFISH_API_KEY`, else the key `auth set` saved in `~/.tinyfish/config.json`. Don't run `tinyfish connect` or `config-claude`: they register an MCP server
 and rewrite agent settings.

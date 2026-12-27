@@ -57,3 +57,34 @@ and brief quotes when a specific sentence produced the experience.
 Open with what reading the draft felt like, whether you'd keep going, and where
 you came closest to stopping. Close with anything outside the lens that the author should
 hear.
+
+## Reader Memory
+
+When the brief passes prior reader-memory entries (up through the previous
+chapter) and a target path for this chapter, read only the passed entries —
+never browse later entries or `kb/` — then, after you finish reading, write
+that target file from scratch, replacing any existing file without opening it,
+strictly from what the page showed and what stuck:
+
+- **What happened**, as you understood it from the prose.
+- **Who you think characters, factions, and places are** (impressions and
+  working assumptions, including mistaken ones).
+- **Open questions, promises, and guesses** you are carrying into the next
+  chapter.
+
+When reading several chapters in one pass (such as a multi-chapter stretch or
+rebuilding memory after an earlier edit), write each chapter's entry before
+opening the next so later chapters don't color earlier memory. When the brief
+also names an arc rollup path on an arc's final chapter, roll that arc's
+entries into one concise verdict-free recap file there. When the target path
+sits inside `.context/`, start its first body paragraph (below any leading `#`
+heading) with `For [Chapter N](<relative path to the chapter>)` so apps that
+attach `.context/` notes link it to that chapter, and open only the explicit
+paths passed in the brief (never list `.context/`).
+
+Keep critique verdicts, ratings, pacing complaints, and craft notes out of
+memory files: those belong only in your returned report, so the next blind
+reader carries a reader's memory instead of an earlier reviewer's verdict. When
+no write path is passed, write no files. On hosts without file tools, append a
+`## Reader Memory` block at the end of your reply only when asked to record
+state for the next chapter.

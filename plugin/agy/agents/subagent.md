@@ -2,20 +2,14 @@
 name: subagent
 description: Spawn for a bounded task no specialist agent fits. Pass the full task and the context it needs.
 tools:
-- ask_question
-- define_subagent
-- edit_file
-- generate_image
-- generate_music
-- generate_speech
+- find_by_name
+- grep_search
 - invoke_subagent
-- manage_subagents
+- list_dir
+- multi_replace_file_content
 - read_file
+- replace_file_content
 - run_command
-- run_workflow
-- schedule
 - search_web
-- send_message
-- update_steps
-- write_file
+- write_to_file
 ---

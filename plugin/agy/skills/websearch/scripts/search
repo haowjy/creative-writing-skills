@@ -1,24 +1,38 @@
 #!/usr/bin/env bash
-# Query a self-hosted SearXNG JSON API and print title/url/snippet.
+# Search the web and print title/url/snippet. Tries each backend in WSEARCH_ORDER and
+# stops at the first with results: a self-hosted SearXNG, then TinyFish's search API.
 #
 # Usage: search [-n N] [-c category] [-e engines] [-t day|week|month|year] [-l lang] QUERY
 #        search --list-engines | --list-categories
-# Env:   SEARXNG_URL (overrides saved config; default http://localhost:8080)
+# Settings, from the environment or ~/.config/websearch/env:
+#   WSEARCH_ORDER     default searxng,tinyfish; leave a name out to turn it off
+#   SEARXNG_URL       default http://localhost:8080
+#   TINYFISH_API_KEY  default: the key `tinyfish auth set` saved
 set -euo pipefail
 
 CONFIG_ENV="${XDG_CONFIG_HOME:-$HOME/.config}/websearch/env"
-if [ -z "${SEARXNG_URL:-}" ] && [ -f "$CONFIG_ENV" ]; then
-  while IFS='=' read -r _k _v || [ -n "$_k" ]; do
-    if [ "$_k" = "SEARXNG_URL" ]; then
-      _v="${_v#\"}"; _v="${_v%\"}"
-      _v="${_v#\'}"; _v="${_v%\'}"
-      SEARXNG_URL="$_v"
-      break
+setting() { # NAME: the environment's value, else the saved one
+  local k v
+  if [ -n "${!1:-}" ]; then printf '%s' "${!1}"; return; fi
+  [ -f "$CONFIG_ENV" ] || return 0
+  while IFS='=' read -r k v || [ -n "$k" ]; do
+    if [ "$k" = "$1" ]; then
+      v="${v#\"}"; v="${v%\"}"
+      v="${v#\'}"; v="${v%\'}"
+      printf '%s' "$v"
+      return
     fi
   done < "$CONFIG_ENV"
-fi
+}
 
-BASE="${SEARXNG_URL:-http://localhost:8080}"
+BASE="$(setting SEARXNG_URL)"
+BASE="${BASE:-http://localhost:8080}"
+ORDER="$(setting WSEARCH_ORDER)"
+ORDER="${ORDER:-searxng,tinyfish}"
+TINYFISH_KEY="$(setting TINYFISH_API_KEY)"
+if [ -z "$TINYFISH_KEY" ] && [ -f "$HOME/.tinyfish/config.json" ]; then
+  TINYFISH_KEY="$(jq -r '.api_key // empty' "$HOME/.tinyfish/config.json" 2>/dev/null || true)"
+fi
 
 # Claude's Linux sandbox has its own loopback namespace and provides an HTTP
 # proxy for allowed domains. Its NO_PROXY includes localhost, so local SearXNG
@@ -48,6 +62,8 @@ usage() {
   cat >&2 <<'EOF'
 usage: search [-n N] [-c category] [-e engines] [-t day|week|month|year] [-l lang] QUERY
        search --list-engines | --list-categories
+Tries SearXNG, then TinyFish; set WSEARCH_ORDER to change that. -e names SearXNG
+engines, except `-e tinyfish`, which asks TinyFish directly when it has a key.
 EOF
   exit 1
 }
@@ -94,57 +110,114 @@ case "$time_range" in
   *) echo "error: -t must be one of: day week month year (got '$time_range')" >&2; exit 2 ;;
 esac
 
-# SearXNG silently ignores unknown -c/-e names (falls back to a general search),
-# so check them against the instance's /config and warn rather than mislead.
-if [ -n "$category" ] || [ -n "$engines" ]; then
-  cfg="$(curl ${curl_opts[@]+"${curl_opts[@]}"} -sS --max-time 10 "$BASE/config" 2>/dev/null || true)"
-  if jq -e . >/dev/null 2>&1 <<<"$cfg"; then
-    if [ -n "$category" ] && ! jq -e --arg c "$category" '.categories|index($c)' >/dev/null <<<"$cfg"; then
-      echo "warning: unknown category '$category' (SearXNG ignores it) -- see: wsearch --list-categories" >&2
-    fi
-    if [ -n "$engines" ]; then
-      while IFS= read -r e; do
-        [ -z "$e" ] && continue
-        jq -e --arg e "$e" '[.engines[]|select(.enabled)|.name]|index($e)' >/dev/null <<<"$cfg" \
-          || echo "warning: engine '$e' not enabled/known -- see: wsearch --list-engines" >&2
-      done < <(tr ',' '\n' <<<"$engines")
+# Each backend prints a JSON array of {title, url, content}, or says why it can't and fails.
+
+search_searxng() {
+  local cfg e resp unresp args
+  # SearXNG silently ignores unknown -c/-e names (falls back to a general search),
+  # so check them against the instance's /config and warn rather than mislead.
+  if [ -n "$category" ] || [ -n "$engines" ]; then
+    cfg="$(curl ${curl_opts[@]+"${curl_opts[@]}"} -sS --max-time 10 "$BASE/config" 2>/dev/null || true)"
+    if jq -e . >/dev/null 2>&1 <<<"$cfg"; then
+      if [ -n "$category" ] && ! jq -e --arg c "$category" '.categories|index($c)' >/dev/null <<<"$cfg"; then
+        echo "warning: unknown category '$category' (SearXNG ignores it) -- see: wsearch --list-categories" >&2
+      fi
+      if [ -n "$engines" ]; then
+        while IFS= read -r e; do
+          [ -z "$e" ] && continue
+          jq -e --arg e "$e" '[.engines[]|select(.enabled)|.name]|index($e)' >/dev/null <<<"$cfg" \
+            || echo "warning: engine '$e' not enabled/known -- see: wsearch --list-engines" >&2
+        done < <(tr ',' '\n' <<<"$engines")
+      fi
     fi
   fi
+
+  args=(-sS --max-time 25 -G "$BASE/search"
+        --data-urlencode "q=$query"
+        --data-urlencode "format=json")
+  [ -n "$category" ]   && args+=(--data-urlencode "categories=$category")
+  [ -n "$engines" ]    && args+=(--data-urlencode "engines=$engines")
+  [ -n "$time_range" ] && args+=(--data-urlencode "time_range=$time_range")
+  [ -n "$lang" ]       && args+=(--data-urlencode "language=$lang")
+
+  if ! resp="$(curl ${curl_opts[@]+"${curl_opts[@]}"} "${args[@]}" 2>/dev/null)"; then
+    echo "[searxng] cannot reach $BASE -- is it running? (set SEARXNG_URL or run ./scripts/install --start-searxng)" >&2
+    return 1
+  fi
+  if ! jq -e . >/dev/null 2>&1 <<<"$resp"; then
+    echo "[searxng] $BASE/search did not return JSON: $(head -c 160 <<<"$resp" | tr '\n' ' ')" >&2
+    echo "  if this is a 403, enable JSON in settings.yml (search.formats) -- see resources/setup.md" >&2
+    return 1
+  fi
+
+  # Engines that errored/timed out are why results can be missing; surface them.
+  unresp="$(jq -r '[.unresponsive_engines[]? | "\(.[0]) (\(.[1]))"] | join(", ")' <<<"$resp")"
+  [ -n "$unresp" ] && echo "note: unresponsive engines: $unresp" >&2
+  jq '[.results[]? | {title, url, content}]' <<<"$resp"
+}
+
+search_tinyfish() {
+  local resp args
+  if [ -z "$TINYFISH_KEY" ]; then
+    echo "[tinyfish] no API key (skipping)" >&2
+    return 1
+  fi
+  args=(-sS --max-time 25 -G "https://api.search.tinyfish.ai" --data-urlencode "query=$query")
+  case "$category" in
+    ""|general|web) ;;
+    news) args+=(--data-urlencode "domain_type=news") ;;
+    *) echo "[tinyfish] has no '$category' category (skipping)" >&2; return 1 ;;
+  esac
+  case "$time_range" in
+    day)   args+=(--data-urlencode "recency_minutes=1440") ;;
+    week)  args+=(--data-urlencode "recency_minutes=10080") ;;
+    month) args+=(--data-urlencode "recency_minutes=43200") ;;
+    year)  args+=(--data-urlencode "recency_minutes=525600") ;;
+  esac
+  [ -n "$lang" ] && args+=(--data-urlencode "language=${lang%%-*}")
+
+  # The key goes in on stdin: other users can read a command line.
+  if ! resp="$(printf 'X-API-Key: %s\n' "$TINYFISH_KEY" | curl -H @- "${args[@]}" 2>/dev/null)"; then
+    echo "[tinyfish] cannot reach api.search.tinyfish.ai" >&2
+    return 1
+  fi
+  if ! jq -e '.results | type == "array"' >/dev/null 2>&1 <<<"$resp"; then
+    echo "[tinyfish] $(jq -r '.error.message // "unexpected response"' 2>/dev/null <<<"$resp" || echo "unexpected response")" >&2
+    return 1
+  fi
+  jq '[.results[] | {title, url, content: .snippet}]' <<<"$resp"
+}
+
+backends="$(tr ',' ' ' <<<"$ORDER")"
+for b in $backends; do
+  case "$b" in
+    searxng|tinyfish) ;;
+    *) echo "error: WSEARCH_ORDER has unknown backend '$b' (known: searxng, tinyfish)" >&2; exit 2 ;;
+  esac
+done
+if [ "$engines" = tinyfish ] && [ -n "$TINYFISH_KEY" ]; then
+  backends=tinyfish
+elif [ -n "$engines" ]; then
+  backends=searxng
 fi
 
-args=(-sS --max-time 25 -G "$BASE/search"
-      --data-urlencode "q=$query"
-      --data-urlencode "format=json")
-[ -n "$category" ]   && args+=(--data-urlencode "categories=$category")
-[ -n "$engines" ]    && args+=(--data-urlencode "engines=$engines")
-[ -n "$time_range" ] && args+=(--data-urlencode "time_range=$time_range")
-[ -n "$lang" ]       && args+=(--data-urlencode "language=$lang")
+answered=""
+for b in $backends; do
+  if results="$("search_$b")"; then
+    answered=1
+    if [ "$(jq length <<<"$results")" -gt 0 ]; then
+      [ "$b" = searxng ] || echo "[$b] answered" >&2
+      jq -r --argjson n "$count" '.[:$n][] |
+        "• \(.title)\n  \(.url)\n  \((.content // "") | gsub("\\s+"; " ") | .[0:300])\n"' <<<"$results"
+      exit 0
+    fi
+    echo "[$b] no results" >&2
+  fi
+done
 
-if ! resp="$(curl ${curl_opts[@]+"${curl_opts[@]}"} "${args[@]}")"; then
-  echo "error: cannot reach $BASE -- is SearXNG running? (set SEARXNG_URL or run ./scripts/install --start-searxng)" >&2
+if [ -z "$answered" ]; then
+  echo "error: no search backend answered -- see resources/setup.md" >&2
   exit 1
 fi
-
-if ! jq -e . >/dev/null 2>&1 <<<"$resp"; then
-  {
-    echo "error: $BASE/search did not return JSON."
-    echo "  body starts: $(head -c 160 <<<"$resp" | tr '\n' ' ')"
-    echo "  if this is a 403, enable JSON in settings.yml (search.formats) -- see resources/setup.md"
-  } >&2
-  exit 1
-fi
-
-# Engines that errored/timed out are why results can be missing; surface them.
-unresp="$(jq -r '[.unresponsive_engines[]? | "\(.[0]) (\(.[1]))"] | join(", ")' <<<"$resp")"
-[ -n "$unresp" ] && echo "note: unresponsive engines: $unresp" >&2
-
-jq -r --argjson n "$count" '
-  if (.results | length) == 0 then "no results"
-  else
-    .results[:$n][] |
-    "• \(.title)\n  \(.url)\n  \((.content // "") | gsub("\\s+"; " ") | .[0:300])\n"
-  end' <<<"$resp"
-
-if [ "$(jq '.results|length' <<<"$resp")" -eq 0 ]; then
-  echo "hint: no results -- widen the query or drop -c/-e/-t; list options with --list-engines / --list-categories" >&2
-fi
+echo "no results"
+echo "hint: widen the query or drop -c/-e/-t; list options with --list-engines / --list-categories" >&2

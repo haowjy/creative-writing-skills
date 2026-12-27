@@ -60,7 +60,11 @@ folders when already underway:
   author's existing `chapters/`/`story/`), durable story notes in `kb/` (load
   `/story-memory` for a starting KB layout that fits the scale), and
   `/worldbuilding` when the story's setting needs explicit contracts or a
-  `common-knowledge.md` boundary table.
+  `common-knowledge.md` boundary table. For longer works (novels, web serials,
+  series), suggest grouping chapters one level deep by whatever story unit fits
+  the work — arcs, acts, parts, volumes, or contained stretches — so chapters
+  and their `.context/` notes stay bounded instead of piling into one flat
+  folder (keep short stories or novellas flat).
   - *Bringing writing samples or existing chapters:* read them, save samples
     under `kb/samples/` (or the project's samples folder), analyze voice into
     `kb/styles/` (load `/creative-writing-craft` for style analysis), and share

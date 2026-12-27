@@ -116,9 +116,32 @@ authorship labels when asking a critic to compare takes.
 Pass three things: the artifact under test as a `prose` clean read (draft,
 premise, outline, or beat sheet without its inline comments or internal links,
 as `/iceberg-theory` says for your app), the reader persona, and what this
-reader already knows (earlier chapters or context). Match the persona to the
-project's intended audience(s) or demographic(s); when the audience is multiple
-or broad, vary contrasting personas across passes instead of averaging them.
+reader already knows. Match the persona to the project's intended audience(s) or
+demographic(s); when the audience is multiple or broad, vary contrasting personas
+across passes instead of averaging them.
+
+For ongoing chapters, brief what the reader already knows from the project's
+**reader-memory folder** (kept outside `kb/`, per `resources/kb-layout.md`) —
+closed-arc rollups plus per-chapter entries up through Chapter N-1 (and a
+`prose` clean read of Chapter N-1 when recent voice or detail matters) — instead
+of summarizing from `kb/` or your own memory, which leaks canon and intent.
+Where entries don't exist yet, pass `prose` clean reads of those earlier
+chapters. Pass a target write path in that folder (or in a recurring persona's
+subfolder, inside the chapter's draft when unaccepted so it lands on acceptance
+and vanishes if discarded) to the main-persona `reader-sim` on every
+chapter-prose read; later review rounds replace the entry from scratch without
+reading the prior round's file. On an arc's final chapter, also pass a path for
+that arc's rollup so the reader writes the closed-arc recap. Omit the write
+path on parallel second opinions, swarms, or standalone pitch/outline tests so
+readers don't overwrite each other. Never let the lead or `kb-lead` edit the
+reader-memory folder or inject verdicts, intent, or unrevealed canon into it.
+When a revision to Chapter K changes what a reader learns or expects, leave
+entries from Chapter K+1 onward out of briefs while the revision is still a
+draft; once accepted, delete entries from Chapter K onward (and any arc rollup
+covering it) and rebuild them via a blind `reader-sim` pass (one reader can
+rebuild several chapters sequentially, writing each entry before opening the
+next).
+
 When an outline or beat sheet follows `/iceberg-theory` (events on the surface,
 rationale and metadata in inline comments), `prose` strips it automatically; if
 an outline puts scene purpose, intended reader questions, withheld facts, or
@@ -134,10 +157,20 @@ above.
 
 ### Character-Sim
 
-Pass the character, the story moment, their style and state files as of that
-moment, any limits the author set on content or language, and the scenario or
-pressure they face. Leave out the planned outcome
-and your doubt about it: a sim told the character forgives him will forgive him.
+Pass the character, the story moment, their style file, a POV-safe excerpt from
+`kb/characters/<name>.md` plus that character's memory entries up to that moment
+where maintained (in a folder outside `kb/`, per `resources/kb-layout.md`), any
+limits the author set on content or language, and the scenario or pressure they
+face. Pass a target write path in that character's memory folder (inside the
+draft when unaccepted) only once the scene or chapter is drafted — along with a
+`prose` clean read of the parts this character was present for — so the sim
+records how drafted events shifted their beliefs, suspicions, or wants; omit the
+write path on pre-draft voice discovery or exploratory riffs so improvised
+conversation never lands as lived history. When a revision to Chapter K changes
+what that character witnessed or learned, leave entries from Chapter K+1 onward
+out of briefs while it is a draft, and delete and rebuild from Chapter K onward
+once accepted. Leave out the planned outcome and your doubt about it: a sim told
+the character forgives him will forgive him.
 
 ### Brainstorming Passes
 

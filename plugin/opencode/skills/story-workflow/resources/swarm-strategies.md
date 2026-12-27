@@ -39,9 +39,11 @@ leave audible seams and drifting facts.
   the POV character or narrator can know, and each blind `reader-sim` only the
   clean draft, the persona, and what that reader knows (`/creative-writing-skills:story-memory`).
   Critics are briefed on the author's intent.
-- **`reader-sim` can't write files,** so collect its returned reports into the
-  ledger yourself. Give each `critic` its own notes file and tell it to leave no
-  margin comments, so parallel critics don't pile them up.
+- **Keep parallel `reader-sim` runs from colliding:** omit a write path on
+  parallel `reader-sim` lanes so they don't overwrite the same reader-memory
+  file, and collect their returned reports into the ledger yourself. Give each
+  `critic` its own notes file and tell it to leave no margin comments, so
+  parallel critics don't pile them up.
 - **Each `writer` in a race gets its own draft** (`/creative-writing-skills:draft-separately`).
   Workers splitting one change across chapters, as in a cast
   rename, share a draft and each own different chapters.

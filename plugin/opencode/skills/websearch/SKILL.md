@@ -1,6 +1,6 @@
 ---
 name: websearch
-description: 'Use your built-in web search first. Load when you have none, or its results came back blocked or thin: `wsearch` through SearXNG.'
+description: 'Use your built-in web search first. Load when you have none, or its results came back blocked or thin: `wsearch` through SearXNG or TinyFish.'
 metadata:
   type: reference
 ---
@@ -16,4 +16,4 @@ wsearch -n 5 -t month -c news "chip export rules"   # count, recency, category
 
 `wsearch -h` lists the flags. Read pages with the `webfetch` skill. For Reddit and X, see `/creative-writing-skills:research-web` `resources/social.md`; for YouTube, GitHub or empty results, `agent-reach` where installed (see the `webfetch` skill).
 
-When results are thin or `wsearch` notes unresponsive engines, try another backend (`resources/setup.md`, `resources/providers.md`) and name the failing engines. If `wsearch` is missing, run `scripts/install` and pass the commands it prints to the user. Without it, query SearXNG directly (`resources/direct-api.md`).
+`wsearch` asks SearXNG first and falls back to TinyFish where a key is set; `WSEARCH_ORDER` changes that (`resources/setup.md`). When results are thin or `wsearch` notes unresponsive engines, try another backend (`resources/setup.md`, `resources/providers.md`) and name the failing engines. If `wsearch` is missing, run `scripts/install` and pass the commands it prints to the user. Without it, query SearXNG directly (`resources/direct-api.md`).

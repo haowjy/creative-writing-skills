@@ -6,8 +6,9 @@
 """Fetch a URL as markdown, rendering JavaScript only when the page needs it.
 
 Methods, in escalation order. A block, or a page with almost no text, moves to the next
-one, and a short plain page is rendered too in case it was only a shell; `--strategy` picks the STARTING method:
-  http      curl_cffi (Chrome TLS impersonation)       fast, no JS; `auto` and `fast` start here
+one, and a short plain page is rendered too in case it was only a shell; `--strategy` picks the STARTING method.
+WFETCH_ORDER, in the environment or ~/.config/webfetch/env, changes the order; a name left out is off:
+  http      curl_cffi (Chrome TLS impersonation)       fast, no JS; `fast` starts here
   browser   headless Chromium via Playwright           runs JS; per-site profile persists
   stealth   FlareSolverr                               solves Cloudflare challenges
   jina      r.jina.ai                                  free; different IP and renders JS
@@ -73,7 +74,7 @@ NO_STEALTH = (
     "arxiv.org", "ncbi.nlm.nih.gov", "europepmc.org",
     "reddit.com", "redd.it", "x.com", "twitter.com",
 )
-START = {"auto": "http", "fast": "http", **{m: m for m in METHODS if m != "http"}}
+STRATEGIES = ("auto", "fast", *METHODS[1:])
 
 CF_MARKERS = (
     "just a moment",
@@ -411,6 +412,17 @@ def run_jina(url):
     return int(m[1]) if m else r.status_code, None, r.text
 
 
+def method_order() -> list[str]:
+    value = _config_value("WFETCH_ORDER")
+    if not value:
+        return list(METHODS)
+    order = [m.strip() for m in value.split(",") if m.strip()]
+    unknown = [m for m in order if m not in METHODS]
+    if unknown or not order:
+        sys.exit(f"error: WFETCH_ORDER has unknown method {unknown} (known: {', '.join(METHODS)})")
+    return order
+
+
 def tinyfish_key() -> str | None:
     key = _config_value("TINYFISH_API_KEY")
     if key:
@@ -471,8 +483,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Fetch a URL as markdown, rendering JS when the page needs it.")
     ap.add_argument("url", nargs="?")
     ap.add_argument("--gc", action="store_true", help="evict stale cache entries and exit")
-    ap.add_argument("--strategy", choices=list(START), default="auto",
-                    help="starting method (default auto = http; browser forces rendering)")
+    ap.add_argument("--strategy", choices=STRATEGIES, default="auto",
+                    help="starting method (default auto = first in WFETCH_ORDER, normally http; browser forces rendering)")
     ap.add_argument("--min-chars", type=int, default=MIN_CHARS)
     ap.add_argument("--raw", action="store_true", help="print raw HTML instead of extracted text")
     ap.add_argument("--json", action="store_true", help="emit JSON metadata instead of text")
@@ -503,10 +515,12 @@ def main() -> int:
 
     throttle(urlsplit(a.url).netloc, a.min_interval)
 
-    start = START[a.strategy]
-    if start == "browser" and not browser_available():
+    order = method_order()
+    start = {"auto": order[0], "fast": "http"}.get(a.strategy, a.strategy)
+    if a.strategy == "browser" and not browser_available():
         log("[browser] Playwright unavailable -- starting at http")
         start = "http"
+    methods = order[order.index(start):] if start in order else [start]
 
     tf_key = tinyfish_key()
     runners = {
@@ -524,9 +538,9 @@ def main() -> int:
     host = urlsplit(a.url).hostname or ""
     no_stealth = any(host == h or host.endswith("." + h) for h in NO_STEALTH)
 
-    for name in METHODS[METHODS.index(start):]:
+    for name in methods:
         if short and name not in ("browser", "stealth"):
-            break
+            continue
         if name in ("stealth", "tinyfish") and no_stealth:
             log(f"[{name}] not used on {host}: its terms forbid it (see /webfetch for other ways in, or report blocked)")
             continue

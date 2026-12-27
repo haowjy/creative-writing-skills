@@ -29,6 +29,21 @@ tics, pacing patterns, continuity errors). See `resources/writing-issues.md`.
 primary sources, legends, domain mechanics, and other books/media (`/creative-research`).
 Raw material, **never canon** until the author adopts a detail into the story.
 
+**Reader and character memory (outside `kb/`)**: durable, limited-POV memory
+maintained directly by `reader-sim` and `character-sim` — never edited by the
+lead or `kb-lead`. Keep these folders outside `kb/` (at whatever path and name
+fit the project, recorded in root `AGENTS.md` once created) so author-side canon
+stays apart from blind/POV memory and harnesses outside Meridian Flow don't
+auto-load `kb/AGENTS.md` into blind reads. Placing them under `.context/`
+(beside the chapters or in a subfolder under `.context/`, starting each entry
+with `For [Chapter N](<relative path>)` per `/iceberg-theory`) lets Meridian
+Flow attach each perspective note directly to its chapter — out of word counts,
+Draft-aware, and rename-safe — as long as briefs pass explicit file paths so
+sims never list sibling `.context/` outlines or secrets. Store one entry per
+chapter (plus an arc rollup on each closed arc, and a separate subfolder per
+recurring persona or character when tracked), with unaccepted-draft updates
+staying inside the draft (`/draft-separately`).
+
 ## Page Conventions
 
 ### One Concept Per Document
@@ -106,7 +121,7 @@ Root `AGENTS.md`:
 ```markdown
 # <Project Title>
 
-Chapters live in `manuscript/`, one file per chapter in reading order. Story notes live in `kb/` (see `kb/AGENTS.md`).
+Chapters live in `manuscript/`, grouped by story unit (parts, acts, arcs, volumes, or contained stretches) when the work is long, or flat for shorter pieces. Story notes live in `kb/` (see `kb/AGENTS.md`).
 
 Keep story canon, character/world facts, and plot twists in `kb/`, not here: most agents load this file, including ones that draft or critique.
 ```

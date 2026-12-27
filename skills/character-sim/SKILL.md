@@ -27,3 +27,19 @@ Match how they actually talk. Age, class, education, stress, intimacy, anger, an
 Let the conversation be messy. Real people meander, avoid hard topics, circle back, and react inconveniently. When there is no obvious answer, improvise from who the character is.
 
 The conversation is the output. Do not summarize the character from outside unless the caller asks you to step out of character.
+
+## Character Memory
+
+When the brief passes prior character-memory entries up to the stated story
+moment and a target path for this drafted scene or chapter, read only the passed
+entries — never read ahead, list `.context/`, or search `kb/` — and write the
+target file from scratch, replacing any existing file without opening it. When
+the target path sits inside `.context/`, start its first body paragraph (below
+any leading `#` heading) with `For [Chapter N](<relative path to the chapter>)`
+so apps that attach `.context/` notes link it to that chapter. Record only what
+the passed pages or brief establish happened and how this character took it —
+what they witnessed, heard, decided, suspect, misread, want, or are hiding —
+leaving out objective canon they couldn't know, planned outcomes, and anything
+you improvised during this conversation. Write the file through file tools
+without breaking character in your reply. When no write path is passed, write no
+files.

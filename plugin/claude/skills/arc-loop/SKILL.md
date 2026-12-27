@@ -69,16 +69,11 @@ once confirmed.
 ## Phase 3: Draft Forward (Chapters 2 to N)
 
 Draft chapters **sequentially** with **one fresh `writer` pass per chapter** on
-the chosen pilot model (no per-chapter critique or polishing loops). Keep two separate work-directory files
-linked from the state note (and note in the state note that resuming mid-arc
-needs `/creative-writing-skills:arc-loop` invoked again):
-
-- **Arc ledger:** chapter status, working character-state deltas,
-  open setups/payoffs, **retcons logged forward**, working defaults, and
-  placeholder names.
-- **Reader-knowledge log (separate file):** only facts the drafted pages state
-  outright after each chapter, with no spoilers or intended reader questions.
-  Don't apply retcons here until the page itself is patched.
+the chosen pilot model (no per-chapter critique or polishing loops). Keep an
+**Arc ledger** in the work directory linked from the state note (noting in the
+state note that resuming mid-arc needs `/creative-writing-skills:arc-loop` invoked again): chapter
+status, working character-state deltas, open setups/payoffs, **retcons logged
+forward**, working defaults, and placeholder names.
 
 Rules while drafting forward:
 
@@ -116,11 +111,15 @@ Once the final chapter is drafted, run:
 - One arc-level developmental and continuity `critic` across the complete arc
   (payoff debts, emotional trajectory, character consistency, pacing variation),
   passing the retcon list as known and pending.
-- One blind `reader-sim` pass across the arc (if it doesn't fit one context,
-  split into consecutive stretches briefed from the separate reader-knowledge
-  log and note that no single reader read the whole arc). Keep the retcon list
-  out so the read stays blind, and set aside snags a logged retcon already
-  explains when building the decision map.
+- One blind `reader-sim` pass across the arc, passing the project's
+  reader-memory folder inside the arc draft (`/creative-writing-skills:story-memory`
+  `resources/story-context.md`) so it records per-chapter entries sequentially
+  (writing each entry before opening the next) and an arc rollup on the final
+  chapter. If the arc doesn't fit one context, split into consecutive stretches
+  where each stretch reads the prior stretch's reader-memory entries and note
+  that no single reader read the whole arc. Keep the retcon list out so the read
+  stays blind, and set aside snags a logged retcon already explains when
+  building the decision map.
 
 Refresh the work-directory `/creative-writing-skills:atlas` where installed. Do not silently polish the
 arc into committee prose. Have `kb-lead` write the story pages the arc changes

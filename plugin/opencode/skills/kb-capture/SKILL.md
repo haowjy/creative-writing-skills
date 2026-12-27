@@ -54,8 +54,32 @@ that ordinary work changes, such as how many pages, scenes or tests exist. Put
 each fact on the one page its readers look for, and link to it from the
 others.
 
-Reorganize what you touched: merge pages on one topic, split pages that hold
-several, move or rename pages that no longer fit, and fix every link.
+Reorganize what you touched for agent retrieval: future agents are the primary
+readers, and every page they open spends context while every link hop spends a
+turn. Balance those two costs:
+
+- **Page size (words):** split a page when an agent looking for one topic has to
+  load unrelated material, and merge fragmented pages on one topic that always
+  get read together.
+- **Hop depth:** aim to put the topics agents look up most within two hops of
+  the entry page (`AGENTS.md` or root `index.md`), and flatten pure-routing
+  index layers that only point to another index. Source files and nested
+  projects can sit deeper, and don't lengthen an auto-loaded `AGENTS.md` just to
+  save a hop (`/creative-writing-skills:qi-layer`). Fix every link when you move or rename a page.
+
+When surveying, sweeping, or restructuring a tree, measure word counts, deepest
+hop chains, intermediate routing hubs, and unreachable pages before and after
+moving files:
+
+```bash
+python3 <skill-folder>/scripts/kb_metrics.py <tree>
+python3 <skill-folder>/scripts/kb_metrics.py <tree> --topic <name>
+```
+
+(`--topic` traces fewest-hops and lightest-word paths to files whose path
+contains `<name>`; pass `--exclude <dir-or-glob>` to omit source archives.) On
+hosts without a shell, check page sizes and shortest link paths from the entry
+file directly.
 
 When capturing for a work item, tidy its work directory per `/creative-writing-skills:work-artifacts`
 so it says where the work stands and why for a cold reader, and leave the item
