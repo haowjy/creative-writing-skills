@@ -237,7 +237,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
 | `rethink-spine` | Whole-stack story spine teardown mode-shift: fresh high-level `critic` + blind `reader-sim`, bedrock vs. inherited scaffolding, and 2–3 genuinely different foundations (simplify in place vs. destroy to create) |
 | `draft-separately` | Which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat; loaded by `muse`, `spark`, and `press` |
-| `iceberg-theory` | Inline comments recording what sits beneath each outline beat, draft beat, and paragraph, progressive-disclosure links across text and notes (stripped on clean reads for blind `reader-sim` and publishing; read `full` by `critic`), [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
+| `iceberg-theory` | Inline comments recording what sits beneath each outline beat, draft beat, and load-bearing/fragile paragraph, progressive-disclosure links across text and notes (stripped on clean reads for blind `reader-sim` and publishing; read `full` by `critic`), [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
 | `story-memory` | Durable KB layout, fact extraction, and POV/narrator & anti-anchoring brief rules (`resources/story-context.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
@@ -266,8 +266,9 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
   / `%% ... %%`) hold outline/pitch rationale above each act, chapter, or beat
   (keeping visible outline text to terse events in order), plus in drafts a
   top-of-chapter header comment under `# Title` (outline, chapter notes,
-  POV/setting/style links) and one folded block **above** each beat and each
-  paragraph saying why it's there, with links and fragile-line guards. They are
+  POV/setting/style links), one folded block **above** each beat saying what it
+  does, and paragraph comments only where a specific paragraph carries a
+  non-obvious setup/payoff, outside fact, or fragile wording. They are
   stripped automatically in Meridian Flow (`read: prose` on `reader-sim` and `character-sim`) or
   via `clean_read.py` before `reader-sim`, `cold-reader`, POV-limited
   neighbor-chapter reads, or `ai-checker`, while `critic` reads `full` to audit

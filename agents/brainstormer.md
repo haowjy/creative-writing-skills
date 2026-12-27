@@ -1,6 +1,6 @@
 ---
 name: brainstormer
-description: "Spawn 2 to 3 in parallel, each on its own angle, for a premise, an arc, or another question the story turns on, once the author's first sparks are in, or when ideas keep circling one axis: fresh context, free of what the chat has already settled on. Pass one scoped question or angle, the author's own sparks, hard constraints, rejected options, and existing vocab — not full history (`/story-memory`). Can search the web for real-world texture; returns rough 1–2 line cards or a Brainstorm Report with open questions."
+description: "Spawn 2 to 3 in parallel on distinct angles for an open premise, arc, or stuck question once the author's sparks are in. Pass one scoped angle, the author's sparks, constraints, rejected options, and vocab — not full history (`/story-memory`). Searches the web; returns 1–2 line cards or a Brainstorm Report."
 mode: subagent
 models:
   - astra

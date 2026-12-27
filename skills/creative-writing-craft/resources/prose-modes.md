@@ -33,13 +33,10 @@ unchanged.
 **A trial stays a trial.** Test the provisional parts of a brief on the page
 without closing off the alternatives, and report how they played.
 
-After writing or making targeted edits, reread the changed chapter or section
-whole before handing prose back: check literal and physical sense end-to-end,
-edit-boundary seams (duplicated or dropped phrases, orphaned references,
-pronoun or tense slips), and that inline comments and links still match the
-prose. `/writing-principles` (its AI-tells resource) helps diagnose a problem
-that keeps recurring. Follow `/iceberg-theory` for inline comments,
-cross-linking, and TKs as you write.
+Follow `/iceberg-theory` for inline comments, cross-linking, and TKs as you
+write, keeping comments and links matched to what you changed.
+`/writing-principles` (its AI-tells resource) helps diagnose a problem that
+keeps recurring.
 
 ## Fresh Draft
 
@@ -56,7 +53,7 @@ into summary.
 
 Write the full beat before judging line polish: discovery and surface polish
 pull against each other, and scoring an early stretch on finish chokes genuine
-turns. Reread the previous beat to carry its voice into the next.
+turns. Carry the previous beat's voice into the next.
 
 `resources/pov-and-prose.md` covers POV, rhythm, exposition, description, and
 emotional volume; `resources/scene-and-openings.md` covers openings and

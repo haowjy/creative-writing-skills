@@ -1,6 +1,6 @@
 ---
 name: reader-sim
-description: 'Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet: a critic strictly from the reader''s point of view, who reports moment by moment what worked on one persona, what lost them, and what they didn''t believe. Pass only the persona, the draft or plan under test (in Meridian Flow, the document''s own path: its read hides inline comments and internal links, so make no copy), prior reader-memory entries, and the path to write this chapter''s entry; leave out your doubt, author intent, chat history, prior verdicts, and (for prose drafts) the outline (`/story-memory`). Returns the reader''s criticism, anchored to the text, without craft diagnosis or fixes.'
+description: Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet as one target persona. Pass only the persona, the artifact under test (in Flow, its own path — `read` hides notes/links), prior reader-memory entries, and memory write path — no doubt, intent, chat history, prior verdicts, or (for prose) outlines (`/story-memory`). Returns text-anchored reader reactions without craft fixes.
 tools:
 - find_by_name
 - grep_search

@@ -1,7 +1,7 @@
 ---
 name: creative-research
 description: |
-  Load when starting a story, arc, or character, outlining a chapter or major scene, or replacing a guessed or generic detail: finds the real history, legends, trades, and behavior behind it, and how other stories handled it and readers took it.
+  Load when a story, character, or scene leans on details you'd otherwise guess at, or needs fresh real-world or comparable-story material: finds the real history, legends, trades, and behavior behind it, and how other stories handled it and readers took it.
 metadata:
   type: mode-shift
 ---
@@ -61,8 +61,7 @@ the research folder has one.
 **How to execute:**
 
 - **Broad question, subagents available:** give each independent territory its
-  own `web-researcher` (tell each to load `/creative-research` and
-  `/research-web`), briefed per `/story-memory` `resources/story-context.md`.
+  own `web-researcher`, briefed per `/story-memory` `resources/story-context.md`.
 - **Narrow question, or no subagents:** research directly with your web tools,
   pulling whatever primary or concrete material you can get your hands on. Start
   from a specific year, place, work, or practitioner question ("how a

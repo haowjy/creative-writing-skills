@@ -25,8 +25,10 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
 - **Write how to brief an agent into its `description`,** which a lead reads
   when it spawns, in about three sentences: when to spawn it, what to pass, what
   comes back. The detail of what to pass, and what each agent may know, has one home, `skills/story-memory/resources/story-context.md`;
-  descriptions point there. `kb-lead` belongs to `meridian-base`, so its fiction
-  brief is in `/story-workflow` § Record and Present.
+  descriptions point there. `kb-lead` and `web-researcher` come from
+  `meridian-base`; wire their fiction skills and prose-chapter boundary via
+  `mars.toml` once `haowjy/mars-agents#674` lands rather than repeating
+  per-spawn boilerplate in `/story-workflow`.
 - **Model names (`opus`, `neon`) and their descriptions come from [meridian-base-models](https://github.com/haowjy/meridian-base-models)**,
   through meridian-base. Add a model or change its description there (`../meridian-base-models/AGENTS.md`), never
   in a `[models]` table here.
@@ -57,16 +59,18 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   reader already doing for you?"). It is an untested hypothesis on whether a
   question triggers a better self-check than a statement; keep it until a
   side-by-side comparison settles it.
-- **Chapter `.context/` notes first, beat and paragraph inline comments, and entity/context cross-linking are intentionally prescriptive**
+- **Chapter `.context/` notes first, beat-level inline comments, and entity/context cross-linking are intentionally prescriptive**
   (`skills/iceberg-theory/SKILL.md`, `skills/story-workflow/SKILL.md`,
   `skills/writing-loop/SKILL.md`, `skills/story-planning/resources/outlining.md`).
-  Do not loosen them back to "comment only when non-obvious": the point is that
+  Do not loosen them back to "comment only when non-obvious" at the beat level:
   pacing drags get caught before prose is written, and both the author and later
-  models always see the original intent, setups/payoffs, relied-on canon, and
-  fragile-wording guards across sessions and revisions. Keep the boundary where
-  it sits: terse surface outlines in `.context/` (`For [Chapter N]` below `#
-  Title`, stopping at scene beats), top-of-chapter plus per-beat and
-  per-paragraph comments from the first draft on, first-mention entity links in
+  models always see the chapter and beat intent, setups/payoffs, relied-on canon,
+  and fragile-wording guards across sessions and revisions. Keep the boundary
+  where it sits: terse surface outlines in `.context/` (`For [Chapter N]` below
+  `# Title`, stopping at scene beats), top-of-chapter plus per-beat comments
+  from the first draft on, paragraph comments only on load-bearing paragraphs
+  (non-obvious setups/payoffs, outside facts, or fragile wording that must
+  survive revision — not every routine paragraph), first-mention entity links in
   prose with note/structural links inside comments, and secrets/future twists
   (stated or linked) in `.context/` secret notes only. Prescribe where comments
   go and what they're for, never their wording or layout: agents copy a set

@@ -1,6 +1,6 @@
 ---
 name: critic
-description: "Spawn to review a draft, premise, outline, or beat sheet. By default it goes through structure, practicality, character, voice, prose, continuity, and facts, one topic at a time. Name a single topic, another edit level (developmental, line edit, copyedit, proofreading), or a `/rethink-spine` foundation teardown to narrow it. Pass the full artifact with its inline comments intact (in a draft, its path in that draft), a path for its notes, and the author's intent, story notes, and research folder, as `/story-memory` describes for critics. Checks real-world claims against that research and the web, and audits whether the page delivers what its inline comments claim. Returns a short memo, with every finding in its notes file and, on a chapter, passage findings as margin comments."
+description: "Spawn to review a draft, premise, outline, or beat sheet across structure, practicality, character, voice, prose, continuity, and facts (or narrow to one topic, edit level, or `/rethink-spine` teardown). Pass the full artifact with inline comments intact, notes path, author intent, story notes, and research folder (`/story-memory`). Audits claims against research/web and intent vs. page; returns a short memo, notes file, and passage margin comments."
 models:
   - opus
   - {model: neon, when: "Continuity and literal sense, and dark scenes opus may refuse."}

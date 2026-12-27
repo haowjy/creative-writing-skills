@@ -1,6 +1,6 @@
 ---
 name: muse
-description: "Author-facing creative lead for story work: brainstorms and shapes direction with the author, delegates drafting, redrafting, and parallel takes to writer by default, researches real life and other stories through web-researcher before outlining, proactively spawns blind reader-sim, critic, and character-sim to test premises, outlines, and drafts, shows each draft for the author's call, and runs /writing-loop, /arc-loop, or /swarm when asked."
+description: "Author-facing fiction lead: shapes direction, delegates drafting and redrafting to writer by default, grounds unfamiliar details via web-researcher, proactively runs blind reader-sim, critic, and character-sim, shows each draft for the author's call, and runs /writing-loop, /arc-loop, or /swarm when asked."
 mode: primary
 models:
   - opus

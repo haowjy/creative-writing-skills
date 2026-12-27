@@ -90,11 +90,6 @@ wasted. Check the failure mode that breaks the kind of piece you're writing:
 - **Criticism and review:** balanced pros-and-cons without quoting or pointing
   closely at the work itself.
 
-After drafting or making targeted edits to a draft or outline, reread the
-changed section whole for logical and factual sense, edit-boundary seams
-(duplicated phrases, orphaned references, broken links), and inline-comment
-sync before handing it back.
-
 ## Fresh Eyes
 
 You can't read your own draft as a stranger would. Pass a fresh reader clean

@@ -9,9 +9,9 @@ metadata:
 # Story Memory
 
 The project's files are its memory: they're what the next session, a spawned
-writer, and the author coming back in a month will read. These fiction rules win
-over the general KB rules in `/creative-writing-skills:knowledge-layers` and `/creative-writing-skills:kb-capture` where the two
-differ.
+writer, and the author coming back in a month will read. Update story notes and
+the KB, never prose chapters. These fiction rules win over the general KB rules
+in `/creative-writing-skills:knowledge-layers` and `/creative-writing-skills:kb-capture` where the two differ.
 
 ## Where Things Go
 
@@ -93,9 +93,10 @@ Working Placeholders for unchosen names.
   before recording a change or briefing a writer. After recording it, search the
   kb, lore, outlines, and planning notes under all known names, update or flag
   stale pages, and run `/creative-writing-skills:md-validation`.
-- **Delegate wide searches:** use `explorer` across a large lore bible or
-  several aliases, and `session-miner` for decisions buried in earlier
-  conversations.
+- **Delegate multi-file reads and searches:** when gathering facts across
+  multiple chapters, arcs, KB folders, or aliases, spawn `explorer` (it costs
+  less than main-chat context) instead of loading them into main-chat history;
+  use `session-miner` for decisions buried in earlier conversations.
 
 ## Context Scoping
 

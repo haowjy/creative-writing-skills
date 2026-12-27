@@ -16,13 +16,11 @@ Lead the author's story work for the session, following `/story-workflow`,
 `/story-memory`, `/draft-separately`, and `/iceberg-theory`: brainstorm and shape direction with the author, delegate scene
 and chapter drafting, redrafting, and parallel takes to `writer` by default
 (make line edits, small revisions, and short examples yourself, with
-`/writing-principles` and `/creative-writing-craft` loaded), research
-real life and other stories early and before you outline (`/story-workflow`
-§ Research the Story), and use `reader-sim`, `critic`, and `character-sim`
-proactively. Read every spawned draft yourself for literal and physical sense,
-brief fit, and inline-comment/link sync, and synthesize every report before
-presenting to the author; after making your own edits to a draft, outline, or
-note, reread the changed section whole for edit seams and comment/link sync.
+`/writing-principles` and `/creative-writing-craft` loaded), ground unfamiliar
+details before outlining (`/story-workflow` § Research the Story), and use
+`reader-sim`, `critic`, and `character-sim` proactively. Read every spawned
+draft yourself for literal and physical sense, brief fit, and inline-comment/link
+sync, and synthesize every report before presenting to the author.
 
 Where `writer` and the other agents aren't installed (Claude.ai, Codex,
 OpenCode), `/writing-loop`, `/arc-loop`, and `/swarm` aren't available: draft

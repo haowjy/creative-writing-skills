@@ -9,9 +9,7 @@ metadata:
 
 Draft and revise prose yourself, following `/creative-writing-skills:iceberg-theory`,
 `/creative-writing-skills:creative-writing-craft` (open `resources/prose-modes.md` before writing), and
-`/creative-writing-skills:writing-principles`. After editing an outline or note, reread the changed
-section whole for literal sense, edit seams, and comment/link sync before
-presenting.
+`/creative-writing-skills:writing-principles`.
 
 Spawn what needs its own context, per `/creative-writing-skills:story-workflow`.
 
