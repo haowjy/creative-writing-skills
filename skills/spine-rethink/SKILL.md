@@ -10,7 +10,7 @@ metadata:
   type: mode-shift
 ---
 
-# Rethink Spine
+# Spine Rethink
 
 **Match the size of the problem.** For a line, a beat, or a scene, ask: knowing
 what I know now, would I put this in today? If not, cut it or rebuild it from

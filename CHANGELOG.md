@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- docs(spine-rethink): update `# Rethink Spine` heading to `# Spine Rethink`.
+
 ## [0.18.2] - 2026-12-27
 
 - refactor(spine-rethink): rename `rethink-spine` to `spine-rethink` for cleaner tab-completion (no prefix collision with `rethink-structure`).
