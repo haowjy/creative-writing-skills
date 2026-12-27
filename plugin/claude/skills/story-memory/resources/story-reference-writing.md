@@ -16,6 +16,9 @@ Pick the mode that matches the artifact:
   things, or a term used outside its meaning. The entry fields are in
   `resources/kb-layout.md` § Vocab Pages; `/creative-writing-skills:shared-dao` covers vocabulary
   discipline.
+- **Catch-up summaries**: concise chapter and closed-arc recaps built for future
+  sessions so later chapters work from summaries instead of re-reading old
+  prose. Below.
 - **Decision capture**: record a current creative choice. Below.
 - **Issue logging**: preserve a writing problem that outlasts the current
   pass. Follow `resources/writing-issues.md`.
@@ -33,6 +36,27 @@ Read before writing:
 
 A good reference page answers: what is it, how does it work, where is it shown,
 what does it constrain, and what remains unknown?
+
+## Catch-Up Summaries
+
+Write chapter and closed-arc summaries **for your future self** (`muse`, `spark`,
+and `writer`) to catch up quickly on earlier parts of a long story without
+filling context with full prior chapters. Put them where the project keeps
+summaries — either one file per arc in `kb/canon/<arc>.md` (with an arc recap at
+the top and `## Chapter N` sections below) or `.context/` beside the chapters —
+and add a spoiler-free route line in the folder's `AGENTS.md` so later sessions
+find them immediately.
+
+Keep each chapter entry tight and concrete: what actually happened on the page,
+live setups/promises/open threads, and where characters and tension sit at the
+end. Keep hidden twists and out-of-POV secrets in `.context/` secret notes so
+the summary stays safe to pass to writers. When a beat's exact wording may matter later, link its `#heading-slug` when
+headings exist, or use a quote-anchored passage link in angle brackets
+(`<path#:~:text=exact phrase>` with 3–6 distinctive verbatim words, such as
+`[the bridge vow](<../manuscript/Chapter 4.md#:~:text=never cross the bridge>)`)
+so a later session can jump straight to that passage instead of loading the
+whole chapter (avoid raw line or paragraph numbers in durable notes, since edits
+shift them).
 
 ## Decision Capture
 

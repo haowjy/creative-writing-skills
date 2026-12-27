@@ -7,7 +7,7 @@ Write fiction and nonfiction with AI that keeps your voice, tracks your continui
 
 **What you get:**
 - **Brainstorm without committing**: explore plot options, character arcs, and world mechanics before deciding anything
-- **Write in your voice**: create style files from your existing prose, then draft new scenes that match
+- **Write in your voice**: use `/style-creator` to build narrator voice guides, per-character voice sheets, and a book style sheet from your own prose samples, then draft new scenes that match
 - **Catch your own mistakes**: structured critique, continuity checks, and simulated reader reactions
 - **Keep everything in sync**: a knowledge base of characters, canon and timeline that updates as your story evolves
 
@@ -48,21 +48,19 @@ Muse draws on most skills on its own, but a few are worth asking for by name:
 - **`ai-checker`** *(needs a shell)* — check whether a draft reads as AI-written and flag specific paragraphs and phrases to re-read.
 - **`brainstorm`** — open an unclear creative space before committing: pulls your raw sparks first, diverges past obvious defaults, stress-tests premises for reality (scrapping broken ones instead of patching), and shortlists for spark before feasibility.
 - **`grill`** — stress-test a chosen premise, outline, or arc direction before drafting: zooms out to what the story is for, then walks through open decisions one by one.
-- **`character-sim`** — talk directly to a character in voice to discover how they speak or pressure-test a relationship before writing the scene.
+- **`style-creator`** — build, calibrate, and refresh narrator voice guides, per-character voice sheets, and a book style sheet (`kb/styles/`) from your own prose samples, with an optional local stats check (`style_stats.py`) when a shell is available.
+- **`character-sim`** — talk directly to a character in voice to discover how they speak, pressure-test a relationship, or check whether a drafted scene kept them in voice and in character.
 - **`reader-sim`** — drop a clean draft on a first-time reader persona who knows only what is on the page so far, for moment-by-moment reactions instead of a craft critique.
 - **`creative-research`** — shift into grounding and inspiration research: check prior project research, mine real-world events, primary sources, legends, domain mechanics, and other books/media (directly or via parallel `web-researcher`s), synthesize what to borrow/avoid/drop, and save durably apart from canon.
 - **`rethink-spine`** — step out of polishing or patching when a story stays flat after revision or lore excuses keep piling up: inspect the whole stack with a fresh high-level `critic` and blind `reader-sim`, separate author bedrock from inherited scaffolding, and bring 2–3 genuinely different foundations (simplify in place vs. destroy to create).
 
-## New for v0.17
+## New for v0.18
 
-- **Restored optional `brainstormer` agent (v0.17.5):** un-deprecated `brainstormer` for parallel, fresh-context brainstorming angles (and breaking same-axis spinning) without chat anchoring — pre-loaded with `/brainstorm` (with `/story-planning`, `/worldbuilding`, web search `web: allow`, and creative cross-family model routing available).
-- **`muse` / `spark` split, proactive specialist spawns, and `/brainstorm` (v0.17.3–v0.17.4):** `muse` now delegates drafting, redrafting, and parallel takes to `writer` by default (keeping line edits and short examples inline), while `spark` drafts inline via `/spark` and spawns clean-context checks (`explorer`, `reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) preferring lighter models, with direct `web` access. Removed the 1-review-per-stretch cap and prose-only review gate so both proactively check bare pitches, stripped outlines/beat sheets, and substantial drafts (without chaining silent rewrite loops). Added `/brainstorm` (from `meridian-base` `v0.35.4`), dual pre-draft grounding (`explorer` on durable docs + `web-researcher` for real-world texture and contradictions), and `creative-writing-craft/resources/psychology-and-minds.md` (behavioral human psychology and non-human Umwelt/killjoy grounding).
-- **Mock a scene (v0.17.1, flat drawings added in v0.17.2):** `scene-blocking`, described under [Experimental](#experimental).
-- **Two experimental skills for screen and sound:** `screen-and-sound-craft` and `media-production`, described under [Experimental](#experimental).
-- **Small additions to the fiction craft guides:** skipping from windup to consequence in a fight, showing the listener when a line lands, giving an ordinary act tension without inventing a threat, ending a scene while the reader still wants more, and building a motif from fragments. They come from film, animation and music, and whether they improve prose is untested.
-- **More skills as single downloads:** `.skill` files now include skills that come with scripts, such as `ai-checker` and `writing-sync`. The scripts still need a shell to run.
+- **Dedicated `/style-creator` skill (try it first when dialing in voice):** ask `muse`, `spark`, or `press` to run `/style-creator` on your own prose samples to build a compact narrator voice guide (`kb/styles/<voice>.md`), per-character voice sheets (`kb/styles/characters/<name>.md`), and a separate editorial style sheet (`kb/styles/style-sheet.md`) so copyediting never flattens deliberate voice. Calibrates from your real edits (no LLM *"sounds like X?"* judges) and ships a local cadence/voice-bleed checker (`scripts/style_stats.py`) where a shell is available.
+- **POV-grounded `character-sim` and post-draft voice/agency checks:** `character-sim` now receives POV-safe KB files by path (excerpting only pages with spoilers), gets `read: prose` in Meridian Flow so drafted chapters can be passed by path without leaking inline notes, and runs by default on substantial drafts with a key character turn or maintained `*-memory.md` entries to flag out-of-voice, plot-forced, or knowledge/memory breaks (reply-only, never written into memory files).
+- **Summaries-first long-story memory:** `reader-sim` and `character-sim` frame memory entries as summaries for their own future selves (with closed-arc rollups for characters too), `reader-sim` flags clashes with what it remembers from earlier, folder `AGENTS.md` routes to chapter/arc catch-up summaries and `.context/*-memory.md`, and leads/writers work from summaries first on later parts using `#heading` and `<path#:~:text=exact phrase>` quote anchors instead of loading whole older chapters.
 
-For earlier releases (`v0.16`, `v0.15`, and before), see [CHANGELOG.md](CHANGELOG.md).
+For earlier releases (`v0.17`, `v0.16`, and before), see [CHANGELOG.md](CHANGELOG.md).
 
 ## Deprecated and Removed
 
@@ -72,7 +70,7 @@ Changes since v0.14 that may affect an older setup. If your `AGENTS.md` or your 
 |---|---|---|
 | `outliner` agent | Deprecated in v0.14, removed in v0.17.13 | `muse`/`spark` directly, or `subagent` with `/story-planning` |
 | `continuity-checker` agent | Deprecated in v0.14, removed in v0.17.13 | `critic`, asked for a continuity pass, with `/shared-dao` |
-| `style-creator` agent | Deprecated in v0.14, removed in v0.17.13 | `muse` directly, or `subagent`, with `/creative-writing-craft` |
+| `style-creator` agent | Deprecated in v0.14, removed in v0.17.13 | `muse`/`spark`/`press`, or `subagent`, with `/style-creator` |
 | `creative-researcher` agent | Deprecated in v0.15, removed in v0.17.13 | `web-researcher` with `/creative-research` |
 | `writing-staffing` skill | Removed in v0.14 | Nothing to load: each agent's description says how to brief it, and `/story-memory` covers what each one may know |
 
@@ -219,7 +217,7 @@ Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity 
 | **writer** | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) for passes that need their own session |
 | **critic** | Critic of a draft, premise, outline, or beat sheet: structure, character, voice, prose, continuity, and facts, one topic at a time, with notes and margin comments. Can be narrowed to one topic or edit level (developmental, line edit, copyedit, proofreading) |
 | **reader-sim** | Blind critic strictly from the reader's point of view: reads a fiction or nonfiction draft, bare premise, outline, or beat sheet as one persona and reports moment by moment what worked and what lost them |
-| **character-sim** | In-character conversation for voice discovery and relationship testing |
+| **character-sim** | POV-scoped in-character conversation (voice discovery, relationship testing) and post-draft voice, agency, and knowledge/memory checks |
 | **brainstormer** | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning`, web search enabled) |
 | **web-researcher** | Web research for primary sources, domain accuracy, and cultural detail (tell it to load `/creative-research` for fiction grounding) |
 | **kb-lead** | Records accepted prose, research findings, and the author's choices in the kb; loads `/story-memory` for fiction |
@@ -232,7 +230,8 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 |---|---|
 | **creative-writing-muse** | The `muse` lead method: shapes direction, delegates drafting and redrafting to `writer`, proactively runs blind readers, critics, and character sims, and falls back to single-chat drafting on skill-only hosts |
 | **spark** | The `spark` solo-drafting method: drafts and revises prose inline while spawning clean-context specialists (preferring faster, less expensive listed models) |
-| **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, production modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish), POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, style analysis, and genre addenda |
+| **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, production modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish), POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
+| **style-creator** | Build, calibrate, and maintain narrator voice guides (`kb/styles/<voice>.md`), per-character voice sheets (`kb/styles/characters/<name>.md`), and a separate editorial style sheet (`kb/styles/style-sheet.md`) from author-approved samples, with optional local cadence and voice-bleed stats (`scripts/style_stats.py`) |
 | **writing-principles** | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with `resources/ai-tells.md` and `resources/nonfiction.md` (craft/study bibliography lives in repo-only `docs/research.md`) |
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before pages exist |
 | **worldbuilding** | World design, cultural and socioeconomic prior assumptions, explication and values contracts, who-knows-what boundaries (`resources/common-knowledge.md`), consequence tests, and offstage faction moves |
@@ -245,7 +244,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **writing-loop** | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, or nonfiction draft): states its plan and starts immediately, runs blind `reader-sim` and `critic`/`cold-reader` passes, repairs objective defects, and stops at taste, canon/direction calls, or the round cap |
 | **arc-loop** | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: parallel planning and research (`/swarm`) + deep `/grill`, mandatory Chapter 1 voice pilot, one `writer` pass per chapter (noting later continuity retcons in a log instead of stopping to rewrite earlier chapters), checkpoints every 3 to 5 chapters, and a whole-arc audit |
 | **reader-sim** | Blind first-time reader simulation from a specified persona (`resources/fiction.md` and `resources/nonfiction.md`) |
-| **character-sim** | In-character conversation for voice and relationship testing |
+| **character-sim** | POV-scoped in-character voice, relationship testing, and post-draft voice/agency/memory checks |
 | **creative-research** | Mode-shift for grounding and inspiration research: checks prior research first, mines real-world events, primary sources, legends, domain mechanics, and other books/media (directly or via parallel `web-researcher`s), synthesizes borrow/don't-copy/done-to-death + contradictions, and files durably apart from canon |
 | **project-setup** | One-time guided setup (you start it): interviews you, then creates `AGENTS.md`, the kb layout, and style files |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
@@ -295,7 +294,7 @@ my-story/
 
 ## Advanced: Meridian & Meridian Flow
 
-[Meridian](https://github.com/haowjy/meridian-cli) is a command-line orchestrator that lets agents across Claude Code, Codex, OpenCode, Cursor, Antigravity, and Pi (the Pi coding agent) start each other and route lanes across different model providers (for example, sending a high-stakes critique to two model families whose blind spots differ). **Meridian Flow** builds on the same package in a dedicated writing Space with built-in UI onboarding, managed scratch space, margin comments, and automatic prose-only reads (`read: prose`) that strip inline drafting comments on `reader-sim` and `critic`.
+[Meridian](https://github.com/haowjy/meridian-cli) is a command-line orchestrator that lets agents across Claude Code, Codex, OpenCode, Cursor, Antigravity, and Pi (the Pi coding agent) start each other and route lanes across different model providers (for example, sending a high-stakes critique to two model families whose blind spots differ). **Meridian Flow** builds on the same package in a dedicated writing Space with built-in UI onboarding, managed scratch space, margin comments, and automatic prose-only reads (`read: prose`) that strip inline drafting comments and internal links on `reader-sim` and `character-sim`.
 
 ```bash
 meridian mars add haowjy/creative-writing-skills

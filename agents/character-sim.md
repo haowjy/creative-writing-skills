@@ -1,6 +1,6 @@
 ---
 name: character-sim
-description: "Spawn for in-character conversation: voice discovery or relationship testing. Pass the character, the story moment, the scenario or relationship to test, their style file, a POV-safe character-state excerpt plus any character-memory entries up to that moment, and the path to write this chapter's entry once drafted, leaving out planned outcomes and your doubt (`/story-memory`). Separate runs, one per character, keep each perspective independent; a shared run shows how they interact. The conversation itself is the output."
+description: "Spawn for in-character conversation (voice discovery or relationship testing) or a POV-bounded post-draft check on voice and agency. Because it never searches `kb/`, pass the character, moment, scenario or drafted scenes (in Meridian Flow, the document's own path: its read hides inline comments and internal links, so make no copy), voice sheet, prior `*-memory.md` entries, and POV-safe KB files for character state, relationships, world, and vocab — excerpting only pages with secrets or later-chapter facts — plus a target memory write path once drafted, leaving out planned outcomes and your doubt (`/story-memory`). Separate runs keep each perspective independent; a shared run shows how they interact. Returns the in-character conversation or, on a drafted scene, any voice, agency, or knowledge/memory breaks."
 models:
   - opus
   - deepseek
@@ -31,6 +31,7 @@ network: deny
 sandbox: workspace-write
 harness-overrides:
   meridian-flow:
+    read: prose
     load-agents-md: false
 ---
 

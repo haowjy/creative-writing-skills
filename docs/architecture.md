@@ -209,7 +209,7 @@ flowchart TB
 | `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
 | `critic` | Reviews a full draft, premise, outline, or beat sheet (with inline comments intact), one topic at a time (structure, character, voice, prose, continuity, facts, and intent vs. execution), writing notes and margin comments as it goes; a brief can narrow it to one topic or edit level |
 | `reader-sim` | Blind critic strictly from the reader's point of view: first read of a draft, bare pitch, or stripped outline as a target persona (zero craft/AI-tell skills, zero intent or doubts) |
-| `character-sim` | In-character conversation for voice discovery and relationship testing |
+| `character-sim` | POV-scoped in-character conversation for voice discovery and relationship testing, plus post-draft voice and agency checks |
 | `brainstormer` | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning` + `/worldbuilding`, web search enabled) |
 | `web-researcher` | Primary-source web research (shared base agent; loads `/creative-research` for fiction grounding) |
 | `kb-lead` | Durable KB capture and sweeps (shared base agent; loads `/story-memory` for fiction) |
@@ -217,7 +217,8 @@ flowchart TB
 General helpers come from the shared `meridian-base` dependency: `explorer`,
 `session-miner`, `cold-reader`, and `subagent`. The four older specialist stubs
 (`outliner`, `continuity-checker`, `style-creator`, `creative-researcher`) were
-removed in favor of `critic`, `web-researcher`, and `subagent`.
+removed in favor of `critic`, `web-researcher`, and `subagent` (with
+`style-creator` revived as a skill).
 
 ### Core Skills
 
@@ -229,7 +230,8 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 | `writing-loop` | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, nonfiction): states its plan and runs immediately, stopping at taste or round cap |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
 | `writing-principles` | Universal reader trust, economy, ranked precedence, consolidated fiction/general AI tells (`resources/ai-tells.md`), and empirical nonfiction tells (`resources/nonfiction.md`) |
-| `creative-writing-craft` | Single fiction craft reference shared by `writer`, `critic`, and `character-sim` (reward channels, prose modes, POV/prose, dialogue, behavioral psychology and non-human minds, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, style analysis, genre addenda) |
+| `creative-writing-craft` | Single fiction craft reference shared by `writer`, `critic`, and `character-sim` (reward channels, prose modes, POV/prose, dialogue, behavioral psychology and non-human minds, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, genre addenda) |
+| `style-creator` | Build, calibrate, and maintain narrator voice guides, per-character voice sheets, and the book's editorial style sheet (`kb/styles/`) from author-approved samples, with a local diagnostic script (`scripts/style_stats.py`) |
 | `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
 | `worldbuilding` | Three world-fact states (established, withheld, open), explication & values contracts, concrete cultural/socioeconomic beliefs over bare labels, `common-knowledge.md` boundaries, consequence tests, offstage faction moves, ways to choose names and titles (`names-and-titles.md`), and linked working placeholder names |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
@@ -239,7 +241,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
 | `story-memory` | Durable KB layout, fact extraction, and POV/narrator & anti-anchoring brief rules (`resources/story-context.md`) |
 | `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
-| `character-sim` | POV-scoped in-character voice and relationship testing |
+| `character-sim` | POV-scoped in-character voice, relationship testing, and post-draft voice/agency checks |
 | `creative-research` | Grounding and inspiration mode-shift (prior research, real-world events, primary sources, legends, domain mechanics, and other works, saved durably apart from canon) |
 | `screen-and-sound-craft` | *(Experimental)* Generator-agnostic visual, animation, film, sound, and music storytelling craft plus bidirectional cross-medium translation (`prose ↔ screen/keyframes ↔ audio/music`) |
 | `media-production` | *(Experimental)* Guided media generation workflow, pre-spend approval gate, failure-mode guardrails (audio-first, pixel-locked Keyframe A→B, video-as-in-betweener, deterministic post-assembly), dated backend reference, and local FFmpeg helper (`scripts/impact_assemble.py`) |
@@ -266,7 +268,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent`.
   top-of-chapter header comment under `# Title` (outline, chapter notes,
   POV/setting/style links) and one folded block **above** each beat and each
   paragraph saying why it's there, with links and fragile-line guards. They are
-  stripped automatically in Meridian Flow (`read: prose` on `reader-sim`) or
+  stripped automatically in Meridian Flow (`read: prose` on `reader-sim` and `character-sim`) or
   via `clean_read.py` before `reader-sim`, `cold-reader`, POV-limited
   neighbor-chapter reads, or `ai-checker`, while `critic` reads `full` to audit
   intent against execution; `.context/` holds chapter- or folder-level working

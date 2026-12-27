@@ -85,8 +85,9 @@ name what it costs the reader:
   patterns with representative examples and direction of fix rather than
   cataloging every sentence.
 - **Copyedit:** read linearly for grammar, usage, punctuation, tense/POV
-  slips, and consistency against the project's vocab/style sheet (with no style
-  sheet, propose one from the manuscript's own patterns). Separate
+  slips, and consistency against the project's vocab and style sheet
+  (`kb/styles/style-sheet.md` by default; with no style sheet, propose one from
+  the manuscript's own patterns). Separate
   **unambiguous corrections**, **author queries** (anything that could change
   meaning or voice), and **proposed style-sheet updates** (never edit project
   files directly).

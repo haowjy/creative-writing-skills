@@ -39,7 +39,9 @@ The baseline captures mechanical patterns, not quality. A draft that matches eve
 ## Updating the Baseline
 
 When new chapters are accepted, include updated baseline numbers in your
-report so the session lead or `kb-lead` can update the project's baseline
-record.
+report so the session lead or `kb-lead` can update the project's style sheet
+(`kb/styles/style-sheet.md` by default) or baseline record. Label which script
+produced the baseline (`analyze.py` or `style_stats.py`) and compare drafts
+using that same script so quote, opener, and sentence counts stay like-for-like.
 
 If the project has distinct voices (different POV characters, different narrative modes), maintain separate baselines per voice/mode. Comparing a third-person chapter against first-person chapters will produce misleading deviations.

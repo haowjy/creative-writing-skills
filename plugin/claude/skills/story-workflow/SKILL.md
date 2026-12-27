@@ -129,7 +129,10 @@ plot-forced or a relationship feels flat.
 Spawn blind `reader-sim` (`prose` clean read) and `critic` (full artifact,
 inline comments included) proactively on premises, arc outlines, story-turning
 chapter outlines, and substantial new prose — and skip spawns on routine chapter
-outlines and minor line tweaks. Open `resources/review-and-stuck.md` for model
+outlines and minor line tweaks. On substantial drafts with a key character turn or maintained character memory
+entries (`*-memory.md`), spawn `character-sim` with the drafted scenes and a
+target memory write path so it updates that character's belief entry and flags
+any out-of-voice or plot-forced breaks (`/creative-writing-skills:story-memory`). Open `resources/review-and-stuck.md` for model
 pairing, weighing reports, and stuck-loop moves (two rejected takes, a
 blind-reader miss you already revised for, ideas circling one axis, or excuses
 piling up). In a draft you haven't shown yet, fix unambiguous mechanical or literal defects
@@ -140,12 +143,22 @@ every rewrite touching taste, voice, structure, or canon for the author's call
 
 ## Record and Present
 
-Before you show a draft, bring the story pages it changes up to date inside it. Keep style notes, prose
-baselines, and recurring craft issues apart from canon. `kb-lead` handles
+Before you show a draft, bring the story pages and chapter/arc catch-up summary
+it changes up to date inside it (and keep a spoiler-free route line in the
+folder's `AGENTS.md` pointing to where summaries and `*-memory.md` live so later
+sessions orient from summaries first instead of re-reading old chapters). Keep
+style notes, prose baselines, and recurring craft issues apart from canon. `kb-lead` handles
 multi-page updates and sweeps: tell it to load `/creative-writing-skills:story-memory`, follow the
 project's `AGENTS.md`, and update the kb (never the prose chapters) from the
 chapters and the author's decisions you pass. For an unaccepted draft, name the
 draft and the pages, and have it touch nothing else.
+
+When first chapters are accepted on a fresh project, the author's edits
+repeatedly shift phrasing or rhythm, a new POV or major speaking character
+emerges, or the writing model changes, refresh `kb/styles/` with
+`/creative-writing-skills:style-creator` (have the lead handle interactive calibration; attach
+`/creative-writing-skills:style-creator` to `kb-lead` or `subagent` for non-interactive baseline and
+style-sheet refreshes), keeping unapproved AI drafts out of `kb/samples/`.
 
 When showing a draft, say where it is, what changed and what to look at, then the
 calls waiting on them—and in Meridian Flow (or projects that use `.comments/` margin

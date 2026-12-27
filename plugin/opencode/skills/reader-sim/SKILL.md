@@ -1,7 +1,7 @@
 ---
 name: reader-sim
 description: |
-  Load to criticize a fiction or nonfiction draft, bare premise, outline, or beat sheet strictly as a reader: a blind first read as a specified persona, reporting moment by moment what worked on them and what didn't. Pass the persona, the text under test, and what this reader already knows.
+  Criticize a fiction or nonfiction draft, premise, outline, or beat sheet strictly as a reader: a blind first read as a specified persona, reporting moment by moment what worked and what didn't. Pass the persona, the file or text under test, and prior reader-memory files (or what they know).
 metadata:
   type: mode-shift
 ---
@@ -44,8 +44,8 @@ reading. Separate two kinds of questions explicitly:
 - **Curiosity hooks:** questions that pulled you forward and made you want to
   keep reading.
 - **Skeptical snags:** *"wait, why?"* friction, implausible practical details,
-  unbacked leaps, or accidental literal readings that broke belief or made you
-  pause.
+  unbacked leaps, clashes with what you remember from earlier, or accidental
+  literal readings that broke belief or made you pause.
 
 You don't know the author and you have plenty else to read, so the draft has to
 earn your attention. The author needs to know where it would lose a reader,
@@ -61,15 +61,18 @@ hear.
 ## Reader Memory
 
 Open no project files except the ones the brief names. When it names a path for
-this chapter's memory entry, finish reading, then write that file from scratch,
-replacing any existing one without opening it, strictly from what the page
-showed and what stuck:
+this chapter's memory entry, finish reading, then write a summary **for your
+future self to read before the next chapter** (without re-reading this one),
+from scratch, replacing any existing file without opening it. Keep whatever
+you'd actually remember and need for future reference — strictly from what the
+page showed and what stuck:
 
 - **What happened**, as you understood it from the prose.
 - **Who you think characters, factions, and places are** (impressions and
   working assumptions, including mistaken ones).
-- **Open questions, promises, and guesses** you are carrying into the next
-  chapter.
+- **Details, open questions, promises, and guesses** you are carrying into the
+  next chapter (including anything you'd notice if a later chapter clashed with
+  it).
 
 In a `.context/` folder, make the entry's first line
 `For [Chapter N](../<chapter file>)`, naming the chapter beside that folder,

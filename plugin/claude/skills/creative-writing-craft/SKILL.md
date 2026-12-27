@@ -1,7 +1,7 @@
 ---
 name: creative-writing-craft
 description: |
-  Load when writing or judging fiction, or turning writing samples into a style file: reader rewards, production modes, POV and prose, dialogue, character psychology and non-human minds, openings and scenes, pacing, comedy and tone, action blocking, and genre addenda.
+  Load when writing or judging fiction: reader rewards, production modes, POV and prose, dialogue, character psychology and non-human minds, openings and scenes, pacing, comedy and tone, action blocking, and genre addenda.
 metadata:
   type: reference
 ---
@@ -59,11 +59,6 @@ Load only the resource the pass needs:
   shifts.
 - `resources/action-and-blocking.md`: fight and movement craft (ground before
   blow, state-changing exchanges, spatial/limb/sightline staging).
-- `resources/style-analysis.md`: analyzing prose samples into concise,
-  sample-cited style files (to delegate to `subagent`, tell it to load
-  `/creative-writing-skills:creative-writing-craft` and open this resource, plus `/creative-writing-skills:writing-principles`
-  and `/creative-writing-skills:llm-writing`, passing the samples or voice goals and the styles
-  directory).
 - Genre addenda (open only the genre shaping the page):
   `resources/genre/fantasy.md`, `resources/genre/horror.md`,
   `resources/genre/litfic.md`, `resources/genre/mystery.md`,

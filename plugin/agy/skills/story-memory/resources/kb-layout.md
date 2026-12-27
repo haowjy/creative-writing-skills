@@ -7,16 +7,18 @@ starting suggestion for a story KB that has none.
 
 ## Layers
 
-**Canon**: established facts the story has committed to. Once a chapter is
-accepted, the facts it establishes are canon. Contradicting canon breaks reader
-trust.
+**Canon & Catch-Up Summaries**: established facts the story has committed to, plus chapter and closed-arc catch-up summaries written for future `muse`, `spark`, and `writer` sessions so later chapters don't require re-reading whole earlier stretches (`canon/<arc>.md` with `## Chapter N` headings, or `.context/` chapter/arc summaries beside the chapters — whichever fits the project). Once a chapter is accepted, the facts it establishes are canon. Contradicting canon breaks reader trust.
 
 **Wiki**: synthesized reference pages. How the magic system works, character
 relationships, faction politics. Living documents that evolve as the story
 develops.
 
-**Styles**: voice reference files derived from prose samples. The writer
-and critic agents depend on these for voice consistency.
+**Styles**: two separate stores maintained with `/style-creator` — generative
+voice guides (`styles/<voice>.md`, `styles/characters/<name>.md`, plus
+author-approved prose excerpts in `samples/`) and a defensive editorial style
+sheet (`styles/style-sheet.md` holding book conventions, measured baselines,
+and deliberate voice exceptions so copyediting never normalizes character
+voice).
 
 **Vocab**: canonical story terms, aliases, and exclusions. Project-wide terms
 live in a vocab page at the KB root (for example `vocab.md`); domain terms live
@@ -35,9 +37,9 @@ included. It isn't canon. Only `reader-sim` and `character-sim` write it; the
 lead never edits these files and only deletes them to rebuild after an accepted
 edit. Unaccepted-draft updates stay inside the draft (`/draft-separately`).
 Default names: `ch01.reader-memory.md`, `ch01.<persona>-reader-memory.md`,
-`ch01.<character>-memory.md`, and `<arc>.reader-memory.md` for a closed arc's
-recap. If the project keeps them elsewhere outside `kb/`, follow that and record
-it in root `AGENTS.md`.
+`ch01.<character>-memory.md`, and `<arc>.reader-memory.md` /
+`<arc>.<character>-memory.md` for a closed arc's recap. If the project keeps
+them elsewhere outside `kb/`, follow that and record it in root `AGENTS.md`.
 
 ## Page Conventions
 
@@ -63,6 +65,7 @@ kb/
   vocab.md                 # project-wide canonical terms
   world/
     vocab.md               # worldbuilding terms when needed
+    common-knowledge.md    # what each group/role knows or assumes (/worldbuilding)
     <topic>.md             # locations, factions, systems
     <domain>/
       vocab.md             # subdomain terms when needed
@@ -72,9 +75,12 @@ kb/
   canon/
     <chapter-or-arc>.md    # hard facts per chapter/arc
   styles/
-    <style-name>.md        # voice reference files
+    <voice-name>.md        # narrator/POV voice guides (/style-creator)
+    style-sheet.md         # book conventions, baselines & deliberate voice exceptions
+    characters/
+      <name>.md            # compact per-speaker voice sheets + off-plot anchor lines
   samples/
-    <sample-name>.md       # author prose samples for style analysis
+    <sample-name>.md       # author-approved prose samples (never unapproved AI drafts)
   issues/
     <issue-name>.md        # tracked writing problems
   research/
@@ -118,7 +124,7 @@ Root `AGENTS.md`:
 
 Chapters live in `manuscript/`, grouped by story unit (parts, acts, arcs, volumes, or contained stretches) when the work is long, or flat for shorter pieces. Story notes live in `kb/` (see `kb/AGENTS.md`).
 
-Keep story canon, character/world facts, and plot twists in `kb/`, not here: most agents load this file, including ones that draft or critique.
+Keep story canon, character/world facts, and plot twists in `kb/`, not here: most agents load this file, including ones that draft or critique. Add one route line here (or in the chapters folder's `AGENTS.md`) pointing to where catch-up summaries (`kb/canon/` or `.context/`) and `.context/*-memory.md` files live — paths only, never plot recaps — so later sessions work from summaries first instead of re-reading earlier chapters.
 ```
 
 `kb/AGENTS.md`:

@@ -46,7 +46,8 @@ templates):
   both.
 - **Stance and voice:** guide, peer thinking aloud, witness, advocate, or
   critic, and how exposed or certain the writer is. Match the writer's register
-  and cadence from their existing pieces or style notes, and protect their
+  and cadence from their existing pieces or style notes (load `/style-creator`
+  when extracting or calibrating the writer's voice), and protect their
   stance and pronouns when revising (`/writing-principles` nonfiction guide).
 
 ## Sources and Research Notes

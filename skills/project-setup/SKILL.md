@@ -71,7 +71,7 @@ folders when already underway:
   folder (keep short stories or novellas flat).
   - *Bringing writing samples or existing chapters:* read them, save samples
     under `kb/samples/` (or the project's samples folder), analyze voice into
-    `kb/styles/` (load `/creative-writing-craft` for style analysis), and share
+    `kb/styles/` (load `/style-creator`), and share
     a quick voice read (*what stood out and what not to imitate*).
   - *Starting fresh (no samples yet):* capture rough voice feel (POV, tense,
     register, touchstones) and plan a short early voice-calibration scene so

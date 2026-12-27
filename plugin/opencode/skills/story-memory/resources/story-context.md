@@ -36,15 +36,27 @@ Enough to stay in voice and on canon:
   them. When passing excerpts instead of full project files, list exact relative link targets for entities, notes, or safe outline beats,
   and tell a POV-limited writer (on drafts and revisions alike) not to open
   unpassed linked pages.
-- **Style:** the project's style files; each says when it applies.
+- **Style:** the narrator's voice guide (`kb/styles/<voice>.md`), **2 rotating
+  verbatim sample slices** from `kb/samples/` or the guide's excerpt bank (with
+  an anti-copy note: match cadence and transitions without reusing names,
+  imagery, or lines), the **Character Voice Sheets**
+  (`kb/styles/characters/<name>.md`) for every speaking character in the scene
+  (`/creative-writing-skills:style-creator`). Pass `kb/styles/style-sheet.md` to `critic` instead, so
+  numeric baselines and defensive copyedit lists stay out of drafting (note any
+  drafting-time formatting rule, such as US/UK spelling or thought styling, in
+  one line in the narrator voice guide or brief).
 - **Character state** for whoever appears, plus each speaker's knowledge
   limits **copied from** the project's `common-knowledge.md` (`/creative-writing-skills:worldbuilding`)
   when the scene spans social tiers, regions, or insider knowledge. Don't pass
   the whole page to a POV-limited writer: its exception links can point to who
   is hiding what.
-- **Continuity anchors:** the chapter or scene just before, plus the specific
-  chapters that establish facts this scene uses. For a POV-limited writer, pass
-  neighboring chapters as `prose` clean reads (`/creative-writing-skills:iceberg-theory`) so their inline comments cannot leak secrets.
+- **Continuity anchors:** the chapter or scene just before, plus closed-arc or
+  prior-chapter catch-up summaries (when POV-safe) for older history instead of
+  attaching long stretches of earlier chapters. When a beat from an older
+  chapter needs exact wording, point to its `#heading` section or `#:~:text=...`
+  quote anchor so the writer reads only that passage. For a POV-limited writer,
+  pass neighboring chapters as `prose` clean reads (`/creative-writing-skills:iceberg-theory`) so their
+  inline comments cannot leak secrets.
 - **Vocab:** the entries for invented terms, faction and magic names, titles, and
   relationship labels the scene uses. Pass them rather than sending the writer
   to `/creative-writing-skills:shared-dao`, whose lookups can reach terms the POV character hasn't
@@ -63,8 +75,8 @@ give away. Keep what the character can observe, even when its cause is secret.
 Supply any missing fact the writer flags.
 
 A writer limited this way works from the voice evidence you pass. Don't tell it
-to load `/creative-writing-skills:character-sim` or `/creative-writing-skills:worldbuilding`, whose lookup rules can send it
-into files you left out on purpose.
+to load `/creative-writing-skills:worldbuilding` (whose lookup rules can send it into files you left
+out on purpose) or `/creative-writing-skills:character-sim`.
 
 Check what else the agent will see: inherited history, project instructions
 that load by themselves (`AGENTS.md`), and memory. Most harnesses still inject
@@ -87,7 +99,8 @@ narrows the review to one topic) and a fresh path for its notes:
 - **Scene brief or outline** (for prose drafts) and the **author's intent**, to
   check whether the work did what it set out to do. Say when a chapter is meant
   to be quiet, or the critic has to guess.
-- **Style**, for voice
+- **Style**, for voice (`kb/styles/` voice guides, per-speaker sheets, and
+  `kb/styles/style-sheet.md` so deliberate voice exceptions aren't flagged)
 - **Prior chapters**, for structure, pacing, character and continuity: a critic
   can't tell a rest from a stall without the chapters around it
 - **Character state**, for character and continuity
@@ -156,20 +169,39 @@ above.
 
 ### Character-Sim
 
-Pass the character, the story moment, their style file, a POV-safe excerpt from
-`kb/characters/<name>.md` plus explicit paths to that character's memory entries
-up to that moment where maintained (`resources/kb-layout.md`), any limits the
-author set on content or language, and the scenario or pressure they face. Pass
-a target write path for that character's entry (inside the draft when
+Pass the character, the story moment, the scenario or pressure they face, and
+the **POV-safe KB context they actually live in** (remember `character-sim`
+never searches `kb/` itself). Pass files by path whenever a page is safe for
+this character at this moment; excerpt only pages that hold secrets, exception
+links, or later-chapter facts they wouldn't know yet:
+
+- **Voice & state:** their voice sheet file (`kb/styles/characters/<name>.md`
+  or the project style file), `kb/characters/<name>.md` (or a POV-safe excerpt
+  up to that moment when it contains secrets or later-chapter canon), and
+  explicit paths to that character's closed-arc rollups plus prior chapter
+  memory entries up to that moment where maintained (`resources/kb-layout.md`).
+- **World, vocab & who they're facing:** spoiler-free `kb/` files (or excerpts
+  where a page holds secrets) for the other characters in the scene (as this
+  character knows them), relevant world, faction, or rules pages they grew up
+  knowing, `kb/vocab.md` terms and forms of address they use, and this
+  character's slice **copied from** `kb/world/common-knowledge.md` (don't pass
+  the whole page if its exception links reveal who is hiding what), plus any
+  limits the author set on content or language.
+
+Pass a target write path for that character's entry (inside the draft when
 unaccepted) only once the scene or chapter is drafted — along with a `prose`
-clean read of the parts this character was present for — so the sim records how
-drafted events shifted their beliefs, suspicions, or wants; omit the write path
-on pre-draft voice discovery or exploratory riffs so improvised conversation
-never lands as lived history. When a revision to Chapter K changes what that
-character witnessed or learned, leave entries from Chapter K+1 onward out of
-briefs while it is a draft, and delete and rebuild from Chapter K onward once
-accepted. Leave out the planned outcome and your doubt about it: a sim told the
-character forgives him will forgive him.
+clean read of the parts this character was present for (in Meridian Flow, the
+chapter's own path: `read: prose` hides inline comments and internal links, so
+make no copy) — so the sim records how drafted events shifted their beliefs,
+suspicions, or wants and flags any line or move that broke their voice, agency,
+or knowledge/memory; on an arc's final chapter, also pass that arc's rollup path
+(`<arc>.<character>-memory.md`). Omit the write path on pre-draft voice
+discovery or exploratory riffs so improvised conversation never lands as lived
+history. When a revision to Chapter K changes what that character witnessed or
+learned, leave entries from Chapter K+1 onward out of briefs while it is a
+draft, and delete and rebuild from Chapter K onward (plus any arc rollup
+covering it) once accepted. Leave out the planned outcome and your doubt about
+it: a sim told the character forgives him will forgive him.
 
 ### Brainstorming Passes
 

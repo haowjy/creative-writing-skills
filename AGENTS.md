@@ -30,12 +30,10 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
 - **Model names (`opus`, `neon`) and their descriptions come from [meridian-base-models](https://github.com/haowjy/meridian-base-models)**,
   through meridian-base. Add a model or change its description there (`../meridian-base-models/AGENTS.md`), never
   in a `[models]` table here.
-- **Meridian Flow overrides.** `reader-sim` declares `harness-overrides: { meridian-flow: { read: prose, load-agents-md: false } }`
-  (stripping inline comments and internal KB links for blind reads on chapters,
-  outlines, and pitches, and skipping auto-loaded `AGENTS.md` files), and
-  `character-sim` declares
-  `harness-overrides: { meridian-flow: { load-agents-md: false } }`
-  (keeping author preferences and project meta-rules out of in-character runs);
+- **Meridian Flow overrides.** Both `reader-sim` and `character-sim` declare
+  `harness-overrides: { meridian-flow: { read: prose, load-agents-md: false } }`
+  (stripping inline comments and internal KB links on chapters, outlines, and
+  pitches, and skipping auto-loaded `AGENTS.md` files);
   `critic` reads `full` (default) so it sees iceberg outlines, fragile-line
   guards, and intent vs. execution. Mars preserves this key without emitting it
   into CLI harness configs.

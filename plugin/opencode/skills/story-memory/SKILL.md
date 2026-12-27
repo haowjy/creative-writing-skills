@@ -81,6 +81,14 @@ Working Placeholders for unchosen names.
 - **Prefer linking to copying.** Give each fact one home and link to it from
   dependent pages. Keep one topic per page grouped by kind, with `AGENTS.md` for
   agent routing and `README.md` for the author's index (`resources/kb-layout.md`).
+- **Work from summaries first on later parts.** When working on a later chapter
+  or arc, read the catch-up summaries (routed from the folder's `AGENTS.md`) and
+  relevant `kb/` pages first instead of loading whole older chapters into
+  context. Pull exact prose only when wording matters — by reading a `#heading`
+  section directly or following a quote anchor (`#:~:text=...`, searching for
+  the quoted phrase and reading only the surrounding lines/paragraphs where the
+  tool doesn't jump directly) — reserving full-chapter reads for the immediately
+  preceding chapter or a scene whose cadence or exact text you directly need.
 - **Follow the links before a fact changes, and after.** Read affected pages
   before recording a change or briefing a writer. After recording it, search the
   kb, lore, outlines, and planning notes under all known names, update or flag
