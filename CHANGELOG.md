@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-27
+
 - perf(iceberg-theory, story-workflow, story-memory, creative-writing-muse, spark, creative-writing-craft, nonfiction-writing, creative-research, agents): cut chapter token/request cost across four levers — drop post-edit whole-section reread mandates (letting models and Flow's CRDT edit echo handle edit verification, skipping outline/KB/state-note churn on minor edits that change no beat or fact, and updating all affected pages in one pass before showing when one does), narrow draft inline comments from every paragraph to per-beat plus load-bearing/fragile paragraphs only, replace the prescriptive two-background-researchers recipe in `story-workflow` with a concise grounding reminder (folding finds in before drafting, with matching `/creative-research` trigger), strengthen `explorer` delegation in `story-memory` to keep main-chat context lean, move the `kb-lead` prose-chapter rule into `/story-memory` and drop per-spawn skill-loading boilerplate in favor of `mars-agents#674`, and trim wording across `muse`'s Turn-1 preloaded skills and verbose agent descriptions.
 
 ## [0.18.0] - 2026-12-27
