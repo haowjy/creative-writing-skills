@@ -5,7 +5,7 @@
 
 Write fiction and nonfiction with AI that keeps your voice, tracks your continuity and sources, and gets better the more you use it. For fiction, `muse` is your delegating creative lead (and `spark` is the solo-drafting partner that writes prose inline while still spawning clean-context checks); for articles, essays, and research pieces, `press` keeps sourced research separate from drafts. Where your app runs agents, specialists take drafting, critique, blind reader reaction, and knowledge-base passes in sessions of their own.
 
-> Dedicated writing app built around these skills: **[Meridian Flow](https://www.meridian-flow.com)** *(coming soon)*.
+> Dedicated writing app built around these skills (or your own): **[Meridian Flow](https://www.meridian-flow.com)** *(coming soon)*.
 
 **What you get:**
 - **Brainstorm without committing**: explore plot options, character arcs, and world mechanics before deciding anything
