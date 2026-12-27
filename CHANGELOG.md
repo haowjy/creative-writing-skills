@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.17.39] - 2026-12-27
+
 - `writer`, `critic`, `reader-sim`, `brainstormer`, `character-sim`: `when` notes only where they change which model to pick, now that `meridian spawn subagents` prints them. How to brief around each model's habits moved to `/story-memory` `resources/story-context.md`.
 
 ## [0.17.38] - 2026-12-27
