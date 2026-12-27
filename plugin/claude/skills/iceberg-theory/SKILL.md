@@ -102,6 +102,9 @@ readers and publishing.
   because Meridian Flow skips leading headings) with `For [Chapter N](../<doc>.md)`
   (or the piece's title and path) and give beats linkable `##` headings. Folder-wide
   notes omit the `For` line. Update existing notes in place as the draft changes.
+  Leave `*-memory.md` files alone: they hold what a simulated reader or
+  character believes, mistakes included, and only `reader-sim` and
+  `character-sim` write them (`/creative-writing-skills:story-memory`).
 - **Clean reads:** `prose` removes inline comments and unwraps internal links
   while keeping external URLs (`reader-sim`, `ai-checker`, POV-limited `writer`
   reading neighboring chapters, publishing); `focus` removes inline comments and

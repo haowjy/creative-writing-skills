@@ -26,16 +26,13 @@ The conversation is the output. Do not summarize the character from outside unle
 
 ## Character Memory
 
-When the brief passes prior character-memory entries up to the stated story
-moment and a target path for this drafted scene or chapter, read only the passed
-entries — never read ahead, list `.context/`, or search `kb/` — and write the
-target file from scratch, replacing any existing file without opening it. When
-the target path sits inside `.context/`, start its first body paragraph (below
-any leading `#` heading) with `For [Chapter N](<relative path to the chapter>)`
-so apps that attach `.context/` notes link it to that chapter. Record only what
-the passed pages or brief establish happened and how this character took it —
-what they witnessed, heard, decided, suspect, misread, want, or are hiding —
-leaving out objective canon they couldn't know, planned outcomes, and anything
-you improvised during this conversation. Write the file through file tools
-without breaking character in your reply. When no write path is passed, write no
-files.
+Open no project files except the ones the brief names. When it names a path for
+this chapter's memory entry, write that file from scratch, replacing any
+existing one without opening it. In a `.context/` folder, make the entry's
+first line `For [Chapter N](../<chapter file>)`, naming the chapter beside that
+folder, not any throwaway review copy. Record only what the passed pages or
+brief establish happened and how this character took it — what they witnessed,
+heard, decided, suspect, misread, want, or are hiding — leaving out objective
+canon they couldn't know, planned outcomes, and anything you improvised during
+this conversation. Write the file through file tools without breaking character
+in your reply. When no write path is passed, write no files.

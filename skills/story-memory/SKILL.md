@@ -45,12 +45,10 @@ differ.
   Earlier events are content, not stale history: grow a
   character's page chapter by chapter and keep earlier states when facts change
   over story time.
-- **Limited-POV memory (outside the story-notes folder):** `reader-sim` and
-  `character-sim` maintain their own durable chapter-by-chapter memory folders
-  (inside a draft before acceptance), kept outside `kb/` so author-side canon
-  and `kb/AGENTS.md` stay apart from blind and in-character runs
-  (`resources/kb-layout.md`, `resources/story-context.md`). Record where the
-  project keeps those folders in root `AGENTS.md` once created.
+- **Reader and character memory** sits in `.context/` beside the chapters as
+  `*-memory.md` files (never in `kb/`, and inside a draft before acceptance)
+  that only `reader-sim` and `character-sim` write. It records beliefs, not
+  canon (`resources/kb-layout.md`).
 
 ## Record It as It Happens
 

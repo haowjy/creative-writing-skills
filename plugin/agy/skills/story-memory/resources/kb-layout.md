@@ -29,20 +29,15 @@ tics, pacing patterns, continuity errors). See `resources/writing-issues.md`.
 primary sources, legends, domain mechanics, and other books/media (`/creative-research`).
 Raw material, **never canon** until the author adopts a detail into the story.
 
-**Reader and character memory (outside `kb/`)**: durable, limited-POV memory
-maintained directly by `reader-sim` and `character-sim` — never edited by the
-lead or `kb-lead`. Keep these folders outside `kb/` (at whatever path and name
-fit the project, recorded in root `AGENTS.md` once created) so author-side canon
-stays apart from blind/POV memory and harnesses outside Meridian Flow don't
-auto-load `kb/AGENTS.md` into blind reads. Placing them under `.context/`
-(beside the chapters or in a subfolder under `.context/`, starting each entry
-with `For [Chapter N](<relative path>)` per `/iceberg-theory`) lets Meridian
-Flow attach each perspective note directly to its chapter — out of word counts,
-Draft-aware, and rename-safe — as long as briefs pass explicit file paths so
-sims never list sibling `.context/` outlines or secrets. Store one entry per
-chapter (plus an arc rollup on each closed arc, and a separate subfolder per
-recurring persona or character when tracked), with unaccepted-draft updates
-staying inside the draft (`/draft-separately`).
+**Reader and character memory (`.context/` beside the chapters, never in `kb/`)**:
+what a simulated reader or character believes after each chapter, mistakes
+included. It isn't canon. Only `reader-sim` and `character-sim` write it; the
+lead never edits these files and only deletes them to rebuild after an accepted
+edit. Unaccepted-draft updates stay inside the draft (`/draft-separately`).
+Default names: `ch01.reader-memory.md`, `ch01.<persona>-reader-memory.md`,
+`ch01.<character>-memory.md`, and `<arc>.reader-memory.md` for a closed arc's
+recap. If the project keeps them elsewhere outside `kb/`, follow that and record
+it in root `AGENTS.md`.
 
 ## Page Conventions
 

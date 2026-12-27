@@ -111,15 +111,13 @@ Once the final chapter is drafted, run:
 - One arc-level developmental and continuity `critic` across the complete arc
   (payoff debts, emotional trajectory, character consistency, pacing variation),
   passing the retcon list as known and pending.
-- One blind `reader-sim` pass across the arc, passing the project's
-  reader-memory folder inside the arc draft (`/creative-writing-skills:story-memory`
-  `resources/story-context.md`) so it records per-chapter entries sequentially
-  (writing each entry before opening the next) and an arc rollup on the final
-  chapter. If the arc doesn't fit one context, split into consecutive stretches
-  where each stretch reads the prior stretch's reader-memory entries and note
-  that no single reader read the whole arc. Keep the retcon list out so the read
-  stays blind, and set aside snags a logged retcon already explains when
-  building the decision map.
+- One blind `reader-sim` pass across the arc, passing a memory path inside the
+  arc draft for each chapter and one for the arc rollup (`/creative-writing-skills:story-memory`
+  `resources/story-context.md`). If the arc doesn't fit one context, split into
+  consecutive stretches where each stretch reads explicit paths to the prior
+  stretch's reader-memory entries and note that no single reader read the whole
+  arc. Keep the retcon list out so the read stays blind, and set aside snags a
+  logged retcon already explains when building the decision map.
 
 Refresh the work-directory `/creative-writing-skills:atlas` where installed. Do not silently polish the
 arc into committee prose. Have `kb-lead` write the story pages the arc changes

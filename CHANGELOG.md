@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- feat(reader-sim, character-sim, iceberg-theory, story-memory, arc-loop): default reader and character memory to `.context/` beside the chapters as `*-memory.md` (`ch01.reader-memory.md`, `ch01.<persona>-reader-memory.md`, `ch01.<character>-memory.md` with first-line `For [Chapter N](../<chapter file>)`, and `<arc>.reader-memory.md` with no `For` line), tell `/iceberg-theory` to leave `*-memory.md` files alone, flatten the sims' read limit to explicit briefed files only, and deduplicate the convention into `kb-layout.md`.
+
 ## [0.17.37] - 2026-12-27
 
 - Bundle `meridian-base` `0.35.17` (`kb-lead`/`/kb-capture` agent-retrieval optimization and `kb_metrics.py`, plus `wsearch` TinyFish fallback).
