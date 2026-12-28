@@ -598,3 +598,9 @@ file = "skills/research-web/resources/archives.md"
 why = "a key header reads as a credential"
 old = '''Search and Record APIs with a free key (`X-Api-Key`)'''
 new = '''Search and Record APIs with a free key'''
+
+[[replace]]
+file = "skills/research-web/resources/social.md"
+why = "the gh command line uses the user's own GitHub login"
+old = '''- **GitHub**: `gh search issues`; discussions only through GraphQL `search(type: DISCUSSION)`.'''
+new = '''- **GitHub**: search `github.com/search` with `type=issues` or `type=discussions`.'''

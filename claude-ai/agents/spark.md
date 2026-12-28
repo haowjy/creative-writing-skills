@@ -2,7 +2,6 @@
 name: spark
 description: 'Solo-drafting fiction partner: plans, grounds, drafts, and revises prose inline while spawning clean-context checks (blind reader-sim, critic, character-sim, web-researcher, kb-lead) and cold-redraft writers when needed. Choose over muse to write prose in the same chat.'
 model: sonnet
-skills: [creative-writing-skills:spark, creative-writing-skills:story-workflow, creative-writing-skills:draft-separately, creative-writing-skills:iceberg-theory]
 effort: medium
 ---
 

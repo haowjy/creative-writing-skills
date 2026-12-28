@@ -2,8 +2,6 @@
 name: brainstormer
 description: Spawn 2 to 3 in parallel on distinct angles for an open premise, arc, or stuck question once the author's sparks are in. Pass one scoped angle, the author's sparks, constraints, rejected options, and vocab — not full history (`/story-memory`). Searches the web; returns 1–2 line cards or a Brainstorm Report.
 model: opus
-skills: [creative-writing-skills:brainstorm]
-disallowedTools: [Agent, SendMessage, ListAgents, AskUserQuestion]
 effort: medium
 ---
 
@@ -20,6 +18,8 @@ brief gives a path, write a Brainstorm Report there (`/creative-writing-skills:s
 `resources/brainstorming.md` § Brainstorm Report) and return the path. Write no
 other project files. Mark which ideas are the author's and which are yours, and
 leave the pick and canon to the author.
+
+Don't start or message other agents, or ask the user questions (put open questions in your report).
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:brainstorm.
 

@@ -15,8 +15,8 @@ the full plugin in `plugin/claude`; this script derives the directory copy from 
 3. Apply the exact replacements in `edition.toml`. Each
    `old` must occur exactly once in its file, so an upstream edit to a replaced
    passage fails the build instead of leaving a stale copy.
-4. Rewrite frontmatter as single-line `key: value`, with lists as `[a, b]`, and
-   drop `metadata`, which Claude doesn't read.
+4. Rewrite frontmatter as single-line `key: value` with only the keys the directory
+   takes. What `disallowedTools` enforces becomes a sentence in the agent's text.
 5. Add the edition's README and icon, the repo's LICENSE and the plugin manifest.
 6. Check the result against every directory rule a script can check
    (`editions/claude-ai/AGENTS.md` lists the ones it can't).
@@ -102,15 +102,33 @@ TEXT_RULES = [
 ]
 
 
-ALLOWED_AGENT_KEYS = {
-    "name", "description", "model", "skills", "disallowedTools", "tools",
-    "effort", "permissionMode", "maxTurns", "color", "background", "isolation",
-}
+# The keys other publishers' plugins have passed the portal with. It doesn't publish its list;
+# `editions/claude-ai/AGENTS.md` says where these come from.
+ALLOWED_AGENT_KEYS = {"name", "description", "model", "effort", "tools"}
 ALLOWED_SKILL_KEYS = {
-    "name", "description", "argument-hint", "arguments", "disable-model-invocation",
-    "user-invocable", "allowed-tools", "model", "context", "agent",
-    "license", "compatibility", "author", "tags",
+    "name", "description", "argument-hint", "disable-model-invocation", "user-invocable",
 }
+# Mars writes these and the directory doesn't take them. `skills` repeats the "Load these
+# skills" line in the agent's text, `disallowedTools` becomes a sentence there, and `metadata`
+# holds Mars's own labels.
+DROPPED_KEYS = {"skills", "disallowedTools", "metadata"}
+
+# What an agent is told not to do, for each tool Mars denies it. None: a tool not worth naming.
+TOOL_LIMITS = {
+    "search or open the web": {"WebSearch", "WebFetch"},
+    "create or edit files": {"Edit", "Write", "NotebookEdit"},
+    "start or message other agents": {"Agent", "SendMessage", "ListAgents"},
+    "schedule jobs or send notifications": {
+        "Workflow", "CronCreate", "CronDelete", "CronList", "PushNotification", "RemoteTrigger",
+        "ScheduleWakeup",
+    },
+    "ask the user questions (put open questions in your report)": {"AskUserQuestion"},
+    None: {
+        "TaskCreate", "TaskGet", "TaskList", "TaskOutput", "TaskUpdate", "TaskStop", "TodoWrite",
+        "EnterWorktree", "ExitWorktree",
+    },
+}
+LOAD_LINE = "\nLoad these skills before starting"
 
 
 class BuildError(Exception):
@@ -197,6 +215,8 @@ def flatten_frontmatter(path: Path) -> None:
         raise BuildError(f"{path}: no frontmatter")
     end = lines.index("---", 1)
     out: list[str] = []
+    denied: list[str] = []
+    preloaded: list[str] = []
     i = 1
     while i < end:
         line = lines[i]
@@ -220,14 +240,38 @@ def flatten_frontmatter(path: Path) -> None:
             items = [yaml_unquote(re.sub(r"^\s*-\s+", "", b)) for b in block]
             if not all(re.fullmatch(r"[\w:.-]+", item) for item in items):
                 raise BuildError(f"{path}: {key} has an entry that needs quotes: {items}")
-            out.append(f"{key}: [{', '.join(items)}]")
-        elif key == "metadata":
-            continue  # Mars's own labels: Claude doesn't read them
+            if key == "disallowedTools":
+                denied = items
+            elif key == "skills":
+                preloaded = items
+            else:
+                out.append(f"{key}: [{', '.join(items)}]")
+        elif key in DROPPED_KEYS:
+            continue
         elif value and not block:
             out.append(line)
         else:
             raise BuildError(f"{path}: frontmatter key {key!r} has a form this build can't flatten")
-    path.write_text("\n".join(["---", *out, *lines[end:]]))
+    body = "\n".join(lines[end:])
+    load_line = next((line for line in lines[end:] if line.startswith(LOAD_LINE.strip())), "")
+    missing = [skill for skill in preloaded if not re.search(rf"/{re.escape(skill)}(?![\w-])", load_line)]
+    if missing:
+        raise BuildError(f"{path}: `skills` lists {missing}, which its text doesn't say to load")
+    if denied:
+        body = add_tool_limits(path, body, denied)
+    path.write_text("\n".join(["---", *out, body]))
+
+
+def add_tool_limits(path: Path, body: str, denied: list[str]) -> str:
+    """Say in the agent's text what `disallowedTools` enforces in the full plugin."""
+    unknown = set(denied) - set().union(*TOOL_LIMITS.values())
+    if unknown:
+        raise BuildError(f"{path}: add {sorted(unknown)} to TOOL_LIMITS")
+    limits = [limit for limit, tools in TOOL_LIMITS.items() if limit and tools & set(denied)]
+    listed = limits[0] if len(limits) == 1 else ", ".join(limits[:-1]) + f", or {limits[-1]}"
+    if body.count(LOAD_LINE) != 1:
+        raise BuildError(f"{path}: no single \"Load these skills\" line to put its limits before")
+    return body.replace(LOAD_LINE, f"\nDon't {listed}.\n{LOAD_LINE}")
 
 
 def write_manifest_and_docs(dest: Path) -> None:

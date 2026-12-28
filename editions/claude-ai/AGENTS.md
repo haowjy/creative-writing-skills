@@ -38,10 +38,17 @@ Validate report; Anthropic doesn't publish them.
   `session-miner` ship, though directory policy on AI media and chat history may
   refuse them; if the submission is refused for them, add them to `leave_out` and
   resubmit.
-- **Frontmatter is flattened by the build:** descriptions on one line, lists as
-  `[...]`, which Claude Code reads like `- item` lines (a subagent still preloads its
-  `skills` and loses its `disallowedTools`). Mars writes the multi-line form
-  (haowjy/mars-agents#692); keep the flattening until Mars writes the flat form.
+- **Frontmatter keeps only keys the portal is known to take:** `name`, `description`,
+  `model`, `effort` and `tools` on agents; `name`, `description`, `argument-hint`,
+  `disable-model-invocation` and `user-invocable` on skills. The portal doesn't
+  publish its list or name the key it refuses. Another publisher tested `effort`,
+  `argument-hint`, `disable-model-invocation` and `user-invocable` one at a time
+  (<https://github.com/inbrace-tech/claude-plugins/pull/191>). Before adding a key,
+  validate it in the portal on a branch.
+- **Agents say their tool limits instead of declaring them:** `disallowedTools` isn't a
+  key known to pass, so the build turns it into a "Don't ..." sentence. That is weaker than
+  the full plugin, where the tools are gone. `skills` goes too, because each agent's
+  text already says which skills to load, and the build fails if it doesn't.
 - **No `.gitattributes` with `export-ignore`:** the portal refuses the repository.
 
 ## What the build can't check

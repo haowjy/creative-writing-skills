@@ -3,7 +3,7 @@
 A platform's own API finds more than web search. What you find is a claim to weigh.
 
 - **Hacker News**: `https://hn.algolia.com/api/v1/search` (or `search_by_date`), `tags=story|comment`.
-- **GitHub**: `gh search issues`; discussions only through GraphQL `search(type: DISCUSSION)`.
+- **GitHub**: search `github.com/search` with `type=issues` or `type=discussions`.
 - **Stack Exchange**: its API, with the tag in the query.
 - **Lobsters**: `https://lobste.rs/t/<tag>.json`.
 - **YouTube**: find the talk, then read its subtitles before quoting.

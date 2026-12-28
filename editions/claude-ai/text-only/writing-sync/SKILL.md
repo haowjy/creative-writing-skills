@@ -37,5 +37,4 @@ hand here.
    comments and links in place. Where both sides changed the same sentence,
    bring both versions to the writer instead of picking one.
 
-Never ask for passwords, tokens or account files: if Drive isn't connected,
-the writer pastes or uploads the text.
+If Drive isn't connected, the writer pastes or uploads the text.
