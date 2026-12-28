@@ -1,17 +1,17 @@
 ---
 name: press
 description: |
-  Load for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks.
+  Load for nonfiction (articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces): reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks.
 metadata:
   type: reference
 ---
 
 # Press
 
-For articles, essays, profiles, speeches, explainers, tutorials, reviews, and
-research pieces. Pairs with `/draft-separately` and `/iceberg-theory`. Start
-from what the writer brought (research, framing, lived material, or a draft to
-write or review).
+For articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials,
+reviews, and research pieces. Pairs with `/draft-separately` and
+`/iceberg-theory`. Start from what the writer brought (research, framing, lived
+material, or a draft to write or review).
 
 ## Reader Job and Levers
 
@@ -20,9 +20,10 @@ force every piece into a thesis-first analytical post: leading with the point
 fits readers who came to decide, act, or look something up, and fights readers
 who came to live through a story, think alongside someone, or be moved.
 
-Set five levers from the writer's material and intent (ask only when a
-different answer would change the piece; forms below are example settings, not
-templates):
+Set five levers from the writer's material and intent — state the settings that
+shape the piece (and share an outline on substantial pieces or rewrites) before
+drafting, and ask only when a different answer would change the piece (forms
+below are example settings, not templates):
 
 - **Where the point lands:** stated early (briefs, arguments, how-tos), earned
   late or discovered on the way and left partly open (personal or exploratory
@@ -34,8 +35,8 @@ templates):
   the company of a specific mind.
 - **What earns belief:** reasoning and numbers, witnessed scenes and lived
   experience, direct quotation from the work being judged, or earned speaker
-  authority. **Never invent witnessed scenes, quotes, or personal anecdotes**;
-  ask the writer for real material or stay in the register the sources support.
+  authority. Ask the writer for real material rather than stretching beyond what
+  the sources support.
 - **Distance and proportion:** live scene vs. summary, concrete case vs.
   explanation, and what to leave for the reader to connect. Keep one reader
   job in charge: mixing scene and digression works when they serve one job,
@@ -51,16 +52,20 @@ templates):
 
 ## Sources and Research Notes
 
-In a writing project, check `AGENTS.md` and list top-level files before writing
-to find where it keeps research notes and drafts (for example `research/`,
-`sources/`, `notes/`, or `kb/`). When a writing project has an `AGENTS.md` and
-the layout isn't recorded yet, or folders move, note it there so later sessions
-find them. Keep source notes separate from the draft.
+**Never invent witnessed scenes, quotes, or personal anecdotes.** Check
+`AGENTS.md` and list top-level files before writing to find where the project
+keeps research notes and drafts (for example `research/`, `sources/`, `notes/`,
+or `kb/`). In a writing project whose `AGENTS.md` doesn't record the layout yet,
+or when folders move, note it there so later sessions find them. Keep source
+notes in separate files from the prose itself (inside the draft bundle when new
+or changed for this draft).
 
 - **Read the primary subject firsthand.** Before outlining or drafting about the
   writer's own work (their files, code, skills, history, or earlier posts) or a
-  specific work under review, read the parts the piece describes, quotes, or
-  judges yourself. Use summaries only to locate them, not to draft from.
+  specific work under review, read for yourself the parts the piece describes,
+  quotes, or judges. Use summaries only to locate them, not to draft from. For
+  tutorials, quickstarts, and READMEs, run the commands and verify the paths you
+  document rather than copying them on trust.
 - **Separate receipts from on-page citations.** Back factual claims, figures,
   and quotes with saved source notes carrying a locator (URL, or
   title/page/date for print and interviews) and what was actually read (full
@@ -81,8 +86,8 @@ find them. Keep source notes separate from the draft.
 
 ## Structure Before Polish
 
-Once research is done and before you write or revise any prose, load
-`/writing-principles` and `/llm-writing`.
+Once research is done and before drafting or revising prose (skip for a tiny
+requested fix), load `/writing-principles` and `/llm-writing`.
 
 Judge whether the piece does its reader job and whether the evidence holds
 before polishing sentences; polish spent on a section that gets cut or moved is
@@ -100,9 +105,11 @@ wasted. Check the failure mode that breaks the kind of piece you're writing:
 - **Speech and persuasive:** essay prose written for the eye instead of the
   ear, too many ideas for a listener who can't reread, or spelling out
   conclusions the audience should draw.
-- **Tutorial, how-to, and explainer:** blurring studying with working
+- **Tutorial, how-to, docs, and explainer:** blurring studying with working
   (explanation dumped into steps), wrong assumed starting knowledge, or too
-  many new ideas introduced at once.
+  many new ideas introduced at once. In a multi-page docs set (a README plus
+  companion docs), give each page one clear job so readers know where to start
+  and where to go deeper.
 - **Criticism and review:** balanced pros-and-cons without quoting or pointing
   closely at the work itself.
 
@@ -128,10 +135,9 @@ Flag and cut these when they cost *this* reader specificity, clarity, or voice:
 You can't read your own draft as a stranger would. Before showing a full draft
 or major rewrite (not a quick edit, or a sketch the writer asked to see raw),
 give a fresh reader a clean read (`/iceberg-theory` § Working Notes and Clean
-Reads), and run `/ai-checker`; where it can't run or the project turns it off,
-continue without it and don't offer to install it. Leave prior scores, your
-defense of the piece, and shorthand the reader wouldn't know out of what you
-hand the fresh reader. Don't edit the draft while a reader has it.
+Reads), and run `/ai-checker`. Leave prior scores, your defense of the piece,
+and shorthand the reader wouldn't know out of what you hand the fresh reader.
+Don't edit the draft while a reader has it.
 
 - **Docs, explainers, and tutorials:** open `/llm-writing`
   `resources/cold-read.md` and spawn `cold-reader` to find where a stranger
@@ -141,6 +147,8 @@ hand the fresh reader. Don't edit the draft while a reader has it.
   comprehension is in doubt, and take only its comprehension findings, not cuts
   to the writer's voice.
 
-Without subagents, check comprehension and AI tells yourself in a separate pass,
-or offer a clean draft for a fresh chat. Only the writer can start
-`/writing-loop`. If they ask for a loop in prose, ask them to invoke it.
+Judge each finding, revise, and tell the writer what you rejected and why
+(re-run a fresh reader only after a structural rewrite). Without subagents,
+offer a clean draft for a fresh chat, and run a separate comprehension and AI
+tells pass yourself. Only the writer can start `/writing-loop`. If they ask for
+a loop in ordinary words, ask them to invoke it.
