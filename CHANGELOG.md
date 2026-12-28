@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.8] - 2026-12-28
+
 ## [0.18.7] - 2026-12-28
 
 - feat(agents): update `press` model order (`neon` → `opus` → `astra` → `sonnet` → `hy4-flash` → `haiku` → `glm-flash` → `luna`) and promote `hy4-flash` (`Hy4.1-flash`) across budget fallbacks (`writer`: promote from `no-fallback` to `hy4-flash` → `glm-flash`; `spark`: `glm-flash` → `hy4-flash` → `haiku`; `muse`: `glm-flash` → `hy4-flash` → `deepseek`; `brainstormer`: `glm-flash` → `hy4-flash` → `haiku` → `luna`, dropping `kimi` and its stale habit note in `story-context.md`).
