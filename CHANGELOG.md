@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.5] - 2026-12-28
+
 - `reader-sim` and `character-sim` set `standing-context: false`: meridian-cli no longer points them at the project's standing orders and the work item's goal, and Meridian Flow hides the Work's name, goal and status along with `AGENTS.md`. This replaces `harness-overrides.meridian-flow.load-agents-md`.
 
 ## [0.18.4] - 2026-12-28
