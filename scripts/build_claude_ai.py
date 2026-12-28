@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Build `claude-ai/`, the text-only edition submitted to Claude's plugin directory.
+
+The directory takes only text from an unverified publisher: no programs, no
+commands that run a shipped file or install something, no credentials read from
+the machine, flat frontmatter, and 500 KiB of text in all. Claude Code users keep
+the full plugin in `plugin/claude`; this script derives the directory copy from it:
+
+1. Copy every agent and every skill's Markdown from `plugin/claude`, leaving out
+   the skills `editions/claude-ai/edition.toml` lists in `leave_out` (and their
+   entries in agents' skill lists), `assets/`, `tests/` and `test/` folders, and
+   every file that isn't Markdown.
+2. Replace each skill that has a folder in `editions/claude-ai/text-only/` with
+   that folder: the hand-written version of a skill built around a program.
+3. Apply the exact replacements in `edition.toml`. Each
+   `old` must occur exactly once in its file, so an upstream edit to a replaced
+   passage fails the build instead of leaving a stale copy.
+4. Rewrite frontmatter as single-line `key: value`, lists as `[...]`, and
+   `metadata` as indented lines.
+5. Add the edition's README and icon, the repo's LICENSE and the plugin manifest.
+6. Check the result against every directory rule a script can check
+   (`editions/claude-ai/AGENTS.md` lists the ones it can't).
+
+Usage:
+    python3 scripts/build_claude_ai.py           # write claude-ai/
+    python3 scripts/build_claude_ai.py --check   # fail if claude-ai/ differs from a fresh build
+
+Run `mars build plugin` first: it reads the committed `plugin/claude`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import filecmp
+import json
+import re
+import shutil
+import sys
+import tempfile
+import tomllib
+from pathlib import Path
+
+sys.dont_write_bytecode = True  # keep scripts/__pycache__ out of the checkout
+from check_refs import dangling_references  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+SOURCE = REPO / "plugin" / "claude"
+EDITION = REPO / "editions" / "claude-ai"
+OUT = REPO / "claude-ai"
+
+# A skill's prose is all the edition copies: programs, their data, tests and
+# assets stay in the full plugin.
+SKIPPED_DIRS = {"assets", "tests", "test"}
+COPIED_SUFFIXES = {".md"}
+
+# The directory's allowed types. Text counts toward the size limit; images don't.
+ALLOWED_TEXT = {".md", ".txt", ".json", ".yaml", ".yml"}
+ALLOWED_IMAGES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+ALLOWED_BARE = {"LICENSE", ".gitignore"}
+SIZE_LIMIT = 500 * 1024
+# Room left under the limit, so a release that grows the text a little still fits
+# and the build says so before the portal does.
+SIZE_BUDGET = 490 * 1024
+REFUSED_NAMES = {"agents.md", "claude.md", "claude.local.md"}
+PACKAGE_FILES = {
+    "package.json", "package-lock.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
+    "yarn.lock", "requirements.txt", "pyproject.toml", "uv.lock", "poetry.lock",
+    "pipfile", "pipfile.lock", "cargo.toml", "cargo.lock", "go.mod", "go.sum",
+    "gemfile", "gemfile.lock", "cmakelists.txt", "makefile", "taskfile.yml",
+    "compose.yaml", "compose.yml", "docker-compose.yml", "dockerfile",
+    ".mars-plugin.json", ".claude-directory-proof.json",
+}
+
+# Text the directory refuses: a command that runs a file, an install, code
+# downloaded into a shell, or a credential read from the user's machine.
+RUNS_A_FILE = re.compile(
+    r"\b(?:python3?|node|deno|bun|ruby|perl|bash|sh|zsh|uv run|uvx|npx|tsx)\s+"
+    r"(?:-\S+\s+)*\S*\.(?:py|js|mjs|cjs|ts|mts|sh|rb|pl)\b"
+)
+SKILL_PROGRAM = re.compile(
+    r"<skill-(?:folder|dir)>|\bscripts/[\w.-]+|\bresources/[\w/.-]*\.(?:py|js|mjs|cjs|ts|sh)\b"
+    r"|`[\w./-]+\.(?:py|mjs|cjs|sh)\b"
+)
+INSTALL = re.compile(
+    r"\b(?:(?:npm|pnpm|yarn|bun)\s+(?:i|install|add)|pip3?\s+install|uv\s+(?:pip|tool)\s+install"
+    r"|brew\s+install|cargo\s+install|go\s+install|gem\s+install|apt(?:-get)?\s+install"
+    r"|winget\s+install|choco\s+install|xcode-select\s+--install)\b"
+)
+DOWNLOAD = re.compile(r"\b(?:curl|wget)\b|\|\s*(?:ba|z)?sh\b|\biwr\b|Invoke-WebRequest")
+CREDENTIAL = re.compile(
+    r"\$\{?[A-Z][A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)\b"
+    r"|\b[A-Z][A-Z0-9]*_(?:API_KEY|KEY|TOKEN|SECRET|PASSWORD)\b"
+)
+AT_IMPORT = re.compile(r"^\s*@[\w~./-]")
+TEXT_RULES = [
+    (RUNS_A_FILE, "runs a file through an interpreter"),
+    (SKILL_PROGRAM, "names a program file"),
+    (INSTALL, "installs software"),
+    (DOWNLOAD, "downloads with a shell command"),
+    (CREDENTIAL, "reads a credential from the user's environment"),
+    (AT_IMPORT, "starts with @, which Claude Code reads as a file import"),
+]
+
+
+class BuildError(Exception):
+    pass
+
+
+def copy_source(dest: Path, leave_out: list[str]) -> None:
+    shutil.copytree(SOURCE / "agents", dest / "agents")
+    for path in sorted((SOURCE / "skills").rglob("*")):
+        rel = path.relative_to(SOURCE)
+        if not path.is_file() or path.suffix not in COPIED_SUFFIXES or rel.parts[1] in leave_out:
+            continue
+        if SKIPPED_DIRS.intersection(rel.parts[2:-1]) or path.name.lower() in REFUSED_NAMES:
+            continue
+        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, dest / rel)
+
+
+def drop_list_entries(dest: Path, package: str, leave_out: list[str]) -> None:
+    """Take left-out skills out of the comma lists Mars writes into agents and skills."""
+    names = "|".join(map(re.escape, leave_out))
+    entry = re.compile(rf", /{re.escape(package)}:(?:{names})\b|/{re.escape(package)}:(?:{names}), ")
+    for path in dest.rglob("*.md"):
+        text = path.read_text()
+        if entry.search(text):
+            path.write_text(entry.sub("", text))
+
+
+def apply_text_only(dest: Path) -> None:
+    for folder in sorted(p for p in (EDITION / "text-only").iterdir() if p.is_dir()):
+        target = dest / "skills" / folder.name
+        if not target.is_dir():
+            raise BuildError(
+                f"editions/claude-ai/text-only/{folder.name}: the plugin ships no such skill"
+            )
+        shutil.rmtree(target)
+        shutil.copytree(folder, target)
+
+
+def apply_replacements(dest: Path, replacements: list[dict[str, str]]) -> None:
+    for entry in replacements:
+        path = dest / entry["file"]
+        where = f"edition.toml: {entry['file']}"
+        if not path.is_file():
+            raise BuildError(f"{where}: no such file in the edition")
+        text = path.read_text()
+        count = text.count(entry["old"])
+        if count != 1:
+            raise BuildError(
+                f"{where}: `old` occurs {count} times, expected once. The passage changed "
+                f"upstream: rewrite this replacement against the new text.\n  old: "
+                + entry["old"][:200]
+            )
+        path.write_text(text.replace(entry["old"], entry["new"]))
+
+
+def yaml_quote(value: str) -> str:
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def flatten_frontmatter(path: Path) -> None:
+    """Rewrite the subset of YAML Mars writes into the directory's flat form."""
+    lines = path.read_text().split("\n")
+    if lines[0] != "---" or "---" not in lines[1:]:
+        raise BuildError(f"{path}: no frontmatter")
+    end = lines.index("---", 1)
+    out: list[str] = []
+    i = 1
+    while i < end:
+        line = lines[i]
+        match = re.fullmatch(r"([A-Za-z][\w-]*):(?: (.*))?", line)
+        if not match:
+            raise BuildError(f"{path}:{i + 1}: unexpected frontmatter line: {line!r}")
+        key, value = match.group(1), (match.group(2) or "").strip()
+        block: list[str] = []
+        i += 1
+        while i < end and (lines[i].startswith("  ") or lines[i].startswith("- ")):
+            block.append(lines[i])
+            i += 1
+        if value in {"|", ">", "|-", ">-"}:
+            text = " ".join(b.strip() for b in block)
+            out.append(f"{key}: {yaml_quote(text)}")
+        elif value == "" and block and all(b.startswith("- ") for b in block):
+            items = ", ".join(yaml_quote(b[2:].strip().strip("'\"")) for b in block)
+            out.append(f"{key}: [{items}]")
+        elif value == "" and block and all(re.fullmatch(r"  [\w-]+: \S.*", b) for b in block):
+            out.append(f"{key}:")
+            out.extend(block)
+        elif value and not block:
+            out.append(line)
+        else:
+            raise BuildError(f"{path}: frontmatter key {key!r} has a form this build can't flatten")
+    path.write_text("\n".join(["---", *out, *lines[end:]]))
+
+
+def write_manifest_and_docs(dest: Path) -> None:
+    (dest / ".claude-plugin").mkdir()
+    shutil.copyfile(SOURCE / ".claude-plugin" / "plugin.json", dest / ".claude-plugin" / "plugin.json")
+    if (EDITION / "icon.png").exists():
+        shutil.copyfile(EDITION / "icon.png", dest / ".claude-plugin" / "icon.png")
+    shutil.copyfile(EDITION / "README.md", dest / "README.md")
+    shutil.copyfile(REPO / "LICENSE", dest / "LICENSE")
+
+
+def check(dest: Path, spec: dict) -> list[str]:
+    problems: list[str] = []
+    unmentioned = re.compile(r"\b(?:" + "|".join(spec["leave_out"] + spec["unmentioned"]) + r")\b")
+    text_bytes = 0
+    for path in sorted(dest.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(dest)
+        where = str(rel)
+        name = path.name
+        if name.lower() in REFUSED_NAMES:
+            problems.append(f"{where}: the directory refuses AGENTS.md and CLAUDE.md files")
+        if name.lower() in PACKAGE_FILES:
+            problems.append(f"{where}: package-manager, build or install file")
+        if ".claude-plugin" in rel.parts and rel.parts not in {
+            (".claude-plugin", "plugin.json"), (".claude-plugin", "icon.png")
+        }:
+            problems.append(f"{where}: .claude-plugin may hold only plugin.json and the icon")
+        if path.suffix in ALLOWED_IMAGES:
+            continue
+        if path.suffix not in ALLOWED_TEXT and name not in ALLOWED_BARE:
+            problems.append(f"{where}: type not allowed (Markdown, text, JSON, YAML or images only)")
+            continue
+        data = path.read_bytes()
+        text_bytes += len(data)
+        if data.startswith(b"#!"):
+            problems.append(f"{where}: starts with #!")
+        if b"\0" in data:
+            problems.append(f"{where}: holds NUL bytes")
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            problems.append(f"{where}: not UTF-8")
+            continue
+        if path.suffix == ".md":
+            problems.extend(check_frontmatter(rel, text))
+        if name == "LICENSE":
+            continue
+        for lineno, line in enumerate(text.split("\n"), 1):
+            if unmentioned.search(line):
+                problems.append(f"{where}:{lineno}: names something the edition leaves out: {line.strip()[:160]}")
+            for pattern, reason in TEXT_RULES:
+                if pattern.search(line):
+                    problems.append(f"{where}:{lineno}: {reason}: {line.strip()[:160]}")
+
+    if text_bytes > SIZE_BUDGET:
+        problems.append(
+            f"text totals {text_bytes / 1024:.1f} KiB; the directory allows {SIZE_LIMIT // 1024} "
+            f"and this build keeps {(SIZE_LIMIT - SIZE_BUDGET) // 1024} KiB spare"
+        )
+
+    manifest = json.loads((dest / ".claude-plugin" / "plugin.json").read_text())
+    allowed_manifest = {"name", "version", "description", "author", "homepage", "repository", "license", "keywords"}
+    for key in set(manifest) - allowed_manifest:
+        problems.append(f".claude-plugin/plugin.json: field {key!r} is not on the directory's list")
+
+    problems.extend(dangling_references(dest))
+
+    if (REPO / ".gitattributes").exists() and "export-ignore" in (REPO / ".gitattributes").read_text():
+        problems.append(".gitattributes: export-ignore makes the portal refuse the repository")
+    return problems
+
+
+def check_frontmatter(rel: Path, text: str) -> list[str]:
+    if not (rel.parts[0] == "agents" or rel.name == "SKILL.md"):
+        return []
+    lines = text.split("\n")
+    if lines[0] != "---" or "---" not in lines[1:]:
+        return [f"{rel}: frontmatter must open and close with a line of exactly ---"]
+    end = lines.index("---", 1)
+    problems = []
+    brackets = 0
+    owner = None
+    for lineno, line in enumerate(lines[1:end], 2):
+        brackets += line.count("[") + line.count("{")
+        if line.startswith("  "):
+            if owner != "metadata" or not re.fullmatch(r"  [\w-]+: \S.*", line):
+                problems.append(f"{rel}:{lineno}: only metadata may hold indented lines")
+            continue
+        match = re.fullmatch(r"([A-Za-z][\w-]*):(?: (\S.*))?", line)
+        if not match or (match.group(2) is None and match.group(1) != "metadata"):
+            problems.append(f"{rel}:{lineno}: frontmatter line isn't a single-line key: value")
+            continue
+        owner = match.group(1)
+        if match.group(2) and re.fullmatch(r"[|>][-+]?", match.group(2)):
+            problems.append(f"{rel}:{lineno}: block scalar")
+    if brackets > 32:
+        problems.append(f"{rel}: frontmatter has {brackets} [ and {{, over the 32 allowed")
+    return problems
+
+
+def build(dest: Path, spec: dict) -> None:
+    package = json.loads((SOURCE / ".claude-plugin" / "plugin.json").read_text())["name"]
+    copy_source(dest, spec["leave_out"])
+    drop_list_entries(dest, package, spec["leave_out"])
+    apply_text_only(dest)
+    apply_replacements(dest, spec["replace"])
+    for path in [*dest.glob("agents/*.md"), *dest.glob("skills/*/SKILL.md")]:
+        flatten_frontmatter(path)
+    write_manifest_and_docs(dest)
+
+
+def same_tree(a: Path, b: Path) -> list[str]:
+    files_a = {p.relative_to(a) for p in a.rglob("*") if p.is_file()}
+    files_b = {p.relative_to(b) for p in b.rglob("*") if p.is_file()}
+    differ = [str(p) for p in sorted(files_a ^ files_b)]
+    differ += [str(p) for p in sorted(files_a & files_b) if not filecmp.cmp(a / p, b / p, shallow=False)]
+    return differ
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--check", action="store_true", help="fail if claude-ai/ is stale")
+    args = parser.parse_args()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp) / "claude-ai"
+        spec = tomllib.loads((EDITION / "edition.toml").read_text())
+        try:
+            build(dest, spec)
+        except BuildError as error:
+            print(f"build_claude_ai: {error}", file=sys.stderr)
+            return 1
+        problems = check(dest, spec)
+        if problems:
+            print("\n".join(problems))
+            print(f"\nbuild_claude_ai: {len(problems)} directory rule(s) broken.", file=sys.stderr)
+            return 1
+        size = sum(p.stat().st_size for p in dest.rglob("*") if p.is_file())
+        if args.check:
+            differ = same_tree(dest, OUT) if OUT.is_dir() else ["claude-ai/ is missing"]
+            if differ:
+                print("\n".join(differ))
+                print(
+                    "\nbuild_claude_ai: claude-ai/ is stale. Run "
+                    "`python3 scripts/build_claude_ai.py` and commit the result.",
+                    file=sys.stderr,
+                )
+                return 1
+            print(f"build_claude_ai: claude-ai/ is current ({size / 1024:.1f} KiB).")
+            return 0
+        if OUT.exists():
+            shutil.rmtree(OUT)
+        shutil.copytree(dest, OUT)
+    agents = len(list(OUT.glob("agents/*.md")))
+    skills = len(list(OUT.glob("skills/*/SKILL.md")))
+    print(f"build_claude_ai: wrote claude-ai/ ({agents} agents, {skills} skills, {size / 1024:.1f} KiB).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
