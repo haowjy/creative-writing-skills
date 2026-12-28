@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   checks:
-    uses: haowjy/meridian-base/.github/workflows/prompt-package-pr.yml@pr-workflow
+    uses: haowjy/meridian-base/.github/workflows/prompt-package-pr.yml@main
     with:
       package: false # ci.yml builds and checks it
-      tools-ref: pr-workflow
