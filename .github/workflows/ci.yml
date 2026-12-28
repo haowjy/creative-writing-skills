@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_call:
+    inputs:
+      release:
+        description: The commit is a release, so its committed plugin output must be current.
+        type: boolean
+        default: false
 
 jobs:
   validate:
@@ -16,11 +21,18 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v7
 
-      # The committed `plugin/` tree must match what CI rebuilds, so CI installs the
-      # Mars that built it, as recorded in the plugin manifest.
+      # A release's committed `plugin/` tree must match what CI rebuilds, so a release
+      # installs the Mars that built it, as recorded in the plugin manifest. A PR can need
+      # a newer one than the last release's.
       - name: Install Mars
+        env:
+          RELEASE: ${{ inputs.release }}
         run: |
-          uv tool install "mars-agents==$(jq -r .mars_version plugin/.mars-plugin.json)"
+          if [ "$RELEASE" = true ]; then
+            uv tool install "mars-agents==$(jq -r .mars_version plugin/.mars-plugin.json)"
+          else
+            uv tool install mars-agents
+          fi
           echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Setup Node.js
@@ -31,12 +43,17 @@ jobs:
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code
 
+      # Between releases the committed tree is the last release's; every check below
+      # reads this fresh build.
+      - name: Build the plugin
+        run: mars build plugin
+
       - name: Validate package
         run: mars check
 
       - name: Check committed plugin output is up to date
+        if: inputs.release
         run: |
-          mars build plugin
           changed=$(git diff --name-only -- plugin .claude-plugin .cursor-plugin package.json)
           untracked=$(git ls-files --others --exclude-standard -- plugin .claude-plugin .cursor-plugin package.json)
           if [ -n "$changed$untracked" ]; then

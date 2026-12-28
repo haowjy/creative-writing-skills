@@ -52,6 +52,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.needed == 'true'
     uses: ./.github/workflows/ci.yml
+    with:
+      release: true
 
   release:
     needs: [plan, checks]
