@@ -49,10 +49,11 @@ what it means to a reader who wasn't there.
 
 Add what the human chose or the finished work established, each with
 its reason (`/knowledge-layers`). If the work's own docs already say it, add
-nothing. Check each claim against its source, not the brief. Leave out counts
-that ordinary work changes, such as how many pages, scenes or tests exist. Put
-each fact on the one page its readers look for, and link to it from the
-others.
+nothing. When a claim in the brief contradicts existing docs or looks unclear,
+verify it against its source instead of guessing or trusting the brief. Leave
+out counts that ordinary work changes, such as how many pages, scenes or tests
+exist. Put each fact on the one page its readers look for, and link to it from
+the others.
 
 Reorganize what you touched for agent retrieval: future agents are the primary
 readers, and every page they open spends context while every link hop spends a

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.13] - 2026-12-28
+
 - Rebuild plugin against `meridian-base` v0.35.26 (`kb-capture` source-verification scope).
 
 ## [0.18.12] - 2026-12-28
