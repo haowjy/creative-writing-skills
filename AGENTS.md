@@ -101,9 +101,9 @@ Release:
 
 ```bash
 python3 ../meridian-base/.github/scripts/compile_changelog.py   # write [Unreleased] from the merged PRs
-meridian -C "$PWD" mars version patch --no-tag     # bump, rebuild plugin/, commit
-python3 scripts/build_claude_ai.py && git add claude-ai && git commit -m "Rebuild claude-ai/"
-git push                                           # CI checks both, tags, releases
+meridian -C "$PWD" mars version patch --no-tag                  # bump, rebuild plugin/, commit
+python3 scripts/build_claude_ai.py && git add claude-ai && git commit --amend --no-edit
+git push                                                        # CI checks both, tags, releases
 ```
 
 Rebuild, then run `check_refs.py`, after any edit that names a skill: it fails when a
@@ -117,7 +117,7 @@ Compile the changelog from the merged PRs with meridian-base's
 the scope warrants it; `-C "$PWD"` targets this package directory when running
 from another workspace). It promotes `[Unreleased]`, rebuilds `plugin/` so the
 marketplace `ref` names the new version, commits, and makes no tag. Then rebuild
-`claude-ai/` from that `plugin/claude`, commit it, and push: `mars version` can't
+`claude-ai/` from that `plugin/claude`, amend the release commit, and push: `mars version` can't
 build it, and `--push` would publish a release whose `claude-ai/` is stale, which
 the release's checks refuse. When bumping `meridian-base` across a minor version, release the
 dev-tool dependency `meridian-prompter` (listed under `[local-dependencies]` in
@@ -133,8 +133,10 @@ commit if untagged, and creates the GitHub Release with `creative-writing-skills
 the `.skill` zips, and that changelog section.
 
 Because idempotency is keyed on the GitHub Release, a failed run before or
-after tagging retries on the next push or `workflow_dispatch`, and forgetting
-`--no-tag` still publishes the GitHub Release instead of silently skipping it.
+after tagging retries on the next push or `workflow_dispatch`. Pass `--no-tag`
+so `mars version` doesn't tag the pre-amend commit; if you forgot it, delete the
+local tag (`git tag -d v<version>`) before amending and pushing, or `release.yml`
+will skip a tag pointing at an earlier commit.
 
 ## Watching (Unverified Behavioral Checks)
 
