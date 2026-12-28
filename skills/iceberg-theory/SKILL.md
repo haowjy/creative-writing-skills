@@ -1,10 +1,10 @@
 ---
 name: iceberg-theory
 description: >
-  Load when planning, drafting, revising, or reviewing fiction or nonfiction:
-  inline comments on outline beats, draft beats, and load-bearing paragraphs,
-  progressive-disclosure links, `.context/` notes, clean reads, and margin
-  comments.
+  Load before outlining, drafting, revising, or preparing clean reads for blind
+  reviewers (fiction, essays, docs, or READMEs): inline comments on beats and
+  load-bearing paragraphs, links, `.context/` notes, `clean_read.py`, and
+  margin comments.
 model-invocable: false
 metadata:
   type: reference

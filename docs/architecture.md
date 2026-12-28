@@ -140,8 +140,8 @@ Every specialist sees only what helps its job—and never what corrupts it:
 All craft, workflow, review, memory, and worldbuilding methods live in
 `skills/`; `agents/` hold only role boundaries, tool permissions, model lists,
 and handoff descriptions. That keeps one source of truth across multi-agent
-harnesses (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok,
-Antigravity), solo-drafting `spark`, and skill-only hosts (Codex, OpenCode,
+harnesses (Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, OpenCode,
+Grok, Antigravity), solo-drafting `spark`, and skill-only hosts (Codex,
 Claude.ai).
 
 ### 7. Screen and Sound: Craft Apart from Tools *(Experimental)*

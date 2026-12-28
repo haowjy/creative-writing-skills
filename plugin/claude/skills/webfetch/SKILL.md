@@ -17,6 +17,6 @@ wfetch --strategy browser <url>   # force rendering: the page came back missing 
 
 `wfetch` escalates past blocks on its own (`resources/fetch-strategy.md`). When every method fails, try `agent-reach` for sites the user has signed in (`resources/agent-reach.md`) or an archived copy (`resources/fetch-archives.md`); otherwise report the blocker.
 
-Reddit and X block `wfetch`, and their terms forbid working around that: use the routes in `/creative-writing-skills:research-web` `resources/social.md`.
+Reddit and X block `wfetch`, and their terms forbid working around that: use the routes in `/creative-writing-skills:research-web` `resources/social.md`. For TikTok, Instagram, YouTube, or Facebook posts, profiles, comments, or transcripts, use the `treg` CLI where installed (`treg catalog search "<platform> <job>"`; append `:free` to supported tool IDs for the daily free tier).
 
 If `wfetch` is missing, run `scripts/install` and pass the commands it prints to the user; `resources/setup.md` lists every method and service, including TinyFish (`resources/tinyfish.md`) and paid APIs (`resources/fetch-paid.md`). Without it, run a method by hand (`resources/methods.md`).

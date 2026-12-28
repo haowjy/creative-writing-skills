@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- fix(agents, skills): move `draft-separately` and `iceberg-theory` back into `skills.load` on `press`, `muse`, and `spark` so draft isolation, `.context/` notes, inline comments, and clean reads load reliably on startup (including interactive `agy` and built plugins); sharpen `description` load triggers in `draft-separately`, `iceberg-theory`, `writing-principles`, `story-planning`, and `story-review` to open with concrete task/artifact triggers; colocate `press`'s prose-skill load trigger at `## Structure Before Polish`, stop mid-review draft edits, and refine `/ai-checker` skip behavior; fix stale OpenCode skill-only mentions across `creative-writing-muse`, `project-setup`, and `docs/architecture.md`; update `docs/watching.md`.
+- Bundle `meridian-base` `v0.35.22` in rebuilt `plugin/` (`webfetch` and `websearch` updates).
+
 ## [0.18.7] - 2026-12-28
 
 - feat(agents): update `press` model order (`neon` → `opus` → `astra` → `sonnet` → `hy4-flash` → `haiku` → `glm-flash` → `luna`) and promote `hy4-flash` (`Hy4.1-flash`) across budget fallbacks (`writer`: promote from `no-fallback` to `hy4-flash` → `glm-flash`; `spark`: `glm-flash` → `hy4-flash` → `haiku`; `muse`: `glm-flash` → `hy4-flash` → `deepseek`; `brainstormer`: `glm-flash` → `hy4-flash` → `haiku` → `luna`, dropping `kimi` and its stale habit note in `story-context.md`).

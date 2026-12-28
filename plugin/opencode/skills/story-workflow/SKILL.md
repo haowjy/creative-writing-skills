@@ -28,8 +28,8 @@ state their plan and run immediately; `/creative-writing-skills:arc-loop` settle
 
 ## Write It Down
 
-The files are what the next session has, so record decisions as they happen
-(`/creative-writing-skills:story-memory`). Keep one current-state note in the work directory (chapter
+The files are what the next session has: load `/creative-writing-skills:story-memory` before recording
+decisions, checking canon, or briefing story agents. Keep one current-state note in the work directory (chapter
 status, reviews run, open questions, links to decision pages) — update it when
 status, reviews, or decisions change, not on every minor tweak. It's an index,
 not the record: decisions live on their character, place, or arc pages.
@@ -75,7 +75,8 @@ line edit, extra catches fit in a line.
 
 ## Produce
 
-Follow `/creative-writing-skills:iceberg-theory` on outlines and drafts. Before drafting a planned
+Follow `/creative-writing-skills:iceberg-theory` on outlines and drafts; before drafting or revising
+prose inline, load `/creative-writing-skills:creative-writing-craft` and `/creative-writing-skills:writing-principles`. Before drafting a planned
 chapter or major scene, ensure it has a beat outline in its `.context/` note
 (`/creative-writing-skills:story-planning` `resources/outlining.md`). For a book or arc, outline only as far as the author knows
 and run independent checks before expanding into chapters. Stop at terse scene

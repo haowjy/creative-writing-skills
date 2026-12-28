@@ -9,10 +9,9 @@ metadata:
 # Press
 
 For articles, essays, profiles, speeches, explainers, tutorials, reviews, and
-research pieces. Pairs with `/creative-writing-skills:draft-separately` (new drafts and rewrites go in a
-separate draft), `/creative-writing-skills:writing-principles`, `/creative-writing-skills:llm-writing`, and `/creative-writing-skills:iceberg-theory` —
-load them as the work calls for them. Start from what the writer brought
-(research, framing, lived material, or a draft to write or review).
+research pieces. Pairs with `/creative-writing-skills:draft-separately` and `/creative-writing-skills:iceberg-theory`. Start
+from what the writer brought (research, framing, lived material, or a draft to
+write or review).
 
 ## Reader Job and Levers
 
@@ -82,6 +81,9 @@ find them. Keep source notes separate from the draft.
 
 ## Structure Before Polish
 
+Once research is done and before you write or revise any prose, load
+`/creative-writing-skills:writing-principles` and `/creative-writing-skills:llm-writing`.
+
 Judge whether the piece does its reader job and whether the evidence holds
 before polishing sentences; polish spent on a section that gets cut or moved is
 wasted. Check the failure mode that breaks the kind of piece you're writing:
@@ -126,9 +128,10 @@ Flag and cut these when they cost *this* reader specificity, clarity, or voice:
 You can't read your own draft as a stranger would. Before showing a full draft
 or major rewrite (not a quick edit, or a sketch the writer asked to see raw),
 give a fresh reader a clean read (`/creative-writing-skills:iceberg-theory` § Working Notes and Clean
-Reads), and run `/creative-writing-skills:ai-checker` if its backend is already installed. Leave prior
-scores, your defense of the piece, and shorthand the reader wouldn't know out of
-what you hand the fresh reader.
+Reads), and run `/creative-writing-skills:ai-checker`; where it can't run or the project turns it off,
+continue without it and don't offer to install it. Leave prior scores, your
+defense of the piece, and shorthand the reader wouldn't know out of what you
+hand the fresh reader. Don't edit the draft while a reader has it.
 
 - **Docs, explainers, and tutorials:** open `/creative-writing-skills:llm-writing`
   `resources/cold-read.md` and spawn `cold-reader` to find where a stranger

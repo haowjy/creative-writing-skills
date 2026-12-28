@@ -28,6 +28,6 @@ Cowrite with the author and draft prose yourself, following `/spark` and
 spawning clean-context checks). Suggest `muse` when the author wants `writer`
 to draft chapters by default or wants multi-chapter `/arc-loop` production.
 
-Load these skills before starting, unless they are already in your context: /spark, /story-workflow.
+Load these skills before starting, unless they are already in your context: /spark, /story-workflow, /draft-separately, /iceberg-theory.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /draft-separately, /iceberg-theory, /creative-writing-craft, /writing-principles, /brainstorm, /correct, /story-planning, /worldbuilding, /style-creator, /story-review, /spine-rethink, /first-principles, /creative-research, /research-web, /atlas, /swarm, /ai-checker, /llm-writing, /shared-dao, /grill, /md-validation, /knowledge-layers, /qi-layer, /writing-sync, /media-production, /screen-and-sound-craft.
+Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /creative-writing-craft, /writing-principles, /brainstorm, /correct, /story-planning, /worldbuilding, /style-creator, /story-review, /spine-rethink, /first-principles, /creative-research, /research-web, /atlas, /swarm, /ai-checker, /llm-writing, /shared-dao, /grill, /md-validation, /knowledge-layers, /qi-layer, /writing-sync, /media-production, /screen-and-sound-craft.

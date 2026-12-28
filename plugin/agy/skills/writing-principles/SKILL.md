@@ -1,7 +1,7 @@
 ---
 name: writing-principles
 description: |
-  Load before drafting, revising, critiquing, or diagnosing why prose feels flat (fiction or nonfiction): reader trust, economy, and LLM writing habits (defending what's already there, AI tells).
+  Load before drafting, revising, or critiquing any fiction or nonfiction (chapters, essays, articles, guides, docs): reader trust, economy, and LLM writing habits (defending what's already there, AI tells).
 metadata:
   type: principle
 ---
