@@ -23,7 +23,7 @@ Infer the environment from the session (or ask once if unclear), then read
 **exactly one** walkthrough and follow its environment notes:
 
 - `resources/meridian-flow.md`: Meridian Flow Space (web or local CLI wrappers).
-- `resources/meridian-cli.md`: meridian-cli, with the package installed by `mars add`.
+- `resources/meridian-cli.md`: meridian-cli, with the package managed by Mars.
 - `resources/claude-code.md`: Claude Code with this plugin.
 - `resources/claude-desktop.md`: claude.ai, Claude Desktop, or Cowork.
 - `resources/other-harnesses.md`: Codex, Cursor, OpenCode, Grok, or Antigravity.

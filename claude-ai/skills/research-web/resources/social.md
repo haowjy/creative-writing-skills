@@ -14,29 +14,16 @@ A platform's own API finds more than web search. What you find is a claim to wei
 
 ## Reddit
 
-Reddit licenses its content to OpenAI, so an OpenAI model's built-in search opens whole threads.
-If you are one, search directly. If not, ask one:
-
-```bash
-meridian spawn --bg -m luna -p "<question>. Use only your built-in web search. Give each thread's URL, date and exact quotes with authors, and say which threads you opened."
-codex exec -s read-only --web-search live "<same question>" </dev/null     # without Meridian
-```
-
-Ask for whole comments: a long one can come back cut without saying so.
-
-If neither is available, a Google model's search (`meridian spawn --bg -m helium`, or `agy -p`)
-gives only a rough sense of opinion. It writes summaries and never opens the thread, and its
-quotes, links and dates can be wrong: don't quote or cite them. Don't read Reddit by fetching its
-pages or through an archive dump.
+Reddit forbids scraping and blocks direct page fetches. Don't read Reddit by fetching its pages or
+through an archive dump. If your built-in web search can't open the threads you need, mark Reddit
+`blocked` and ask the writer to paste the thread or comments they care about.
 
 ## X
 
-- Search: the tool your instructions name, else `grok -p "<what to find on X>"`, xAI's own.
 - One post: fetching `https://publish.twitter.com/oembed?omit_script=1&url=<post-url>` returns its
   text, author and date.
-- `agent-reach twitter` searches X as the user. X's rules forbid that and can suspend the account,
-  so use it only when the user has logged in to it and asks for it, a few searches at a time.
-- With none of these, `blocked`.
+- Broad search isn't available without a connected X search tool: mark it `blocked` or ask the
+  writer to paste the posts.
 
 ## Searching and Weighing
 

@@ -64,15 +64,13 @@ Follow the audio order the plan chose; default to audio first:
     states; modest single-shot head turns on flat 2D art) so video models
     animate the transition instead of cross-fading.
 
-### Mock the Shot in Gray 3D First
+### Mock the Layout First
 
-When a shot depends on camera movement, positions or timing, mock it with
-`/creative-writing-skills:scene-blocking` (or ask the author to start it) and get the movement approved
-there, where a retake is free. Check the backend's live docs for whether it takes
-a reference video. If it does, send the mock with captions off and tell the model
-to keep its camera, positions and timing and ignore its gray look; keyframes and
-character sheets supply the look. If it doesn't, use the mock's stills as layout
-references for Keyframes A and B.
+When a shot depends on positions, cover, or lines of sight, mock it with
+`/creative-writing-skills:scene-blocking` (text map or flat drawing) and get
+the layout approved before generating keyframes, where a retake is free. 3D
+camera and movement mocks need the full plugin in Claude Code
+(<https://github.com/haowjy/creative-writing-skills>).
 
 ### 3. Use Video Models as In-Betweeners
 

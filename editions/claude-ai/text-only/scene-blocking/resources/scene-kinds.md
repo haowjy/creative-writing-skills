@@ -15,19 +15,19 @@ What a mock can test in each kind of scene. Treat these as things to try, not ru
   - An attacker holding a raised weapon until the rescuer arrives. Overlap them:
     the rescuer starts while the weapon is still rising.
   - A restraint that reads as something the victim could let go of.
-- **Shots:** one side view that holds everyone, then the point of contact with a
-  face in the same frame.
+- **Views:** one side view that holds everyone, then a plan from above showing
+  reach and footing.
 
 ## Ambush or Group Danger
 
 - **Ask:** who knows what, and when could they first have seen or heard it?
-- **Stage:** stills are usually enough. Everyone in place, cover, slopes, light
-  sources, exits.
+- **Stage:** everyone in place, cover, slopes, light sources, exits.
 - **Check:** draw the line of sight for each person who notices something, and
   for each person the text says didn't.
 - **Watch for:** a watchman with a clear view of what he missed, and a crowd that
   disappears once two people start fighting.
-- **Shots:** the plan from above, then the attackers' view and the victims' view.
+- **Views:** the plan from above, plus a side view when elevation or cover
+  height decides who sees whom.
 
 ## Conversation
 
@@ -37,19 +37,19 @@ What a mock can test in each kind of scene. Treat these as things to try, not ru
   the power changes, and nothing when it doesn't.
 - **Watch for:** two people squarely facing each other throughout, and movement
   added only to keep the picture busy.
-- **Shots:** one wide view held through the turn. Then try the same line on the
-  listener.
-- **Limit:** the figures can't act. Test position and timing, not feeling.
+- **Views:** one wide plan showing the whole room before and after the power
+  shift.
+- **Limit:** a flat drawing tests position, distance and facing, not acting or
+  timing.
 
 ## Chase or Journey
 
 - **Ask:** is the gap closing or opening, and does the viewer know what ends it?
 - **Stage:** both parties and the goal, with real distances and speeds. A walk is
   about 1.4 m/s; a run, 3–7 m/s.
-- **Watch for:** screen direction that flips between shots, and a gap that changes
-  size at a cut.
-- **Shots:** at least one view with both people in it. Without it the gap is only
-  a claim.
+- **Watch for:** a gap that shrinks or grows without the speeds explaining it.
+- **Views:** one scaled map with both parties and the goal marked at each beat.
+  Without it the gap is only a claim.
 
 ## Hiding, Discovery or Reveal
 
@@ -59,19 +59,19 @@ What a mock can test in each kind of scene. Treat these as things to try, not ru
 - **Check:** the line of sight before and after the reveal. Also check that the
   hidden person can see everything the text describes while they're in there:
   draw what they can see from inside the hiding place, from their eye height.
-- **Shots:** try it twice, once with the viewer knowing first and once with the
-  viewer finding out with the character. Compare the two.
+- **Views:** draw both the plan from above and the side view at eye height so
+  the opening line of sight is unambiguous.
 
 ## Crowd or Ceremony
 
 - **Ask:** can you find the person who matters in one second?
 - **Stage:** rows, gaps and height. Use the bright color once.
 - **Watch for:** a leader level with everyone else and hidden by the front row.
-- **Shots:** from inside the crowd, and from the place the crowd is facing.
+- **Views:** a plan from above for lanes and exits, plus a side view for sight
+  lines over the front row.
 
 ## Comparing Versions
 
-Keep the action and change one thing at a time: the camera, the order of the
-shots, the length of a pause, or where one person stands. Give each version the
-same length and captions, and show them side by side. When two things change, you
-can't tell which one helped.
+Keep the room fixed and change one thing at a time: where a person stands, which
+way they face, or the height of cover. Draw both versions to the same scale and
+show them side by side. When two things change, you can't tell which one helped.

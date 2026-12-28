@@ -5,15 +5,10 @@ can spawn the other agents as separate sessions, each with its own context.
 
 ## Setup
 
-Add the package to the project, then sync it.
-
-```bash
-meridian mars add haowjy/creative-writing-skills
-meridian mars sync
-```
-
-Run `meridian` in the project directory. The session runs as `muse`; a new
-project runs the setup bootstrap on first launch.
+Follow the meridian-cli setup steps in the repository guide
+(<https://github.com/haowjy/creative-writing-skills>), then start a Meridian
+session in the project directory. The session runs as `muse`; a new project
+runs the setup bootstrap on first launch.
 
 ## First Session
 
@@ -22,6 +17,6 @@ project runs the setup bootstrap on first launch.
    style files when samples exist. Meridian gives each task its own work
    directory, so setup does not need to create a project-level `work/`
    directory.
-2. Start `muse` (or `meridian -a spark` for solo-drafting fiction, or
-   `meridian -a press` for nonfiction) and describe what you are working on. It
-   reads the project's instructions and the kb before proposing a next step.
+2. Start `muse` (or `spark` for solo-drafting fiction, or `press` for
+   nonfiction) and describe what you are working on. It reads the project's
+   instructions and the kb before proposing a next step.

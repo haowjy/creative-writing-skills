@@ -15,9 +15,10 @@ Only the physical levers of each medium differ.
 
 For tool selection, model guardrails,
 API/CLI execution, and deterministic FFmpeg/audio assembly, load
-`/creative-writing-skills:media-production`, or ask the author to start it if you can't. To see a
-sequence in rough 3D before anything is drawn or generated, use
-`/creative-writing-skills:scene-blocking` the same way.
+`/creative-writing-skills:media-production`, or ask the author to start it if you can't. To check
+positions, cover, and lines of sight as a text map or flat drawing before
+anything is drawn or generated, use `/creative-writing-skills:scene-blocking`
+the same way (3D mocks need the full plugin in Claude Code).
 
 ## Pick the Entry Mode
 

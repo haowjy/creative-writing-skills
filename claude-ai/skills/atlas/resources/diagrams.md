@@ -25,7 +25,6 @@ When selection reveals detail, retain enough surrounding context to show where
 the item belongs. Make selectable diagram elements keyboard-accessible and
 provide a textual account of the essential relationships.
 
-Validate the Mermaid source as Markdown or `.mmd` (`/creative-writing-skills:md-validation`); passing
-the containing HTML file to that checker can skip its diagrams. Then inspect
+Check the Mermaid source against `/creative-writing-skills:md-validation`, then inspect
 labels, connection endpoints, clipping, and readability at the delivered size.
-Syntax validation can't catch a wrong or misleading relationship.
+Syntax checks can't catch a wrong or misleading relationship.

@@ -10,14 +10,10 @@ workflow plugin) belongs to its original source package, not the wrapper that
 installed it. Trace the item to its true source before drafting an issue.
 
 - **Mars-managed project (`mars.toml` / `mars.lock`):**
-  1. Run `meridian mars why <item>` (or `mars why <item>`) to get the providing
-     **package name** only.
-  2. Look up `[dependencies.<package>]` in `mars.lock` for the installed
-     **version, repository URL, and commit**. Read `mars.lock`, not only
-     `mars.toml` (transitive dependencies appear in `mars.lock`), and take the
-     version from `mars.lock` rather than `why` (`why` can show the older
-     version where that item last changed). Note if the package was upgraded
-     after the failing session.
+  1. Check `mars.lock` (not only `mars.toml`, since transitive dependencies
+     appear in `mars.lock`) to find the providing package's **version,
+     repository URL, and commit**.
+  2. Note if the package was upgraded after the failing session.
 
 - **Plugin install without Mars:**
   1. Locate the harness's installed plugin folder.
