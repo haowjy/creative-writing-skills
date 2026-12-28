@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.10] - 2026-12-28
+
 - docs: rewrite `README.md` with real examples (`examples/we-killed-the-dragon/`) and split installation, workflow, skills, and migration guides into `docs/`.
 - feat(reader-sim, character-sim): split `skills/reader-sim` and `skills/character-sim` into user-facing `mode-shift` launchers (`model-invocable: false`) that prepare isolated blind/POV-safe briefs and spawn the subagent (or point to a fresh chat on skills-only hosts), moving the worker methods to `skills/reader-sim-skill` and `skills/character-sim-skill`.
 - fix(press, draft-separately, iceberg-theory): resolve README link-stripping and comment-survival deadlock (manuscripts publish from `prose`, public repo docs/READMEs ship from `focus` with lasting rationale in `.context/`), tighten work-dir / blind-reader draft naming / cold-reader link rules, add docs/READMEs and command verification to `press`, drop `/ai-checker` override, and close outline/revision shortcuts.
