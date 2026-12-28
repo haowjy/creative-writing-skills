@@ -197,7 +197,10 @@ def flatten_frontmatter(path: Path) -> None:
 
 def write_manifest_and_docs(dest: Path) -> None:
     (dest / ".claude-plugin").mkdir()
-    shutil.copyfile(SOURCE / ".claude-plugin" / "plugin.json", dest / ".claude-plugin" / "plugin.json")
+    manifest = json.loads((SOURCE / ".claude-plugin" / "plugin.json").read_text())
+    # A public listing doesn't need the maintainer's email, and the PR leak check refuses it.
+    manifest["author"].pop("email", None)
+    (dest / ".claude-plugin" / "plugin.json").write_text(json.dumps(manifest, indent=2) + "\n")
     if (EDITION / "icon.png").exists():
         shutil.copyfile(EDITION / "icon.png", dest / ".claude-plugin" / "icon.png")
     shutil.copyfile(EDITION / "README.md", dest / "README.md")
