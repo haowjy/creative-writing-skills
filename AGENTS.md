@@ -5,16 +5,16 @@ fiction lead, `spark` is the solo-drafting fiction partner, `press` is
 the nonfiction partner, and specialist agents handle drafting, critique, blind
 reader simulation, character simulation, research, and KB capture. The same
 source ships via **Mars** (Meridian's package/build manager) to meridian-cli
-and Meridian Flow, as plugins for Claude Code, Cowork, Codex, Cursor, OpenCode,
+and Meridian Flow, as plugins for Claude Code, Codex, Cursor, OpenCode,
 Grok, and Antigravity, and as Claude.ai `.skill` zips on each GitHub Release.
-Codex, OpenCode, and Claude.ai chat get skills without agents.
+Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's plugin registers agents via `index.mjs`; Codex gets `.codex/agents/` via Mars).
 
 ## Rules
 
 - **Write method into skills, not agent bodies.** `creative-writing-muse` and
   `story-workflow` hold how `muse` works; agent bodies hold only the job,
   boundaries, and handoff contract. Behavior trapped in an agent body never
-  reaches skill-only hosts (Claude.ai, Codex, OpenCode).
+  reaches skill-only hosts (Claude.ai, Codex native plugin).
 - **State every method as the default way of working.** Say when in the work it
   happens ("once the author is happy with the draft"), never that it waits for a
   request ("when the brief asks", "optional", "you may"): the author doesn't know
@@ -79,8 +79,8 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
 ## Commands
 
 ```bash
-meridian mars build plugin                         # rebuild plugin/ and the catalogs
-meridian mars check                                # package, frontmatter, stale plugin output
+meridian -C "$PWD" mars build plugin               # rebuild plugin/ and the catalogs
+meridian -C "$PWD" mars check                      # package, frontmatter, stale plugin output
 python3 scripts/check_refs.py                      # every skill reference in plugin/claude resolves
 claude plugins validate plugin/claude              # plugin manifest and components
 claude plugins validate .claude-plugin/marketplace.json

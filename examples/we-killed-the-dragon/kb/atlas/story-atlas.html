@@ -1,0 +1,289 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="module" src="https://cdn.jsdelivr.net/gh/haowjy/meridian-base@v0.33.1/runtime/atlas/atlas.js"></script>
+<script type="text/markdown">
+---
+title: We Killed the Dragon
+subtitle: Story atlas, up to the end of chapter 6
+theme: auto
+---
+
+# We Killed the Dragon
+
+Four people walked north and killed the dragon that made the snow. Everybody sings about it. Nobody sings about what happened to the sea.
+
+Kat was ten when that cost her a home. She tells the story, and she still doesn't know why it happened.
+
+::: callout It gives everything away
+This page covers the whole story up to chapter 6. **In the book** means it happens in a chapter. **Idea** means it's in the notes, and it might change.
+:::
+
+## The night it starts
+
+::: shot the-camp "The prologue, somewhere north"
+src: the-four.webp
+region: 75,450,112,120 | Brandt {#shot-brandt} | Red scarf, cold nose. Backs Ragna up about the wrong turn. Sixteen years later, he won't join in when people sing about it.
+region: 176,500,88,92 | Leif {#shot-leif} | Yellow beard and a hatchet. He only needs one board.
+region: 262,468,88,134 | Ragna {#shot-ragna} | Hood and a bow. "I told you it was left." It's the only true verse in the song.
+region: 328,428,78,164 | Magnus {#shot-magnus} | The big one in the fur coat. He isn't walking up there with half a door.
+region: 398,466,68,124 | The door {#shot-door} | His shield. The man who sold it said it came from a tree far up north. It's ordinary wood.
+region: 80,150,480,175 | The green {#shot-green} | Some nights the dragon lit up the sky, green with some pink in it. That's how they knew where to walk.
+:::
+
+The prologue never says who's who.
+
+## People
+
+::: cards cast "Who's in it" cols=3
+### Kat {#kat .primary} [In the book]
+A king's daughter, and then the worst thief in town. She can make herself look like somebody else. Being somebody else is the hard part. She tells the story herself.
+
+- Age: 10, then 12, 13 and 18
+- Wants: a house where you can't see the sea
+- Carries: her father's crown and Hal's ring
+
+[Her page](../characters/kat.md)
+
+### Brandt {#brandt .accent} [In the book]
+One of the four heroes, and he hates the song. He killed the northern king, and he's been on the run ever since. He found Kat when she was twelve. The smaller he makes something sound, the worse it is.
+
+- Tell: a scar up the inside of his left arm
+- Warning: when his hat's on the table, get out
+- Hiding: why Kat's father really died
+
+[His page](../characters/brandt.md)
+
+### Hal {#hal .teal} [In the book]
+Kat picks him because he's got a nice ring. He's kind, he notices everything, and he keeps his word. He's also the northern prince, and his father had hers killed. She doesn't know who he is, and he doesn't know whose daughter she is.
+
+- Age: about 18
+- Believes: his father's ill, and won't see him
+- Knows: Kat can change her face
+
+[His page](../characters/hal.md)
+
+### Sten {#sten .slate} [In the book]
+He looks after Hal, and he's looking for a man with a scar on his left arm. When he finally finds him, he turns his back on him to go after Hal.
+
+- Age: about 40
+- Habit: does up an old woman's sleeve again after he's searched it
+
+[His page](../characters/sten.md)
+
+### Kat's father {#father .amber} [In the book]
+King of a very small hill. He never could win a staring game. He got as far as four once, when his daughter's life depended on it.
+
+- Last thing he said to her: "Get her out of my sight."
+- Why: so the soldiers wouldn't know who she was
+
+[The hill kingdom](../world/the-hill-kingdom.md)
+
+### The cook {#cook .amber} [In the book]
+She knew about the cakes the whole time. She got Kat out of the castle with the crown in a bucket of old fish, and she's never told anybody.
+
+- Knows: Kat's alive
+
+### The northern king {#northern-king .rose} [In the book]
+He sent four heroes to kill the dragon. When he found out what that did to the sea, he kept quiet and took a hill for himself. He's been dead for six years. Everybody's been told he's ill.
+
+[The northern kingdom](../world/the-northern-kingdom.md)
+
+### Ragna {#ragna .violet} [Idea]
+She worked out what killing the dragon had done, and told the king. Now she's moving towns uphill one at a time, and she can't say why she's in a hurry.
+
+- In the song: Ragna the Wise
+
+[Her page](../characters/ragna.md)
+
+### Magnus {#magnus .violet} [Idea]
+He saved a whole town from drowning. The empty castle he moved everybody into was Kat's.
+
+- In the song: Magnus the Door
+
+[His page](../characters/magnus.md)
+
+### Leif {#leif .violet} [Idea]
+The best company in the world. He doesn't believe the sea is their fault. He can't believe the best thing he ever did was the worst.
+
+- In the song: Leif the Lucky
+
+[His page](../characters/leif.md)
+
+### Anders {#anders .slate} [Idea]
+The dead king's brother. He runs the north in his brother's name, and he writes Hal's letters from his father. They're good letters.
+
+[His page](../characters/anders.md)
+
+### Joan {#joan .neutral} [In the book]
+She charges ten coppers for a dry floor. She sold Brandt to the soldiers. Then she saw Kat under the steps, and moved her foot over the gap.
+
+[Her page](../characters/joan.md)
+:::
+
+::: graph ties "Who did what to whom" layout=TB
+sten -> hal : "looks after"
+sten -> brandt : "hunting"
+kat -> hal : "stole his ring"
+kat -> brandt : "taken in by"
+kat -> father : "daughter of"
+hal -> northern-king : "son of"
+brandt ==> northern-king : "killed"
+northern-king ==> father : "had him killed"
+:::
+
+## Why her father died
+
+::: graph cause "What killing it did" layout=TB
+dragon["They kill\nthe dragon"]:::rose
+snow["The snow stops\nPeople dance"]:::teal
+sea["The sea comes up\nThe ice is melting"]:::primary
+hides["The king knows\nHe tells nobody"]:::rose
+hill["He takes Kat's hill\nIt's high up"]:::rose
+fall["He kills her father\nHe's the king who lost"]:::amber
+
+dragon -> snow
+dragon ==> sea
+sea ==> hides
+hides ==> hill
+hill ==> fall
+
+## dragon
+It wasn't evil. It was keeping the balance. It made the snow, and people froze in it every winter, so the heroes thought they were saving children. They were.
+
+[The dragon and the sea](../world/the-dragon-and-the-sea.md)
+
+## snow
+The first winter without it, people danced in the street. A few years later the wells started running low. The one at Kat's castle was nearly mud on the day they needed it to put the fire out.
+
+## hides
+He sold his land on the coast for full price, and told everybody else to give it five years.
+
+## hill
+It was high up, and the water was coming.
+
+## fall
+He'd have been killed whatever he said. He was the king who lost. What he got for his lie was Kat.
+:::
+
+Two years after her father died, the northern king told Brandt all of it, and Brandt killed him. A few days after that he found Kat. **He still hasn't told her why her father died.** At thirteen she asked what else the king said before he died, and he checked a gate. Now he wants to hide a new dragon, and he won't say why. If he explains one, he's got to explain the other.
+
+
+## Chapter by chapter
+
+::: timeline chapters "The book so far"
+## Eight years before chapter 1
+
+- [In the book] **Prologue** {#ch0} — Four people argue over a door in the cold. Then the sky goes green, and they've been walking the wrong way for two days.
+  - [Read it](../../chapters/00-prologue.md)
+
+## Kat's ten
+
+- [In the book] **1. The Crown** {#ch1} — She steals her father's crown so he'll come and get her himself. The castle falls while she's waiting in the kitchen.
+  - Eight men walk past her with white fur on their boots. She thinks they've come to help, and she sends them to the gate.
+  - When her father finally finds her, the only way he can save her is to say he's never seen her before.
+  - [Read it](../../chapters/01-the-crown.md)
+
+## Kat's twelve
+
+- [In the book] **2. The Worst Thief in Town** {#ch2} — The river's running backward, and she needs ten coppers for a dry floor. She's got nine.
+  - She tries to rob a man eating soup. He's the first person in two years who believes her about her father.
+  - [Read it](../../chapters/02-the-worst-thief-in-town.md)
+- [In the book] **3. Heavy Hat** {#ch3} — There's one bridge out of town, and soldiers are checking everybody's left arm. She could get across by herself. She takes him too.
+  - The crown looks like a hat, as long as nobody touches it.
+  - She asks how big the dragon was. "Not very," he says.
+  - [Read it](../../chapters/03-heavy-hat.md)
+
+## Kat's thirteen
+
+- [In the book] **4. Geese** {#ch4} — Brandt teaches her to be somebody else for a whole evening. She gets so good at it that she makes a table laugh at her own father's death.
+  - "All that fuss," she says. "It's only a girl."
+  - In the morning she works out what her father did for her.
+  - [Read it](../../chapters/04-geese.md)
+
+## Kat's eighteen
+
+- [In the book] **5. It Wasn't That Big** {#ch5} — They're sixty silver short of a house. She steals a ring from a boy she ends up liking, and he offers her sixty silver to give it back.
+  - Then the sky goes green in the north. Brandt puts down his spoon. "We killed it," he says.
+  - [Read it](../../chapters/05-it-wasnt-that-big.md)
+- [In the book] **6. The Real One** {#ch6} — To get him out, she tells a whole room who he is. Before morning, men are riding north to kill a dragon, and they think he asked them to.
+  - He isn't going north to kill it. "Kat, could you hide a dragon?"
+  - [Read it](../../chapters/06-the-real-one.md)
+:::
+
+## Who knows what
+
+Most of the trouble comes from these. Sten's "yes" about the king and "he's wondered" are still ideas.
+
+| Secret | Kat | Brandt | Hal | Sten |
+|---|---|---|---|---|
+| The sea's rising because the dragon died | **No** | Yes | No | Not decided |
+| That's why the king wanted her hill | **No** | Yes | No | No |
+| The northern king's dead | Yes | He did it | **No** | Yes |
+| Hal's the prince | **No** | **No** | Yes | Yes |
+| Kat's the hill king's daughter | Yes | Yes | **No** | He's wondered |
+| Kat's got the ring | Yes | **No** | Yes | Yes |
+| Brandt wants the new dragon to live | Yes, but not why | Yes | No | No |
+| It's still an egg | No | No | No | No |
+
+[The full table](../world/who-knows-what.md)
+
+## Things to keep an eye on
+
+::: cards things "Small things that matter" cols=3
+### The crown {#crown .amber} [In the book]
+It's been in a cupboard, a bucket of fish and a hole in a riverbank, and it's been a hat. She was going to give it back the next morning.
+
+- Now: in Kat's pack
+
+### The onion skin {#onion .amber} [In the book]
+A bit of it got stuck behind the front of the crown when she was hiding in the kitchen cupboard. At thirteen she finally gets it out. Then she puts it back.
+
+- Now: still stuck
+
+### Hal's ring {#ring .teal} [In the book]
+Gold, with a little ship on it. It was his father's. She can make it look like a tin fish, but you can still feel the mast.
+
+- Now: rolled up in Kat's stockings. Brandt doesn't know
+
+### White fur {#boots .rose} [In the book]
+The north's soldiers have a strip of it sewn around the tops of their boots. Kat sees it in chapter 1, and looks at their coats.
+
+- Since then: she looks at everybody's boots first
+
+### The blanket {#sword .accent} [In the book]
+It's what Brandt calls his sword. He let it sink under Joan's hall to get Kat out, and he's fought with a fence rail since.
+
+### The door {#door .violet} [Idea]
+Magnus thinks it keeps everybody safe. It's plain wood. What keeps everybody safe is Magnus.
+:::
+
+## Year by year
+
+::: timeline years "Counted from the day the dragon died"
+## The dragon
+
+- [In the book] **Year 0** — The dragon dies, and it stops snowing.
+- [Idea] **Year 5** — Ragna goes back north and feels the ice going. She tells the king, and he starts buying hills.
+
+## The hill
+
+- [In the book] **Year 8, midsummer** — The north takes the hill. Kat's ten.
+- [In the book] **Year 10, midwinter** — Brandt kills the northern king. A few days later the river runs backward, and Kat tries to pick Brandt's pocket.
+- [In the book] **Year 11, late summer** — Kat finds out her father's dead.
+
+## The green
+
+- [In the book] **Year 16, midwinter** — She steals the ring. Far to the north, an egg starts to crack.
+- [Idea] **After that** — She gets to where the dragon died, finds out what the kingdom did, and tells everyone.
+:::
+
+## The song
+
+Everybody knows this one. You put your arms out for the hills.
+
+> *Oh, the sky was green and the snow was deep,*  
+> *And the four went up the hill,*  
+> *And the dragon was bigger than any two hills,*  
+> *And it's lying up there still.*
+
+[The rest of it](../world/the-song.md)
+</script>

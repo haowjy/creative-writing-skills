@@ -1,0 +1,130 @@
+← [Creative Writing Skills](../README.md)
+
+# Installing Creative Writing Skills
+
+## Compatibility
+
+| Feature | Meridian CLI | Meridian Flow *(waitlist)* | Claude Code | Grok Build / OpenCode / Antigravity | Codex *(native plugin)* | Claude.ai *(web / unified Desktop)* |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Skills | Yes | Yes | Yes | Yes | Yes | Marketplace or upload |
+| Specialist agents | Yes | Yes | Yes | Yes | No *(use Meridian CLI / Mars)* | Unified Desktop only *(ignored in web chat)* |
+| Replaces coding system prompt for the session | Yes | Yes | No | No | No | N/A |
+| Harness-enforced blind-read isolation (`standing-context: false`) | Yes | Yes | No | No | No | No |
+| Mix agentic coding tools & models across passes | Yes | Yes | No | No | No | No |
+| Strip inline notes on blind reads | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Built-in | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Manual | Manual |
+
+After installing in any non-Meridian app, **run `project-setup` once before writing** (see each app below). On Claude.ai web chat it returns `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project; on file-writing hosts (including unified Claude Desktop with a granted folder) it creates those files directly. On Claude Code, Codex, and Grok Build, agents never start `project-setup` on their own.
+
+On file-based apps with agents, `muse` runs the bundled [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) script automatically to produce a clean copy before a blind `reader-sim` or `character-sim` pass. On Claude.ai web chat and Codex's native plugin, delete inline comments and internal links from a copy before a blind read.
+
+**Shared limitation on native plugins (Claude Code, Grok Build, OpenCode, Antigravity):** agents can bypass your app's blocks on risky shell commands such as `git reset --hard`, and blind-read isolation is prompt-only (the harness does not enforce `standing-context: false`).
+
+**Shared limitation on OpenCode and Antigravity:** OpenCode and Antigravity can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` without you asking.
+
+---
+
+## Meridian CLI
+
+[Meridian CLI](https://github.com/haowjy/meridian-cli) wraps the agentic coding tools you already have installed (Claude Code, Codex, OpenCode, Grok Build, Antigravity, and Pi), replaces their coding system prompt for the writing session without changing your normal coding setup, and lets specialist passes run across different tools and models.
+
+First install [Meridian CLI](https://github.com/haowjy/meridian-cli) and have at least one agentic coding tool installed, then initialize your project folder, link your tool's directory (`.claude`, `.codex`, `.opencode`, `.agy`, or `.pi`), and add this package:
+
+```bash
+meridian init --add haowjy/creative-writing-skills --link .claude
+# Link additional tools if you want specialist passes to run across models:
+# meridian mars link .codex
+meridian -a muse
+```
+
+*(Use `meridian bootstrap --add haowjy/creative-writing-skills --link .claude` to initialize, install, and start guided project setup in one command; run `meridian bootstrap` later to rerun setup.)*
+
+Run `meridian -a muse` in your project directory (or `meridian -a spark` / `meridian -a press`). To make `muse` the default for bare `meridian`, run `meridian config set primary.agent muse`.
+
+To override any agent's default model (for example, `writer`), add an override in your project's `mars.toml` (at the project root; see [Meridian CLI docs](https://github.com/haowjy/meridian-cli) for model aliases):
+
+```toml
+[agents.writer]
+model = "sonnet"
+```
+
+---
+
+## Claude.ai
+
+Add the skills to Claude.ai using one of these methods:
+
+- **Add the marketplace:** in the sidebar, **Customize** → **Plugins** (or **Plugins**) → **Add** → **Add marketplace** → **Add from a repository**, enter `haowjy/creative-writing-skills`, click **Sync**, then install the **creative-writing-skills** plugin.
+- **Upload one plugin zip:** download `creative-writing-skills-plugin.zip` from the [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest), then **Customize** → **Plugins** → **Add** → **Upload plugin**.
+- **Upload individual skills:** download the `.skill` files from the same release (see the recommended starter list under **Start writing** below), then **Customize** → **Skills** → **Add** → **Upload skill** for each one.
+
+**First run:** enable **`project-setup`** in **Customize** → **Skills**, type `project-setup`, and describe your project. In web chat it gives you `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project (in unified Claude Desktop with a granted local folder, it can write files directly).
+
+**Start writing:** enable **`creative-writing-muse`** (fiction) or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `creative-writing-muse` and `story-workflow`, then add `writing-principles`, `draft-separately`, `iceberg-theory`, `creative-writing-craft`, `story-planning`, `worldbuilding`, `story-review`, and `story-memory`.
+
+**Note:** In standard Claude.ai web chat (or accounts on the legacy separate Chat tab), plugin agents are ignored and chat runs skills only — open a fresh chat with `reader-sim-skill` or `character-sim-skill` enabled and paste only the clean chapter or POV notes for isolated passes. In the unified Claude Desktop experience, plugin agents and granted local folders are supported.
+
+---
+
+## Claude Code
+
+Claude Code loads both the skills and the specialist agents, and writes project files directly.
+
+Add the marketplace and install:
+
+```bash
+/plugin marketplace add haowjy/creative-writing-skills
+/plugin install creative-writing-skills@creative-writing-skills
+```
+
+**First run:** in your project folder, run project setup once:
+
+```
+/creative-writing-skills:project-setup
+```
+
+**Start writing:**
+
+```bash
+claude --agent creative-writing-skills:muse    # delegating fiction lead
+claude --agent creative-writing-skills:spark   # solo-drafting fiction
+claude --agent creative-writing-skills:press   # nonfiction
+```
+
+---
+
+## Codex, Grok Build (formerly Cursor), and OpenCode
+
+Grok Build and OpenCode load both skills and agents. Codex's native plugin loads skills only (Codex plugins don't load agents—enable `creative-writing-muse` or `press`, or install via Meridian CLI / Mars above to get `.codex/agents/`):
+
+```bash
+# Codex
+codex plugin marketplace add haowjy/creative-writing-skills
+codex plugin add creative-writing-skills@creative-writing-skills
+
+# Grok Build (formerly Cursor; `agent` is an alias for `grok`)
+grok plugin marketplace add haowjy/creative-writing-skills
+grok plugin install creative-writing-skills --trust
+
+# OpenCode (append #main to track updates instead of pinning)
+opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
+```
+
+**First run:** ask your session to run the `project-setup` skill once before writing.
+
+**Start writing:**
+- **Grok Build, OpenCode:** select the `muse` (or `spark` / `press`) agent in your project folder.
+- **Codex (native plugin):** enable `creative-writing-muse` (fiction) or `press` (nonfiction), or install via Meridian CLI above to get `.codex/agents/`.
+
+---
+
+## Antigravity
+
+Antigravity loads both the skills and the agents:
+
+```bash
+agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy
+```
+
+**First run:** run the `project-setup` skill once, then start a session with `agy --agent muse`, `agy --agent spark`, or `agy --agent press`.
+
+**Model limitation:** Antigravity agent files do not support arbitrary cross-provider models or a separate `effort` field ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496); `agy 1.6.2+` allows selecting enabled Gemini models on personal accounts when the main session uses Gemini).
