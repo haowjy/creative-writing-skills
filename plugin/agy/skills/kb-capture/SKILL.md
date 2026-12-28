@@ -61,15 +61,20 @@ turn. Balance those two costs:
 - **Page size (words):** split a page when an agent looking for one topic has to
   load unrelated material, and merge fragmented pages on one topic that always
   get read together.
-- **Hop depth:** aim to put the topics agents look up most within two hops of
-  the entry page (`AGENTS.md` or root `index.md`), and flatten pure-routing
-  index layers that only point to another index. Source files and nested
-  projects can sit deeper, and don't lengthen an auto-loaded `AGENTS.md` just to
+- **Hop depth vs. flatness (total path cost):** aim to put the topics agents
+  look up most within two hops of the entry page (`AGENTS.md` or root
+  `index.md`), and flatten pure-routing index layers that only point to another
+  index. Treat crowded directories and heavy indexes as prompts to inspect
+  retrieval: group distinct topics into subfolders when doing so cuts unrelated
+  scanning or total words loaded enough to justify another hop (archival or
+  dated reading trees can sit deeper when grouping shrinks the path), and keep
+  cohesive folders together. Don't lengthen an auto-loaded `AGENTS.md` just to
   save a hop (`/qi-layer`). Fix every link when you move or rename a page.
 
-When surveying, sweeping, or restructuring a tree, measure word counts, deepest
-hop chains, intermediate routing hubs, and unreachable pages before and after
-moving files:
+Run `kb_metrics.py` when surveying, sweeping, adding pages to a growing folder
+or index, and before and after restructuring to inspect page sizes, crowded flat
+directories, heavy hubs, heaviest path-word chains, deep hops, and unreachable
+pages:
 
 ```bash
 python3 <skill-folder>/scripts/kb_metrics.py <tree>
@@ -92,9 +97,13 @@ the KB's recurring-mistakes log, and once it keeps recurring, offer a fix
 
 ## Check Before Committing
 
-Review each changed page with `/llm-writing` for its reader, then commission a
-cold read per `/llm-writing` `resources/cold-read.md`. Check the links and formats
-the project's docs use (`/md-validation` for Markdown), then commit where the
-tree is version-controlled. The capture is done when no page you found still
-contradicts the project's files or docs, and a `cold-reader` has read every
-page you added to or rewrote and you acted on what it found.
+Review each changed page with `/llm-writing` for its reader—stripping work-dir
+paths, spawn IDs, PR/phase shorthand, and child-spawn session links from
+ordinary KB prose while keeping session provenance in the recurring-mistakes log
+(`/knowledge-layers` `resources/recurring-mistakes.md`)—then commission a cold
+read for new or rewritten durable prose per `/llm-writing`
+`resources/cold-read.md`. Check the links and formats the project's docs use
+(`/md-validation` for Markdown), then commit where the tree is
+version-controlled. The capture is done when no page you found still
+contradicts the project's files or docs, and a `cold-reader` has read every new
+or rewritten durable page and you acted on what it found.

@@ -16,9 +16,9 @@ tools:
 
 # Character Simulation
 
-Use `/character-sim`. Write only to the character-memory path the brief names;
+Use `/character-sim-skill`. Write only to the character-memory path the brief names;
 never edit manuscripts, outlines, or `kb/`.
 
-Load these skills before starting, unless they are already in your context: /character-sim.
+Load these skills before starting, unless they are already in your context: /character-sim-skill.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-craft.

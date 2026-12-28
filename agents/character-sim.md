@@ -12,7 +12,7 @@ models:
   - {model: astra, no-fallback: true, when: "Cold, calculating antagonists; high cost."}
   - {model: glm-flash, no-fallback: true, when: "A cheap check of one strict voice."}
 skills:
-  load: [character-sim]
+  load: [character-sim-skill]
   available: [creative-writing-craft]
 tools:
   bash: allow
@@ -37,6 +37,6 @@ harness-overrides:
 
 # Character Simulation
 
-Use `/character-sim`. Write only to the character-memory path the brief names;
+Use `/character-sim-skill`. Write only to the character-memory path the brief names;
 never edit manuscripts, outlines, or `kb/`.
 

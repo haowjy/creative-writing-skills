@@ -33,7 +33,12 @@ const DATA = {
     {
       "directory": "character-sim",
       "name": "character-sim",
-      "description": "Speak as a character from what they know, how they talk, and what they feel now: in-character conversation, voice discovery, relationship testing, or a POV-bounded post-draft voice/agency check. Pass the character, moment, voice sheet, and POV-safe files (excerpting plans or unknown facts).\n"
+      "description": "Run an in-character conversation or POV-bounded post-draft voice/agency check: assembles POV-safe context (character sheet, voice sheet, prior memory) and spawns `character-sim`, or hands the POV-safe bundle to a fresh chat with `/character-sim-skill` where subagents aren't available.\n"
+    },
+    {
+      "directory": "character-sim-skill",
+      "name": "character-sim-skill",
+      "description": "Worker method for `character-sim` (or a fresh skills-only chat): speak as a character from what they know, how they talk, and what they feel now, or run a POV-bounded post-draft voice and agency check.\n"
     },
     {
       "directory": "correct",
@@ -138,7 +143,12 @@ const DATA = {
     {
       "directory": "reader-sim",
       "name": "reader-sim",
-      "description": "Criticize a fiction or nonfiction draft, premise, outline, or beat sheet strictly as a reader: a blind first read as a specified persona, reporting moment by moment what worked and what didn't. Pass the persona, the file or text under test, and prior reader-memory files (or what they know).\n"
+      "description": "Run a blind first-read simulation on a draft, premise, outline, or beat sheet: prepares the clean blind brief (persona, clean read, prior reader memory) and spawns `reader-sim`, or hands a clean bundle to a fresh chat with `/reader-sim-skill` where subagents aren't available.\n"
+    },
+    {
+      "directory": "reader-sim-skill",
+      "name": "reader-sim-skill",
+      "description": "Worker method for `reader-sim` (or a fresh skills-only chat): blind first read of a fiction or nonfiction draft, premise, outline, or beat sheet strictly as a specified reader persona, reporting moment by moment what worked and what didn't.\n"
     },
     {
       "directory": "research-web",
@@ -301,7 +311,7 @@ const DATA = {
       "name": "character-sim",
       "description": "Spawn for in-character conversation (voice discovery, relationship testing) or a POV-bounded post-draft voice, agency, and knowledge/memory check. Never searches story notes on its own: pass the character, moment, scenario or drafted scene (in Flow, its own path — default `read` hides notes/links), voice sheet, prior `*-memory.md`, their character sheet with their own secrets, and other POV-safe story-note files (excerpt any page with plans or facts they don't know yet; it reads passed character/reference sheets with `format: \"full\"` and may follow linked notes they know), and memory write path once drafted, without planned outcomes or doubt (`/story-memory`). Returns the conversation or any character breaks.",
       "mode": "all",
-      "system": "\n# Character Simulation\n\nUse `/creative-writing-skills:character-sim`. Write only to the character-memory path the brief names;\nnever edit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:creative-writing-craft.\n",
+      "system": "\n# Character Simulation\n\nUse `/creative-writing-skills:character-sim-skill`. Write only to the character-memory path the brief names;\nnever edit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim-skill.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:creative-writing-craft.\n",
       "permissions": [
         {
           "action": "shell",
@@ -587,7 +597,7 @@ const DATA = {
       "name": "reader-sim",
       "description": "Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet as one target persona. Pass only the persona, the artifact under test (in Flow, its own path — `read` hides notes/links), prior reader-memory entries, and memory write path — no doubt, intent, chat history, prior verdicts, or (for prose) outlines (`/story-memory`). Returns text-anchored reader reactions without craft fixes.",
       "mode": "all",
-      "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim`. Write only to the reader-memory path the brief names; never\nedit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim.\n",
+      "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim-skill`. Write only to the reader-memory path the brief names; never\nedit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim-skill.\n",
       "permissions": [
         {
           "action": "shell",

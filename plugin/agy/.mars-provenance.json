@@ -12,9 +12,9 @@
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
-      "version": "0.35.22",
+      "version": "0.35.23",
       "repository": "https://github.com/haowjy/meridian-base",
-      "commit": "658b06f7be53cca1665fc75bfb62af293af608ae"
+      "commit": "e5e752f3d6bce6bed2cb931e5a541a93acd59824"
     },
     "writing-sync": {
       "version": "0.2.1",
@@ -42,6 +42,7 @@
     "skills/atlas": "meridian-base",
     "skills/brainstorm": "meridian-base",
     "skills/character-sim": "creative-writing-skills",
+    "skills/character-sim-skill": "creative-writing-skills",
     "skills/correct": "meridian-base",
     "skills/creative-research": "creative-writing-skills",
     "skills/creative-writing-craft": "creative-writing-skills",
@@ -63,6 +64,7 @@
     "skills/qi-layer": "meridian-base",
     "skills/qi-maintenance": "meridian-base",
     "skills/reader-sim": "creative-writing-skills",
+    "skills/reader-sim-skill": "creative-writing-skills",
     "skills/research-web": "meridian-base",
     "skills/scene-blocking": "creative-writing-skills",
     "skills/screen-and-sound-craft": "creative-writing-skills",

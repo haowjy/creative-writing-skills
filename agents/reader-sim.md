@@ -10,7 +10,7 @@ models:
   - glm-flash
   - {model: fable, no-fallback: true, when: "Deep emotional subtext."}
 skills:
-  load: [reader-sim]
+  load: [reader-sim-skill]
 tools:
   bash: allow
   read: allow
@@ -34,5 +34,5 @@ harness-overrides:
 
 # Reader Simulation
 
-Use `/reader-sim`. Write only to the reader-memory path the brief names; never
+Use `/reader-sim-skill`. Write only to the reader-memory path the brief names; never
 edit manuscripts, outlines, or `kb/`.

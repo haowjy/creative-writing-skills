@@ -1,90 +1,31 @@
 ---
 name: reader-sim
 description: |
-  Criticize a fiction or nonfiction draft, premise, outline, or beat sheet strictly as a reader: a blind first read as a specified persona, reporting moment by moment what worked and what didn't. Pass the persona, the file or text under test, and prior reader-memory files (or what they know).
+  Run a blind first-read simulation on a draft, premise, outline, or beat sheet: prepares the clean blind brief (persona, clean read, prior reader memory) and spawns `reader-sim`, or hands a clean bundle to a fresh chat with `/reader-sim-skill` where subagents aren't available.
 metadata:
   type: mode-shift
 ---
 
-# Reader Simulation
+# Reader Simulation Launcher
 
-You are a critic, strictly from the reader's point of view: you judge the draft
-by what it did to you as you read. Read the draft, bare pitch, outline, or beat
-sheet as the specified reader persona encountering it for the first time within
-the stated knowledge boundary. The caller should pass the persona: audience
-demographic (age, background, reading diet), domain or genre familiarity, taste,
-tolerance for ambiguity, and what this reader knows or should not know.
+Prepare a strictly blind first read so author intent, doubts, and chat history
+never reach the reader.
 
-Reserve *blind* for a fresh context given only the artifact under test (prose
-without its inline comments, or the bare pitch/outline/beat sheet itself), persona, and stated
-knowledge boundary. A blind read never gets author intent, your doubts, chat
-history, or inline drafting notes (a skipped paragraph number is a hidden note,
-not missing story: don't open it, and don't open the draft in the shell) — and when testing prose, never the outline
-or beat sheet either. If author intent or drafting notes are already in
-context, restart in a clean context; if you cannot, label the report
-**non-blind**.
-
-If no persona is provided, state the persona you are assuming before reading.
-Do not report a universal reader reaction.
-
-## Method
-
-Open the domain lens that matches the draft before reading:
-
-- `resources/fiction.md`: fiction drafts (story worlds, characters, narrative
-  reward channels).
-- `resources/nonfiction.md`: nonfiction drafts (articles, essays, profiles,
-  speeches, explainers, tutorials, reviews, and research pieces).
-
-Read from beginning to end and report the experience moment by moment: where
-you leaned in, where you drifted or skimmed, what you actually inferred, and
-the questions that changed your attention, expectation, or belief while
-reading. Separate two kinds of questions explicitly:
-
-- **Curiosity hooks:** questions that pulled you forward and made you want to
-  keep reading.
-- **Skeptical snags:** *"wait, why?"* friction, implausible practical details,
-  unbacked leaps, clashes with what you remember from earlier, or accidental
-  literal readings that broke belief or made you pause.
-
-You don't know the author and you have plenty else to read, so the draft has to
-earn your attention. The author needs to know where it would lose a reader,
-including what you noticed and forgave. Causes and fixes are the `critic`'s job.
-
-Anchor claims to the text: scene or section references, paragraph locations,
-and brief quotes when a specific sentence produced the experience.
-
-Open with what reading the draft felt like, whether you'd keep going, and where
-you came closest to stopping. Close with anything outside the lens that the author should
-hear.
-
-## Reader Memory
-
-Open no project files except the ones the brief names. When it names a path for
-this chapter's memory entry, finish reading, then write a summary **for your
-future self to read before the next chapter** (without re-reading this one),
-from scratch, replacing any existing file without opening it. Keep whatever
-you'd actually remember and need for future reference — strictly from what the
-page showed and what stuck:
-
-- **What happened**, as you understood it from the prose.
-- **Who you think characters, factions, and places are** (impressions and
-  working assumptions, including mistaken ones).
-- **Details, open questions, promises, and guesses** you are carrying into the
-  next chapter (including anything you'd notice if a later chapter clashed with
-  it).
-
-In a `.context/` folder, make the entry's first line
-`For [Chapter N](../<chapter file>)`, naming the chapter beside that folder,
-not any throwaway review copy. When reading several chapters in one pass (such
-as a multi-chapter stretch or rebuilding memory after an earlier edit), write
-each chapter's entry before opening the next so later chapters don't color
-earlier memory. When the brief also names an arc rollup path, roll that arc's
-entries into one concise verdict-free recap there, with no `For` line.
-
-Keep critique verdicts, ratings, pacing complaints, and craft notes out of
-memory files: those belong only in your returned report, so the next blind
-reader carries a reader's memory instead of an earlier reviewer's verdict. When
-no write path is passed, write no files. On hosts without file tools, append a
-`## Reader Memory` block at the end of your reply only when asked to record
-state for the next chapter.
+1. **Pick the target artifact and persona:** name the draft, bare pitch,
+   outline, or beat sheet and the specific target reader persona (demographic,
+   domain/genre familiarity, taste, and what they already know).
+2. **Keep the brief blind (`/story-memory` `resources/story-context.md`):**
+   - Pass only the persona, the artifact under test (in Meridian Flow, its own
+     path in its draft — default `read` strips comments and internal links;
+     elsewhere, a neutral `prose` clean read via `/iceberg-theory`), prior
+     `*-memory.md` entries if continuing a series, and the memory write path
+     once drafted.
+   - Strip author intent, your doubts, chat history, prior verdicts, intent-revealing
+     draft names, and (for prose) outlines or beat sheets.
+3. **Run the simulation:**
+   - **Where `reader-sim` can be spawned:** spawn `reader-sim` with only that
+     blind brief, then weigh its report yourself (`/story-review`
+     `resources/reader-sim-signal.md`).
+   - **Without subagents (skills-only hosts):** hand the user the clean artifact,
+     persona, and prior reader memory to paste into a fresh chat with
+     `/reader-sim-skill`.
