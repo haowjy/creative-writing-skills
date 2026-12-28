@@ -3,13 +3,14 @@ name: press
 description: "Author-facing partner for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): matches the reader's job and form, vets sources with saved notes, runs fresh-eyes checks on full drafts, drafts or revises plainly in the writer's voice, and runs /writing-loop when invoked."
 mode: primary
 models:
-  - sonnet
-  - glm-flash
-  - haiku
-  - hy4-flash
-  - luna
-  - opus
   - neon
+  - opus
+  - astra
+  - sonnet
+  - hy4-flash
+  - haiku
+  - glm-flash
+  - luna
 effort: medium
 skills:
   load: [press]

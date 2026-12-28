@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- feat(agents): update `press` model order (`neon` → `opus` → `astra` → `sonnet` → `hy4-flash` → `haiku` → `glm-flash` → `luna`) and promote `hy4-flash` (`Hy4.1-flash`) across budget fallbacks (`writer`: promote from `no-fallback` to `hy4-flash` → `glm-flash`; `spark`: `glm-flash` → `hy4-flash` → `haiku`; `muse`: `glm-flash` → `hy4-flash` → `deepseek`; `brainstormer`: `glm-flash` → `hy4-flash` → `haiku` → `luna`, dropping `kimi` and its stale habit note in `story-context.md`).
+
 ## [0.18.6] - 2026-12-28
 
 - perf(agents, skills): move phase-specific skills from `skills.load` to `skills.available` on `spark` (7 → 2: `spark`, `story-workflow`), `muse` (6 → 2: `creative-writing-muse`, `story-workflow`), and `press` (5 → 1: `press`), cutting eagerly loaded skill text by ~71–75%; keep lightweight inline pointers in `spark`, `creative-writing-muse`, `story-workflow`, `press`, and `writing-loop`, front-load triggers in `story-memory` and `writing-principles` descriptions, and drop unused `story-memory` from `character-sim`'s `skills.available`.

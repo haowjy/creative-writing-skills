@@ -8,6 +8,7 @@ models:
   - glm
   - sol
   - glm-flash
+  - hy4-flash
   - deepseek
   - {model: fable, no-fallback: true}
 skills:

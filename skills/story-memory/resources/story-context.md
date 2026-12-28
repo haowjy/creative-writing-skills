@@ -267,7 +267,6 @@ Where you choose the agent's model, put the lines for that model in the brief:
   - `astra`: may soften a dark premise into a family rescue or a cozy setting.
   - `fable`: pulls toward a folk-tale tone.
   - `glm`: watch for endings built on an inherited object.
-  - `kimi`: watch for poetic gestures standing in for causality.
 
 `opus` and `fable` may refuse dark or explicit material, and `neon` can near content limits.
 When one does, run the pass on another model.

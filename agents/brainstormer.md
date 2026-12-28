@@ -8,7 +8,7 @@ models:
   - {model: neon, when: "Wild associative riffs, beside another model, not alone."}
   - {model: glm, when: "Friction between systems and factions."}
   - glm-flash
-  - {model: kimi, when: "Lyrical angles."}
+  - hy4-flash
   - haiku
   - luna
   - {model: fable, no-fallback: true, when: "Deep structured brainstorming, when the author asks for it."}

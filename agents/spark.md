@@ -5,6 +5,7 @@ mode: primary
 models:
   - sonnet
   - glm-flash
+  - hy4-flash
   - haiku
   - luna
   - opus
