@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Rebuild plugin against `meridian-base` v0.35.26 (`kb-capture` source-verification scope).
+
 ## [0.18.12] - 2026-12-28
 
 - Add optional user-facing launcher skills `/critic` and `/brainstormer` (`model-invocable: false`, `mode-shift`) for slash-command dispatch.
