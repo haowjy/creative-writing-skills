@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.12] - 2026-12-28
+
 - Add optional user-facing launcher skills `/critic` and `/brainstormer` (`model-invocable: false`, `mode-shift`) for slash-command dispatch.
 
 ## [0.18.11] - 2026-12-28
