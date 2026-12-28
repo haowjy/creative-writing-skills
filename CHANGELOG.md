@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add optional user-facing launcher skills `/critic` and `/brainstormer` (`model-invocable: false`, `mode-shift`) for slash-command dispatch.
+
 ## [0.18.11] - 2026-12-28
 
 - `/press`: verify factual claims, figures, quotes, and technical premises the writer themselves brings in chat or notes against primary sources too (angle, voice, and judgment calls stay the writer's; facts still get checked before drafting).
