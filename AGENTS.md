@@ -86,7 +86,8 @@ claude plugins validate plugin/claude              # plugin manifest and compone
 claude plugins validate .claude-plugin/marketplace.json
 python3 scripts/create_skill_zips.py               # Claude.ai zips/*.skill (CI does this on release)
 python3 scripts/create_plugin_zip.py               # single zips/creative-writing-skills-plugin.zip (CI does this on release)
-meridian -C "$PWD" mars version patch --push --no-tag   # release: bump, rebuild, commit, push; CI tags
+python3 ../meridian-base/.github/scripts/compile_changelog.py   # release, step 1: write [Unreleased] from the merged PRs
+meridian -C "$PWD" mars version patch --push --no-tag   # release, step 2: bump, rebuild, commit, push; CI tags
 ```
 
 Rebuild, then run `check_refs.py`, after any edit that names a skill: it fails when a
@@ -95,7 +96,8 @@ plain backticked words, so check by hand that a new one exists here or in meridi
 
 ## Releasing
 
-Run `meridian -C "$PWD" mars version patch --push --no-tag` (or `minor` when
+Compile the changelog from the merged PRs with meridian-base's
+`compile_changelog.py`, then run `meridian -C "$PWD" mars version patch --push --no-tag` (or `minor` when
 the scope warrants it; `-C "$PWD"` targets this package directory when running
 from another workspace). It promotes `[Unreleased]`, rebuilds `plugin/` so the
 marketplace `ref` names the new version, commits and pushes the branch, and

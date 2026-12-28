@@ -5,11 +5,19 @@
      quotes, story content, private project names and links, local paths, machine names,
      personal emails and keys. -->
 
+## Changelog
+
+<!-- One line per change that someone using the package would notice, in at most 300
+     characters: what the agent or skill does differently and what that fixes. The release
+     copies these lines into CHANGELOG.md with a link here, so don't edit that file.
+       - Changed: agents check facts the user states before acting on them.
+     Start each with Added:, Changed:, Fixed: or Removed:. When nobody would notice, write
+     "None: <why>". -->
+
 ## What changes
 
 <!-- One bullet per change in behavior: what an agent did before, and what it does now.
-     Name the file. Add the changelog entry under [Unreleased] in CHANGELOG.md, or write
-     "No changelog entry: <why>" here. -->
+     Name the file. -->
 
 ## Evidence
 
