@@ -65,11 +65,18 @@ jobs:
       - name: Check every agent and skill reference resolves
         run: python3 scripts/check_refs.py
 
-      # claude-ai/ is built from a release's plugin/claude, so only a release must match it.
-      - name: Check the claude.ai edition is current
-        if: inputs.release
+      # Every run builds claude-ai/ from the fresh plugin/claude so broken
+      # edition.toml replacements or directory rules fail on the PR. Releases
+      # also require the committed claude-ai/ tree to match that build.
+      - name: Check the claude.ai edition
+        env:
+          RELEASE: ${{ inputs.release }}
         run: |
-          python3 scripts/build_claude_ai.py --check
+          if [ "$RELEASE" = true ]; then
+            python3 scripts/build_claude_ai.py --check
+          else
+            python3 scripts/build_claude_ai.py
+          fi
           claude plugins validate claude-ai --profile directory
 
       - name: Validate Claude plugin (manifest + components)
