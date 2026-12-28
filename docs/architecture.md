@@ -229,7 +229,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 | `story-workflow` | Shared story lifecycle, proactive independent checks and stuck-loop moves (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
 | `writing-loop` | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, nonfiction): states its plan and runs immediately, stopping at taste or round cap |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
-| `writing-principles` | Universal reader trust, economy, ranked precedence, consolidated fiction/general AI tells (`resources/ai-tells.md`), and empirical nonfiction tells (`resources/nonfiction.md`) |
+| `writing-principles` | Universal reader trust, economy, ranked precedence, and consolidated fiction/general AI tells (`resources/ai-tells.md`; nonfiction tells live in `/press`) |
 | `creative-writing-craft` | Single fiction craft reference shared by `writer`, `critic`, and `character-sim` (reward channels, prose modes, POV/prose, dialogue, behavioral psychology and non-human minds, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, genre addenda) |
 | `style-creator` | Build, calibrate, and maintain narrator voice guides, per-character voice sheets, and the book's editorial style sheet (`kb/styles/`) from author-approved samples, with a local diagnostic script (`scripts/style_stats.py`) |
 | `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
@@ -239,7 +239,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 | `draft-separately` | Which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat; loaded by `muse`, `spark`, and `press` |
 | `iceberg-theory` | Inline comments recording what sits beneath each outline beat, draft beat, and load-bearing/fragile paragraph, progressive-disclosure links across text and notes (stripped on clean reads for blind `reader-sim` and publishing; read `full` by `critic`), [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
 | `story-memory` | Durable KB layout, fact extraction, and POV/narrator & anti-anchoring brief rules (`resources/story-context.md`) |
-| `nonfiction-writing` | Nonfiction craft across forms: reader jobs, five craft levers, sourced research notes, mode failure checks, structure-first revision |
+| `press` | Nonfiction partner method and craft across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, mode failure checks, structure-first revision, and fresh-eyes checks |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
 | `character-sim` | POV-scoped in-character voice, relationship testing, and post-draft voice/agency checks |
 | `creative-research` | Grounding and inspiration mode-shift (prior research, real-world events, primary sources, legends, domain mechanics, and other works, saved durably apart from canon) |

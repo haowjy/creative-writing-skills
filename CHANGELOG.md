@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- feat(press, writing-principles, iceberg-theory): rename `nonfiction-writing` skill to `press` and fold `writing-principles/resources/nonfiction.md` directly into it (eliminating the second-hop miss); add firsthand-reading, receipt-vs-citation, and source-vetting rules; make `cold-reader` (docs/explainers/tutorials) or blind `reader-sim` (everything else, jargon-free briefs) plus already-installed `/ai-checker` default on full drafts (and note `/writing-loop` must be writer-invoked); add `handoff` to `press`'s `skills.available` (note: this also exposes `handoff` on the shared harness skill list); and require scrubbing internal author-to-agent notes before publishing raw/annotated Iceberg views.
 - feat(mars.toml): wire `[package.agents.web-researcher.skills]` (`creative-research`) and `[package.agents.kb-lead]` (`story-memory` + prose-chapter boundary via `append-instructions`) onto `meridian-base` dependency agents (requires Mars `>=0.55.9`).
 
 ## [0.18.3] - 2026-12-27

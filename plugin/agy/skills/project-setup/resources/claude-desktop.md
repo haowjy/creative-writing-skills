@@ -29,7 +29,6 @@ release and use **Customize** → **Skills** → **+** → **Upload skill**.
    the files directly to the project.
 3. Hand off into the first writing step:
    - **claude.ai / Claude Desktop chat (skills only):** turn on
-     **creative-writing-muse** for fiction or **nonfiction-writing** for
-     non-fiction.
+     **creative-writing-muse** for fiction or **press** for non-fiction.
    - **Cowork (agents + skills):** start with `muse` (delegating fiction lead),
      `spark` (solo-drafting fiction), or `press` (non-fiction).

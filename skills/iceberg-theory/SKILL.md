@@ -113,6 +113,9 @@ strip internal links for blind readers and publishing):
     ```
 - **Publishing:** publish from a `prose` clean read (where the edited file is
   published directly, keep comments and internal links in the draft copy only).
+  When publishing an annotated or raw-Markdown view with inline comments
+  visible, audit and strip internal author-to-agent notes (voice briefs,
+  private remarks, `.context/` links) before shipping.
 
 ## Margin Comments
 

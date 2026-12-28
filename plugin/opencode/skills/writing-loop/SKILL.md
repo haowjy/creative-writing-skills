@@ -11,7 +11,7 @@ metadata:
 Run an autonomous produce/revise → independent review → repair loop on whatever
 writing artifact the author hands you: a chapter or scene, an outline or beat
 sheet, a premise or pitch, world/character notes, or a nonfiction draft. Follow
-`/creative-writing-skills:story-workflow` (or `/creative-writing-skills:nonfiction-writing` for nonfiction), without stopping
+`/creative-writing-skills:story-workflow` (or `/creative-writing-skills:press` for nonfiction), without stopping
 between rounds to show intermediate drafts.
 
 ## State the Plan and Start
@@ -29,7 +29,7 @@ anything**:
   fix holes around them, and bring replacements back as options. When they asked
   for ideas, the artifact is the list they'll pick from.
 - **Pre-flight check:** for nonfiction, settle the reader job and five levers
-  (`/creative-writing-skills:nonfiction-writing`). For new fiction prose, make sure the beat outline
+  (`/creative-writing-skills:press`). For new fiction prose, make sure the beat outline
   exists (`/creative-writing-skills:story-workflow` § Produce), stopping outline expansion at terse
   scene beats (never paragraph plans or pre-drafted prose). If no independent
   reader has tested the outline yet (whether an arc outline you are expanding
@@ -77,7 +77,7 @@ are out:
 - **World or character doc:** `critic` with `/creative-writing-skills:worldbuilding` and the canon it
   touches; add `character-sim` when voice or motive is in question.
 - **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
-  `reader-sim` for the target reader, per `/creative-writing-skills:nonfiction-writing` § Fresh Eyes.
+  `reader-sim` for the target reader, per `/creative-writing-skills:press` § Fresh Eyes.
 
 For story work, brief every fresh reviewer per `/creative-writing-skills:story-memory`
 `resources/story-context.md`. Label a `reader-sim` report non-blind when its
@@ -105,6 +105,6 @@ whichever comes first:
 - The round cap is spent.
 - Another pass stops improving the artifact.
 
-Present the draft per `/creative-writing-skills:story-workflow` (or `/creative-writing-skills:nonfiction-writing`), with the
+Present the draft per `/creative-writing-skills:story-workflow` (or `/creative-writing-skills:press`), with the
 story choices you made for them, what changed across rounds, each open defect,
 its consequence, and the options.

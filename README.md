@@ -37,7 +37,7 @@ These are new and may change. All four are skills that agents won't start on the
 
    It runs a short onboarding pass, collects writing samples, and sets up your `AGENTS.md` (the project's conventions), a knowledge base (`kb`, yours if you have one, or a suggested layout), and your first style files. Everything later sessions do reads those, so skipping this step makes agents guess your conventions.
 3. **Start writing:**
-   - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `nonfiction-writing` for nonfiction.
+   - **Skill-only apps** (Claude.ai, Claude Desktop chat, Codex, OpenCode): turn on `creative-writing-muse` for fiction or `press` for nonfiction.
    - **Agent-capable apps** ([Meridian Flow / Meridian CLI](#advanced-meridian--meridian-flow), Claude Code, Cowork, Cursor, Grok, Antigravity): start `muse` (delegating fiction lead), `spark` (solo-drafting fiction), or `press` (nonfiction)—for example `claude --agent creative-writing-skills:muse` in Claude Code or `agy --agent muse` in Antigravity.
 
 ## Skills Worth Trying
@@ -209,13 +209,13 @@ For the cognitive-science, publishing, and empirical-LLM rationale behind these 
 
 ## Agents
 
-Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity run these. Elsewhere turn on `creative-writing-muse` (fiction) or `nonfiction-writing` (nonfiction) and run the checks the task calls for in one conversation (without true blind-read or POV isolation inside a single chat).
+Meridian Flow, Meridian CLI, Claude Code, Cowork, Cursor, Grok, and Antigravity run these. Elsewhere turn on `creative-writing-muse` (fiction) or `press` (nonfiction) and run the checks the task calls for in one conversation (without true blind-read or POV isolation inside a single chat).
 
 | Agent | Role |
 |---|---|
 | **muse** | Author-facing creative lead for story work: shapes direction with you, delegates drafting, redrafting, and parallel takes to `writer` by default, proactively spawns blind readers, critics, and character sims, and owns the synthesis |
 | **spark** | Solo-drafting creative partner: plans, matches your voice, drafts, and revises prose inline while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) when needed |
-| **press** | Author-facing nonfiction partner for articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces: matches the reader's job and form, backs claims with saved source notes, flags gaps, and drafts or revises plainly in your voice |
+| **press** | Author-facing nonfiction partner for articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces: matches the reader's job and form, vets sources with saved notes, runs fresh-eyes checks on full drafts, drafts or revises plainly in your voice, and runs `/writing-loop` when invoked |
 | **writer** | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) for passes that need their own session |
 | **critic** | Critic of a draft, premise, outline, or beat sheet: structure, character, voice, prose, continuity, and facts, one topic at a time, with notes and margin comments. Can be narrowed to one topic or edit level (developmental, line edit, copyedit, proofreading) |
 | **reader-sim** | Blind critic strictly from the reader's point of view: reads a fiction or nonfiction draft, bare premise, outline, or beat sheet as one persona and reports moment by moment what worked and what lost them |
@@ -234,7 +234,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **spark** | The `spark` solo-drafting method: drafts and revises prose inline while spawning clean-context specialists (preferring faster, less expensive listed models) |
 | **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, production modes (fresh draft, revision, cold redraft, bridge, alternate take, line polish), POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
 | **style-creator** | Build, calibrate, and maintain narrator voice guides (`kb/styles/<voice>.md`), per-character voice sheets (`kb/styles/characters/<name>.md`), and a separate editorial style sheet (`kb/styles/style-sheet.md`) from author-approved samples, with optional local cadence and voice-bleed stats (`scripts/style_stats.py`) |
-| **writing-principles** | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with `resources/ai-tells.md` and `resources/nonfiction.md` (craft/study bibliography lives in repo-only `docs/research.md`) |
+| **writing-principles** | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction, with `resources/ai-tells.md` (nonfiction tells live in `/press`; craft/study bibliography lives in repo-only `docs/research.md`) |
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before pages exist |
 | **worldbuilding** | World design, cultural and socioeconomic prior assumptions, explication and values contracts, who-knows-what boundaries (`resources/common-knowledge.md`), consequence tests, and offstage faction moves |
 | **story-review** | Review method only: editorial review, developmental/line/copy/proof edit levels, focused craft critique (judging against `/creative-writing-craft` and `/writing-principles`), continuity, baseline metrics, and reader-signal synthesis |
@@ -250,7 +250,7 @@ Four general-purpose helpers ship with them for the work around the writing: `ex
 | **creative-research** | Mode-shift for grounding and inspiration research: checks prior research first, mines real-world events, primary sources, legends, domain mechanics, and other books/media (directly or via parallel `web-researcher`s), synthesizes borrow/don't-copy/done-to-death + contradictions, and files durably apart from canon |
 | **project-setup** | One-time guided setup (you start it): interviews you, then creates `AGENTS.md`, the kb layout, and style files |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs and reports; strips default LLM phrasing |
-| **nonfiction-writing** | Nonfiction craft across forms (articles, essays, profiles, speeches, explainers, tutorials, reviews, research): reader jobs, five craft levers, sourced research notes, form failure modes, and structure-first revision |
+| **press** | Nonfiction partner method and craft across forms (articles, essays, profiles, speeches, explainers, tutorials, reviews, research): reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks |
 | **screen-and-sound-craft** | *(Experimental)* Visual, animation, film, sound, and music storytelling craft plus cross-medium translation (prose → beats/keyframes/sound, video/images → prose, audio/music → story) |
 | **media-production** | *(Experimental)* Guided media generation workflow and guardrails (pre-spend approval gate, audio-first timing, Keyframe A→B locking, video-as-in-betweener, deterministic FFmpeg post-assembly, and backend references) |
 | **scene-blocking** | *(Experimental)* Mocks of a scene, as a flat drawing or in gray 3D with Baku (headless Blender): positions, sightlines, reach, camera angles and timing |

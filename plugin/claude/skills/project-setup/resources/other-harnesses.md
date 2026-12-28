@@ -10,8 +10,8 @@ Grok, or Antigravity. All five have local filesystem access, so write
 Skills load; agents do not.
 
 - After settling `AGENTS.md`, `kb/`, and any initial `kb/styles/` files, direct
-  the author to load `creative-writing-muse` for fiction or
-  `nonfiction-writing` for non-fiction, working in one session.
+  the author to load `creative-writing-muse` for fiction or `press` for
+  non-fiction, working in one session.
 
 ## Agent-Capable Harnesses (Cursor, Grok, Antigravity)
 

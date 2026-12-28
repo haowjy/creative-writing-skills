@@ -94,10 +94,9 @@ one passage of a story, load `/spine-rethink`.
 ## Resources
 
 Open only the resource the pass needs (fiction craft, pacing, and genre addenda
-live in `/creative-writing-craft`):
+live in `/creative-writing-craft`; nonfiction craft, trust, and AI tells live in
+`/press`):
 
 - [`resources/ai-tells.md`](resources/ai-tells.md): consolidated story-level
   and prose-level AI tells, when a pattern is deliberate, and how planners,
   writers, and critics use the list.
-- [`resources/nonfiction.md`](resources/nonfiction.md): nonfiction reader
-  trust, evidence honesty, and the tells of AI exposition.

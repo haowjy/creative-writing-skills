@@ -75,7 +75,7 @@ folders when already underway:
 - **Non-fiction (`article`):** draft in `Draft.md` or `drafts/`,
   sourced research notes in `research/` (skip fiction folders like
   `characters/` and `timeline/`). Read any existing pieces for voice matching
-  and pair with `/nonfiction-writing` (or the `press` agent).
+  and pair with `/press` (or the `press` agent).
 - **World or setting:** `kb/characters/`, `kb/places/`, `kb/factions/`,
   `kb/timeline/`, `kb/rules/` (or adopt existing world folders), paired with
   `/worldbuilding` to set explication and values contracts and any
@@ -145,7 +145,7 @@ how to continue in their environment:
   for non-fiction (plus optional skills like `reader-sim`, `character-sim`, or
   `atlas` when installed).
 - **On skill-only hosts** (claude.ai, Claude Desktop chat, Codex, OpenCode):
-  turn on `creative-writing-muse` for fiction or `nonfiction-writing` for
+  turn on `creative-writing-muse` for fiction or `press` for
   non-fiction.
 
 Then ask what they want to tackle first (*"Anything else I should know? Your
