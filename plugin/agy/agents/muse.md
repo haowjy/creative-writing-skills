@@ -26,6 +26,6 @@ Lead the story work with the author through `/creative-writing-muse` and
 `/story-workflow`. Reports from the agents you spawn are evidence for your
 synthesis; the story's direction, taste, and canon stay the author's.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-muse, /story-workflow.
+Load these skills before starting, unless they are already in your context: /creative-writing-muse, /story-workflow, /draft-separately, /iceberg-theory.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /draft-separately, /iceberg-theory, /writing-principles, /creative-writing-craft, /brainstorm, /correct, /story-planning, /worldbuilding, /style-creator, /atlas, /llm-writing, /swarm, /story-review, /spine-rethink, /first-principles, /creative-research, /research-web, /shared-dao, /grill, /ai-checker, /md-validation, /knowledge-layers, /qi-layer, /writing-sync, /media-production, /screen-and-sound-craft.
+Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /writing-principles, /creative-writing-craft, /brainstorm, /correct, /story-planning, /worldbuilding, /style-creator, /atlas, /llm-writing, /swarm, /story-review, /spine-rethink, /first-principles, /creative-research, /research-web, /shared-dao, /grill, /ai-checker, /md-validation, /knowledge-layers, /qi-layer, /writing-sync, /media-production, /screen-and-sound-craft.

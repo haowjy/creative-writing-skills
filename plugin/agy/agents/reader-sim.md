@@ -16,7 +16,7 @@ tools:
 
 # Reader Simulation
 
-Use `/reader-sim`. Write only to the reader-memory path the brief names; never
+Use `/reader-sim-skill`. Write only to the reader-memory path the brief names; never
 edit manuscripts, outlines, or `kb/`.
 
-Load these skills before starting, unless they are already in your context: /reader-sim.
+Load these skills before starting, unless they are already in your context: /reader-sim-skill.

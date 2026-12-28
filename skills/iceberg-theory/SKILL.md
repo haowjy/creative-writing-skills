@@ -1,10 +1,10 @@
 ---
 name: iceberg-theory
 description: >
-  Load when planning, drafting, revising, or reviewing fiction or nonfiction:
-  inline comments on outline beats, draft beats, and load-bearing paragraphs,
-  progressive-disclosure links, `.context/` notes, clean reads, and margin
-  comments.
+  Load before outlining, drafting, revising, or preparing clean reads for blind
+  reviewers (fiction, essays, docs, or READMEs): inline comments on beats and
+  load-bearing paragraphs, links, `.context/` notes, `clean_read.py`, and
+  margin comments.
 model-invocable: false
 metadata:
   type: reference
@@ -61,13 +61,17 @@ inside a comment. Draft under beat comments linked to the outline's `#beat`
 headings (or add beat comments right after an exploratory pass). On a revision,
 read existing comments so you see what they protect, update only what you
 changed, delete comments for cut prose, and leave the rest intact. Comments stay
-after acceptance.
+after acceptance on manuscript and internal files; on directly published public
+files (such as a public README or docs page), move lasting rationale into the
+`.context/` note beside it before stripping comments to ship.
 
 ## Link Everything
 
-Link freely across text and notes for progressive disclosure so comments stay
-short instead of pasting backstory, rules, or research (`prose` clean reads
-strip internal links for blind readers and publishing):
+Link freely across working notes, outlines, and internal project/KB pages for
+progressive disclosure so comments stay short instead of pasting backstory,
+rules, or research (`prose` clean reads strip internal links for blind readers
+and manuscript publishing; external citations in nonfiction prose still follow
+the form's norms in `/press`):
 
 - **In prose:** link each entity or topic with a project page on its first
   mention using relative Markdown links. Where a page would spoil an unrevealed
@@ -87,9 +91,9 @@ strip internal links for blind readers and publishing):
 ## Working Notes and Clean Reads
 
 - **Working notes (`.context/<name>.md` beside the document or root):** hold
-  pre-drafting thinking — outlines, beat plans, secret/forward-twist notes,
-  diagrams, research, blocking maps, dropped takes (durable facts still go in
-  `kb/` or `research/`). Set these up before drafting; skip for quick snippets
+  document-scoped pre-drafting thinking — outlines, beat plans, secret/forward-twist
+  notes, diagrams, scratch notes, blocking maps, dropped takes (durable project-wide
+  facts and vetted research go in `kb/` or `research/`). Set these up before drafting; skip for quick snippets
   or minor edits. For
   document-scoped notes, start the **first body paragraph** (below any leading
   `#` heading) with `For [Chapter N](../<doc>.md)` and give beats linkable `##`
@@ -113,11 +117,21 @@ strip internal links for blind readers and publishing):
     python3 <skill-folder>/resources/clean_read.py ch01.md -o <review-dir>/ch01.md          # prose (default)
     python3 <skill-folder>/resources/clean_read.py --mode focus ch01.md -o <review-dir>/ch01.md
     ```
-- **Publishing:** publish from a `prose` clean read (where the edited file is
-  published directly, keep comments and internal links in the draft copy only).
-  When publishing an annotated or raw-Markdown view with inline comments
-  visible, audit and strip internal author-to-agent notes (voice briefs,
-  private remarks, `.context/` links) before shipping.
+- **Publishing:**
+  - **Manuscripts and standalone pieces** (fiction, essays, articles whose
+    internal links point to backstage `kb/` or story notes): publish from a
+    `prose` clean read (comments stripped, internal links unwrapped, external
+    URLs kept).
+  - **Public repo docs, READMEs, and wikis** (where relative links to other docs
+    are reader-facing navigation, and the edited file ships directly): ship from
+    a `focus` clean read (comments stripped, reader-facing relative links kept,
+    no `.context/` links) and move any lasting rationale into the `.context/`
+    note beside it so it survives when the draft is deleted. If a file relies on
+    tool-managed HTML markers (such as a generated TOC), strip author comments
+    by hand rather than running `clean_read.py`.
+  - When publishing an annotated or raw-Markdown view with inline comments
+    visible, audit and strip internal author-to-agent notes (voice briefs,
+    private remarks, `.context/` links) before shipping.
 
 ## Margin Comments
 

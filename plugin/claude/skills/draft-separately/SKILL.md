@@ -1,7 +1,7 @@
 ---
 name: draft-separately
 description: |
-  Load before writing or revising an author's pages, fiction or nonfiction: which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat.
+  Load before writing, rewriting, or running a loop on any chapter, article, doc, README, or project page: which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat.
 metadata:
   type: reference
 ---
@@ -20,7 +20,9 @@ pages it changes. The real pages stay as they are until the author says yes.
   notes, and the story or research pages it adds to or changes. Have them all
   ready when you show it. A competing take gets its own draft.
 - **Name the draft in every brief,** for the agents writing it and the ones
-  reviewing it. Nothing outside a draft treats what's in it as fact.
+  reviewing it — except blind readers (`reader-sim`), who receive a neutral
+  clean copy with no intent-revealing draft name or path. Nothing outside a
+  draft treats what's in it as fact.
 
 A draft holds only the pages it changes, at the paths they have in the project;
 everything else is read from the real page. Tell the author what each one tries
@@ -44,17 +46,20 @@ Use Flow's own drafts, never draft files in Scratch.
 
 ## In Files on Disk
 
-Put it in `drafts/<name>/` in the work directory, named for what it tries, with
-the project's own folders inside: `drafts/the-flood/chapters/03-the-bridge.md`,
+Put it in `drafts/<name>/` in your session work directory (or, without one, in a
+gitignored scratch folder — never untracked at a code repo's root), named for
+what it tries, with the project's own folders inside:
+`drafts/the-flood/chapters/03-the-bridge.md`,
 `drafts/the-flood/kb/world/the-river.md`.
 
-- **Write links as they'll work from the real path.** Until the draft moves in, a
-  link to a page it doesn't hold means the real page: tell anyone you brief on
-  the draft.
+- **Write links as they'll work from the real path.** Until the draft moves in,
+  tell anyone you brief which pages live in the draft and which stay at the real
+  path; when briefing `cold-reader`, put all linked draft pages together in the
+  review folder so links resolve to the new pages rather than the old ones.
 - **Keep the originals.** The first time you change a page, copy the real one
   into `drafts/<name>/.before/` and leave that copy alone.
-- **Save the draft before a loop's next round or a cold redraft,** in case the
-  author likes the earlier version better.
+- **Save each round** to `drafts/<name>/.rounds/rN/` before a loop's next round
+  or a cold redraft, in case the author likes the earlier version better.
 - **On a yes, move the pages in, run `/creative-writing-skills:md-validation`, and delete the draft.**
   Where the real page no longer matches `.before/`, the author has edited it:
   keep their edits and fit the draft's change around them. If the project's

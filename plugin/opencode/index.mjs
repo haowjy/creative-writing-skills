@@ -33,7 +33,12 @@ const DATA = {
     {
       "directory": "character-sim",
       "name": "character-sim",
-      "description": "Speak as a character from what they know, how they talk, and what they feel now: in-character conversation, voice discovery, relationship testing, or a POV-bounded post-draft voice/agency check. Pass the character, moment, voice sheet, and POV-safe files (excerpting plans or unknown facts).\n"
+      "description": "Run an in-character conversation or POV-bounded post-draft voice/agency check: assembles POV-safe context (character sheet, voice sheet, prior memory) and spawns `character-sim`, or hands the POV-safe bundle to a fresh chat with `/character-sim-skill` where subagents aren't available.\n"
+    },
+    {
+      "directory": "character-sim-skill",
+      "name": "character-sim-skill",
+      "description": "Worker method for `character-sim` (or a fresh skills-only chat): speak as a character from what they know, how they talk, and what they feel now, or run a POV-bounded post-draft voice and agency check.\n"
     },
     {
       "directory": "correct",
@@ -58,7 +63,7 @@ const DATA = {
     {
       "directory": "draft-separately",
       "name": "draft-separately",
-      "description": "Load before writing or revising an author's pages, fiction or nonfiction: which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat.\n"
+      "description": "Load before writing, rewriting, or running a loop on any chapter, article, doc, README, or project page: which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat.\n"
     },
     {
       "directory": "explore-and-engage",
@@ -83,7 +88,7 @@ const DATA = {
     {
       "directory": "iceberg-theory",
       "name": "iceberg-theory",
-      "description": "Load when planning, drafting, revising, or reviewing fiction or nonfiction: inline comments on outline beats, draft beats, and load-bearing paragraphs, progressive-disclosure links, `.context/` notes, clean reads, and margin comments.\n"
+      "description": "Load before outlining, drafting, revising, or preparing clean reads for blind reviewers (fiction, essays, docs, or READMEs): inline comments on beats and load-bearing paragraphs, links, `.context/` notes, `clean_read.py`, and margin comments.\n"
     },
     {
       "directory": "intent-modeling",
@@ -118,7 +123,7 @@ const DATA = {
     {
       "directory": "press",
       "name": "press",
-      "description": "Load for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks.\n"
+      "description": "Load for nonfiction (articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces): reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks.\n"
     },
     {
       "directory": "project-setup",
@@ -138,7 +143,12 @@ const DATA = {
     {
       "directory": "reader-sim",
       "name": "reader-sim",
-      "description": "Criticize a fiction or nonfiction draft, premise, outline, or beat sheet strictly as a reader: a blind first read as a specified persona, reporting moment by moment what worked and what didn't. Pass the persona, the file or text under test, and prior reader-memory files (or what they know).\n"
+      "description": "Run a blind first-read simulation on a draft, premise, outline, or beat sheet: prepares the clean blind brief (persona, clean read, prior reader memory) and spawns `reader-sim`, or hands a clean bundle to a fresh chat with `/reader-sim-skill` where subagents aren't available.\n"
+    },
+    {
+      "directory": "reader-sim-skill",
+      "name": "reader-sim-skill",
+      "description": "Worker method for `reader-sim` (or a fresh skills-only chat): blind first read of a fiction or nonfiction draft, premise, outline, or beat sheet strictly as a specified reader persona, reporting moment by moment what worked and what didn't.\n"
     },
     {
       "directory": "research-web",
@@ -183,12 +193,12 @@ const DATA = {
     {
       "directory": "story-planning",
       "name": "story-planning",
-      "description": "Planning work before prose: creative direction, brainstorming, outlining, and story architecture. Load when deciding what should happen or how a story should be structured.\n"
+      "description": "Load when deciding what should happen or how a story should be structured, before prose: creative direction, brainstorming, outlining, and story architecture.\n"
     },
     {
       "directory": "story-review",
       "name": "story-review",
-      "description": "Review work on a draft, premise, outline, or beat sheet: editorial review, developmental and reality checks, craft critique, continuity/voice review, copyediting, proofreading, and weighing reader-sim reports. Load when diagnosing rather than rewriting.\n"
+      "description": "Load when diagnosing a draft, premise, outline, or beat sheet rather than rewriting: editorial review, developmental and reality checks, craft critique, continuity/voice review, copyediting, proofreading, and weighing reader-sim reports.\n"
     },
     {
       "directory": "story-workflow",
@@ -233,7 +243,7 @@ const DATA = {
     {
       "directory": "writing-principles",
       "name": "writing-principles",
-      "description": "Load before drafting, revising, critiquing, or diagnosing why prose feels flat (fiction or nonfiction): reader trust, economy, and LLM writing habits (defending what's already there, AI tells).\n"
+      "description": "Load before drafting, revising, or critiquing any fiction or nonfiction (chapters, essays, articles, guides, docs): reader trust, economy, and LLM writing habits (defending what's already there, AI tells).\n"
     },
     {
       "directory": "writing-sync",
@@ -301,7 +311,7 @@ const DATA = {
       "name": "character-sim",
       "description": "Spawn for in-character conversation (voice discovery, relationship testing) or a POV-bounded post-draft voice, agency, and knowledge/memory check. Never searches story notes on its own: pass the character, moment, scenario or drafted scene (in Flow, its own path — default `read` hides notes/links), voice sheet, prior `*-memory.md`, their character sheet with their own secrets, and other POV-safe story-note files (excerpt any page with plans or facts they don't know yet; it reads passed character/reference sheets with `format: \"full\"` and may follow linked notes they know), and memory write path once drafted, without planned outcomes or doubt (`/story-memory`). Returns the conversation or any character breaks.",
       "mode": "all",
-      "system": "\n# Character Simulation\n\nUse `/creative-writing-skills:character-sim`. Write only to the character-memory path the brief names;\nnever edit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:creative-writing-craft.\n",
+      "system": "\n# Character Simulation\n\nUse `/creative-writing-skills:character-sim-skill`. Write only to the character-memory path the brief names;\nnever edit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim-skill.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:creative-writing-craft.\n",
       "permissions": [
         {
           "action": "shell",
@@ -571,15 +581,15 @@ const DATA = {
       "name": "muse",
       "description": "Author-facing fiction lead: shapes direction, delegates drafting and redrafting to writer by default, grounds unfamiliar details via web-researcher, proactively runs blind reader-sim, critic, and character-sim, shows each draft for the author's call, and runs /writing-loop, /arc-loop, or /swarm when asked.",
       "mode": "primary",
-      "system": "\n# Muse\n\nLead the story work with the author through `/creative-writing-skills:creative-writing-muse` and\n`/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your\nsynthesis; the story's direction, taste, and canon stay the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory, /creative-writing-skills:writing-principles, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:brainstorm, /creative-writing-skills:correct, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:style-creator, /creative-writing-skills:atlas, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:spine-rethink, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:qi-layer, /creative-writing-skills:writing-sync, /creative-writing-skills:media-production, /creative-writing-skills:screen-and-sound-craft.\n",
+      "system": "\n# Muse\n\nLead the story work with the author through `/creative-writing-skills:creative-writing-muse` and\n`/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your\nsynthesis; the story's direction, taste, and canon stay the author's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:creative-writing-muse, /creative-writing-skills:story-workflow, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:writing-principles, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:brainstorm, /creative-writing-skills:correct, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:style-creator, /creative-writing-skills:atlas, /creative-writing-skills:llm-writing, /creative-writing-skills:swarm, /creative-writing-skills:story-review, /creative-writing-skills:spine-rethink, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:qi-layer, /creative-writing-skills:writing-sync, /creative-writing-skills:media-production, /creative-writing-skills:screen-and-sound-craft.\n",
       "permissions": []
     },
     {
       "id": "creative-writing-skills:press",
       "name": "press",
-      "description": "Author-facing partner for nonfiction (articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces): matches the reader's job and form, vets sources with saved notes, runs fresh-eyes checks on full drafts, drafts or revises plainly in the writer's voice, and runs /writing-loop when invoked.",
+      "description": "Author-facing partner for nonfiction (articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces): matches the reader's job and form, vets sources with saved notes, runs fresh-eyes checks on full drafts, drafts or revises plainly in the writer's voice, and runs /writing-loop when invoked.",
       "mode": "primary",
-      "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:press`.\nUse `explorer` and `web-researcher` to gather material, `reader-sim` and\n`cold-reader` for fresh eyes, and `kb-lead` for knowledge-base updates. Angle,\nvoice, and judgment calls are the writer's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:press.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing, /creative-writing-skills:brainstorm, /creative-writing-skills:correct, /creative-writing-skills:grill, /creative-writing-skills:first-principles, /creative-writing-skills:explore-and-engage, /creative-writing-skills:intent-modeling, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:webfetch, /creative-writing-skills:websearch, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:qi-layer, /creative-writing-skills:writing-sync, /creative-writing-skills:handoff.\n",
+      "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:press`, `/creative-writing-skills:draft-separately`, and `/creative-writing-skills:iceberg-theory`.\nSpawn `explorer` and `web-researcher` when broad research helps, `session-miner`\nto recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and\n`kb-lead` for knowledge-base updates. Angle, voice, and judgment calls are the\nwriter's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:press, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing, /creative-writing-skills:brainstorm, /creative-writing-skills:correct, /creative-writing-skills:grill, /creative-writing-skills:first-principles, /creative-writing-skills:explore-and-engage, /creative-writing-skills:intent-modeling, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:webfetch, /creative-writing-skills:websearch, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:qi-layer, /creative-writing-skills:writing-sync, /creative-writing-skills:handoff.\n",
       "permissions": []
     },
     {
@@ -587,7 +597,7 @@ const DATA = {
       "name": "reader-sim",
       "description": "Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet as one target persona. Pass only the persona, the artifact under test (in Flow, its own path — `read` hides notes/links), prior reader-memory entries, and memory write path — no doubt, intent, chat history, prior verdicts, or (for prose) outlines (`/story-memory`). Returns text-anchored reader reactions without craft fixes.",
       "mode": "all",
-      "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim`. Write only to the reader-memory path the brief names; never\nedit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim.\n",
+      "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim-skill`. Write only to the reader-memory path the brief names; never\nedit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim-skill.\n",
       "permissions": [
         {
           "action": "shell",
@@ -715,7 +725,7 @@ const DATA = {
       "name": "spark",
       "description": "Solo-drafting fiction partner: plans, grounds, drafts, and revises prose inline while spawning clean-context checks (blind reader-sim, critic, character-sim, web-researcher, kb-lead) and cold-redraft writers when needed. Choose over muse to write prose in the same chat.",
       "mode": "primary",
-      "system": "\n# Spark\n\nCowrite with the author and draft prose yourself, following `/creative-writing-skills:spark` and\n`/creative-writing-skills:story-workflow`: enter wherever they are, from brainstorming to revision\n(including running `/creative-writing-skills:writing-loop` with yourself drafting/revising inline and\nspawning clean-context checks). Suggest `muse` when the author wants `writer`\nto draft chapters by default or wants multi-chapter `/creative-writing-skills:arc-loop` production.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:spark, /creative-writing-skills:story-workflow.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:brainstorm, /creative-writing-skills:correct, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:style-creator, /creative-writing-skills:story-review, /creative-writing-skills:spine-rethink, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:atlas, /creative-writing-skills:swarm, /creative-writing-skills:ai-checker, /creative-writing-skills:llm-writing, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:qi-layer, /creative-writing-skills:writing-sync, /creative-writing-skills:media-production, /creative-writing-skills:screen-and-sound-craft.\n",
+      "system": "\n# Spark\n\nCowrite with the author and draft prose yourself, following `/creative-writing-skills:spark` and\n`/creative-writing-skills:story-workflow`: enter wherever they are, from brainstorming to revision\n(including running `/creative-writing-skills:writing-loop` with yourself drafting/revising inline and\nspawning clean-context checks). Suggest `muse` when the author wants `writer`\nto draft chapters by default or wants multi-chapter `/creative-writing-skills:arc-loop` production.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:spark, /creative-writing-skills:story-workflow, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:brainstorm, /creative-writing-skills:correct, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:style-creator, /creative-writing-skills:story-review, /creative-writing-skills:spine-rethink, /creative-writing-skills:first-principles, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:atlas, /creative-writing-skills:swarm, /creative-writing-skills:ai-checker, /creative-writing-skills:llm-writing, /creative-writing-skills:shared-dao, /creative-writing-skills:grill, /creative-writing-skills:md-validation, /creative-writing-skills:knowledge-layers, /creative-writing-skills:qi-layer, /creative-writing-skills:writing-sync, /creative-writing-skills:media-production, /creative-writing-skills:screen-and-sound-craft.\n",
       "permissions": []
     },
     {

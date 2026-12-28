@@ -1,7 +1,9 @@
 ---
 name: story-planning
 description: >
-  Planning work before prose: creative direction, brainstorming, outlining, and story architecture. Load when deciding what should happen or how a story should be structured.
+  Load when deciding what should happen or how a story should be structured,
+  before prose: creative direction, brainstorming, outlining, and story
+  architecture.
 model-invocable: false
 metadata:
   type: mode-shift
@@ -9,7 +11,7 @@ metadata:
 
 # Story Planning
 
-Use this for pre-page decisions: what the story wants, what options exist, and how chosen direction becomes outline structure. Do not use it for production prose or critique.
+Use this for pre-page decisions: what the story wants, what options exist, and how chosen direction becomes outline structure (`/iceberg-theory` governs outlines and pitches). Do not use this skill for production prose or critique.
 
 ## Planning Judgment
 
@@ -19,7 +21,7 @@ Use this for pre-page decisions: what the story wants, what options exist, and h
 ## Delegating Planning Work
 
 - **Parallel brainstorming angles (`brainstormer`):** specialists pre-loaded with `/brainstorm` (with `/story-planning`, `/worldbuilding`, and web search available). Give parallel `brainstormer`s distinct angles, on different model families where available; copies of one angle return the same ideas. Brief per `/story-memory` (author's sparks, constraints, rejected options, and vocab — not full project history). Pair with `character-sim` for character arcs and `/creative-research` (directly or via parallel `web-researcher`s) for real-world events, primary sources, legends, and comparable works.
-- **Standalone outlining (`subagent`):** tell it to load `/story-planning` (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-craft` (for pacing styles), `/writing-principles` (for structural AI tells), `/story-memory`, and `/md-validation` for Mermaid diagrams (and pick a strong planning model over `subagent`'s cheap default). An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
+- **Standalone outlining (`subagent`):** tell it to load `/story-planning` (`resources/outlining.md` and `resources/story-architecture.md`), `/iceberg-theory`, `/creative-writing-craft` (for pacing styles), `/writing-principles` (for structural AI tells), `/story-memory`, and `/md-validation` for Mermaid diagrams (and pick a strong planning model over `subagent`'s cheap default). An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
 
 ## Resources
 
