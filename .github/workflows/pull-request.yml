@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write # the shared jobs that only read narrow this
 
 jobs:
   checks:
