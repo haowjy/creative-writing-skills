@@ -84,7 +84,7 @@ SKILL_PROGRAM = re.compile(
 INSTALL = re.compile(
     r"\b(?:(?:npm|pnpm|yarn|bun)\s+(?:i|install|add)|pip3?\s+install|uv\s+(?:pip|tool)\s+install"
     r"|brew\s+install|cargo\s+install|go\s+install|gem\s+install|apt(?:-get)?\s+install"
-    r"|winget\s+install|choco\s+install|xcode-select\s+--install)\b"
+    r"|winget\s+install|choco\s+install|xcode-select\s+--install|mars\s+add)\b"
 )
 DOWNLOAD = re.compile(r"\b(?:curl|wget)\b|\|\s*(?:ba|z)?sh\b|\biwr\b|Invoke-WebRequest")
 CREDENTIAL = re.compile(
@@ -100,6 +100,17 @@ TEXT_RULES = [
     (CREDENTIAL, "reads a credential from the user's environment"),
     (AT_IMPORT, "starts with @, which Claude Code reads as a file import"),
 ]
+
+
+ALLOWED_AGENT_KEYS = {
+    "name", "description", "model", "skills", "disallowedTools", "tools",
+    "effort", "permissionMode", "maxTurns", "color", "background", "isolation",
+}
+ALLOWED_SKILL_KEYS = {
+    "name", "description", "argument-hint", "arguments", "disable-model-invocation",
+    "user-invocable", "allowed-tools", "model", "context", "agent", "metadata",
+    "license", "compatibility", "author", "tags",
+}
 
 
 class BuildError(Exception):
@@ -119,13 +130,23 @@ def copy_source(dest: Path, leave_out: list[str]) -> None:
 
 
 def drop_list_entries(dest: Path, package: str, leave_out: list[str]) -> None:
-    """Take left-out skills out of the comma lists Mars writes into agents and skills."""
+    """Take left-out skills out of frontmatter `skills:` lists and Mars comma lists."""
+    if not leave_out:
+        return
+    pkg = re.escape(package)
     names = "|".join(map(re.escape, leave_out))
-    entry = re.compile(rf", /{re.escape(package)}:(?:{names})\b|/{re.escape(package)}:(?:{names}), ")
+    fm_item = re.compile(rf"(?m)^[ \t]*-\s+['\"]?{pkg}:(?:{names})['\"]?\s*\n")
+    comma_mid = re.compile(rf", /{pkg}:(?:{names})\b|/{pkg}:(?:{names}), ")
     for path in dest.rglob("*.md"):
         text = path.read_text()
-        if entry.search(text):
-            path.write_text(entry.sub("", text))
+        updated = fm_item.sub("", text)
+        while True:
+            next_text = comma_mid.sub("", updated)
+            if next_text == updated:
+                break
+            updated = next_text
+        if updated != text:
+            path.write_text(updated)
 
 
 def apply_text_only(dest: Path) -> None:
@@ -160,6 +181,15 @@ def yaml_quote(value: str) -> str:
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def yaml_unquote(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == "'" and value[-1] == "'":
+        return value[1:-1].replace("''", "'")
+    if len(value) >= 2 and value[0] == '"' and value[-1] == '"':
+        return re.sub(r'\\(["\\])', r"\1", value[1:-1])
+    return value
+
+
 def flatten_frontmatter(path: Path) -> None:
     """Rewrite the subset of YAML Mars writes into the directory's flat form."""
     lines = path.read_text().split("\n")
@@ -176,14 +206,18 @@ def flatten_frontmatter(path: Path) -> None:
         key, value = match.group(1), (match.group(2) or "").strip()
         block: list[str] = []
         i += 1
+        if value in {"|", ">", "|-", ">-", "|+", ">+"}:
+            while i < end and (lines[i].startswith("  ") or lines[i] == ""):
+                block.append(lines[i])
+                i += 1
+            text = " ".join(b.strip() for b in block if b.strip())
+            out.append(f"{key}: {yaml_quote(text)}")
+            continue
         while i < end and (lines[i].startswith("  ") or lines[i].startswith("- ")):
             block.append(lines[i])
             i += 1
-        if value in {"|", ">", "|-", ">-"}:
-            text = " ".join(b.strip() for b in block)
-            out.append(f"{key}: {yaml_quote(text)}")
-        elif value == "" and block and all(b.startswith("- ") for b in block):
-            items = ", ".join(yaml_quote(b[2:].strip().strip("'\"")) for b in block)
+        if value == "" and block and all(re.match(r"^\s*-\s+", b) for b in block):
+            items = ", ".join(yaml_quote(yaml_unquote(re.sub(r"^\s*-\s+", "", b))) for b in block)
             out.append(f"{key}: [{items}]")
         elif value == "" and block and all(re.fullmatch(r"  [\w-]+: \S.*", b) for b in block):
             out.append(f"{key}:")
@@ -207,9 +241,14 @@ def write_manifest_and_docs(dest: Path) -> None:
     shutil.copyfile(REPO / "LICENSE", dest / "LICENSE")
 
 
-def check(dest: Path, spec: dict) -> list[str]:
+def check(dest: Path, spec: dict) -> tuple[list[str], int]:
     problems: list[str] = []
-    unmentioned = re.compile(r"\b(?:" + "|".join(spec["leave_out"] + spec["unmentioned"]) + r")\b")
+    banned_terms = spec["leave_out"] + spec["unmentioned"]
+    unmentioned = (
+        re.compile(r"\b(?:" + "|".join(map(re.escape, banned_terms)) + r")\b")
+        if banned_terms
+        else None
+    )
     text_bytes = 0
     for path in sorted(dest.rglob("*")):
         if not path.is_file():
@@ -217,6 +256,7 @@ def check(dest: Path, spec: dict) -> list[str]:
         rel = path.relative_to(dest)
         where = str(rel)
         name = path.name
+        suffix = path.suffix.lower()
         if name.lower() in REFUSED_NAMES:
             problems.append(f"{where}: the directory refuses AGENTS.md and CLAUDE.md files")
         if name.lower() in PACKAGE_FILES:
@@ -225,9 +265,9 @@ def check(dest: Path, spec: dict) -> list[str]:
             (".claude-plugin", "plugin.json"), (".claude-plugin", "icon.png")
         }:
             problems.append(f"{where}: .claude-plugin may hold only plugin.json and the icon")
-        if path.suffix in ALLOWED_IMAGES:
+        if suffix in ALLOWED_IMAGES:
             continue
-        if path.suffix not in ALLOWED_TEXT and name not in ALLOWED_BARE:
+        if suffix not in ALLOWED_TEXT and name not in ALLOWED_BARE:
             problems.append(f"{where}: type not allowed (Markdown, text, JSON, YAML or images only)")
             continue
         data = path.read_bytes()
@@ -241,12 +281,12 @@ def check(dest: Path, spec: dict) -> list[str]:
         except UnicodeDecodeError:
             problems.append(f"{where}: not UTF-8")
             continue
-        if path.suffix == ".md":
+        if suffix == ".md":
             problems.extend(check_frontmatter(rel, text))
         if name == "LICENSE":
             continue
         for lineno, line in enumerate(text.split("\n"), 1):
-            if unmentioned.search(line):
+            if unmentioned and unmentioned.search(line):
                 problems.append(f"{where}:{lineno}: names something the edition leaves out: {line.strip()[:160]}")
             for pattern, reason in TEXT_RULES:
                 if pattern.search(line):
@@ -267,12 +307,13 @@ def check(dest: Path, spec: dict) -> list[str]:
 
     if (REPO / ".gitattributes").exists() and "export-ignore" in (REPO / ".gitattributes").read_text():
         problems.append(".gitattributes: export-ignore makes the portal refuse the repository")
-    return problems
+    return problems, text_bytes
 
 
 def check_frontmatter(rel: Path, text: str) -> list[str]:
     if not (rel.parts[0] == "agents" or rel.name == "SKILL.md"):
         return []
+    allowed_keys = ALLOWED_AGENT_KEYS if rel.parts[0] == "agents" else ALLOWED_SKILL_KEYS
     lines = text.split("\n")
     if lines[0] != "---" or "---" not in lines[1:]:
         return [f"{rel}: frontmatter must open and close with a line of exactly ---"]
@@ -291,8 +332,15 @@ def check_frontmatter(rel: Path, text: str) -> list[str]:
             problems.append(f"{rel}:{lineno}: frontmatter line isn't a single-line key: value")
             continue
         owner = match.group(1)
-        if match.group(2) and re.fullmatch(r"[|>][-+]?", match.group(2)):
+        val = match.group(2) or ""
+        if owner not in allowed_keys:
+            problems.append(f"{rel}:{lineno}: frontmatter key {owner!r} is not on the directory's allowed list")
+        if val and re.fullmatch(r"[|>][-+]?", val):
             problems.append(f"{rel}:{lineno}: block scalar")
+        if val.startswith("[") and val.count(",") > 1000:
+            problems.append(f"{rel}:{lineno}: list value has over 1,000 commas")
+        if owner == "model" and ("arn:" in val or ".." in val):
+            problems.append(f"{rel}:{lineno}: model must be a plain model name, not an arn: or path")
     if brackets > 32:
         problems.append(f"{rel}: frontmatter has {brackets} [ and {{, over the 32 allowed")
     return problems
@@ -330,12 +378,11 @@ def main() -> int:
         except BuildError as error:
             print(f"build_claude_ai: {error}", file=sys.stderr)
             return 1
-        problems = check(dest, spec)
+        problems, text_bytes = check(dest, spec)
         if problems:
             print("\n".join(problems))
             print(f"\nbuild_claude_ai: {len(problems)} directory rule(s) broken.", file=sys.stderr)
             return 1
-        size = sum(p.stat().st_size for p in dest.rglob("*") if p.is_file())
         if args.check:
             differ = same_tree(dest, OUT) if OUT.is_dir() else ["claude-ai/ is missing"]
             if differ:
@@ -346,14 +393,14 @@ def main() -> int:
                     file=sys.stderr,
                 )
                 return 1
-            print(f"build_claude_ai: claude-ai/ is current ({size / 1024:.1f} KiB).")
+            print(f"build_claude_ai: claude-ai/ is current ({text_bytes / 1024:.1f} KiB text).")
             return 0
         if OUT.exists():
             shutil.rmtree(OUT)
         shutil.copytree(dest, OUT)
     agents = len(list(OUT.glob("agents/*.md")))
     skills = len(list(OUT.glob("skills/*/SKILL.md")))
-    print(f"build_claude_ai: wrote claude-ai/ ({agents} agents, {skills} skills, {size / 1024:.1f} KiB).")
+    print(f"build_claude_ai: wrote claude-ai/ ({agents} agents, {skills} skills, {text_bytes / 1024:.1f} KiB text).")
     return 0
 
 
