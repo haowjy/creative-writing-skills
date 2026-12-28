@@ -18,9 +18,10 @@ Start with `/intent-modeling`, then give the lead:
 
 - The goal: what is true when its work is done
 - What it now owns, and what stays with you
-- Current state, decisions with their reasons, and open questions; work that
-  is unreviewed or unproven goes in as the new lead's first work, not as
-  status
+- Current state, confirmed decisions (with reasons) kept strictly apart from
+  floated ideas or unproven assumptions, and open questions; work that is
+  unreviewed or unproven goes in as the new lead's first work, not as status
+- Where human questions and status updates route, if a coordinator hub owns them
 - The artifact paths to read first
 
 Keep artifact content in its files and point to them.

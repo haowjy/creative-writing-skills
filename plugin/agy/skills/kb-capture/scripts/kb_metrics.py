@@ -188,6 +188,18 @@ def main() -> int:
         help="Directory or glob pattern relative to PATH to skip (repeatable, e.g. --exclude sources).",
     )
     parser.add_argument("--top", type=int, default=15, help="Number of largest/deepest pages to show (default: 15)")
+    parser.add_argument(
+        "--flat-threshold",
+        type=int,
+        default=12,
+        help="Flag directories with at least this many direct markdown files (default: 12)",
+    )
+    parser.add_argument(
+        "--hub-links",
+        type=int,
+        default=15,
+        help="Flag hub/index pages with at least this many unique resolved in-tree links (default: 15)",
+    )
     parser.add_argument("--topic", help="Trace shortest and lightest paths to files whose path contains this substring")
     parser.add_argument("--all-unreachable", action="store_true", help="List every unreachable file instead of capping")
     args = parser.parse_args()
@@ -296,6 +308,56 @@ def main() -> int:
         d = dist.get(p)
         hop_label = f"{d}h" if d is not None else "unreach"
         print(f"  {words[p]:>6}w  {hop_label:>7}  {rel(p, root)}")
+
+    # Flag crowded flat directories (high direct-file fan-out).
+    dir_files: dict[Path, list[Path]] = {}
+    dir_subdirs: dict[Path, set[Path]] = {}
+    for p in files:
+        parent_dir = p.parent
+        dir_files.setdefault(parent_dir, []).append(p)
+        cur = parent_dir
+        while cur != root and cur.is_relative_to(root):
+            dir_subdirs.setdefault(cur.parent, set()).add(cur)
+            cur = cur.parent
+    crowded_dirs = [
+        (d, flist)
+        for d, flist in dir_files.items()
+        if len(flist) >= args.flat_threshold
+    ]
+    if crowded_dirs:
+        shown_dirs = sorted(
+            crowded_dirs,
+            key=lambda kv: (-len(kv[1]), -sum(words[p] for p in kv[1]), rel(kv[0], root)),
+        )
+        print(f"\nCrowded flat directories (>= {args.flat_threshold} direct .md files, showing up to {args.top} of {len(shown_dirs)}):")
+        for d, flist in shown_dirs[: args.top]:
+            d_label = "." if d == root else f"{rel(d, root)}/"
+            d_words = sum(words[p] for p in flist)
+            n_sub = len(dir_subdirs.get(d, ()))
+            print(f"  {len(flist):>4} files  {d_words:>8,}w  {n_sub:>2} subdirs  {d_label}")
+        if len(shown_dirs) > args.top:
+            print(f"  ... ({len(shown_dirs) - args.top} more; pass --exclude to omit source archives)")
+
+    # Flag heavy hub/index pages (high unique in-tree link out-degree).
+    heavy_hubs = [p for p in files if len(adj.get(p, ())) >= args.hub_links]
+    if heavy_hubs:
+        print(f"\nHeavy hubs/indexes (>= {args.hub_links} unique in-tree links):")
+        for p in sorted(heavy_hubs, key=lambda x: (-len(adj.get(x, ())), -words[x], rel(x, root)))[: args.top]:
+            d = dist.get(p)
+            hop_label = f"{d}h" if d is not None else "unreach"
+            print(f"  {len(adj.get(p, ())):>4} links  {words[p]:>6}w  {hop_label:>7}  {rel(p, root)}")
+
+    # Show heaviest retrieval paths (minimum total words loaded from entry to target).
+    if entries:
+        light_cost, light_parent = compute_lightest_paths(entries, adj, words)
+        reachable_non_entry = [p for p in files if p in light_cost and dist.get(p, 0) > 0]
+        if reachable_non_entry:
+            print(f"\nHeaviest retrieval paths (min path words from entry, top {min(args.top, len(reachable_non_entry))}):")
+            for p in sorted(reachable_non_entry, key=lambda x: (-light_cost[x], rel(x, root)))[: args.top]:
+                l_chain = reconstruct_path(p, light_parent)
+                l_hops = len(l_chain) - 1
+                chain_str = " -> ".join(rel(c, root) for c in l_chain)
+                print(f"  {light_cost[p]:>7,}w  {l_hops}h  {chain_str}")
 
     deep = [p for p in files if (dist.get(p) or 0) >= 3]
     if deep:
