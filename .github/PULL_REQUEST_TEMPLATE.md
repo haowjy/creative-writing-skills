@@ -29,7 +29,7 @@
        **Source:** before from c8080 turn 73; after is what we expect, not yet run.
      Source says which parts are real runs (cite the session) and which are made up or
      expected. Add a screenshot only when the result is something to look at, such as a
-     page or a mockup. For a rewording that should change nothing, write "None: <why>". -->
+     page or a mockup. When no agent should behave differently, write "None: <why>". -->
 
 ## Evidence
 

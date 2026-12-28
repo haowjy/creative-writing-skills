@@ -13,7 +13,8 @@ about: A prompt made an agent do the wrong thing, or something is missing
 
 ## Example
 
-<!-- One task, in a few lines, shortened and reworded from the real run:
+<!-- One task, in a few lines, shortened and reworded from a real run. Say so if you made it
+     up, as for something missing:
        **Task:** "The API caps uploads at 5 MB, so split the file."
        **What it did:** split the file without checking the limit.
        **What it should do:** check the limit first, and say so when it is wrong.
