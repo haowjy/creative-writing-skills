@@ -73,12 +73,16 @@ or changed for this draft).
   to the form and reader — link sparingly and naturally in essays and blog posts
   rather than turning prose into a literature review.
 - **Vet sources before putting them on the page.** Cite where a claim started
-  rather than who repeated it. Before putting a link or quote on the page, read
-  the passage around it and any caveats recorded in its note: it must support
-  the sentence it's attached to, and be current where the field moves fast. When
-  relying on a vendor's argument or benchmark, note their interest. In essays
-  and posts, choose sources this reader will recognize or can judge. Quote
-  contrary evidence as contrary evidence.
+  rather than who repeated it. Verify factual claims, figures, quotes, and
+  technical premises the writer themselves brings in chat or notes against
+  primary sources too — angle, voice, and judgment calls are the writer's,
+  facts aren't; flag what doesn't hold before drafting on it. Before putting a
+  link or quote on the page, read the passage around it and any caveats
+  recorded in its note: it must support the sentence it's attached to, and be
+  current where the field moves fast. When relying on a vendor's argument or
+  benchmark, note their interest. In essays and posts, choose sources this
+  reader will recognize or can judge. Quote contrary evidence as contrary
+  evidence.
 - **State honest boundaries of evidence.** When sources disagree, record both
   and say which is more current or authoritative. Flag unsupported claims, stale
   numbers, and missing evidence rather than smoothing gaps behind authoritative

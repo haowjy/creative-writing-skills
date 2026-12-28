@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `/press`: verify factual claims, figures, quotes, and technical premises the writer themselves brings in chat or notes against primary sources too (angle, voice, and judgment calls stay the writer's; facts still get checked before drafting).
+
 ## [0.18.10] - 2026-12-28
 
 - docs: rewrite `README.md` with real examples (`examples/we-killed-the-dragon/`) and split installation, workflow, skills, and migration guides into `docs/`.

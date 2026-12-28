@@ -12,9 +12,9 @@
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
-      "version": "0.35.23",
+      "version": "0.35.24",
       "repository": "https://github.com/haowjy/meridian-base",
-      "commit": "e5e752f3d6bce6bed2cb931e5a541a93acd59824"
+      "commit": "0cdb6f4f24507165e868afe5ebf2d732a3f2c389"
     },
     "writing-sync": {
       "version": "0.2.1",
