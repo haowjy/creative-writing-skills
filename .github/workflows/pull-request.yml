@@ -6,6 +6,7 @@ on:
 
 jobs:
   checks:
-    uses: haowjy/meridian-base/.github/workflows/prompt-package-pr.yml@main
+    uses: haowjy/meridian-base/.github/workflows/prompt-package-pr.yml@pr-workflow
     with:
       package: false # ci.yml builds and checks it
+      tools-ref: pr-workflow
