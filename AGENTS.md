@@ -41,10 +41,10 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   and intent vs. execution. Mars writes neither key into CLI harness files or plugins.
 - **`plugin/` and the root catalogs are Mars output.** `meridian mars build plugin`
   writes `plugin/`, `.claude-plugin/`, `.cursor-plugin/` and `package.json` from the
-  source and the published dependency graph; commit them with the source change that
-  caused them. CI rebuilds with the `mars-agents` version pinned in
-  `.github/workflows/ci.yml` and fails on any diff, so a hand edit, a stale tree, or a
-  tree built by a different Mars version fails it.
+  source and the published dependency graph. `mars version` rebuilds and commits them, so
+  between releases they hold the last release; leave them out of a PR, whose CI checks a
+  fresh build. The release fails if they differ from what the Mars version recorded in
+  `plugin/.mars-plugin.json` builds.
 - **Take all of meridian-base except its hooks.** `exclude` on `[dependencies.meridian-base]`
   in `mars.toml` names the hooks, which would act on a user's whole harness. When
   meridian-base adds a hook, add its name there; `scripts/check_refs.py` fails if the built
@@ -87,13 +87,11 @@ claude plugins validate .claude-plugin/marketplace.json
 python3 scripts/create_skill_zips.py               # Claude.ai zips/*.skill (CI does this on release)
 python3 scripts/create_plugin_zip.py               # single zips/creative-writing-skills-plugin.zip (CI does this on release)
 meridian -C "$PWD" mars version patch --push --no-tag   # release: bump, rebuild, commit, push; CI tags
-git config core.hooksPath .githooks                # once per clone: run these checks at commit
 ```
 
 Rebuild, then run `check_refs.py`, after any edit that names a skill: it fails when a
 shipped file names a skill the plugin does not ship. It can't see agent names, which are
-plain backticked words, so check by hand that a new one exists here or in meridian-base. The pre-commit
-hook skips its Mars checks when bare `mars` isn't on PATH.
+plain backticked words, so check by hand that a new one exists here or in meridian-base.
 
 ## Releasing
 

@@ -1,0 +1,11 @@
+name: Pull request
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+jobs:
+  checks:
+    uses: haowjy/meridian-base/.github/workflows/prompt-package-pr.yml@main
+    with:
+      package: false # ci.yml builds and checks it
