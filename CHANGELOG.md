@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- feat(mars.toml): wire `[package.agents.web-researcher.skills]` (`creative-research`) and `[package.agents.kb-lead]` (`story-memory` + prose-chapter boundary via `append-instructions`) onto `meridian-base` dependency agents (requires Mars `>=0.55.9`).
+
 ## [0.18.3] - 2026-12-27
 
 - docs(spine-rethink): update `# Rethink Spine` heading to `# Spine Rethink`.

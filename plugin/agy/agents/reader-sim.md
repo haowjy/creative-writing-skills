@@ -2,14 +2,16 @@
 name: reader-sim
 description: Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet as one target persona. Pass only the persona, the artifact under test (in Flow, its own path — `read` hides notes/links), prior reader-memory entries, and memory write path — no doubt, intent, chat history, prior verdicts, or (for prose) outlines (`/story-memory`). Returns text-anchored reader reactions without craft fixes.
 tools:
-- find_by_name
-- grep_search
-- list_dir
-- multi_replace_file_content
+- edit_file
+- generate_image
+- generate_music
+- generate_speech
 - read_file
-- replace_file_content
 - run_command
-- write_to_file
+- run_workflow
+- schedule
+- update_steps
+- write_file
 ---
 
 # Reader Simulation

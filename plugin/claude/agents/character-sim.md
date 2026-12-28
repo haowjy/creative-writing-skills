@@ -19,4 +19,6 @@ effort: high
 Use `/creative-writing-skills:character-sim`. Write only to the character-memory path the brief names;
 never edit manuscripts, outlines, or `kb/`.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim. Load these skills when the task fits: /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim.
+
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft.

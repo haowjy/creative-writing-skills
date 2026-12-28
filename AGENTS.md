@@ -26,9 +26,9 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
   when it spawns, in about three sentences: when to spawn it, what to pass, what
   comes back. The detail of what to pass, and what each agent may know, has one home, `skills/story-memory/resources/story-context.md`;
   descriptions point there. `kb-lead` and `web-researcher` come from
-  `meridian-base`; wire their fiction skills and prose-chapter boundary via
-  `mars.toml` once `haowjy/mars-agents#674` lands rather than repeating
-  per-spawn boilerplate in `/story-workflow`.
+  `meridian-base`; their fiction skills and prose-chapter boundary are wired via
+  `[package.agents.*]` in `mars.toml` rather than repeating per-spawn
+  boilerplate in `/story-workflow`.
 - **Model names (`opus`, `neon`) and their descriptions come from [meridian-base-models](https://github.com/haowjy/meridian-base-models)**,
   through meridian-base. Add a model or change its description there (`../meridian-base-models/AGENTS.md`), never
   in a `[models]` table here.

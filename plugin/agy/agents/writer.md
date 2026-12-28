@@ -2,15 +2,17 @@
 name: writer
 description: Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments). Pass mode, draft and target path, scene brief or revision notes, and POV-safe style, character, and continuity files (`/story-memory`). Returns the draft with inline comments, judgment calls, and state conflicts.
 tools:
-- find_by_name
-- grep_search
-- list_dir
-- multi_replace_file_content
+- edit_file
+- generate_image
+- generate_music
+- generate_speech
 - read_file
-- replace_file_content
 - run_command
+- run_workflow
+- schedule
 - search_web
-- write_to_file
+- update_steps
+- write_file
 ---
 
 # Writer
@@ -25,4 +27,6 @@ restructured and why, your judgment calls, and any conflict with the brief,
 established facts, or character state (naming what else in the story would need
 to change to make a proposed fix fit).
 
-Load these skills before starting, unless they are already in your context: /iceberg-theory, /creative-writing-craft, /writing-principles. Load these skills when the task fits: /story-memory, /ai-checker.
+Load these skills before starting, unless they are already in your context: /iceberg-theory, /creative-writing-craft, /writing-principles.
+
+Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /ai-checker.

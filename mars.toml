@@ -7,8 +7,20 @@ authors = ["Jimmy Yao <dev.jimm.py@gmail.com>"]
 homepage = "https://github.com/haowjy/creative-writing-skills"
 repository = "https://github.com/haowjy/creative-writing-skills"
 license = "Apache-2.0"
-requires-mars = ">=0.51.0"
+requires-mars = ">=0.55.9"
 requires-meridian = ">=0.30.0"
+
+[package.agents.web-researcher.skills]
+available = ["...", "creative-research"]
+
+[package.agents.kb-lead]
+append-instructions = [
+    "...",
+    "Never edit prose chapters or manuscripts; only update story notes and KB pages.",
+]
+
+[package.agents.kb-lead.skills]
+available = ["...", "story-memory"]
 
 [plugin]
 marketplace-repository = "haowjy/creative-writing-skills"
@@ -37,7 +49,7 @@ version = ">=0.1.0"
 url = "https://github.com/haowjy/meridian-prompter"
 
 [settings]
-min_mars_version = "0.51.0"
+min_mars_version = "0.55.9"
 targets = [
     ".claude",
     ".codex",

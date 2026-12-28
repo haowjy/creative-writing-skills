@@ -11,7 +11,9 @@ each state.
 
 Mermaid expresses standard diagrams compactly. HTML or SVG allows precise custom composition, and
 Atlas `::: graph` blocks support interactive node cards, collapsible groups,
-and selection coordinated with surrounding prose.
+and selection coordinated with surrounding prose. In those graphs a label that would cover another
+label or a node slides along its own arrow to a clear spot, so keep the labels the reader needs and
+don't drop one to avoid an overlap.
 
 For large diagrams, frame the relevant region initially. Group or separate
 views when that clarifies the structure; add pan/zoom when shrinking would

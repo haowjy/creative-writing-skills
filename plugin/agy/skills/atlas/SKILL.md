@@ -23,7 +23,7 @@ Write a single `.html` file — no JS/CSS copied beside it:
 
 ```html
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script type="module" src="https://cdn.jsdelivr.net/gh/haowjy/meridian-base@v0.33.1/runtime/atlas/atlas.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/haowjy/meridian-base@v0.35.19/runtime/atlas/atlas.js"></script>
 <script type="text/markdown">
 ---
 title: Page Title
@@ -42,7 +42,7 @@ Keep the pinned CDN `<script type="module" src="...">` line even in Meridian Flo
 - `focus`: optional view ID to open the page on (see "IDs and References"); fails validation if no view has that ID.
 - `parent`: optional hub back-link on subpages (`parent: index.html` or `parent: index.html | Hub Title`); renders a `← Hub Title` breadcrumb.
 - `source`: optional URL prefix for source links, such as `https://github.com/org/repo/blob/<sha>/`, so `file="path:line"` can link to the code.
-- `theme`: `auto` (default, follows system), `light`, or `dark`.
+- `theme`: `auto` (default, follows system), `light`, or `dark`. A page that hosts the Atlas can override it on `<html data-atlas-theme>` ([runtime README](https://github.com/haowjy/meridian-base/blob/main/runtime/atlas/README.md)).
 - **Single page vs. multi-page:** Small and medium topics fit in one `.html` file. For larger subjects (multi-arc stories, multi-module codebases, deep specs), split into a crisp `index.html` hub plus focused subpages (`arc-00.html`, `cast/fuji.html`) linked via `- Opens: <subpage>.html` on nodes, cards, or milestones and a relative `parent:` on each subpage (`parent: index.html | Hub Title` in `arc-00.html`, `parent: ../index.html | Hub Title` in `cast/fuji.html`).
 
 ## Directive Cheat Sheet
@@ -75,7 +75,7 @@ export async function runJob(job: Job) { return job.execute(); }
 
 - **Layout:** `layout=TB` (top-to-bottom, default) or `layout=LR` (left-to-right).
 - **Groups:** `group <gid> "Label" [collapsed=true]` ... `end` (or `in="<gid>"` on a node); groups don't nest. Groups auto-expand/shrink as nodes move, drag by their header, and collapse into a pill.
-- **Kinds:** `primary`, `accent`, `teal`, `amber`, `rose`, `violet`, `slate`, `neutral` (default).
+- **Kinds:** `primary`, `accent`, `teal`, `amber`, `rose`, `violet`, `slate`, `neutral` (default) pick a color. Any other word (`:::service`) draws neutral and shows as a label in the details panel.
 - **Node presets** (combinable attributes): `img="path"`, `video="path"` (outside Flow only), `code="lang"` (renders first fenced block from `## id`), `href="https://..."`, `file="path:line"` (repo-relative display label, not checked on disk), `card="Badge"` (badge + default-collapsed 1-line bullet preview from `## id`), `opens="child-graph-id"` (or another `.html` file; either `opens=` on the node or `- Opens:` in `## id` suffices).
 - **Edges:** `a -> b : "label"` (solid), `a -.-> b : "label"` (dashed), `a ==> b : "label"` (thick accent). An endpoint is a node declared in this graph or any item defined elsewhere on the page (a card, milestone, or another graph's node), which the graph then shows with that item's title, kind, and details. Inline declarations on edges (`a["Label"]:::teal -> b["Label"]`) are also supported.
 - **Group shorthand:** `group harbor "Harbor Household" : nadia ilya tobin` places existing nodes or page items in a group on one line, with no `end`.

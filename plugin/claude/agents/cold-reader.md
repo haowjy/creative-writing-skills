@@ -37,4 +37,6 @@ The writer holds the context you lack and decides what to change, so report
 without editing: for each page, the findings from both passes, or a line saying
 the page reads cleanly.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:llm-writing. Load these skills when the task fits: /creative-writing-skills:intent-modeling.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:llm-writing.
+
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:intent-modeling.
