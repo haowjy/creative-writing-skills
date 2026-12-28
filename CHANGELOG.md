@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.6] - 2026-12-28
+
 - perf(agents, skills): move phase-specific skills from `skills.load` to `skills.available` on `spark` (7 → 2: `spark`, `story-workflow`), `muse` (6 → 2: `creative-writing-muse`, `story-workflow`), and `press` (5 → 1: `press`), cutting eagerly loaded skill text by ~71–75%; keep lightweight inline pointers in `spark`, `creative-writing-muse`, `story-workflow`, `press`, and `writing-loop`, front-load triggers in `story-memory` and `writing-principles` descriptions, and drop unused `story-memory` from `character-sim`'s `skills.available`.
 - feat(agents): add bottom-of-list budget model fallbacks so agents degrade cleanly when only default-on budget models are enabled (`muse`: `glm-flash`, `deepseek`; `spark`: `haiku` ahead of `luna`; `press`: `haiku`, `hy4-flash` ahead of `luna`; `critic`: `deepseek`, `haiku`, `glm-flash`; `reader-sim`: `deepseek`, `glm-flash`; `writer` & `brainstormer`: `haiku`, `luna`), preserving all existing top-of-list defaults and ordering.
 - fix(character-sim, story-memory, iceberg-theory): clarify that `character-sim` briefs include the character's own secrets (excerpting only pages holding plans, later-chapter canon, or facts they don't know yet), and instruct `character-sim` to read passed character/reference sheets with `format: "full"` (when supported) and follow relevant linked notes the character knows while keeping default `prose` clean reads on drafted chapters/scenes.
