@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `reader-sim` and `character-sim` set `standing-context: false`: meridian-cli no longer points them at the project's standing orders and the work item's goal, and Meridian Flow hides the Work's name, goal and status along with `AGENTS.md`. This replaces `harness-overrides.meridian-flow.load-agents-md`.
+
 ## [0.18.4] - 2026-12-28
 
 - feat(press, writing-principles, iceberg-theory): rename `nonfiction-writing` skill to `press` and fold `writing-principles/resources/nonfiction.md` directly into it (eliminating the second-hop miss); add firsthand-reading, receipt-vs-citation, and source-vetting rules; make `cold-reader` (docs/explainers/tutorials) or blind `reader-sim` (everything else, jargon-free briefs) plus already-installed `/ai-checker` default on full drafts (and note `/writing-loop` must be writer-invoked); add `handoff` to `press`'s `skills.available` (note: this also exposes `handoff` on the shared harness skill list); and require scrubbing internal author-to-agent notes before publishing raw/annotated Iceberg views.

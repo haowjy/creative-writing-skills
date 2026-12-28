@@ -29,10 +29,10 @@ tools:
   'bash(git clean:*)': deny
 network: deny
 sandbox: workspace-write
+standing-context: false
 harness-overrides:
   meridian-flow:
     read: prose
-    load-agents-md: false
 ---
 
 # Character Simulation

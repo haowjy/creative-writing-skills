@@ -32,13 +32,13 @@ Codex, OpenCode, and Claude.ai chat get skills without agents.
 - **Model names (`opus`, `neon`) and their descriptions come from [meridian-base-models](https://github.com/haowjy/meridian-base-models)**,
   through meridian-base. Add a model or change its description there (`../meridian-base-models/AGENTS.md`), never
   in a `[models]` table here.
-- **Meridian Flow overrides.** Both `reader-sim` and `character-sim` declare
-  `harness-overrides: { meridian-flow: { read: prose, load-agents-md: false } }`
-  (stripping inline comments and internal KB links on chapters, outlines, and
-  pitches, and skipping auto-loaded `AGENTS.md` files);
-  `critic` reads `full` (default) so it sees iceberg outlines, fragile-line
-  guards, and intent vs. execution. Mars preserves this key without emitting it
-  into CLI harness configs.
+- **Blind agents.** `reader-sim` and `character-sim` declare `standing-context: false`, so
+  neither meridian-cli nor Meridian Flow gives them the project's standing orders,
+  `AGENTS.md` files, or the current work's name, goal and status, any of which can carry
+  the author's intent or a twist. They also set `harness-overrides.meridian-flow.read:
+  prose`, which strips inline comments and internal KB links from chapters, outlines and
+  pitches. `critic` keeps both defaults so it sees iceberg outlines, fragile-line guards,
+  and intent vs. execution. Mars writes neither key into CLI harness files or plugins.
 - **`plugin/` and the root catalogs are Mars output.** `meridian mars build plugin`
   writes `plugin/`, `.claude-plugin/`, `.cursor-plugin/` and `package.json` from the
   source and the published dependency graph; commit them with the source change that
