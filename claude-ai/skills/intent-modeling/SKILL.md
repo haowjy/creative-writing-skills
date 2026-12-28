@@ -1,8 +1,6 @@
 ---
 name: intent-modeling
 description: 'Use before acting on human instructions: separate what they said from what they meant.'
-metadata:
-  type: principle
 ---
 
 # Intent Modeling

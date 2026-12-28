@@ -1,8 +1,6 @@
 ---
 name: style-creator
 description: "Load when extracting an author's or character's voice from samples, building or updating `kb/styles/` voice guides, character voice sheets, or a book editorial style sheet, or calibrating prose that drifts from the project's voice."
-metadata:
-  type: reference
 ---
 
 # Style Creator

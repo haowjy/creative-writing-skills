@@ -1,8 +1,6 @@
 ---
 name: kb-lead-skill
 description: "Worker method for `kb-lead` (or any session recording choices into a project KB or sweeping/restructuring a docs tree): organizes secondary docs for empty-context agent retrieval using `/kb-capture`, `/qi-maintenance`, and `/llm-writing`."
-metadata:
-  type: mode-shift
 ---
 
 # KB Lead Method

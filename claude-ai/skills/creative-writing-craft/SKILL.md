@@ -1,8 +1,6 @@
 ---
 name: creative-writing-craft
 description: "Load when writing or judging fiction: reader rewards, production modes, POV and prose, dialogue, character psychology and non-human minds, openings and scenes, pacing, comedy and tone, action blocking, and genre addenda."
-metadata:
-  type: reference
 ---
 
 # Creative Writing Craft

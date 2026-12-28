@@ -1,8 +1,6 @@
 ---
 name: grill
 description: "Use to stress-test a plan or direction with the human: zoom out to what it is for, then walk down its decision tree, each question with a recommended answer."
-metadata:
-  type: mode-shift
 ---
 
 # Grill

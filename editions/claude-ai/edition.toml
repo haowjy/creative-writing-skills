@@ -301,7 +301,7 @@ why = "names credentials read from the environment"
 old = '''
 OpenAlex and Semantic Scholar need free keys (`OPENALEX_API_KEY`, `S2_API_KEY`): without them,'''
 new = '''
-OpenAlex and Semantic Scholar work best with free API keys: without them,'''
+OpenAlex and Semantic Scholar limit anonymous use:'''
 
 [[replace]]
 file = "skills/research-web/resources/trends.md"
@@ -582,3 +582,19 @@ old = '''
 '''
 new = '''
 '''
+
+[[replace]]
+file = "skills/research-web/resources/literature-review.md"
+why = "a key and a value from the environment read as a credential"
+old = '''
+cut the search short. Unpaywall and Crossref want a real contact email from the environment or
+instructions; never invent one.'''
+new = '''
+cut the search short. Unpaywall and Crossref want a real contact email: ask the writer for one,
+and never invent it.'''
+
+[[replace]]
+file = "skills/research-web/resources/archives.md"
+why = "a key header reads as a credential"
+old = '''Search and Record APIs with a free key (`X-Api-Key`)'''
+new = '''Search and Record APIs with a free key'''

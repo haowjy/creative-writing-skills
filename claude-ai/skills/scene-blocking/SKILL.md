@@ -1,8 +1,6 @@
 ---
 name: scene-blocking
 description: 'Experimental. Load to mock a scene as a text map or a flat drawing from above or the side: check where everyone stands, who can see or reach what, or how a fight, chase, conversation, ambush or reveal plays. 3D mocks need the full plugin in Claude Code.'
-metadata:
-  type: reference
 disable-model-invocation: true
 ---
 

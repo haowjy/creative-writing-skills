@@ -1,8 +1,6 @@
 ---
 name: media-production
 description: "Experimental. Load to generate images, video clips, music, SFX, or voice, or to assemble a short — guiding a human across tools or driving connected generators (Higgsfield, commercial APIs, ComfyUI). Pair with `/screen-and-sound-craft` for creative planning."
-metadata:
-  type: reference
 ---
 
 # Media Production (Experimental)

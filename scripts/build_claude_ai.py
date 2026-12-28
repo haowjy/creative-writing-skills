@@ -15,8 +15,8 @@ the full plugin in `plugin/claude`; this script derives the directory copy from 
 3. Apply the exact replacements in `edition.toml`. Each
    `old` must occur exactly once in its file, so an upstream edit to a replaced
    passage fails the build instead of leaving a stale copy.
-4. Rewrite frontmatter as single-line `key: value`, lists as `[...]`, and
-   `metadata` as indented lines.
+4. Rewrite frontmatter as single-line `key: value`, with lists as `[a, b]`, and
+   drop `metadata`, which Claude doesn't read.
 5. Add the edition's README and icon, the repo's LICENSE and the plugin manifest.
 6. Check the result against every directory rule a script can check
    (`editions/claude-ai/AGENTS.md` lists the ones it can't).
@@ -108,7 +108,7 @@ ALLOWED_AGENT_KEYS = {
 }
 ALLOWED_SKILL_KEYS = {
     "name", "description", "argument-hint", "arguments", "disable-model-invocation",
-    "user-invocable", "allowed-tools", "model", "context", "agent", "metadata",
+    "user-invocable", "allowed-tools", "model", "context", "agent",
     "license", "compatibility", "author", "tags",
 }
 
@@ -217,11 +217,12 @@ def flatten_frontmatter(path: Path) -> None:
             block.append(lines[i])
             i += 1
         if value == "" and block and all(re.match(r"^\s*-\s+", b) for b in block):
-            items = ", ".join(yaml_quote(yaml_unquote(re.sub(r"^\s*-\s+", "", b))) for b in block)
-            out.append(f"{key}: [{items}]")
-        elif value == "" and block and all(re.fullmatch(r"  [\w-]+: \S.*", b) for b in block):
-            out.append(f"{key}:")
-            out.extend(block)
+            items = [yaml_unquote(re.sub(r"^\s*-\s+", "", b)) for b in block]
+            if not all(re.fullmatch(r"[\w:.-]+", item) for item in items):
+                raise BuildError(f"{path}: {key} has an entry that needs quotes: {items}")
+            out.append(f"{key}: [{', '.join(items)}]")
+        elif key == "metadata":
+            continue  # Mars's own labels: Claude doesn't read them
         elif value and not block:
             out.append(line)
         else:
@@ -320,15 +321,10 @@ def check_frontmatter(rel: Path, text: str) -> list[str]:
     end = lines.index("---", 1)
     problems = []
     brackets = 0
-    owner = None
     for lineno, line in enumerate(lines[1:end], 2):
         brackets += line.count("[") + line.count("{")
-        if line.startswith("  "):
-            if owner != "metadata" or not re.fullmatch(r"  [\w-]+: \S.*", line):
-                problems.append(f"{rel}:{lineno}: only metadata may hold indented lines")
-            continue
         match = re.fullmatch(r"([A-Za-z][\w-]*):(?: (\S.*))?", line)
-        if not match or (match.group(2) is None and match.group(1) != "metadata"):
+        if not match or match.group(2) is None:
             problems.append(f"{rel}:{lineno}: frontmatter line isn't a single-line key: value")
             continue
         owner = match.group(1)

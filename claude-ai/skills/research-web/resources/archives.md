@@ -11,7 +11,7 @@ this. Send a descriptive User-Agent with contact details where an archive asks f
 | Open Library | Book editions, covers, some full text | Search, works and editions JSON, with User-Agent and email; monthly dumps for bulk | 1 request a second unidentified, 3 identified |
 | Project Gutenberg | Public-domain ebooks | Catalog feeds under `gutenberg.org/cache/epub/feeds/`, OPDS search, or a mirror | The website is for human readers; automated access to it gets the IP blocked |
 | HathiTrust | Digitized library books, full view or search-only | Bibliographic API for known IDs; Hathifiles or HTRC datasets for bulk | No automated download of page images, text or metadata outside those |
-| Europeana | European museums, libraries, archives | Search and Record APIs with a free key (`X-Api-Key`) | Metadata CC0; each object's `edm:rights` governs reuse |
+| Europeana | European museums, libraries, archives | Search and Record APIs with a free key | Metadata CC0; each object's `edm:rights` governs reuse |
 | Trove (Australia) | Newspapers, books, pictures, diaries | API v3, key by application | 200 calls a minute; AI-related use needs a higher approval level |
 | BnF (Gallica, data.bnf.fr) | French books, periodicals, maps | SPARQL at `data.bnf.fr/sparql`; IIIF for images | Gallica's website sits behind Cloudflare |
 | Old Bailey Online | London criminal trials, 1674–1913 | `dhi.ac.uk/api/data/oldbailey_record`; XML dump | CC BY-NC; searches stop at 10,000 hits |

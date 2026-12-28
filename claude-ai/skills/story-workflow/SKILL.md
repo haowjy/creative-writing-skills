@@ -1,8 +1,6 @@
 ---
 name: story-workflow
 description: "Carry story work from intent to accepted page: brainstorming and setting direction, drafting, raising problems, spawning blind readers, critics, and character sims on premises, outlines, and drafts, recording decisions, and running /writing-loop, /arc-loop, or /swarm."
-metadata:
-  type: reference
 ---
 
 # Story Workflow

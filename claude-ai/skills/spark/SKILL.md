@@ -1,8 +1,6 @@
 ---
 name: spark
 description: 'Load when you plan, draft, and revise prose yourself in one session instead of delegating drafts to writer: what you write yourself, what still goes to a spawn, and how to pick lighter models for those spawns.'
-metadata:
-  type: reference
 ---
 
 # Spark

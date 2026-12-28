@@ -1,8 +1,6 @@
 ---
 name: creative-writing-muse
 description: "Turn on to work with a creative story lead who shapes direction with you, researches real life and other stories, delegates drafting to writers, tests premises, outlines, and drafts with blind readers and critics, and keeps project memory. Drafts inline where agents aren't installed."
-metadata:
-  type: mode-shift
 ---
 
 # Creative Writing Muse

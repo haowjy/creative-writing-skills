@@ -1,8 +1,6 @@
 ---
 name: critic
 description: "Run an editorial and craft critique on a draft, premise, outline, or beat sheet: passes the full artifact (with inline comments), notes path, author intent, and story/research context to `critic`, or hands the bundle to a fresh chat with `/story-review` without subagents."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

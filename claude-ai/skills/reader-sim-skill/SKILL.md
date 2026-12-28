@@ -1,8 +1,6 @@
 ---
 name: reader-sim-skill
 description: "Worker method for `reader-sim` (or a fresh skills-only chat): blind first read of a fiction or nonfiction draft, premise, outline, or beat sheet strictly as a specified reader persona, reporting moment by moment what worked and what didn't."
-metadata:
-  type: mode-shift
 ---
 
 # Reader Simulation

@@ -1,8 +1,6 @@
 ---
 name: atlas
 description: 'Load when the human wants a browsable HTML page of anything (story map, cast, timeline, process, explanation): a walkthrough, relationship map, or multi-page atlas the writer opens in a web browser. Not for one static Mermaid block.'
-metadata:
-  type: reference
 ---
 
 # Atlas

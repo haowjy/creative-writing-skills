@@ -1,8 +1,6 @@
 ---
 name: kb-capture
 description: Use when capturing what holds now into the KB, and leaving its work item current.
-metadata:
-  type: reference
 ---
 
 # KB Capture

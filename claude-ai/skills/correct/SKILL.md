@@ -1,8 +1,6 @@
 ---
 name: correct
 description: 'Use when the human asks to diagnose why an agent misbehaved, followed bad instructions, or keeps making a mistake: traces the cause across setup (AGENTS.md, .context/, standing orders, config, code) and installed prompt packages, fixes or proposes the local edit, and drafts an upstream issue.'
-metadata:
-  type: mode-shift
 argument-hint: The mistake, bad behavior, or session to diagnose
 ---
 

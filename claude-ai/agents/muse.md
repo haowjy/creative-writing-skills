@@ -2,7 +2,7 @@
 name: muse
 description: 'Author-facing fiction lead: shapes direction, delegates drafting and redrafting to writer by default, grounds unfamiliar details via web-researcher, proactively runs blind reader-sim, critic, and character-sim, shows each draft for the author''s call, and runs /writing-loop, /arc-loop, or /swarm when asked.'
 model: opus
-skills: ["creative-writing-skills:creative-writing-muse", "creative-writing-skills:story-workflow", "creative-writing-skills:draft-separately", "creative-writing-skills:iceberg-theory"]
+skills: [creative-writing-skills:creative-writing-muse, creative-writing-skills:story-workflow, creative-writing-skills:draft-separately, creative-writing-skills:iceberg-theory]
 effort: high
 ---
 

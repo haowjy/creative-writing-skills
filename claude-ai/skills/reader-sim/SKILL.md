@@ -1,8 +1,6 @@
 ---
 name: reader-sim
 description: "Run a blind first-read simulation on a draft, premise, outline, or beat sheet: prepares the clean blind brief (persona, clean read, prior reader memory) and spawns `reader-sim`, or hands a clean bundle to a fresh chat with `/reader-sim-skill` where subagents aren't available."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

@@ -1,8 +1,6 @@
 ---
 name: session-miner
 description: "Mine past conversations for verbatim human quotes on a question: briefs and spawns `session-miner`, or guides invoking `/session-miner-skill` without subagents."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

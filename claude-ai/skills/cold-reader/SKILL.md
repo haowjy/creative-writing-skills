@@ -1,8 +1,6 @@
 ---
 name: cold-reader
 description: "Run a cold read on durable text (KB pages, AGENTS.md, docs, PR bodies, prompts): strips work context and spawns `cold-reader`, or hands clean paths and reader info to a fresh chat with `/cold-reader-skill` without subagents."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

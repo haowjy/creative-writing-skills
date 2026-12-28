@@ -1,8 +1,6 @@
 ---
 name: writing-sync
 description: 'Load when the writer wants chapters in Google Docs or Drive for reading or editing elsewhere, or wants edits made there brought back into their files: moves text by hand, one document at a time. Automatic two-way sync needs the full plugin in Claude Code.'
-metadata:
-  type: reference
 ---
 
 # Writing Sync (by hand)

@@ -1,8 +1,6 @@
 ---
 name: character-sim
 description: "Run an in-character conversation or POV-bounded post-draft voice/agency check: assembles POV-safe context (character sheet, voice sheet, prior memory) and spawns `character-sim`, or hands the POV-safe bundle to a fresh chat with `/character-sim-skill` where subagents aren't available."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

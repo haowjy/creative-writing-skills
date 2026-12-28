@@ -1,8 +1,6 @@
 ---
 name: brainstormer
 description: "Explore an open premise, arc, or stuck creative question: briefs and spawns 2–3 parallel `brainstormer` subagents on distinct angles once the author's sparks are in, or guides invoking `/brainstorm` without subagents."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

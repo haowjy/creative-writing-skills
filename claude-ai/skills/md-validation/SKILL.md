@@ -1,8 +1,6 @@
 ---
 name: md-validation
 description: 'Load after writing, moving, or linking markdown pages or Mermaid diagrams, before committing them: validates links, the KB link graph, and diagram syntax.'
-metadata:
-  type: reference
 ---
 
 # Markdown Validation

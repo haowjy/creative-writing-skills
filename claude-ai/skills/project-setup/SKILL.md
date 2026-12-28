@@ -1,8 +1,6 @@
 ---
 name: project-setup
 description: "One-time project onboarding and setup: adapts to any existing workspace, gathers project goals and writing samples, settles spoiler-free conventions, KB layout, and initial style files, then hands into the first writing step. User-invoked; run once when starting a project."
-metadata:
-  type: checkpoint
 disable-model-invocation: true
 ---
 

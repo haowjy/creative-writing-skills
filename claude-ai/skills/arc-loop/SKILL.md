@@ -1,8 +1,6 @@
 ---
 name: arc-loop
 description: "Experimental. Invoke only when the author wants to plan and zero-draft an entire multi-chapter arc or book autonomously after upfront grilling and a Chapter 1 voice pilot."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

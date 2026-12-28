@@ -1,8 +1,6 @@
 ---
 name: kb-lead
 description: "Capture settled choices into the project KB or sweep/restructure a docs tree: briefs and spawns `kb-lead`, or guides invoking `/kb-lead-skill` where subagents aren't available."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

@@ -1,8 +1,6 @@
 ---
 name: press
 description: "Load for nonfiction (articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces): reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks."
-metadata:
-  type: reference
 ---
 
 # Press

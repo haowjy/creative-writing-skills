@@ -1,8 +1,6 @@
 ---
 name: writing-loop
 description: "Invoke only when the author asks for an autonomous produce-review-revise loop on any writing artifact (chapter, outline, premise, world/character doc, or nonfiction). A draft or feedback ask is not that ask; states plan and runs."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

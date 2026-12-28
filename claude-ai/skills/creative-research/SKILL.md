@@ -1,8 +1,6 @@
 ---
 name: creative-research
 description: "Load when a story, character, or scene leans on details you'd otherwise guess at, or needs fresh real-world or comparable-story material: finds the real history, legends, trades, and behavior behind it, and how other stories handled it and readers took it."
-metadata:
-  type: mode-shift
 ---
 
 # Creative Research

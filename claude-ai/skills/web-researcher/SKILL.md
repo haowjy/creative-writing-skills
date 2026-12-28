@@ -1,8 +1,6 @@
 ---
 name: web-researcher
 description: "Research external facts (docs, upstream issues, changelogs, papers, forums, model behavior): briefs and spawns `web-researcher`, or guides invoking `/research-web` without subagents."
-metadata:
-  type: mode-shift
 disable-model-invocation: true
 ---
 

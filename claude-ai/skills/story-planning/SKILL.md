@@ -1,8 +1,6 @@
 ---
 name: story-planning
 description: "Load when deciding what should happen or how a story should be structured, before prose: creative direction, brainstorming, outlining, and story architecture."
-metadata:
-  type: mode-shift
 ---
 
 # Story Planning

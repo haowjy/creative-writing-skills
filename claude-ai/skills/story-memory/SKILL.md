@@ -1,8 +1,6 @@
 ---
 name: story-memory
 description: "Load before recording story choices or accepted prose into story notes/KB, retrieving story state across chapters, or briefing a writer, reviewer, or sim: fact extraction, context scoping, reference writing, KB layout, and issue tracking."
-metadata:
-  type: reference
 ---
 
 # Story Memory
