@@ -1,6 +1,6 @@
 {
   "name": "creative-writing-skills",
-  "version": "0.18.6",
+  "version": "0.18.7",
   "repository": "https://github.com/haowjy/creative-writing-skills",
   "main": "plugin/opencode/index.mjs",
   "files": [
