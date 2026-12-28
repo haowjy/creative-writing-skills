@@ -42,6 +42,6 @@ Commit each version-controlled tree you touched, and leave pushing to your
 caller. Report what you changed, what the cold read flagged and what you did
 about it, then contradictions and gaps.
 
-Load these skills before starting, unless they are already in your context: /knowledge-layers, /kb-capture, /qi-maintenance, /llm-writing.
+Load these skills before starting, unless they are already in your context: /kb-capture, /qi-maintenance, /llm-writing.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /work-artifacts, /qi-layer, /shared-dao, /intent-modeling, /shared-workspace, /md-validation, /story-memory.
+Additional skills are available if relevant to the task (check their descriptions before loading): /knowledge-layers, /work-artifacts, /qi-layer, /shared-dao, /intent-modeling, /shared-workspace, /md-validation, /story-memory.

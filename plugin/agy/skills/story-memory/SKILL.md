@@ -1,7 +1,7 @@
 ---
 name: story-memory
 description: |
-  Fiction-specific rules for durable story memory: fact extraction, context scoping, reference writing, KB layout, and issue tracking. Load when preserving or retrieving story state, including when recording accepted prose and the author's choices into a story KB.
+  Load before recording story choices or accepted prose into story notes/KB, retrieving story state across chapters, or briefing a writer, reviewer, or sim: fact extraction, context scoping, reference writing, KB layout, and issue tracking.
 metadata:
   type: reference
 ---
@@ -104,8 +104,8 @@ Leave secrets and facts the POV character (or the narrator, in omniscient or
 retrospective stories) shouldn't know yet out of writer briefs. Keep outlines
 and author intent out of blind `reader-sim` briefs, and keep prior review
 scores, verdicts, and notes on the same artifact out of both `reader-sim` and
-fresh `critic` briefs. Open `resources/story-context.md` before briefing any
-subagent.
+fresh `critic` briefs. Open `resources/story-context.md` before briefing a story
+agent.
 
 ## Resources
 

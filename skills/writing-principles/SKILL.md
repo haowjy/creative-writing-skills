@@ -1,9 +1,9 @@
 ---
 name: writing-principles
 description: >
-  Reader trust, economy, and the habits models fall into when writing (defending
-  what's already there, AI tells), for fiction and nonfiction. Load when
-  drafting, revising, critiquing, or diagnosing why prose feels flat.
+  Load before drafting, revising, critiquing, or diagnosing why prose feels flat
+  (fiction or nonfiction): reader trust, economy, and LLM writing habits
+  (defending what's already there, AI tells).
 model-invocable: false
 metadata:
   type: principle

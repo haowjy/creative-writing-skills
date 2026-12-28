@@ -10,8 +10,8 @@ metadata:
 
 Run an autonomous produce/revise → independent review → repair loop on whatever
 writing artifact the author hands you: a chapter or scene, an outline or beat
-sheet, a premise or pitch, world/character notes, or a nonfiction draft. Follow
-`/story-workflow` (or `/press` for nonfiction), without stopping
+sheet, a premise or pitch, world/character notes, or a nonfiction draft. Load
+and follow `/story-workflow` (or `/press` for nonfiction), without stopping
 between rounds to show intermediate drafts.
 
 ## State the Plan and Start

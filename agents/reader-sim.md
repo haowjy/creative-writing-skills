@@ -6,6 +6,8 @@ models:
   - {model: opus, when: "Scenes that rest on feelings nobody says aloud. May refuse dark ones."}
   - neon
   - glm
+  - deepseek
+  - glm-flash
   - {model: fable, no-fallback: true, when: "Deep emotional subtext."}
 skills:
   load: [reader-sim]

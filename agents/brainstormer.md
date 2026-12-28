@@ -9,6 +9,8 @@ models:
   - {model: glm, when: "Friction between systems and factions."}
   - glm-flash
   - {model: kimi, when: "Lyrical angles."}
+  - haiku
+  - luna
   - {model: fable, no-fallback: true, when: "Deep structured brainstorming, when the author asks for it."}
 effort: medium
 skills:

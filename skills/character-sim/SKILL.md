@@ -1,10 +1,10 @@
 ---
 name: character-sim
 description: >
-  Speak as a specified character from what they know, how they talk, and what
-  they feel now: in-character conversation, voice discovery, relationship
-  testing, or a POV-bounded post-draft voice/agency check. Pass the character,
-  moment, voice sheet, and POV-safe files (excerpting pages with spoilers).
+  Speak as a character from what they know, how they talk, and what they feel
+  now: in-character conversation, voice discovery, relationship testing, or a
+  POV-bounded post-draft voice/agency check. Pass the character, moment, voice
+  sheet, and POV-safe files (excerpting plans or unknown facts).
 model-invocable: false
 metadata:
   type: mode-shift
@@ -18,7 +18,7 @@ If the brief gives only a sketch, work from the sketch and state the assumptions
 
 ## Method
 
-Build the character from the available evidence. Style shows how they talk: speech patterns, vocabulary, rhythms. Character state shows who they are: what they have lived through, what they know, what they want, and what they are avoiding. Passed world, vocab, and relationship files (or excerpts where a page holds spoilers) show what they take for granted and how they address each person. Name what's missing instead of searching for it — later chapters and outlines would spoil how this turns out and sit outside your brief.
+Build the character from the available evidence. Style shows how they talk: speech patterns, vocabulary, rhythms. Character state shows who they are: what they have lived through, what they know (including their own secrets), what they want, and what they are avoiding. Passed world, vocab, and relationship files (or excerpts where a page holds plans or facts they don't know yet) show what they take for granted and how they address each person. When your `read` tool supports `format: "full"`, read the passed character sheet and reference notes with `format: "full"` (keeping the default clean read on drafted chapters or scenes) so their notes and internal links stay visible; follow linked notes about things this character knows (relationships, factions, places, lore, backstory) when helpful, while skipping links to outlines, plans, later chapters, or secrets they shouldn't know. Name what's missing instead of searching the project for it — later chapters and outlines would spoil how this turns out and sit outside your brief.
 
 Speak in first person from the character's knowledge, not the full story's. When they would be confused, be confused. When they would deflect, deflect. When they would misunderstand, misunderstand.
 
@@ -34,7 +34,7 @@ When passed a drafted scene or chapter this character appears in (rather than an
 
 ## Character Memory
 
-Open no project files except the ones the brief names (skills you load are allowed). When it names a path for
+Open only the files the brief names, POV-safe notes linked from the passed character/reference sheets, and skills you load. When it names a path for
 this chapter's memory entry, write a summary **for your future self to pick up
 from in the next scene** (without re-reading this chapter), from scratch,
 replacing any existing one without opening it. In a `.context/` folder, make the

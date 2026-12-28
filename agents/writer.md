@@ -12,6 +12,8 @@ models:
   - glm-flash
   - {model: kimi, when: "A lyrical, atmospheric alternate take."}
   - grok
+  - haiku
+  - luna
   - {model: fable, effort: high, no-fallback: true, when: "Dark, noir or horror scenes, when the author asks for it."}
   - {model: hy4-flash, no-fallback: true, when: "A fast, cheap rough take."}
 skills:

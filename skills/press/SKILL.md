@@ -13,12 +13,10 @@ metadata:
 # Press
 
 For articles, essays, profiles, speeches, explainers, tutorials, reviews, and
-research pieces. Pairs with `/writing-principles` (economy and
-defending-what's-there habits), `/llm-writing` (plain word choice and reader
-framing), `/draft-separately` for what goes in a draft and what goes straight
-onto the writer's page, and `/iceberg-theory` for inline comments,
-cross-linking, clean reads, and margin comments. Start from what the writer
-brought (research, framing, lived material, or a draft to write or review).
+research pieces. Pairs with `/draft-separately` (new drafts and rewrites go in a
+separate draft), `/writing-principles`, `/llm-writing`, and `/iceberg-theory` —
+load them as the work calls for them. Start from what the writer brought
+(research, framing, lived material, or a draft to write or review).
 
 ## Reader Job and Levers
 
@@ -131,12 +129,14 @@ Flag and cut these when they cost *this* reader specificity, clarity, or voice:
 
 You can't read your own draft as a stranger would. Before showing a full draft
 or major rewrite (not a quick edit, or a sketch the writer asked to see raw),
-give a fresh reader clean prose (`/iceberg-theory`), and run `/ai-checker` if
-its backend is already installed. Leave prior scores, your defense of the piece,
-and shorthand the reader wouldn't know out of what you hand the fresh reader.
+give a fresh reader a clean read (`/iceberg-theory` § Working Notes and Clean
+Reads), and run `/ai-checker` if its backend is already installed. Leave prior
+scores, your defense of the piece, and shorthand the reader wouldn't know out of
+what you hand the fresh reader.
 
-- **Docs, explainers, and tutorials:** `cold-reader` finds where a stranger
-  stalls (`/llm-writing` cold-read guide).
+- **Docs, explainers, and tutorials:** open `/llm-writing`
+  `resources/cold-read.md` and spawn `cold-reader` to find where a stranger
+  stalls.
 - **Everything else:** a blind `reader-sim`, briefed as the target reader,
   reports where they lose interest or trust. Add `cold-reader` when
   comprehension is in doubt, and take only its comprehension findings, not cuts

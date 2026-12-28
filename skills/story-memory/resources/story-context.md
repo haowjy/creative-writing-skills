@@ -170,29 +170,31 @@ above.
 ### Character-Sim
 
 Pass the character, the story moment, the scenario or pressure they face, and
-the **POV-safe KB context they actually live in** (remember `character-sim`
-never searches `kb/` itself). Pass files by path whenever a page is safe for
-this character at this moment; excerpt only pages that hold secrets, exception
-links, or later-chapter facts they wouldn't know yet:
+the **POV-safe story-note context they actually live in** (remember
+`character-sim` never searches story notes on its own):
 
 - **Voice & state:** their voice sheet file (`kb/styles/characters/<name>.md`
-  or the project style file), `kb/characters/<name>.md` (or a POV-safe excerpt
-  up to that moment when it contains secrets or later-chapter canon), and
-  explicit paths to that character's closed-arc rollups plus prior chapter
-  memory entries up to that moment where maintained (`resources/kb-layout.md`).
-- **World, vocab & who they're facing:** spoiler-free `kb/` files (or excerpts
-  where a page holds secrets) for the other characters in the scene (as this
-  character knows them), relevant world, faction, or rules pages they grew up
-  knowing, `kb/vocab.md` terms and forms of address they use, and this
-  character's slice **copied from** `kb/world/common-knowledge.md` (don't pass
-  the whole page if its exception links reveal who is hiding what), plus any
-  limits the author set on content or language.
+  or the project style file), their character sheet (`kb/characters/<name>.md`),
+  own secrets included — `character-sim` reads passed character and reference
+  sheets with `format: "full"` and may follow linked notes about things the
+  character knows, so excerpt a page when it holds plans for them,
+  later-chapter canon, or facts/links they shouldn't know yet — and explicit
+  paths to that character's closed-arc rollups plus prior chapter memory entries
+  up to that moment where maintained (`resources/kb-layout.md`).
+- **World, vocab & who they're facing:** story-note files (excerpting any page
+  that holds plans or facts they wouldn't know yet) for the other characters in
+  the scene (as this character knows them), relevant world, faction, or rules
+  pages they grew up knowing, `kb/vocab.md` terms and forms of address they use,
+  and this character's slice **copied from** `kb/world/common-knowledge.md`
+  (don't pass the whole page if its exception links reveal who is hiding what),
+  plus any limits the author set on content or language.
 
 Pass a target write path for that character's entry (inside the draft when
 unaccepted) only once the scene or chapter is drafted — along with a `prose`
 clean read of the parts this character was present for (in Meridian Flow, the
-chapter's own path: `read: prose` hides inline comments and internal links, so
-make no copy) — so the sim records how drafted events shifted their beliefs,
+chapter's own path: default `read: prose` hides inline comments and internal
+links, so make no copy) — so the sim records how drafted events shifted their
+beliefs,
 suspicions, or wants and flags any line or move that broke their voice, agency,
 or knowledge/memory; on an arc's final chapter, also pass that arc's rollup path
 (`<arc>.<character>-memory.md`). Omit the write path on pre-draft voice

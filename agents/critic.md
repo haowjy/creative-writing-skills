@@ -7,6 +7,9 @@ models:
   - {model: astra, when: "Plot holes, timelines, mysteries and magic rules; high cost."}
   - {model: carbon, no-fallback: true, when: "Reading a whole book at once."}
   - glm
+  - deepseek
+  - haiku
+  - glm-flash
   - {model: fable, no-fallback: true, when: "A gut check of the whole arc or premise."}
   - {model: grok, no-fallback: true, when: "The bluntest first read."}
 effort: medium

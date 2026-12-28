@@ -1,6 +1,6 @@
 ---
 name: character-sim
-description: 'Spawn for in-character conversation (voice discovery, relationship testing) or a POV-bounded post-draft voice, agency, and knowledge/memory check. Never searches `kb/`: pass the character, moment, scenario or drafted scene (in Flow, its own path — `read` hides notes/links), voice sheet, prior `*-memory.md`, POV-safe KB files (excerpting pages with spoilers), and memory write path once drafted, without planned outcomes or doubt (`/story-memory`). Returns the conversation or any character breaks.'
+description: 'Spawn for in-character conversation (voice discovery, relationship testing) or a POV-bounded post-draft voice, agency, and knowledge/memory check. Never searches story notes on its own: pass the character, moment, scenario or drafted scene (in Flow, its own path — default `read` hides notes/links), voice sheet, prior `*-memory.md`, their character sheet with their own secrets, and other POV-safe story-note files (excerpt any page with plans or facts they don''t know yet; it reads passed character/reference sheets with `format: "full"` and may follow linked notes they know), and memory write path once drafted, without planned outcomes or doubt (`/story-memory`). Returns the conversation or any character breaks.'
 tools:
 - edit_file
 - generate_image
@@ -21,4 +21,4 @@ never edit manuscripts, outlines, or `kb/`.
 
 Load these skills before starting, unless they are already in your context: /character-sim.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /creative-writing-craft.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-craft.

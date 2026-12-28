@@ -93,14 +93,16 @@ strip internal links for blind readers and publishing):
   plans change. Never touch `*-memory.md` files — only `reader-sim` and
   `character-sim` write them (`/story-memory`).
 - **Clean reads:** `prose` strips inline comments and unwraps internal links
-  while keeping external URLs (`reader-sim`, `character-sim`, `ai-checker`,
-  POV-limited `writer` reading neighbors, publishing); `focus` strips comments
-  and keeps links (`cold-reader`). `critic` reads `full` to audit intent vs.
-  execution.
+  while keeping external URLs (`reader-sim`, `character-sim` on drafted
+  chapters/scenes, `ai-checker`, POV-limited `writer` reading neighbors,
+  publishing); `focus` strips comments and keeps links (`cold-reader`). `critic`
+  reads `full` to audit intent vs. execution.
   - **In Meridian Flow:** pass the document's own path in its draft and make no
     copy — `read` applies `prose` to `reader-sim` and `character-sim`
-    automatically; tell `cold-reader` (`focus`) or a POV-limited `writer`
-    reading neighbors (`prose`) which format to use, never the shell or `full`.
+    automatically (`character-sim` may still pass `format: "full"` on its
+    passed character/reference sheets); tell `cold-reader` (`focus`) or a
+    POV-limited `writer` reading neighbors (`prose`) which format to use, never
+    the shell or `full`.
   - **Everywhere else:** write a throwaway review copy with
     `resources/clean_read.py` (fixes still go in the noted file):
     ```bash

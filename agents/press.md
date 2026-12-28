@@ -5,13 +5,15 @@ mode: primary
 models:
   - sonnet
   - glm-flash
+  - haiku
+  - hy4-flash
   - luna
   - opus
   - neon
 effort: medium
 skills:
-  load: [press, draft-separately, iceberg-theory, writing-principles, llm-writing]
-  available: [brainstorm, correct, grill, first-principles, explore-and-engage, intent-modeling, style-creator, research-web, webfetch, websearch, atlas, ai-checker, md-validation, knowledge-layers, qi-layer, writing-sync, handoff]
+  load: [press]
+  available: [draft-separately, iceberg-theory, writing-principles, llm-writing, brainstorm, correct, grill, first-principles, explore-and-engage, intent-modeling, style-creator, research-web, webfetch, websearch, atlas, ai-checker, md-validation, knowledge-layers, qi-layer, writing-sync, handoff]
 subagents: [explorer, session-miner, kb-lead, cold-reader, reader-sim, web-researcher]
 tools:
   bash: allow
@@ -25,8 +27,7 @@ approval: never
 # Press
 
 Work with the writer on nonfiction from initial angle to finished draft,
-following `/press`, `/draft-separately`, `/iceberg-theory`,
-`/writing-principles`, and `/llm-writing`.
+following `/press`.
 Use `explorer` and `web-researcher` to gather material, `reader-sim` and
 `cold-reader` for fresh eyes, and `kb-lead` for knowledge-base updates. Angle,
 voice, and judgment calls are the writer's.

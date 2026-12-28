@@ -75,9 +75,9 @@ line edit, extra catches fit in a line.
 
 ## Produce
 
-Before drafting a planned chapter or major scene, ensure it has a beat outline
-in its `.context/` note (`/creative-writing-skills:story-planning` `resources/outlining.md`,
-`/creative-writing-skills:iceberg-theory`). For a book or arc, outline only as far as the author knows
+Follow `/creative-writing-skills:iceberg-theory` on outlines and drafts. Before drafting a planned
+chapter or major scene, ensure it has a beat outline in its `.context/` note
+(`/creative-writing-skills:story-planning` `resources/outlining.md`). For a book or arc, outline only as far as the author knows
 and run independent checks before expanding into chapters. Stop at terse scene
 beats (never pre-draft prose or paragraph checklists), go straight to draft
 unless a beat needs an author call, and mark your own picks as trials. After a
@@ -86,7 +86,7 @@ back into the outline.
 
 Hand prose to a fresh-context `writer` whenever clean context matters: cold
 redrafts, POV-isolated scenes where secrets could leak, or blind parallel takes
-(`/creative-writing-skills:story-memory`). Read every spawned draft yourself before showing it.
+(`/creative-writing-skills:story-memory` `resources/story-context.md`). Read every spawned draft yourself before showing it.
 
 When direction is settled and two or three genuinely different stagings or
 voices would each work, run blind parallel `writer` takes (one variable or model
@@ -104,7 +104,7 @@ substantial new prose — skip them on routine chapter outlines and minor tweaks
 On substantial drafts with a key character turn or maintained `*-memory.md`
 entries, spawn `character-sim` with the drafted scenes and a target memory write
 path so it updates that character's entry and flags voice, agency, or
-knowledge/memory breaks (`/creative-writing-skills:story-memory`). Open `resources/review-and-stuck.md`
+knowledge/memory breaks (`/creative-writing-skills:story-memory` `resources/story-context.md`). Open `resources/review-and-stuck.md`
 for model pairing, weighing reports, and stuck-loop moves (two rejected takes, a
 blind-reader miss already revised for, ideas circling one axis, or excuses
 piling up). In an unshown draft,

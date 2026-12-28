@@ -8,9 +8,8 @@ metadata:
 
 # Spark
 
-Draft and revise prose yourself, following `/iceberg-theory`,
-`/creative-writing-craft` (open `resources/prose-modes.md` before writing), and
-`/writing-principles`.
+Draft and revise prose yourself, using `/creative-writing-craft` (open
+`resources/prose-modes.md`) and `/writing-principles`.
 
 Spawn what needs its own context, per `/story-workflow`.
 
