@@ -27,18 +27,18 @@ On file-based apps with agents, `muse` runs the bundled [`clean_read.py`](../ski
 
 [Meridian CLI](https://github.com/haowjy/meridian-cli) wraps the agentic coding tools you already have installed (Claude Code, Codex, OpenCode, Grok Build, Antigravity, and Pi), replaces their coding system prompt for the writing session without changing your normal coding setup, and lets specialist passes run across different tools and models.
 
-First install [Meridian CLI](https://github.com/haowjy/meridian-cli) and have at least one agentic coding tool installed, then initialize your project folder, link your tool's directory (`.claude`, `.codex`, `.opencode`, `.agy`, or `.pi`), and add this package:
+First install [Meridian CLI](https://github.com/haowjy/meridian-cli) and have at least one agentic coding tool installed, then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and add this package:
 
 ```bash
-meridian init --add haowjy/creative-writing-skills --link .claude
+meridian init --add haowjy/creative-writing-skills --link claude
 # Link additional tools if you want specialist passes to run across models:
-# meridian mars link .codex
-meridian -a muse
+# meridian mars link codex
+meridian
 ```
 
-*(Use `meridian bootstrap --add haowjy/creative-writing-skills --link .claude` to initialize, install, and start guided project setup in one command; run `meridian bootstrap` later to rerun setup.)*
+*(Use `meridian bootstrap --add haowjy/creative-writing-skills --link claude` to initialize, install, and start guided project setup in one command; run `meridian bootstrap` later to rerun setup.)*
 
-Run `meridian -a muse` in your project directory (or `meridian -a spark` / `meridian -a press`). To make `muse` the default for bare `meridian`, run `meridian config set primary.agent muse`.
+`meridian` starts `muse`, this package's default agent. A default you set yourself wins over it: run `meridian -a muse`, or set `muse` with `meridian config set primary.agent muse`. Run `meridian -a spark` or `meridian -a press` to start those.
 
 To override any agent's default model (for example, `writer`), add an override in your project's `mars.toml` (at the project root; see [Meridian CLI docs](https://github.com/haowjy/meridian-cli) for model aliases):
 
