@@ -8,8 +8,8 @@ Range + Triggered Deviation + Quoted Evidence`**.
 ## 1. Syntax, Clause Geometry & Rhythm
 
 - **Sentence-length spread and contrast:** measure mean, median, standard
-  deviation, and short/long range by counting (noting short
-  pivots against longer sweeps).
+  deviation, and short/long range (`SKILL.md` § Measuring Prose), noting short
+  pivots against longer sweeps.
 - **Clause branching (base clause + free modifiers):**
   - *Right-branching / cumulative:* clean base clause first, trailing free
     modifiers (participial phrases, prepositional phrases, **nominative
@@ -25,8 +25,8 @@ Range + Triggered Deviation + Quoted Evidence`**.
   blunt speed) vs. *polysyndeton* (repeated `and` for oral or cumulative weight).
 - **Sentence-initial openers:** how often sentences open with coordinating
   connectives (`And / But / So / Or / Yet`), subordinators, pronouns, articles,
-  prepositions, or `-ing` participial wind-ups (counted, not
-  guessed).
+  prepositions, or `-ing` participial wind-ups (measured the
+  same way).
 - **Topic position, stress position & terminal cadence:** does the turn or sharp
   image land right before the period, or trail off under prepositional tags? Do
   clauses end on hard monosyllabic stops or softer falling cadences?

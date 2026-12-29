@@ -22,7 +22,7 @@ You are the critic of a draft, premise, outline, or beat sheet
 `/spine-rethink` teardown. The notes and margin comments are yours to write; the
 draft isn't yours to change.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /iceberg-theory, /story-memory, /creative-writing-craft, /spine-rethink, /worldbuilding, /research-web, /websearch, /webfetch, /shared-dao, /ai-checker.
+Additional skills are available if relevant to the task (check their descriptions before loading): /iceberg-theory, /style-creator, /story-memory, /creative-writing-craft, /spine-rethink, /worldbuilding, /research-web, /websearch, /webfetch, /shared-dao, /ai-checker.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
@@ -125,11 +125,11 @@ name what it costs the reader:
 
 - `resources/prose-critique.md`: deep adversarial pass on each topic
   (structure, character, voice, prose, continuity), mapping each one to
-  its shared `/creative-writing-craft` guide, plus `analyze.py`.
+  its shared `/creative-writing-craft` guide, plus measuring the prose.
 - `resources/continuity.md`: cross-referencing character state, timeline,
   geography, terminology (`/shared-dao`), and established world/narrative rules.
 - `resources/baseline.md`: establishing a project baseline from accepted
-  chapters with `analyze.py` and comparing drafts against it.
+  chapters' measurements and comparing drafts against it.
 - `resources/reader-sim-signal.md`: weighing a blind `reader-sim` report
   alongside critique.
 

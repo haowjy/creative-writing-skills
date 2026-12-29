@@ -68,14 +68,10 @@ closely, where consistency and craft slips cluster.
 
 ## Mechanical Analysis
 
-In a prose or voice pass on a chapter or longer, wherever you have a shell, run
-`analyze.py` and compare its sentence lengths,
-opener variety, dialogue ratio, repetition, and pronouns with the project's
-baseline (`resources/baseline.md`). It needs only Python 3; `<skill-folder>` is
-the `story-review` folder named when the skill loaded:
-
-```bash
-python3 <skill-folder>/resources/prose-critique/analyze.py <file.md> [window_size]
-```
+In a prose or voice pass on a chapter or longer, load `/style-creator`, measure
+the draft as its § Measuring Prose says, and compare sentence lengths, openers,
+dialogue share, nearby repetition, and pronouns with the project's baseline
+(`resources/baseline.md`). Report a count only from that measurement, never an
+estimate.
 
 Then load `/ai-checker` for a static AI-cadence check.

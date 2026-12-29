@@ -68,7 +68,8 @@ closely, where consistency and craft slips cluster.
 
 ## Mechanical Analysis
 
-In a prose or voice pass on a chapter or longer, count its sentence lengths,
-opener variety, dialogue ratio, repetition, and pronouns, with code where you
-can run it, and compare them with the project's baseline
-(`resources/baseline.md`).
+In a prose or voice pass on a chapter or longer, load `/creative-writing-skills:style-creator`, measure
+the draft as its § Measuring Prose says, and compare sentence lengths, openers,
+dialogue share, nearby repetition, and pronouns with the project's baseline
+(`resources/baseline.md`). Report a count only from that measurement, never an
+estimate.

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.15] - 2026-12-29
+
 ### Added
 
 - `style_stats.py` reads dialogue in single quotes, shows pronouns outside dialogue, gives line numbers for nearby repeats, and prints "not measured" when it can't read how dialogue is marked. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))

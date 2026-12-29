@@ -47,11 +47,12 @@ lines**):
 
 ## Multi-Voice Anti-Bleed Checks
 
-1. **Deterministic check (`scripts/style_stats.py --voices`):** on drafts with
-   ≥5 attributed lines per speaker, compare per-speaker sentence length,
-   contractions/100w, `?` %, `!` %, and signature words used over twice the
-   cast's rate. A `voice-sound-alike` warning means two speakers converged
-   across the first four numeric metrics.
+1. **Measured check:** measure the draft with its speakers compared (`SKILL.md`
+   § Measuring Prose). For each speaker named on at least 5 spoken paragraphs,
+   compare sentence length, contractions per 100 words, share of paragraphs with
+   `?` and with `!`, and words the others use less than half as often. Two
+   speakers close on the first four may have converged: read their lines side by
+   side.
 2. **Cover-the-tags test:** strip speaker names, tags, and action beats from a
    3+ speaker scene and read the spoken lines alone. Mark every line that could
    swap mouths without loss, or where every speaker becomes equally articulate
@@ -85,7 +86,6 @@ cannot settle so Draft 1, Chapter 40, and copyediting agree:
   character voice sheets (for example: *"<Character> never uses contractions —
   intentional"*, *"Retain clipped `'em` in <Character>'s dialogue"*), plus
   literal recurring phrases exempted from AI-slop checks.
-- **Measured surface baselines:** saved `scripts/style_stats.py` or
-  `/creative-writing-skills:story-review`'s `analyze.py` ranges per POV or narrative mode — label which
-  script produced each baseline and compare drafts with the same script so
-  metrics stay like-for-like. Update when new chapters are accepted.
+- **Measured surface baselines:** ranges per POV or narrative mode, saved with
+  how they were counted (`SKILL.md` § Measuring Prose) so drafts are compared
+  like-for-like. Update when new chapters are accepted.

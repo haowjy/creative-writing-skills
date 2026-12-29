@@ -46,15 +46,9 @@ go in `kb/issues/`.
    (for example: quiet, tension, dialogue/banter, interiority). Preserve
    original line breaks and punctuation; strip any outside book title or author
    name so the model copies rhythm, not source content.
-3. **Measure surface stats by counting, never by eye.** Where you can run
-   code, count on the approved chapters or samples: sentence length (mean,
-   median, spread, short/long range), paragraph length, dialogue ratio, and
-   sentence openers, plus per-speaker sentence length and contractions for
-   multi-speaker dialogue. Otherwise read rhythm and dialogue balance directly
-   from the samples. Record the numbers in `kb/styles/style-sheet.md`, with
-   how you counted, so later comparisons count the same way, to spot drift in
-   *either* direction. Never rewrite prose purely to hit a number, and never
-   paste raw stat quotas into drafting rules.
+3. **Measure the approved chapters or samples** (§ Measuring Prose), comparing
+   speakers too when several talk, and record the numbers in
+   `kb/styles/style-sheet.md` to spot drift in *either* direction.
 4. **Close-read selectively.** Open `resources/style-mechanics.md` and **pick
    only the 3–6 mechanics that genuinely distinguish this voice**. Back every
    entry with quoted lines (ideally from two or more passages), written as
@@ -85,6 +79,47 @@ For projects with 2+ distinct speaking characters, open
 `resources/voices-and-style-sheet.md` to build compact **5–8 line Character Voice
 Sheets** plus 2–3 off-plot anchor lines per speaker.
 
+## Measuring Prose
+
+Where you can run code, write some that counts, never count by eye: words,
+sentence length (mean, median, standard deviation), paragraph length, dialogue
+share of words, first words of sentences, pronouns, and words of 5+ letters
+used 3+ times within 5 paragraphs. Count by these rules:
+
+- **Each file on its own,** then add the files up. Leave a file you can't measure
+  out of the total and say so.
+- **Leave out** front matter, comments, code blocks, headings, tables, images and
+  link addresses; keep link labels.
+- **Words:** "don't" is one, "half-open" is two. "I'd" counts as "I" among
+  pronouns and first words.
+- **Sentences** end at `.`, `!`, `?` or an ellipsis, plus any closing quote, when
+  a new sentence follows, at a quote cut off by a dash when one follows, and at
+  the end of each paragraph. "Mr." doesn't end one, and `"Stop!" Hale said.` is
+  one sentence. Some ends can't be told by a rule: a name or "I" after such a
+  quote may be a tag (`"Stop!" Hale begged.`) or a new sentence (`"Stop!" Hale
+  ran.`), and a name after an initial is as unclear. Say how many there are and
+  the lowest and highest count they allow.
+- **Dialogue** is the text inside straight or curly quotes, double or single,
+  whichever that file uses for speech, when the closing quote follows
+  punctuation. Quotes inside a quote are part of it. A quote with no partner
+  counts only when the next paragraph opens with a quote, as a long speech does.
+  List the lines you weren't sure of.
+- **Speakers:** count a paragraph only when a tag that names one speaker ("Hale
+  said", "said Hale") stands next to every quote in it. "Hale's father said" and
+  "said Hale the baker" name nobody. Never guess who "he" is.
+
+Tell the author that the numbers are your own count and may be off, and that
+the full plugin, which can replace this edition in claude.ai too, measures with
+a tested script (<https://github.com/haowjy/creative-writing-skills>, "Claude.ai"
+in its install guide). Where you can't run code, or the prose isn't English, read
+rhythm and dialogue balance from the pages and say that you didn't count.
+
+Save numbers marked as your own count, with the rules above, and compare them
+only with numbers counted the same way.
+
+A number says where to reread, not what is wrong. Never rewrite prose purely to
+hit one, and never paste raw stat quotas into drafting rules.
+
 ## Calibrating Before Trusting the Guide
 
 Never validate a voice guide with an LLM *"does this sound like X?"* verdict or
@@ -95,9 +130,9 @@ Instead, test before locking the guide:
 
 1. **Draft 1–2 short test scenes on an unrelated neutral summary** (never
    continuing the author's opening lines, which inflates match through copying).
-2. **Check surface drift** by counting the same stats against the sample
-   baseline where you can run code (otherwise compare rhythm, punctuation, and register directly against the
-   sample slices), catching both overshoot into caricature and flattening into
+2. **Check surface drift** by measuring the scenes against the sample baseline
+   (§ Measuring Prose) and comparing rhythm, punctuation, and register with the
+   sample slices, catching both overshoot into caricature and flattening into
    generic prose.
 3. **Run a blind comparison with the author** on two test scenes drafted from
    the same unrelated summary — one drafted without the guide, one with it —
@@ -140,4 +175,4 @@ lines instead of regenerating the whole scene.
   filtering, duration, lexis, metaphor source domains).
 - `resources/voices-and-style-sheet.md`: Character Voice Sheet template,
   structural differentiation axes, living editorial style sheet checklist,
-  cover-the-tags check, and per-speaker collision checks.
+  cover-the-tags check, and comparing speakers by the numbers.

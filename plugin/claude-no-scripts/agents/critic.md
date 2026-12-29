@@ -15,4 +15,4 @@ draft isn't yours to change.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:iceberg-theory, /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:spine-rethink, /creative-writing-skills:worldbuilding, /creative-writing-skills:research-web, /creative-writing-skills:shared-dao.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:iceberg-theory, /creative-writing-skills:style-creator, /creative-writing-skills:story-memory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:spine-rethink, /creative-writing-skills:worldbuilding, /creative-writing-skills:research-web, /creative-writing-skills:shared-dao.

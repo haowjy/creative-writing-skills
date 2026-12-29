@@ -138,8 +138,25 @@ leaving author calls open.
 - **In Meridian Flow:** use the comment tools (never edit `.comments/` raw).
 - **Everywhere else:** write each comment as one Markdown file in a
   `.comments/` folder beside the chapter (`chapters/.comments/<slug>.md`), the
-  form Meridian Flow imports: front matter with `status: open`, `author`,
-  `created`, and the quoted words; then an `On [Chapter](../ch01.md):` line and
-  the comment. Add replies below as `> **Name** · <date>` blockquotes, and set
+  form Meridian Flow imports:
+  ```markdown
+  ---
+  status: open
+  author: <your name>
+  created: '2026-01-31T09:30:00Z'
+  quote: 'the exact words'
+  prefix: 'up to 32 characters before the quote on its line'
+  suffix: 'up to 32 characters after it on its line'
+  tags: []
+  ---
+
+  On [Chapter title](../ch01.md):
+
+  Is he too cruel here?
+  ```
+  Copy `prefix` and `suffix` exactly, spaces and markup included, so the comment
+  finds its passage when the quote appears twice; leave either out when the quote
+  starts or ends its line. In single-quoted values, write an apostrophe twice.
+  Add replies below as `> **Name** · <date>` blockquotes, and set
   `status: resolved` to resolve one. Where you can't write files, put the
   comments in your reply, each opening with its quoted words.

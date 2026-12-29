@@ -4,33 +4,25 @@ The baseline is the project's own published chapters: the prose the author has a
 
 ## Building the Baseline
 
-Run `analyze.py` against each accepted chapter, wherever the author keeps
-them, and include the baseline summary in your report rather than writing a
-file. Run it from the project, with the script's full path: `<skill-folder>`
-is the story-review folder named when the skill loaded. It needs only Python 3.
-
-```bash
-for chapter in <path-to-accepted-chapters>; do
-    echo "=== $(basename "$chapter") ==="
-    python3 <skill-folder>/resources/prose-critique/analyze.py "$chapter"
-    echo ""
-done
-```
+Load `/creative-writing-skills:style-creator` and measure the accepted chapters, wherever the author
+keeps them, as its § Measuring Prose says: all of one voice or mode in one run,
+which gives the numbers together and a line per chapter. Include the baseline
+summary in your report rather than writing a file.
 
 From the collected results, note:
 
-- **Sentence length range**: what's the typical mean and standard deviation across chapters? A chapter with mean sentence length 2 standard deviations from the project average is worth investigating.
+- **Sentence length range**: what range do the chapters' means and standard deviations cover? A chapter well outside it is worth investigating.
 - **Opener distribution**: what's the normal pronoun-start percentage? First-person chapters will naturally be higher than third-person chapters, so compare within POV type.
-- **Dialogue ratio**: what range do conversation-heavy chapters fall in vs action chapters? This gives you genre-appropriate expectations for new scenes.
+- **Dialogue share**: what range do conversation-heavy chapters fall in vs action chapters? This gives you genre-appropriate expectations for new scenes.
 - **Repetition baseline**: every author has words they lean on. The baseline tells you which repetitions are voice and which are unintentional echoes.
 
 ## Comparing a Draft
 
-Run the same script against the draft, then compare section by section against the baseline. Look for:
+Measure the draft the same way, then compare section by section against the baseline. Look for:
 
 - **Metrics that fall outside the project's established range**: these are investigation triggers, not automatic problems. A chapter that breaks pattern might be doing so intentionally (a tense scene with shorter sentences, a reflective passage with longer ones).
-- **Sudden shifts within a single document**: if the first half of a chapter has dramatically different metrics than the second half, that's worth examining. It may indicate a voice drift, especially in AI-assisted drafts where the model's tendencies gradually override the project style.
-- **POV consistency**: compare pronoun distribution within the same POV *and* narrator style. A talking or retrospective narrator uses first- and second-person pronouns differently from a non-intrusive third-person narrator; an unexplained spike inside a strictly limited chapter is what warrants checking.
+- **Sudden shifts within a single document**: if the first half of a chapter has dramatically different numbers than the second half (measure each as its own file), that's worth examining. It may indicate a voice drift, especially in AI-assisted drafts where the model's tendencies gradually override the project style.
+- **POV consistency**: compare pronouns outside quotes within the same POV *and* narrator style. A talking or retrospective narrator uses first- and second-person pronouns differently from a non-intrusive third-person narrator; an unexplained spike inside a strictly limited chapter is what warrants checking.
 
 ## What the Baseline Can't Tell You
 
@@ -40,8 +32,8 @@ The baseline captures mechanical patterns, not quality. A draft that matches eve
 
 When new chapters are accepted, include updated baseline numbers in your
 report so the session lead or `kb-lead` can update the project's style sheet
-(`kb/styles/style-sheet.md` by default) or baseline record. Label which script
-produced the baseline (`analyze.py` or `style_stats.py`) and compare drafts
-using that same script so quote, opener, and sentence counts stay like-for-like.
+(`kb/styles/style-sheet.md` by default) or baseline record. Include how they were
+counted, as `/creative-writing-skills:style-creator` § Measuring Prose says, so later drafts are compared
+like-for-like.
 
 If the project has distinct voices (different POV characters, different narrative modes), maintain separate baselines per voice/mode. Comparing a third-person chapter against first-person chapters will produce misleading deviations.
