@@ -20,9 +20,8 @@ When adapting a chapter, scene, or story concept into a visual/audio sequence:
    cut connecting logistics, choose 3–6 thumbnail-readable golden keyframes, set
    the colorscript shift, and mark where silence, foley, or a musical drop does
    the heavy lifting.
-4. **Handoff:** stop here if the author wanted a storyboard, director's brief,
-   or prose pacing diagnosis. Load `/creative-writing-skills:media-production` when ready to generate
-   or assemble assets.
+4. **Handoff:** give the author the storyboard, director's brief, or prose
+   pacing diagnosis.
 
 ## 2. Video or Images → Prose (`video → text`)
 

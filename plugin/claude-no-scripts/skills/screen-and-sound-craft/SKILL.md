@@ -1,6 +1,6 @@
 ---
 name: screen-and-sound-craft
-description: "Experimental. Load when the source or the output is a storyboard, animation, film, video, images, sound, or music: adapting prose to screen or audio, writing prose from a clip or track, or reviewing a cut or mix. Not for prose-only work. To generate media, add `/media-production`."
+description: "Experimental. Load when the source or the output is a storyboard, animation, film, video, images, sound, or music: adapting prose to screen or audio, writing prose from a clip or track, or reviewing a cut or mix. Not for prose-only work."
 ---
 
 # Screen and Sound Craft (Experimental)
@@ -11,9 +11,7 @@ layer: prose, animation, cinema, and music all turn on arrested expectation,
 contrast after a controlled hold, clear attention, and motif transformation.
 Only the physical levers of each medium differ.
 
-For tool selection, model guardrails,
-API/CLI execution, and deterministic FFmpeg/audio assembly, load
-`/creative-writing-skills:media-production`, or ask the author to start it if you can't. To check
+This edition plans and reviews; it doesn't generate images, video or sound. To check
 positions, cover, and lines of sight as a text map or flat drawing before
 anything is drawn or generated, use `/creative-writing-skills:scene-blocking`
 the same way (3D mocks need the full plugin in Claude Code).
