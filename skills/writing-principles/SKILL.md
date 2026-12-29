@@ -5,6 +5,7 @@ description: >
   (chapters, essays, articles, guides, docs): reader trust, economy, and LLM
   writing habits (defending what's already there, AI tells).
 model-invocable: false
+user-invocable: false
 metadata:
   type: principle
 ---

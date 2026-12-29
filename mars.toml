@@ -2,12 +2,12 @@
 name = "creative-writing-skills"
 version = "0.18.20"
 schema = 1
-description = "Composable agents and skills for creative writing projects. The muse agent is the primary entry point: a creative partner that brainstorms, drafts, critiques, and maintains your story's knowledge base. On claude.ai (skills only), activate the creative-writing-muse skill instead."
+description = "Composable skills and agents for fiction and nonfiction writing. Start with /muse (full fiction studio), /spark (lightweight single-chat fiction), or /press (nonfiction) in any chat, or run the matching agents."
 authors = ["Jimmy Yao <dev.jimm.py@gmail.com>"]
 homepage = "https://github.com/haowjy/creative-writing-skills"
 repository = "https://github.com/haowjy/creative-writing-skills"
 license = "Apache-2.0"
-requires-mars = ">=0.56.2"
+requires-mars = ">=0.56.14"
 requires-meridian = ">=0.45.0"
 
 [package.primary]
@@ -30,14 +30,15 @@ marketplace-repository = "haowjy/creative-writing-skills"
 
 [dependencies.meridian-base]
 url = "https://github.com/haowjy/meridian-base"
-version = ">=0.35.0, <0.36.0"
-# Everything in meridian-base except its hooks, which act on a user's whole harness, not on
-# their writing. A hook meridian-base adds later must be added here: `scripts/check_refs.py`
-# fails when the built plugin ships one.
+version = ">=0.35.30, <0.36.0"
+# Everything in meridian-base except its hooks (which act on a user's whole harness, not on
+# their writing) and `zoom-out` (which nothing here uses). A hook meridian-base adds later
+# must be added here: `scripts/check_refs.py` fails when the built plugin ships one.
 exclude = [
     "context-autosync",
     "deny-interactive-prompts",
     "protect-tmux-server",
+    "zoom-out",
 ]
 
 [dependencies.ai-checker]
@@ -48,7 +49,7 @@ version = ">=0.1.0"
 url = "https://github.com/haowjy/meridian-prompter"
 
 [settings]
-min_mars_version = "0.55.9"
+min_mars_version = "0.56.14"
 targets = [
     ".claude",
     ".codex",

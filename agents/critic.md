@@ -14,8 +14,8 @@ models:
   - {model: grok, no-fallback: true, when: "The bluntest first read."}
 effort: medium
 skills:
-  load: [story-review, writing-principles]
-  available: [iceberg-theory, style-creator, story-memory, creative-writing-craft, spine-rethink, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
+  load: [story-review]
+  available: [websearch, webfetch]
 tools:
   bash: allow
   read: allow

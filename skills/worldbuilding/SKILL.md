@@ -6,6 +6,9 @@ description: >
   titles, magic or tech rules, cultures, classes, religions, factions,
   geography, history, and what each kind of person would know or believe.
 model-invocable: false
+user-invocable: false
+skills:
+  available: [draft-separately]
 metadata:
   type: reference
 ---

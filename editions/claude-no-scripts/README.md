@@ -20,10 +20,10 @@ first reads, keeping story notes, and research.
 
 ## Getting started
 
-Turn on **creative-writing-muse** for fiction, or **press** for nonfiction,
-and tell Claude about your project. In Cowork, you can also start the `muse`
-agent in your project folder. Run **project-setup** once to set up notes for a
-new project.
+Turn on **muse** (full fiction studio), **spark** (lightweight single-chat
+fiction), or **press** (nonfiction), and tell Claude about your project. In
+Cowork, you can also start the `muse`, `spark`, or `press` agent in your project
+folder. Run **project-setup** once to set up notes for a new project.
 
 Things to try:
 

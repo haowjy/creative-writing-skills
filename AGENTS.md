@@ -12,10 +12,11 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
 
 ## Rules
 
-- **Write method into skills, not agent bodies.** `creative-writing-muse` and
-  `story-workflow` hold how `muse` works; agent bodies hold only the job,
-  boundaries, and handoff contract. Behavior trapped in an agent body never
-  reaches skill-only hosts (Claude.ai, Codex native plugin).
+- **Write method into skills, not agent bodies.** `muse`, `spark`, `press`, and
+  `story-workflow` hold how the leads work (with Mars `skills:` and `subagents:`
+  cascades pulling companions into both agents and `/skill` chats); agent bodies
+  hold only the job, boundaries, and handoff contract. Behavior trapped in an
+  agent body never reaches skill-only hosts (Claude.ai, Codex native plugin).
 - **State every method as the default way of working.** Say when in the work it
   happens ("once the author is happy with the draft"), never that it waits for a
   request ("when the brief asks", "optional", "you may"): the author doesn't know
@@ -52,8 +53,8 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   the script after every `mars build plugin`. Leave it out of a PR like the rest of `plugin/`. A PR that rewrites a passage listed in
   `editions/claude-no-scripts/edition.toml`, or names a skill it leaves out, updates that
   file; run the build to see.
-- **Take all of meridian-base except its hooks.** `exclude` on `[dependencies.meridian-base]`
-  in `mars.toml` names the hooks, which would act on a user's whole harness. When
+- **Take all of meridian-base except its hooks and `zoom-out`.** `exclude` on `[dependencies.meridian-base]`
+  in `mars.toml` names the hooks (which would act on a user's whole harness) and `zoom-out`, which nothing here uses. When
   meridian-base adds a hook, add its name there; `scripts/check_refs.py` fails if the built
   plugin ships any hook.
 - **AI checking comes from its own dependency (`ai-checker`).** Don't vendor its skill here.

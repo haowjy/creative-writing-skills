@@ -5,6 +5,9 @@ description: >
   and prose, dialogue, character psychology and non-human minds, openings and
   scenes, pacing, comedy and tone, action blocking, and genre addenda.
 model-invocable: false
+user-invocable: false
+skills:
+  available: [writing-principles, ai-checker]
 metadata:
   type: reference
 ---

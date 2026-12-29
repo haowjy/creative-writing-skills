@@ -19,7 +19,7 @@ On file-based apps with agents, `muse` runs the bundled [`clean_read.py`](../ski
 
 **Shared limitation on native plugins (Claude Code, Grok Build, OpenCode, Antigravity):** agents can bypass your app's blocks on risky shell commands such as `git reset --hard`, and blind-read isolation is prompt-only (the harness does not enforce `standing-context: false`).
 
-**Shared limitation on OpenCode and Antigravity:** OpenCode and Antigravity can start `project-setup`, `creative-writing-muse`, `writing-loop`, or `arc-loop` without you asking.
+**Shared limitation on OpenCode and Antigravity:** OpenCode and Antigravity can start `project-setup`, `writing-loop`, or `arc-loop` without you asking (because neither harness hides `model-invocable: false` skills; on Claude Code and Codex native plugins, `muse`, `spark`, and `press` stay model-loadable because their matching agents load them).
 
 ---
 
@@ -59,9 +59,9 @@ Add the skills to Claude.ai using one of these methods:
 
 **First run:** enable **`project-setup`** in **Customize** → **Skills**, type `project-setup`, and describe your project. In web chat it gives you `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project (in unified Claude Desktop with a granted local folder, it can write files directly).
 
-**Start writing:** enable **`creative-writing-muse`** (fiction) or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `creative-writing-muse` and `story-workflow`, then add `writing-principles`, `draft-separately`, `iceberg-theory`, `creative-writing-craft`, `story-planning`, `worldbuilding`, `story-review`, `style-creator` (`story-review` measures prose with its script), and `story-memory`.
+**Start writing:** enable **`spark`** (lightweight single-chat fiction), **`muse`** (full fiction workflow), or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `spark` (or `muse`) and `story-workflow`, then add `writing-principles`, `draft-separately`, `iceberg-theory`, `creative-writing-craft`, `story-planning`, `worldbuilding`, `story-review`, `style-creator`, and `story-memory`; for blind or POV-isolated passes, also upload `reader-sim` with `reader-sim-skill`, and `character-sim` with `character-sim-skill`.
 
-**Note:** In standard Claude.ai web chat (or accounts on the legacy separate Chat tab), plugin agents are ignored and chat runs skills only — open a fresh chat with `reader-sim-skill` or `character-sim-skill` enabled and paste only the clean chapter or POV notes for isolated passes. In the unified Claude Desktop experience, plugin agents and granted local folders are supported.
+**Note:** In standard Claude.ai web chat (or accounts on the legacy separate Chat tab), plugin agents are ignored and chat runs skills only — open a fresh chat with `/reader-sim` or `/character-sim` and paste only the clean chapter or POV notes for isolated passes. In the unified Claude Desktop experience, plugin agents and granted local folders are supported.
 
 ---
 
@@ -94,7 +94,7 @@ claude --agent creative-writing-skills:press   # nonfiction
 
 ## Codex, Grok Build (formerly Cursor), and OpenCode
 
-Grok Build and OpenCode load both skills and agents. Codex's native plugin loads skills only (Codex plugins don't load agents—enable `creative-writing-muse` or `press`, or install via Meridian CLI / Mars above to get `.codex/agents/`):
+Grok Build and OpenCode load both skills and agents. Codex's native plugin loads skills only (Codex plugins don't load agents—enable `/spark`, `/muse`, or `/press`, or install via Meridian CLI / Mars above to get `.codex/agents/`):
 
 ```bash
 # Codex
@@ -113,7 +113,7 @@ opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
 
 **Start writing:**
 - **Grok Build, OpenCode:** select the `muse` (or `spark` / `press`) agent in your project folder.
-- **Codex (native plugin):** enable `creative-writing-muse` (fiction) or `press` (nonfiction), or install via Meridian CLI above to get `.codex/agents/`.
+- **Codex (native plugin):** enable `/spark` or `/muse` (fiction) or `/press` (nonfiction), or install via Meridian CLI above to get `.codex/agents/`.
 
 ---
 

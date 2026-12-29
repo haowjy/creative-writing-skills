@@ -5,6 +5,10 @@ description: >
   entire multi-chapter arc or book autonomously after upfront grilling and a
   Chapter 1 voice pilot.
 model-invocable: false
+skills:
+  load: [draft-separately, iceberg-theory]
+  available: [story-workflow, swarm, grill, atlas, worldbuilding, story-memory, creative-research]
+subagents: [brainstormer, character-sim, web-researcher, kb-lead, writer, critic, reader-sim]
 metadata:
   type: mode-shift
 ---
@@ -27,8 +31,7 @@ First ask the author, in one message, for what is already fixed, the two
 `/worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
 you propose (including background `kb-lead` passes at natural breaks).
 
-Once confirmed, **load `/swarm`** (following `/story-workflow`'s fiction swarm
-strategies, except that the `/grill` below is its final check) and fan out
+Once confirmed, **load `/swarm`** (following `/muse` `resources/swarm-strategies.md`, except that the `/grill` below is its final check) and fan out
 parallel workers on distinct open angles:
 
 - Contrasting arc shapes and endings (`brainstormer`, explicitly banning the

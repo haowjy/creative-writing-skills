@@ -282,9 +282,9 @@ new = '''
 file = "skills/press/SKILL.md"
 why = "the ai-checker skill is left out"
 old = '''
-Reads), and run `/creative-writing-skills:ai-checker`. Leave prior scores, your defense of the piece,'''
+Clean Reads), and run `/creative-writing-skills:ai-checker`. Leave prior scores, your defense of the'''
 new = '''
-Reads). Leave prior scores, your defense of the piece,'''
+Clean Reads). Leave prior scores, your defense of the'''
 
 [[replace]]
 file = "skills/story-memory/resources/story-context.md"
@@ -531,14 +531,6 @@ old = '''
 new = '''
 
   to pull relevant prior notes.'''
-
-[[replace]]
-file = "skills/zoom-out/SKILL.md"
-why = "session-miner doesn't ship: directory policy 1G"
-old = '''
-Spawn `session-miner` when no doc says why the area is shaped this way.'''
-new = '''
-Ask the user when no doc says why the area is shaped this way.'''
 
 [[replace]]
 file = "skills/first-principles/SKILL.md"

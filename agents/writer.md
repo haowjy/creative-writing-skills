@@ -18,7 +18,7 @@ models:
   - {model: fable, effort: high, no-fallback: true, when: "Dark, noir or horror scenes, when the author asks for it."}
 skills:
   load: [iceberg-theory, creative-writing-craft, writing-principles]
-  available: [story-memory, ai-checker]
+  available: [story-memory]
 tools:
   bash: allow
   write: allow

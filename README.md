@@ -21,11 +21,11 @@ Creative Writing Skills fixes that by giving each job its own clean context and 
 
 This package ships **both specialist agents and craft skills**:
 
-1. **Start an agent** — **`muse`** for fiction (delegates drafting and reviews to specialist agents), **`spark`** to draft inline in the same chat, or **`press`** for nonfiction. *(On skill-only hosts like Claude.ai web chat or Codex's native plugin, enable the `creative-writing-muse` or `press` skill instead.)*
-2. **Work normally** — brainstorm, outline, draft, and revise in conversation. `muse` loads the right craft skills automatically, keeps its revisions in a separate draft until you say yes, and updates your `kb/` notes as chapters finish.
-3. **Call specialist skills as needed** — ask by name for `/style-creator` (voice guides from your samples), `/reader-sim` (blind first-time reader), or `/writing-loop` (review-and-repair pass), plus others below.
+1. **Start with a skill** — **`/muse`** for a full multi-agent fiction studio (delegates drafting and checks to specialist agents), **`/spark`** for lightweight single-chat fiction (no subagent spawning), or **`/press`** for nonfiction. *(Where your host supports dedicated agents — Meridian CLI, Meridian Flow, Claude Code, Antigravity, Grok Build, OpenCode — you can also start the matching `muse`, `spark`, or `press` agent directly.)*
+2. **Work normally** — brainstorm, outline, draft, and revise in conversation. `/muse`, `/spark`, and `/press` pull in the right craft skills automatically, keep revisions in a separate draft until you say yes, and update your `kb/` notes as chapters finish.
+3. **Call writer tools as needed** — `/project-setup` (one-time onboarding), `/style-creator` (voice guides from your samples), `/reader-sim` (blind first-time reader), `/critic` (editorial/craft review), `/character-sim` (POV character conversation/check), or `/writing-loop` (autonomous review-and-repair loop).
 
-*(On skill-only hosts, open a fresh chat with `reader-sim-skill` or `character-sim-skill` enabled and paste only the clean chapter or POV notes so the reviewer sees only what you paste.)*
+*(On skill-only hosts, open a fresh chat with `/reader-sim` or `/character-sim` and paste only the clean chapter or POV notes so the reviewer sees only what you paste.)*
 
 **Under the hood:** each agent is a wall around what it may read — see **[What the agents and skills do under the hood](docs/how-it-works.md)** for isolation mechanics, review loops, and the agent diagram.
 
@@ -82,7 +82,7 @@ From [`examples/we-killed-the-dragon/kb/styles/voice.md`](examples/we-killed-the
 
 | If you use... | What you get | Go to |
 |---|---|---|
-| **Claude.ai** *(no terminal, no coding)* | Craft skills, voice guides, and continuity checklists *(unified Claude Desktop runs specialist agents and writes to granted folders; web chat is skills-only — open a fresh chat with `reader-sim-skill` or `character-sim-skill` for blind passes)* | [Claude.ai](#claudeai) |
+| **Claude.ai** *(no terminal, no coding)* | Craft skills, voice guides, and continuity checklists *(unified Claude Desktop runs specialist agents and writes to granted folders; web chat is skills-only — use `/spark` or `/press`, and open a fresh chat with `/reader-sim` or `/character-sim` for blind passes)* | [Claude.ai](#claudeai) |
 | **Claude Code, Grok Build (formerly Cursor), OpenCode, Antigravity** | Native plugin inside the app you already use: specialist agents + project files on disk | [Native plugins](#native-plugins) |
 | **Codex** | Native plugin loads skills + files on disk *(Codex plugins don't load agents — use Meridian CLI below to run specialist agents in Codex)* | [Native plugins](#native-plugins) |
 | **Meridian CLI** *(wraps your agentic coding tools)* | Everything above (including specialist agents in Codex), plus: **replaces the coding system prompt for that session** (leaving your coding setup untouched), **enforces blind-read context isolation** at the harness level (`standing-context: false` keeps project instructions and goals out of blind reads), and lets you **mix models across roles** (e.g., draft with Claude Code, critique with Codex, route helpers to cheaper models) | [Meridian CLI](#meridian-cli) |
@@ -154,7 +154,7 @@ Start with **`muse`** for fiction (`spark` to draft inline in the same chat, `pr
 - **Claude Code:** `claude --agent creative-writing-skills:muse` (replace `muse` with `spark` or `press`)
 - **Antigravity:** `agy --agent muse` (or `spark` / `press`)
 - **Grok Build, OpenCode:** start a session and select the `muse` (or `spark` / `press`) agent
-- **Claude.ai web chat, Codex (native plugin):** enable **`creative-writing-muse`** for fiction or **`press`** for nonfiction
+- **Claude.ai web chat, Codex (native plugin):** enable **`/spark`** (lightweight single-chat fiction), **`/muse`** (fiction), or **`/press`** (nonfiction)
 
 Try one of these as your first message:
 
@@ -173,8 +173,8 @@ Try one of these as your first message:
 | **`style-creator`** | Builds narrator voice guides, character voice sheets, and a separate editorial style sheet from your prose samples | *"Run `/style-creator` on chapters 1–2 and my edits"* |
 | **`reader-sim`** | Prepares a clean copy and spawns a blind first-time reader reaction, moment by moment, without craft advice | *"Run `/reader-sim` on chapter 4 as a serial reader"* |
 | **`character-sim`** | Prepares POV-safe context and spawns an in-character chat, or checks a draft for out-of-character moments and leaked secrets | *"Run `/character-sim` — let me talk to [character] right after [scene]"* |
+| **`critic`** | Runs an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Run `/critic` on chapter 4"* |
 | **`writing-loop`** | Runs draft → blind read → critique → repair in a separate draft, stopping when the remaining decisions are about taste, voice, or direction | *"Run `/writing-loop` on chapter 5"* |
-| **`spine-rethink`** | Rebuilds a flat premise or arc from 2–3 genuinely different foundations | *"Chapter 3 still feels flat after two revisions — run `/spine-rethink`"* |
 | **`atlas`** | Generates a clickable HTML map of your cast, factions, timelines, or arcs | *"Build a story atlas of chapters 1–6"* |
 
 See **[docs/skills.md](docs/skills.md)** for all agents, craft and general skills, experimental skills, and the suggested project layout.

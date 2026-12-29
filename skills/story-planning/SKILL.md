@@ -5,6 +5,10 @@ description: >
   before prose: creative direction, brainstorming, outlining, and story
   architecture.
 model-invocable: false
+user-invocable: false
+skills:
+  available: [brainstorm, grill, worldbuilding, creative-research, creative-writing-craft, writing-principles, iceberg-theory, story-memory, md-validation]
+subagents: [brainstormer, character-sim, web-researcher, subagent]
 metadata:
   type: mode-shift
 ---

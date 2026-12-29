@@ -9,7 +9,7 @@ Available on Meridian CLI, Claude Code, Grok Build (formerly Cursor), OpenCode, 
 | Agent | Role |
 |---|---|
 | **muse** | Creative lead for fiction: shapes direction with you, hands drafting and redrafting to `writer`, spawns separate `reader-sim`, `critic`, and `character-sim` passes, and brings you the synthesis |
-| **spark** | Solo-drafting fiction partner: plans, matches your voice, and drafts inline while spawning independent checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and new `writer` redrafts that don't see the old prose) |
+| **spark** | Lightweight single-chat fiction partner: plans, grounds, drafts, revises, and checks prose inline in one session without spawning subagents |
 | **press** | Nonfiction partner for articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces: matches who the piece is for and its form, vets sources with saved notes, runs fresh-eyes checks on full drafts, and drafts or revises in your voice |
 | **writer** | Drafts or revises prose in a dedicated session (fresh draft, revision, cold redraft from premise without seeing old prose, bridge between scenes, alternate take, or line polish) |
 | **critic** | Reviews a draft, premise, outline, or beat sheet across structure, character, voice, prose, continuity, and facts, with notes and margin comments; can be narrowed to one topic or edit level (developmental, line, copy, proof) |
@@ -32,31 +32,41 @@ Four general-purpose helpers ship alongside the writing agents on those hosts:
 
 ## Skills
 
-Each lead (`muse` / `creative-writing-muse`, `spark`, `press`) exists as an agent on agent-capable hosts and as a skill on Claude.ai and Codex's native plugin — use the one your host supports. Skills marked *user-invoked* won't start automatically (except on OpenCode and Antigravity; see [docs/install.md](install.md)): invoke them with `/<name>` on CLI hosts, or enable them in **Customize** → **Skills** on Claude.ai.
+Start from the three front-door skills (**`/muse`**, **`/spark`**, **`/press`**) — each pulls in its craft, workflow, and memory companions automatically via Mars cascading skills. Internal craft, workflow, and worker skills set `user-invocable: false` so they stay off the `/` menu on Claude Code, Antigravity, and Meridian Flow (Codex, OpenCode, and Pi ignore `user-invocable: false` and still list them).
+
+### Entry-point skills & writer tools (user-invoked)
 
 | Skill | Purpose |
 |---|---|
-| **creative-writing-muse** | *(User-invoked)* Fiction lead method for `muse` (falls back to single-chat drafting on skill-only hosts) |
-| **spark** | Solo-drafting fiction method for `spark` |
-| **press** | Nonfiction partner method and craft across forms (reader jobs, craft levers, vetted sources, nonfiction AI tells, structure-first revision, fresh-eyes checks) |
-| **project-setup** | *(User-invoked)* One-time guided setup: interviews you, collects writing samples, and creates `AGENTS.md`, the `kb/` layout, and style files |
+| **muse** | Full multi-agent fiction studio: delegates drafting to `writer`, spawns proactive `reader-sim`, `critic`, `character-sim`, `web-researcher`, and `kb-lead` passes, and cascades `/story-workflow`, `/draft-separately`, and `/iceberg-theory` |
+| **spark** | Lightweight single-chat fiction partner: plans, drafts, revises, and checks inline in one session without spawning subagents |
+| **press** | Nonfiction partner across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks |
+| **project-setup** | One-time guided setup: interviews you, collects writing samples, and creates `AGENTS.md`, the `kb/` layout, and style files |
 | **style-creator** | Builds and calibrates narrator voice guides (`kb/styles/<voice>.md`), per-character voice sheets (`kb/styles/characters/<name>.md`), and a separate editorial style sheet (`kb/styles/style-sheet.md`) from author-approved samples, with an optional local cadence/repetition stats script *(needs a shell)* |
-| **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, drafting modes, POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
+| **reader-sim** | Runs a blind first-time reader pass: prepares a clean prose copy and spawns `reader-sim` (or runs `/reader-sim-skill` directly in a clean fresh chat on skills-only hosts) |
+| **critic** | Runs an editorial and craft critique across structure, character, voice, prose, continuity, and facts (spawns `critic`, or hands a bundle to a fresh chat on skills-only hosts) |
+| **character-sim** | Runs a POV-scoped character conversation or post-draft voice/agency check (spawns `character-sim`, or runs `/character-sim-skill` directly in a fresh POV-safe chat on skills-only hosts) |
+| **writing-loop** | Runs draft → blind read → critique → repair in a separate draft on any writing artifact, stopping when the remaining decisions are about taste, voice, or direction |
+
+### Internal craft, workflow & worker skills (loaded automatically)
+
+These skills set `user-invocable: false` (hidden from the `/` menu on Claude Code, Antigravity, and Meridian Flow) and load automatically when `/muse`, `/spark`, `/press`, or a specialist agent needs them:
+
+| Skill | Purpose |
+|---|---|
+| **story-workflow** | Shared fiction lifecycle: direction, grounding research, outlining, drafting, independent checks, stuck-loop moves, and keeping `kb/` in step |
+| **draft-separately** | Puts agent-written work in a separate draft until you say yes, while changes you explicitly ask for go straight in |
+| **iceberg-theory** | Beat-level inline HTML comments, cross-file entity links (stripped on blind reads), `.context/` working notes, clean-read copies, and margin comments |
+| **story-memory** | Context scoping, fact extraction, reference writing, `kb/` layout, and persistent issue tracking |
 | **writing-principles** | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction |
+| **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, drafting modes, POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before drafting |
 | **worldbuilding** | World design, cultural/socioeconomic defaults, how much lore to explain on the page, who-knows-what boundaries, consequence tests, and offstage faction moves |
 | **story-review** | Review method: editorial review, developmental/line/copy/proof edit levels, focused craft critique, continuity, baseline metrics, and reader-signal synthesis |
 | **spine-rethink** | Rebuilds a flat or heavily patched premise, arc, or chapter from the ground up: audits the whole draft with a fresh `critic` and blind `reader-sim`, separates what the author wants to keep from inherited fixes, and proposes 2–3 different foundations |
-| **draft-separately** | Puts agent-written work in a separate draft until you say yes, while changes you explicitly ask for go straight in |
-| **iceberg-theory** | Beat-level inline HTML comments, cross-file entity links (stripped on blind reads), `.context/` working notes, clean-read copies, and margin comments |
-| **story-memory** | Context scoping, fact extraction, reference writing, `kb/` layout, and persistent issue tracking |
-| **story-workflow** | Shared story lifecycle: direction, drafting, proactive blind/critic/character checks, keeping `kb/` in step, and handing off to `/writing-loop`, `/arc-loop`, or `/swarm` |
-| **writing-loop** | *(User-invoked)* Runs draft → blind read → critique → repair in a separate draft on any writing artifact, stopping when the remaining decisions are about taste, voice, or direction |
-| **reader-sim** | *(User-invoked)* Mode-shift launcher: prepares a clean prose copy and spawns a blind `reader-sim` agent (or hands you a clean bundle for a fresh chat on skill-only hosts) |
-| **reader-sim-skill** | Blind first-time reader worker method (loaded by `reader-sim` or enabled in a fresh skill-only chat; includes built-in fiction and nonfiction persona lists) |
-| **character-sim** | *(User-invoked)* Mode-shift launcher: prepares POV-safe context and spawns `character-sim` (or hands you a POV-safe bundle for a fresh chat on skill-only hosts) |
-| **character-sim-skill** | POV-scoped in-character voice discovery, relationship testing, and post-draft voice/agency/memory check method (loaded by `character-sim` or enabled in a fresh skill-only chat) |
 | **creative-research** | Grounding and inspiration research: checks prior notes first, mines real-world history, primary sources, domain mechanics, and comparable works, synthesizes what to borrow or avoid, and saves research separately from story canon |
+| **reader-sim-skill** | Blind first-time reader worker method (loaded by `reader-sim` and by `/reader-sim` in fresh skills-only chats) |
+| **character-sim-skill** | POV-scoped voice/agency worker method (loaded by `character-sim` and by `/character-sim` in fresh skills-only chats) |
 | **llm-writing** | Plain words and reader-first discipline for notes, briefs, and reports; strips default LLM phrasing |
 | **shared-dao** | Shared vocabulary (one canonical name per concept): canonical story terms, aliases, and ambiguity resolution |
 

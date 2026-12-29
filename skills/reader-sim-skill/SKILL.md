@@ -1,11 +1,12 @@
 ---
 name: reader-sim-skill
 description: >
-  Worker method for `reader-sim` (or a fresh skills-only chat): blind first read
-  of a fiction or nonfiction draft, premise, outline, or beat sheet strictly as
-  a specified reader persona, reporting moment by moment what worked and what
-  didn't.
+  Worker method for the `reader-sim` agent, or for `/reader-sim` in a fresh
+  chat without subagents: blind first read of a fiction or nonfiction draft,
+  premise, outline, or beat sheet strictly as a specified reader persona,
+  reporting moment by moment what worked and what didn't.
 model-invocable: false
+user-invocable: false
 metadata:
   type: mode-shift
 ---
