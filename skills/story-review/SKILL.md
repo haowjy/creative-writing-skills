@@ -105,10 +105,10 @@ name what it costs the reader:
 
 - `resources/prose-critique.md`: deep adversarial pass on each topic
   (structure, character, voice, prose, continuity), mapping each one to
-  its shared `/creative-writing-craft` guide, plus `analyze.py`.
+  its shared `/creative-writing-craft` guide, plus measuring the prose.
 - `resources/continuity.md`: cross-referencing character state, timeline,
   geography, terminology (`/shared-dao`), and established world/narrative rules.
 - `resources/baseline.md`: establishing a project baseline from accepted
-  chapters with `analyze.py` and comparing drafts against it.
+  chapters' measurements and comparing drafts against it.
 - `resources/reader-sim-signal.md`: weighing a blind `reader-sim` report
   alongside critique.

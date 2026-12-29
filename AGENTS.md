@@ -7,7 +7,7 @@ reader simulation, character simulation, research, and KB capture. The same
 source ships via **Mars** (Meridian's package/build manager) to meridian-cli
 and Meridian Flow, as plugins for Claude Code, Codex, Cursor, OpenCode,
 Grok, and Antigravity, as Claude.ai `.skill` zips on each GitHub Release, and as a
-text-only edition (`plugin/claude-ai/`) in Claude's plugin directory.
+no-scripts edition (`plugin/claude-no-scripts/`) in Claude's plugin directory.
 Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's plugin registers agents via `index.mjs`; Codex gets `.codex/agents/` via Mars).
 
 ## Rules
@@ -40,17 +40,17 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   prose`, which strips inline comments and internal KB links from chapters, outlines and
   pitches. `critic` keeps both defaults so it sees iceberg outlines, fragile-line guards,
   and intent vs. execution. Mars writes neither key into CLI harness files or plugins.
-- **`plugin/` (except `claude-ai/`) and the root catalogs are Mars output.** `meridian mars build plugin`
+- **`plugin/` (except `claude-no-scripts/`) and the root catalogs are Mars output.** `meridian mars build plugin`
   writes `plugin/`, `.claude-plugin/`, `.cursor-plugin/` and `package.json` from the
   source and the published dependency graph. `mars version` rebuilds and commits them, so
   between releases they hold the last release; leave them out of a PR, whose CI checks a
   fresh build. The release fails if they differ from what the Mars version recorded in
   `plugin/.mars-plugin.json` builds.
-- **`plugin/claude-ai/` is the text-only edition for Claude's plugin directory,** built by
-  `scripts/build_claude_ai.py` from `plugin/claude` and `editions/claude-ai/`
-  (`editions/claude-ai/AGENTS.md`). Mars replaces all of `plugin/` and deletes it, so run
+- **`plugin/claude-no-scripts/` is the no-scripts edition for Claude's plugin directory,** built by
+  `scripts/build_claude_no_scripts.py` from `plugin/claude` and `editions/claude-no-scripts/`
+  (`editions/claude-no-scripts/AGENTS.md`). Mars replaces all of `plugin/` and deletes it, so run
   the script after every `mars build plugin`. Leave it out of a PR like the rest of `plugin/`. A PR that rewrites a passage listed in
-  `editions/claude-ai/edition.toml`, or names a skill it leaves out, updates that
+  `editions/claude-no-scripts/edition.toml`, or names a skill it leaves out, updates that
   file; run the build to see.
 - **Take all of meridian-base except its hooks.** `exclude` on `[dependencies.meridian-base]`
   in `mars.toml` names the hooks, which would act on a user's whole harness. When
@@ -93,8 +93,8 @@ claude plugins validate plugin/claude              # plugin manifest and compone
 claude plugins validate .claude-plugin/marketplace.json
 python3 scripts/create_skill_zips.py               # Claude.ai zips/*.skill (CI does this on release)
 python3 scripts/create_plugin_zip.py               # single zips/creative-writing-skills-plugin.zip (CI does this on release)
-python3 scripts/build_claude_ai.py                 # then plugin/claude-ai/, which Mars just deleted; fails on a directory rule
-claude plugins validate plugin/claude-ai --profile directory --strict
+python3 scripts/build_claude_no_scripts.py         # then plugin/claude-no-scripts/, which Mars just deleted; fails on a directory rule
+claude plugins validate plugin/claude-no-scripts --profile directory --strict
 ```
 
 Release:
@@ -102,7 +102,7 @@ Release:
 ```bash
 python3 ../meridian-base/.github/scripts/compile_changelog.py   # write [Unreleased] from the merged PRs
 meridian -C "$PWD" mars version patch --no-tag                  # bump, rebuild plugin/, commit
-python3 scripts/build_claude_ai.py && git add plugin/claude-ai && git commit --amend --no-edit
+python3 scripts/build_claude_no_scripts.py && git add plugin/claude-no-scripts && git commit --amend --no-edit
 git push                                                        # CI checks both, tags, releases
 ```
 
@@ -117,8 +117,8 @@ Compile the changelog from the merged PRs with meridian-base's
 the scope warrants it; `-C "$PWD"` targets this package directory when running
 from another workspace). It promotes `[Unreleased]`, rebuilds `plugin/` so the
 marketplace `ref` names the new version, commits, and makes no tag. Then build
-`plugin/claude-ai/`, which that rebuild deleted, amend the release commit, and push: `mars version` can't
-build it, and `--push` would publish a release without `plugin/claude-ai/`, which
+`plugin/claude-no-scripts/`, which that rebuild deleted, amend the release commit, and push: `mars version` can't
+build it, and `--push` would publish a release without `plugin/claude-no-scripts/`, which
 the release's checks refuse. When bumping `meridian-base` across a minor version, release the
 dev-tool dependency `meridian-prompter` (listed under `[local-dependencies]` in
 `mars.toml`) first via its own `mars version` release if it pins an older

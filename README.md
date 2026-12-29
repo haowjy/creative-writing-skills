@@ -89,7 +89,7 @@ From [`examples/we-killed-the-dragon/kb/styles/voice.md`](examples/we-killed-the
 
 #### Claude.ai
 
-In the sidebar: **Customize** → **Plugins** (or **Plugins**) → **Add** → **Add marketplace** → **Add from a repository**, enter `haowjy/creative-writing-skills`, click **Sync**, then install the **creative-writing-skills** plugin. *(Or **Add** → **Upload plugin** with the zip from [Releases](https://github.com/haowjy/creative-writing-skills/releases/latest).)*
+In the sidebar: **Customize** → **Plugins** (or **Plugins**) → **Add** → **Add marketplace** → **Add from a repository**, enter `haowjy/creative-writing-skills`, click **Sync**, then install the **creative-writing-skills** plugin. It needs no folder path, and you get the full plugin. *(Or **Add** → **Upload plugin** with a zip from [Releases](https://github.com/haowjy/creative-writing-skills/releases/latest): pick `creative-writing-skills-plugin.zip`, not GitHub's "Source code" zip or **Download ZIP**, which hold the whole repository and aren't packaged as a plugin to upload.)*
 
 #### Native plugins
 

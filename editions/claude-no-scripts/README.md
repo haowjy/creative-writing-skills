@@ -38,12 +38,21 @@ Things to try:
 - "What did a 1920s lighthouse keeper's day actually look like? I need details
   for a scene."
 
-## Claude Code
+## The full plugin
 
-This is the text-only edition for Claude chat and Cowork. Claude Code users
-should install the full plugin, which adds programs for syncing to Google
-Docs, checking prose for AI patterns, web fetching and search, clean reads,
-and scene mockups:
+This edition has no scripts, because Claude's directory takes them only from
+verified publishers. The full plugin adds them, among them one that measures
+sentence length, dialogue, repetition and how your characters speak. In this
+edition Claude counts for itself. Install the full plugin instead of this
+edition, not beside it.
+
+**In claude.ai:** open **Customize**, then **Plugins**, choose **Add**, and
+either add `haowjy/creative-writing-skills` as a marketplace from a repository or
+upload `creative-writing-skills-plugin.zip` from the
+[latest release](https://github.com/haowjy/creative-writing-skills/releases/latest).
+
+**In Claude Code**, it also syncs to Google Docs, checks prose for AI patterns,
+and builds scene mockups:
 
 ```text
 /plugin marketplace add haowjy/creative-writing-skills

@@ -53,16 +53,9 @@ go in `kb/issues/`.
    (for example: quiet, tension, dialogue/banter, interiority). Preserve
    original line breaks and punctuation; strip any outside book title or author
    name so the model copies rhythm, not source content.
-3. **Measure surface stats by script, never by eye.** For English or
-   Latin-script prose with double-quoted dialogue, wherever a shell is
-   available, run `scripts/style_stats.py` from this skill's folder on the
-   approved chapters or samples (`python3 <skill-folder>/scripts/style_stats.py
-   <files...>` — add `--voices` for multi-speaker dialogue). On CJK or
-   single-quoted manuscripts, read rhythm and dialogue balance directly from
-   the samples. Record the numbers in `kb/styles/style-sheet.md` (labeled
-   `style_stats.py`, so later comparisons run the same script) to spot drift in
-   *either* direction. Never rewrite prose purely to hit a number, and never
-   paste raw stat quotas into drafting rules.
+3. **Measure the approved chapters or samples** (§ Measuring Prose), comparing
+   speakers too when several talk, and record the numbers in
+   `kb/styles/style-sheet.md` to spot drift in *either* direction.
 4. **Close-read selectively.** Open `resources/style-mechanics.md` and **pick
    only the 3–6 mechanics that genuinely distinguish this voice**. Back every
    entry with quoted lines (ideally from two or more passages), written as
@@ -93,6 +86,31 @@ For projects with 2+ distinct speaking characters, open
 `resources/voices-and-style-sheet.md` to build compact **5–8 line Character Voice
 Sheets** plus 2–3 off-plot anchor lines per speaker.
 
+## Measuring Prose
+
+Count by script, never by eye. Wherever there is a shell (`<skill-folder>` is
+this skill's folder; it needs only Python 3):
+
+```bash
+python3 <skill-folder>/scripts/style_stats.py <files...>            # several files also get a line each
+python3 <skill-folder>/scripts/style_stats.py --voices <files...>   # also compares the speakers
+```
+
+It reads English prose in Markdown, inline comments and all, with dialogue in
+double or single quotes; `-h` lists its counting rules. Where it prints `not
+measured` or `Check:`, pass that on with the numbers and judge that part by
+reading, never with a figure of your own. `--voices` counts a paragraph only when
+a tag naming the speaker stands next to every quote in it, often under a quarter
+of the dialogue. With no shell, or in another language, read rhythm and dialogue
+balance from the pages and say that you didn't count.
+
+Save numbers with the `rules` number the script prints on its first line. Before
+comparing with a saved baseline that has a different rules number or none,
+measure its chapters again.
+
+A number says where to reread, not what is wrong. Never rewrite prose purely to
+hit one, and never paste raw stat quotas into drafting rules.
+
 ## Calibrating Before Trusting the Guide
 
 Never validate a voice guide with an LLM *"does this sound like X?"* verdict or
@@ -103,10 +121,9 @@ Instead, test before locking the guide:
 
 1. **Draft 1–2 short test scenes on an unrelated neutral summary** (never
    continuing the author's opening lines, which inflates match through copying).
-2. **Check surface drift** with `scripts/style_stats.py` against the sample
-   baseline where a shell is available and the script fits the manuscript
-   (otherwise compare rhythm, punctuation, and register directly against the
-   sample slices), catching both overshoot into caricature and flattening into
+2. **Check surface drift** by measuring the scenes against the sample baseline
+   (§ Measuring Prose) and comparing rhythm, punctuation, and register with the
+   sample slices, catching both overshoot into caricature and flattening into
    generic prose.
 3. **Run a blind comparison with the author** on two test scenes drafted from
    the same unrelated summary — one drafted without the guide, one with it —
@@ -149,7 +166,4 @@ lines instead of regenerating the whole scene.
   filtering, duration, lexis, metaphor source domains).
 - `resources/voices-and-style-sheet.md`: Character Voice Sheet template,
   structural differentiation axes, living editorial style sheet checklist,
-  cover-the-tags check, and `style_stats.py --voices` collision warnings.
-- `scripts/style_stats.py`: deterministic Python 3 (stdlib-only) analyzer for
-  surface prose stats and `--voices` per-speaker dialogue metrics (English /
-  Latin-script double-quoted prose).
+  cover-the-tags check, and comparing speakers by the numbers.
