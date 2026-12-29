@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- the edition in Claude's plugin directory no longer includes `media-production`, because the directory doesn't allow AI image, video or audio generation. The full plugin keeps it. ([#28](https://github.com/haowjy/creative-writing-skills/pull/28))
+
 ## [0.18.17] - 2026-12-29
 
 ### Changed
