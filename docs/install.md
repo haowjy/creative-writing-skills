@@ -54,7 +54,7 @@ model = "sonnet"
 Add the skills to Claude.ai using one of these methods:
 
 - **Add the marketplace:** in the sidebar, **Customize** → **Plugins** (or **Plugins**) → **Add** → **Add marketplace** → **Add from a repository**, enter `haowjy/creative-writing-skills`, click **Sync**, then install the **creative-writing-skills** plugin. It needs no folder path, and you get the full plugin.
-- **Upload one plugin zip:** from the [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest), pick `creative-writing-skills-plugin.zip`, not GitHub's "Source code" zip or **Download ZIP**, which hold unbuilt sources and miss the skills that come from other packages. Then **Customize** → **Plugins** → **Add** → **Upload plugin**.
+- **Upload one plugin zip:** from the [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest), pick `creative-writing-skills-plugin.zip`, not GitHub's "Source code" zip or **Download ZIP**, which hold the whole repository and aren't packaged as a plugin to upload. Then **Customize** → **Plugins** → **Add** → **Upload plugin**.
 - **Upload individual skills:** download the `.skill` files from the same release (see the recommended starter list under **Start writing** below), then **Customize** → **Skills** → **Add** → **Upload skill** for each one.
 
 **First run:** enable **`project-setup`** in **Customize** → **Skills**, type `project-setup`, and describe your project. In web chat it gives you `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project (in unified Claude Desktop with a granted local folder, it can write files directly).

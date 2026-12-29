@@ -14,14 +14,20 @@ Counting rules:
   leading [Notes](...) line, link addresses. Link labels count.
 - Words: "don't" is one word, "half-open" is two, a number is one.
 - A sentence ends at . ! ? or an ellipsis, plus any closing quotes, when a new
-  sentence follows, and at the end of every paragraph. Titles and initials
-  ("Mr. Hale", "J. R. Hale") don't end one. "Stop!" Hale said. is one sentence.
+  sentence follows, at a quote cut off by a dash when one follows, and at the end
+  of every paragraph. Titles ("Mr. Hale") don't end one. "Stop!" Hale said. is
+  one sentence; a thought in italics, *Stop!* Hale thought. is two.
+- Some ends can't be told: "Stop!" Hale begged. is one sentence and "Stop!" Hale
+  ran. is two. After such a quote, a name and a speech verb go on the sentence
+  and any other name starts one; an initial ("plan B. Hale ran") doesn't end one.
+  The report counts these places and gives the range they leave open.
 - Dialogue is text in double or single quotes, whichever the file uses more for
   speech, whose closing quote follows punctuation or comes before a dash. Quotes
   inside a quote are part of it. Other quoted titles and phrases are not dialogue.
 - --voices counts a paragraph only when a tag that names one speaker ("Hale
-  said", "said Hale", "I said") stands next to every quote in it. It never works
-  out who "he" is or who speaks an untagged line.
+  said", "said Hale", "I said") stands next to every quote in it. "Hale's father
+  said" and "said Hale the baker" name nobody. It never works out who "he" is or
+  who speaks an untagged line.
 
 When it can't read something, it prints "not measured". A "Check:" line gives
 the lines it may have read wrong.
@@ -134,7 +140,7 @@ ABBREVIATION_END_RE = re.compile(r"\b(?:etc|vs|approx|vol|ch|inc|ltd|co|dept|a\.
 NEVER_LAST_RE = re.compile(r"\b(?:e\.g|i\.e|cf)$", re.IGNORECASE)
 INITIAL_END_RE = re.compile(r"(?:^|[^\w'’])(?:[A-HJ-Z]|(?:[A-Z]\.)+[A-Z])$")
 SENTENCE_END_RE = re.compile(
-    r"(?P<mark>[.!?…]+(?: \.)*)(?P<close>[\"”'’)\]]*)\s+(?=[\"“'‘’(\[—–]*(?P<next>\w))"
+    r"(?P<mark>[.!?…]+(?: \.)*|[—–-]+(?=[\"”'’]))(?P<close>[\"”'’)\]]*)\s+(?=[\"“'‘’(\[—–]*(?P<next>\w))"
 )
 
 SPEECH_VERBS = (
@@ -152,16 +158,16 @@ SPEAKER = (
     rf"(?:I|[Hh]e|[Ss]he|[Tt]hey|[Ww]e|[Yy]ou|[Ii]t|{NAME}|"
     r"(?:[Tt]he|[Aa]n?|[Mm]y|[Hh]is|[Hh]er|[Tt]heir|[Oo]ur|[Yy]our)\s+[\w-]+(?:\s[\w-]+)?)"
 )
-SPEAKER_VERB = rf"\s+(?:\w+ly\s+)?(?:{SPEECH_VERBS})\b(?!\s+nothing\b)"
+SUBJECT_VERB = rf"({SPEAKER})\s+(?:{SPEECH_VERBS})\b(?!\s+nothing\b)"
 TAG_AFTER_RE = re.compile(
-    rf"\s*[—–]?\s*(?:({SPEAKER}){SPEAKER_VERB}"
-    rf"|(?:{SPEECH_VERBS})\s+({SPEAKER})\b(?!['’]s|,?[ -][A-Z]|,?\s+and\b))"
+    rf"\s*[—–]?\s*(?:{SUBJECT_VERB}"
+    rf"|(?:{SPEECH_VERBS})\s+({SPEAKER})(?=\s*(?:[.,:;!?—–]|$))(?!,\s+(?:and\b|[A-Z])))"
 )
 TOWARD = r"(?:\s+(?:to\s+)?[\w'’-]+)?"  # "softly", "Ben", "to him"
 TAG_ENDS_RE = re.compile(rf"{TOWARD}\s*[.,:;—–]?\s*$")
-TAG_BEFORE_RE = re.compile(rf"(?:^|[.!?…,;—–]|\b(?:then|but)\b)\s*({SPEAKER}){SPEAKER_VERB}{TOWARD}[,:]\s*$")
-# "Stop!" Hale said. and "Stop!" Hale's father said. are one sentence each.
-SENTENCE_GOES_ON_RE = re.compile(rf"(I|{NAME})(?:['’]s?(?:\s\w+){{1,2}}|\sand\s(?:I|{NAME}))?{SPEAKER_VERB}")
+TAG_BEFORE_RE = re.compile(rf"(?:^|[.!?…,;—–]|\b(?:then|but)\b)\s*{SUBJECT_VERB}{TOWARD}[,:]\s*$")
+TAG_IS_ALL_RE = re.compile(r"\s*(?:[.,:;—–]|$)")
+FIRST_NAME_RE = re.compile(rf"(?:(?:{TITLES})\.?\s+)?({LETTER}+)")
 
 # ---------- Markdown to paragraphs ----------
 
@@ -182,7 +188,8 @@ class Paragraph:
     text: str
     lines: list[int]  # the file's line number for each line joined into the text
     breaks: list[int]  # offsets in the text where one line meets the next
-    sentences: list[str] = field(default_factory=list)
+    sentences: list[str]
+    unclear: Counter[bool]  # sentence ends that can't be told, by whether they were counted as ends
     quotes: list[Quote] = field(default_factory=list)
     speech: list[Quote] = field(default_factory=list)
 
@@ -315,7 +322,7 @@ def read_chapter(path: Path) -> Chapter:
         if words(text):
             breaks = [i for i, char in enumerate(text) if char == "\n"]
             text = text.replace("\n", " ")
-            chapter.paragraphs.append(Paragraph(text, [n for n, _ in block], breaks, split_sentences(text)))
+            chapter.paragraphs.append(Paragraph(text, [n for n, _ in block], breaks, *split_sentences(text)))
     mark_speech(chapter)
     return chapter
 
@@ -332,36 +339,49 @@ def stem(word: str) -> str:
     return word.split("'")[0]
 
 
-def ends_sentence(text: str, m: re.Match[str]) -> bool:
+def ends_sentence(text: str, m: re.Match[str]) -> tuple[bool, bool]:
+    """Whether a sentence ends here, and whether that is sure."""
     before = text[max(0, m.start() - 24) : m.start()]
-    following, closed = m["next"], m["close"]
-    if m["mark"] == "." and not closed:
-        if TITLE_END_RE.search(before) or NEVER_LAST_RE.search(before) or INITIAL_END_RE.search(before):
-            return False
+    mark, following, quoted = m["mark"], m["next"], bool(re.search(r"[\"”'’]", m["close"]))
+    # Only a name or "I" is capitalized in mid-sentence, so "He" or "The" starts one.
+    first = FIRST_NAME_RE.match(text, m.end())
+    may_go_on = bool(first and is_name(first[1]))
+    if mark == "." and not m["close"]:
+        if TITLE_END_RE.search(before) or NEVER_LAST_RE.search(before):
+            return False, True
         if before.endswith(("No", "no")) and following.isdigit():
-            return False
-        if ABBREVIATION_END_RE.search(before):
-            return following.isupper()
-        return True
-    if m["mark"] != "." and re.search(r"[\"”'’]", closed):
-        tag = SENTENCE_GOES_ON_RE.match(text, m.end())
-        if tag and is_name(tag[1]):
-            return False
-    if not re.search(r"[!?]", m["mark"]) and m["mark"] != ".":
+            return False, True
+        initial = INITIAL_END_RE.search(before)
+        if not initial and not ABBREVIATION_END_RE.search(before):
+            return True, True
+        if not may_go_on:
+            return following.isupper(), True
+        return not initial, bool(initial and re.match(r"[A-Z]\.", text[m.end() :]))
+    if not following.isupper():
+        return following.isdigit(), True
+    if not quoted and not re.search(r"[!?]", mark) and mark != ".":
         stammer = re.search(r"\w+$", before)
         if stammer and re.match(rf"{re.escape(stammer[0])}\b", text[m.end() :], re.IGNORECASE):
-            return False
-    return following.isupper() or following.isdigit()
+            return False, True
+        return True, not may_go_on
+    if mark == "." or not quoted or not may_go_on:
+        return True, True
+    tag = TAG_AFTER_RE.match(text, m.end())
+    return not tag, bool(tag and TAG_IS_ALL_RE.match(text, tag.end()))
 
 
-def split_sentences(text: str) -> list[str]:
+def split_sentences(text: str) -> tuple[list[str], Counter[bool]]:
     parts, at = [], 0
+    unclear: Counter[bool] = Counter()
     for m in SENTENCE_END_RE.finditer(text):
-        if ends_sentence(text, m):
+        ends, sure = ends_sentence(text, m)
+        if not sure:
+            unclear[ends] += 1
+        if ends:
             parts.append(text[at : m.end()].strip())
             at = m.end()
     parts.append(text[at:].strip())
-    return [part for part in parts if words(part)]
+    return [part for part in parts if words(part)], unclear
 
 
 def is_name(who: str) -> bool:
@@ -589,6 +609,13 @@ def report(chapters: list[Chapter], window: int) -> None:
     print(f"{label}: {total:,} words, {len(lengths):,} sentences, {len(sizes):,} paragraphs (style_stats.py rules {RULES})")
     if total < 2000:
         notes.append(f"{'under 1,000' if total < 1000 else 'under 2,000'} words is a thin sample for a voice baseline.")
+    unclear = sum((p.unclear for p in paragraphs), Counter())
+    if unclear:
+        places_unclear = sum(unclear.values())
+        notes.append(
+            f"{places_unclear} {'place' if places_unclear == 1 else 'places'} may or may not end a sentence, so there could be "
+            f"{len(lengths) - unclear[True]:,} to {len(lengths) + unclear[False]:,} sentences. Every sentence number shifts with that."
+        )
     for note in notes:
         print(f"Check: {note}")
     print(
@@ -640,7 +667,7 @@ def report(chapters: list[Chapter], window: int) -> None:
     variety = f"{different_words(tokens):.0f}" if total >= 500 else "not measured under 500 words"
     print(
         f"Word choice: contractions {len(CONTRACTION_RE.findall(text)) / total * 100:.1f} per 100 words, "
-        f"-ly adverbs {adverbs / total * 1000:.1f} and \", ...ing\" {tails / total * 1000:.1f} per 1,000; "
+        f"-ly words {adverbs / total * 1000:.1f} and \", ...ing\" {tails / total * 1000:.1f} per 1,000; "
         f"different words in each 500, on average: {variety}"
     )
     groups = {"all text": tokens}
@@ -690,7 +717,10 @@ def tagged_speakers(paragraph: Paragraph) -> list[set[str]]:
             if i < len(found):
                 found[i].add(before[1])
         if i and not paragraph.text[: paragraph.speech[i - 1].end].endswith("."):
-            if after := TAG_AFTER_RE.match(between):
+            after = TAG_AFTER_RE.match(between)
+            # After a comma a tag is sure. After "Go!", "Hale called the dog." may not be one.
+            comma = paragraph.text[paragraph.speech[i - 1].end - 1] == ","
+            if after and (comma or TAG_IS_ALL_RE.match(between, after.end())):
                 found[i - 1].add(after[1] or after[2])
                 if i < len(found) and TAG_ENDS_RE.match(between, after.end()):
                     found[i].add(after[1] or after[2])
@@ -699,24 +729,19 @@ def tagged_speakers(paragraph: Paragraph) -> list[set[str]]:
 
 def print_voices(chapters: list[Chapter], min_lines: int) -> None:
     lines: dict[str, list[str]] = defaultdict(list)
-    spoken = unnamed = untagged = 0
-    for paragraph in (p for c in chapters for p in c.paragraphs if p.speech):
-        spoken += 1
+    spoken = [p for c in chapters for p in c.paragraphs if p.speech]
+    for paragraph in spoken:
         tags = tagged_speakers(paragraph)
         speakers = set().union(*tags)
-        if not all(tags):
-            untagged += 1
-        elif len(speakers) == 1 and is_name(speaker := speakers.pop()):
+        if all(tags) and len(speakers) == 1 and is_name(speaker := speakers.pop()):
             lines["I (narrator)" if speaker == "I" else speaker].append(paragraph.spoken)
-        else:
-            unnamed += 1
 
-    named = spoken - unnamed - untagged
+    named = sum(map(len, lines.values()))
     print(
-        f"\nVoices: {named} of {spoken} spoken paragraphs have a tag that names the speaker next to every quote. "
-        f'Left out: {unnamed} tagged "he", "the woman" or two speakers, {untagged} with a quote that has no tag.'
+        f"\nVoices: {named} of {len(spoken)} spoken paragraphs have a tag that names the speaker for certain "
+        "next to every quote. The rest are left out."
     )
-    if named < spoken / 2:
+    if named < len(spoken) / 2:
         print("Check: these numbers cover less than half the dialogue. Judge the voices by reading the rest.")
     if len(chapters) > 1 and "I (narrator)" in lines:
         print("Check: \"I\" is counted as one speaker across the files. Run each narrator's chapters separately.")
@@ -727,7 +752,7 @@ def print_voices(chapters: list[Chapter], min_lines: int) -> None:
         if len(said) < min_lines:
             continue
         tokens = [w for line in said for w in words(line)]
-        lengths = [len(words(s)) for line in said for s in split_sentences(line)]
+        lengths = [len(words(s)) for line in said for s in split_sentences(line)[0]]
         if not lengths:
             continue
         vocabularies[speaker] = Counter(tokens)

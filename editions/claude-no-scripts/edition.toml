@@ -147,15 +147,20 @@ used 3+ times within 5 paragraphs. Count by these rules:
 - **Words:** "don't" is one, "half-open" is two. "I'd" counts as "I" among
   pronouns and first words.
 - **Sentences** end at `.`, `!`, `?` or an ellipsis, plus any closing quote, when
-  a new sentence follows, and at the end of each paragraph. "Mr." and initials
-  don't end one, and `"Stop!" Hale said.` is one sentence.
+  a new sentence follows, at a quote cut off by a dash when one follows, and at
+  the end of each paragraph. "Mr." doesn't end one, and `"Stop!" Hale said.` is
+  one sentence. Some ends can't be told by a rule: a name or "I" after such a
+  quote may be a tag (`"Stop!" Hale begged.`) or a new sentence (`"Stop!" Hale
+  ran.`), and a name after an initial is as unclear. Say how many there are and
+  the lowest and highest count they allow.
 - **Dialogue** is the text inside straight or curly quotes, double or single,
   whichever that file uses for speech, when the closing quote follows
   punctuation. Quotes inside a quote are part of it. A quote with no partner
   counts only when the next paragraph opens with a quote, as a long speech does.
   List the lines you weren't sure of.
 - **Speakers:** count a paragraph only when a tag that names one speaker ("Hale
-  said") stands next to every quote in it. Never guess who "he" is.
+  said", "said Hale") stands next to every quote in it. "Hale's father said" and
+  "said Hale the baker" name nobody. Never guess who "he" is.
 
 Tell the author that the numbers are your own count and may be off, and that
 the full plugin, which can replace this edition in claude.ai too, measures with
