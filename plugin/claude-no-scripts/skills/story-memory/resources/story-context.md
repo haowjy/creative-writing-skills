@@ -238,8 +238,6 @@ For `web-researcher` loading `/creative-writing-skills:creative-research` (and `
   plus the canon, timeline, and vocab files to check for duplicates
 - **KB restructuring:** the full kb directory, since rebuilding links needs all
   of it
-- **Mining past sessions:** the prior run where your runtime can carry it, or
-  the saved notes and transcripts, plus the kb paths where findings belong
 
 ## Habits to Brief Around
 

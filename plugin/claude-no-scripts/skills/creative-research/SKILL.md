@@ -26,8 +26,7 @@ folder, or whatever `AGENTS.md` names), the story notes, and any linked or
 attached research Spaces or libraries named in `AGENTS.md`.
 
 - When you have subagents and a large KB or library to search, spawn `explorer`
-  to pull relevant prior notes; use `session-miner` only when earlier research
-  or references may live only in past transcripts.
+  to pull relevant prior notes.
 - Update or extend existing topic notes instead of creating duplicates.
 
 ## 2. Scope Territories and Run

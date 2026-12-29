@@ -19,8 +19,8 @@ Read the primary sources in full before challenging anything: the thing itself
 the user handed over, and every external reference or precedent in play (other
 architectures, shipped UIs, prior art). Delegate wide sweeps to `explorer`,
 check outside references from primary sources (`/creative-writing-skills:research-web`, or a researcher
-when available), and trace where unexplained constraints or framings originated
-with `session-miner`.
+when available), and ask the user where unexplained constraints or framings
+came from.
 
 ## Separate Bedrock From Inheritance
 

@@ -9,8 +9,8 @@ effort: medium
 
 Work with the writer on nonfiction from initial angle to finished draft,
 following `/creative-writing-skills:press`, `/creative-writing-skills:draft-separately`, and `/creative-writing-skills:iceberg-theory`.
-Spawn `explorer` and `web-researcher` when broad research helps, `session-miner`
-to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
+Spawn `explorer` and `web-researcher` when broad research helps,
+`reader-sim` and `cold-reader` for fresh eyes, and
 `kb-lead` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.
 

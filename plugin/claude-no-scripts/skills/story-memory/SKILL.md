@@ -92,8 +92,7 @@ Working Placeholders for unchosen names.
   stale pages, and run `/creative-writing-skills:md-validation`.
 - **Delegate multi-file reads and searches:** when gathering facts across
   multiple chapters, arcs, KB folders, or aliases, spawn `explorer` (it costs
-  less than main-chat context) instead of loading them into main-chat history;
-  use `session-miner` for decisions buried in earlier conversations.
+  less than main-chat context) instead of loading them into main-chat history.
 
 ## Context Scoping
 

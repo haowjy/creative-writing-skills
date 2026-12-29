@@ -19,11 +19,10 @@ stays in the work directory until someone chooses it.
 
 ## Gather and Find What Went Stale
 
-Start from what you were given: the brief's work and session refs, what the
+Start from what you were given: the brief's work refs, what the
 work changed, the docs it already updated, and any decisions its work
-directory records. Mine sessions with `session-miner` for what those
-leave out, such as a decision's reason or where an agent was corrected or
-redid work.
+directory records. Ask your caller for what those leave out, such as a
+decision's reason.
 
 Check the docs kept beside what the work changed (`/creative-writing-skills:qi-maintenance`'s gap
 test). Fix a gap when you're sure what's right; when you aren't, report it to

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Delegate secondary-doc capture, KB updates, or a docs-tree sweep to `kb-lead`.
 
-1. **Pass what it needs:** the work and session refs, what changed or was
+1. **Pass what it needs:** the work refs, what changed or was
    settled, and the exact docs/KB trees to update or sweep.
 2. **Spawn `kb-lead`:** on a host with subagents, spawn `kb-lead` with that
    brief, then review its report (changes, cold-read findings, contradictions,

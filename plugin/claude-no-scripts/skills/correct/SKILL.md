@@ -12,15 +12,14 @@ and did — never guess from the symptom alone.
 
 ## Find the Cause
 
-Start from the correction, bad behavior, or session the human names. Read the
-session where it happened: what the human asked, what instructions and skills
-the agent had loaded, and what it did (`session-miner`, when available, locates
-the passages; read them yourself). Check any rules or notes the agent wrote to
+Start from the correction or bad behavior the human names. Work from this
+conversation and what the human pastes or describes: what they asked, what
+instructions and skills the agent had loaded, and what it did. Ask for the part
+you're missing. Check any rules or notes the agent wrote to
 patch itself during that session — those often duplicate existing guidance or
 encode a bad workaround. For a sweep, also check the project KB's
 recurring-mistakes log if present (`/creative-writing-skills:knowledge-layers`
-`resources/recurring-mistakes.md`) and recent sessions, reverts, or review
-comments.
+`resources/recurring-mistakes.md`) and recent reverts or review comments.
 
 Judge each failure separately: a slip where clear, loaded guidance was ignored
 is a bad run — say so and don't add a duplicate rule for it — while any genuine
