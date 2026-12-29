@@ -6,6 +6,10 @@ description: >
   sim: fact extraction, context scoping, reference writing, KB layout, and issue
   tracking.
 model-invocable: false
+user-invocable: false
+skills:
+  available: [kb-capture, knowledge-layers, qi-layer, llm-writing, md-validation, worldbuilding, creative-research, draft-separately, iceberg-theory]
+subagents: [explorer, session-miner, cold-reader]
 metadata:
   type: reference
 ---

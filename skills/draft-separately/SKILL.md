@@ -6,6 +6,7 @@ description: >
   go straight in, and how to start, share, and accept a draft in Meridian Flow,
   in files, and in chat.
 model-invocable: false
+user-invocable: false
 metadata:
   type: reference
 ---

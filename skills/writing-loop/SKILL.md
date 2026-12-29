@@ -5,6 +5,10 @@ description: >
   on any writing artifact (chapter, outline, premise, world/character doc, or
   nonfiction). A draft or feedback ask is not that ask; states plan and runs.
 model-invocable: false
+skills:
+  load: [draft-separately, iceberg-theory]
+  available: [story-workflow, press, story-memory, creative-writing-craft, worldbuilding]
+subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, kb-lead]
 metadata:
   type: mode-shift
 ---
@@ -40,8 +44,9 @@ anything**:
   `reader-sim` (`prose` clean read) and `critic` (full outline with inline
   comments, free to challenge the foundation) — before drafting prose; don't
   stack separate review passes at every planning level. Research the chapter
-  (`/story-workflow` § Research the Story), run `character-sim` where its
-  § Produce calls for it, and carry what they show into the outline and the
+  (`/story-workflow` § Research the Story), run `character-sim` when no accepted
+  page or earlier sim shows how a character sounds or acts here (or a move feels
+  plot-forced), and carry what they show into the outline and the
   draft's brief. Fix what sits inside open drafting room, and list those fixes
   alongside any other foundation objections in the handback. Pre-flight runs
   once, outside the round cap. When the artifact is itself an outline or
@@ -73,8 +78,8 @@ are out:
   plot-forced, run `character-sim` before repairing it.
 - **Outline or beat sheet:** a `prose` clean read for blind `reader-sim`, the
   full outline with inline comments for `critic` (`/story-memory`
-  `resources/story-context.md`), and `character-sim` where `/story-workflow`
-  § Produce calls for it.
+  `resources/story-context.md`), and `character-sim` on the same test as
+  pre-flight.
 - **Premise or pitch:** a `prose` clean read for blind `reader-sim`, the full
   version with inline comments for `critic`.
 - **World or character doc:** `critic` with `/worldbuilding` and the canon it

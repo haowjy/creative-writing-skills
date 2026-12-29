@@ -5,6 +5,10 @@ description: >
   entire multi-chapter arc or book autonomously after upfront grilling and a
   Chapter 1 voice pilot.
 model-invocable: false
+skills:
+  load: [draft-separately, iceberg-theory]
+  available: [story-workflow, swarm, grill, atlas, worldbuilding, story-memory, creative-research]
+subagents: [brainstormer, character-sim, web-researcher, kb-lead, writer, critic, reader-sim]
 metadata:
   type: mode-shift
 ---

@@ -6,6 +6,7 @@ description: >
   a specified reader persona, reporting moment by moment what worked and what
   didn't.
 model-invocable: false
+user-invocable: false
 metadata:
   type: mode-shift
 ---

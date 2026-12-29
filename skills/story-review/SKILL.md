@@ -6,6 +6,10 @@ description: >
   continuity/voice review, copyediting, proofreading, and weighing reader-sim
   reports.
 model-invocable: false
+user-invocable: false
+skills:
+  load: [writing-principles]
+  available: [creative-writing-craft, iceberg-theory, shared-dao, research-web, ai-checker, style-creator, story-memory, worldbuilding, spine-rethink]
 metadata:
   type: mode-shift
 ---

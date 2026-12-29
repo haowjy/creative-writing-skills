@@ -5,6 +5,9 @@ description: >
   character from what they know, how they talk, and what they feel now, or run a
   POV-bounded post-draft voice and agency check.
 model-invocable: false
+user-invocable: false
+skills:
+  available: [creative-writing-craft]
 metadata:
   type: mode-shift
 ---

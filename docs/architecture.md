@@ -204,7 +204,7 @@ flowchart TB
 | Agent | Role |
 |---|---|
 | `muse` | Delegating fiction lead: delegates drafting, redrafting, and parallel takes to `writer` by default, proactively spawns specialist checks, runs human-invoked `/writing-loop`, `/arc-loop`, and `/swarm`, and owns synthesis |
-| `spark` | Solo-drafting fiction partner: drafts and revises prose inline via `/spark` while spawning clean-context checks (`reader-sim`, `critic`, `character-sim`, `web-researcher`, `kb-lead`, and cold-redraft `writer`) |
+| `spark` | Lightweight single-chat fiction partner: plans, grounds, drafts, revises, and checks prose inline in one session without spawning subagents |
 | `press` | Nonfiction partner across articles, essays, profiles, speeches, explainers, tutorials, reviews, and research pieces |
 | `writer` | Production prose in one mode (fresh draft, revision, cold redraft, bridge, alternate take, line polish) in an isolated context |
 | `critic` | Reviews a full draft, premise, outline, or beat sheet (with inline comments intact), one topic at a time (structure, character, voice, prose, continuity, facts, and intent vs. execution), writing notes and margin comments as it goes; a brief can narrow it to one topic or edit level |
@@ -224,9 +224,9 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 
 | Skill | Responsibility |
 |---|---|
-| `creative-writing-muse` | `muse` lead method (delegates drafting to `writer`, proactive checks) and entry-point fallback for hosts without agents installed |
-| `spark` | `spark` solo-drafting method: drafts inline, spawns clean-context checks and research preferring lighter listed models, keeps `writer` on default |
-| `story-workflow` | Shared story lifecycle, proactive independent checks and stuck-loop moves (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
+| `muse` | Full multi-agent fiction studio method (delegates drafting to `writer`, proactive checks, cascades `story-workflow`, `draft-separately`, `iceberg-theory`, and specialist subagents) |
+| `spark` | Lightweight single-chat fiction method: plans, drafts, revises, and checks inline in one session without spawning subagents |
+| `story-workflow` | *(Internal)* Shared fiction lifecycle, stuck-loop moves (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
 | `writing-loop` | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, nonfiction): states its plan and runs immediately, stopping at taste or round cap |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
 | `writing-principles` | Universal reader trust, economy, ranked precedence, and consolidated fiction/general AI tells (`resources/ai-tells.md`; nonfiction tells live in `/press`) |

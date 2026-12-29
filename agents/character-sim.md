@@ -13,7 +13,6 @@ models:
   - {model: glm-flash, no-fallback: true, when: "A cheap check of one strict voice."}
 skills:
   load: [character-sim-skill]
-  available: [creative-writing-craft]
 tools:
   bash: allow
   read: allow
