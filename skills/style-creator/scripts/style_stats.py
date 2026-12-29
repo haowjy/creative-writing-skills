@@ -140,7 +140,8 @@ ABBREVIATION_END_RE = re.compile(r"\b(?:etc|vs|approx|vol|ch|inc|ltd|co|dept|a\.
 NEVER_LAST_RE = re.compile(r"\b(?:e\.g|i\.e|cf)$", re.IGNORECASE)
 INITIAL_END_RE = re.compile(r"(?:^|[^\w'’])(?:[A-HJ-Z]|(?:[A-Z]\.)+[A-Z])$")
 SENTENCE_END_RE = re.compile(
-    r"(?P<mark>[.!?…]+(?: \.)*|[—–-]+(?=[\"”'’]))(?P<close>[\"”'’)\]]*)\s+(?=[\"“'‘’(\[—–]*(?P<next>\w))"
+    r"(?P<mark>[.!?…]+(?: \.)*|[—–-]+(?=[\"”'’]))(?P<close>[\"”'’)\]]*)\s+"
+    r"(?=(?:[\"“'‘’(\[—–…]|\.{3})*(?P<next>\w))"
 )
 
 SPEECH_VERBS = (
@@ -153,7 +154,10 @@ SPEECH_VERBS = (
     r"repeat(?:ed|s)|suggest(?:ed|s)|announce[ds]|mumble[ds]|exclaim(?:ed|s)|declare[ds]"
 )
 NAME_WORD = r"(?:[A-Z]['’])?[A-ZÀ-ÖØ-Þ]\w+"
-NAME = rf"(?:(?:{TITLES})\.?\s+)?{NAME_WORD}(?:[ -]{NAME_WORD}){{0,2}}"
+NAME = (
+    rf"(?:(?:{TITLES})\.?\s+)?{NAME_WORD}"
+    rf"(?:[ -](?:(?:{TITLES})\.?\s+|(?!(?:{TITLES})\b)){NAME_WORD}){{0,2}}"
+)
 SPEAKER = (
     rf"(?:I|[Hh]e|[Ss]he|[Tt]hey|[Ww]e|[Yy]ou|[Ii]t|{NAME}|"
     r"(?:[Tt]he|[Aa]n?|[Mm]y|[Hh]is|[Hh]er|[Tt]heir|[Oo]ur|[Yy]our)\s+[\w-]+(?:\s[\w-]+)?)"
@@ -167,7 +171,7 @@ TOWARD = r"(?:\s+(?:to\s+)?[\w'’-]+)?"  # "softly", "Ben", "to him"
 TAG_ENDS_RE = re.compile(rf"{TOWARD}\s*[.,:;—–]?\s*$")
 TAG_BEFORE_RE = re.compile(rf"(?:^|[.!?…,;—–]|\b(?:then|but)\b)\s*{SUBJECT_VERB}{TOWARD}[,:]\s*$")
 TAG_IS_ALL_RE = re.compile(r"\s*(?:[.,:;—–]|$)")
-FIRST_NAME_RE = re.compile(rf"(?:(?:{TITLES})\.?\s+)?({LETTER}+)")
+FIRST_WORD_RE = re.compile(rf"({LETTER}+)(?:['’]{LETTER}+)?(?=\s+[a-z]|[,;:!?…—–])")
 
 # ---------- Markdown to paragraphs ----------
 
@@ -343,9 +347,10 @@ def ends_sentence(text: str, m: re.Match[str]) -> tuple[bool, bool]:
     """Whether a sentence ends here, and whether that is sure."""
     before = text[max(0, m.start() - 24) : m.start()]
     mark, following, quoted = m["mark"], m["next"], bool(re.search(r"[\"”'’]", m["close"]))
-    # Only a name or "I" is capitalized in mid-sentence, so "He" or "The" starts one.
-    first = FIRST_NAME_RE.match(text, m.end())
-    may_go_on = bool(first and is_name(first[1]))
+    # Sure of a new sentence only when it opens with a common word and goes on in lowercase
+    # ("He left"). "Mara", "A.J." and "Her Majesty" may all be the speaker in a tag.
+    first = FIRST_WORD_RE.match(text, m.end())
+    may_go_on = text[m.end()].isalnum() and not (first and first[1] != "I" and first[1].lower() in NOT_NAMES)
     if mark == "." and not m["close"]:
         if TITLE_END_RE.search(before) or NEVER_LAST_RE.search(before):
             return False, True
