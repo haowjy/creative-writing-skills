@@ -51,19 +51,27 @@ jobs:
       - name: Validate package
         run: mars check
 
+      # After Mars's two steps: its build deletes this folder and its check warns about it.
+      # Fails on a directory rule or an `edition.toml` passage that no longer matches.
+      - name: Build the claude.ai edition
+        run: python3 scripts/build_claude_ai.py
+
       - name: Check committed plugin output is up to date
         if: inputs.release
         run: |
           changed=$(git diff --name-only -- plugin .claude-plugin .cursor-plugin package.json)
           untracked=$(git ls-files --others --exclude-standard -- plugin .claude-plugin .cursor-plugin package.json)
           if [ -n "$changed$untracked" ]; then
-            echo "::error::Committed plugin output is stale. Run 'mars build plugin' and commit the result."
+            echo "::error::Committed plugin output is stale. Run 'mars build plugin', then 'python3 scripts/build_claude_ai.py', and commit the result."
             printf '%s\n' "$changed" "$untracked"
             exit 1
           fi
 
       - name: Check every agent and skill reference resolves
         run: python3 scripts/check_refs.py
+
+      - name: Validate the claude.ai edition
+        run: claude plugins validate plugin/claude-ai --profile directory --strict
 
       - name: Validate Claude plugin (manifest + components)
         run: claude plugins validate plugin/claude

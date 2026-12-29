@@ -19,8 +19,8 @@ left skeletal.
 
 ## Three States of World Facts
 
-Keep every world fact in one of three states and never let a draft or planning
-pass silently promote one:
+Keep every world fact in one of three states and never let a draft or a
+planning session silently promote one:
 
 - **Established:** on the page, or decided by the author and free for readers to
   know. Lives in the project's KB (`kb/world/`, `kb/vocab.md`, etc.).

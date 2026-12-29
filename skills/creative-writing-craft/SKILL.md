@@ -40,7 +40,7 @@ Load only the resource the pass needs:
 
 - `resources/prose-modes.md`: production modes (fresh draft, revision, cold
   redraft, bridge, alternate take, line polish).
-  Read its opening rules and the section for your pass before writing.
+  Read its opening rules and the section for your mode before writing.
 - `resources/pov-and-prose.md`: POV contracts (limited, multi-focal,
   omniscient, retrospective), psychic distance, exposition and withholding,
   description and reader promises, emotional volume, rhythm, literal-sense

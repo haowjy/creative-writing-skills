@@ -1,0 +1,53 @@
+# Creative Writing Skills
+
+Write long fiction and nonfiction with Claude without losing your voice, your
+canon, or your twist. These skills give Claude a working method for each part
+of the job: brainstorming, outlining, drafting in your voice, critique, blind
+first reads, keeping story notes, and research.
+
+## What it helps with
+
+- **Plan:** shape a premise, a world, a cast and an outline, with questions that
+  test the idea before you write it.
+- **Draft in your voice:** build a voice guide from a few chapters you've
+  written, then draft and revise against it.
+- **Get honest reads:** a reader who knows nothing but the chapter, a critic, and
+  a character who knows only what they would know.
+- **Keep the story straight:** notes on characters, places, timeline and who
+  knows which secret, updated as chapters finish.
+- **Research:** the real history, trades and places behind a scene, and how
+  other stories handled it.
+
+## Getting started
+
+Turn on **creative-writing-muse** for fiction, or **press** for nonfiction,
+and tell Claude about your project. In Cowork, you can also start the `muse`
+agent in your project folder. Run **project-setup** once to set up notes for a
+new project.
+
+Things to try:
+
+- "I have an idea for a heist story set in a floating city. Help me find what
+  makes it worth writing before we outline."
+- "Here are my first three chapters. Build a voice guide from them, then draft
+  chapter four from this outline."
+- "Read this chapter as a first-time reader of web serials and tell me where you
+  got bored or confused. You haven't seen my notes."
+- "Check chapter 12 against my notes: who knows the queen is alive at this
+  point, and does anyone act on something they shouldn't know?"
+- "What did a 1920s lighthouse keeper's day actually look like? I need details
+  for a scene."
+
+## Claude Code
+
+This is the text-only edition for Claude chat and Cowork. Claude Code users
+should install the full plugin, which adds programs for syncing to Google
+Docs, checking prose for AI patterns, web fetching and search, clean reads,
+and scene mockups:
+
+```text
+/plugin marketplace add haowjy/creative-writing-skills
+/plugin install creative-writing-skills@creative-writing-skills
+```
+
+Source, issues and the full guide: <https://github.com/haowjy/creative-writing-skills>.

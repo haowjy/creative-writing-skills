@@ -54,24 +54,16 @@ NAMESPACED = re.compile(
 BARE_SKILL = re.compile(r"`/([a-z][a-z0-9-]*)`")
 
 
-def main() -> int:
-    package = json.loads((TREE / ".claude-plugin" / "plugin.json").read_text())["name"]
-    agents = {path.stem for path in (TREE / "agents").glob("*.md")}
-    skills = {path.parent.name for path in (TREE / "skills").glob("*/SKILL.md")}
-
-    hooks = sorted(path.parent.name for path in PLUGIN.glob("*/hooks/*/hook.toml"))
-    if hooks:
-        print(
-            f"check_refs: the plugin ships hooks ({', '.join(dict.fromkeys(hooks))}). "
-            "Add them to `exclude` on meridian-base in mars.toml.",
-            file=sys.stderr,
-        )
-        return 1
+def dangling_references(tree: Path) -> list[str]:
+    """List each reference in a built Claude plugin tree that names no shipped item."""
+    package = json.loads((tree / ".claude-plugin" / "plugin.json").read_text())["name"]
+    agents = {path.stem for path in (tree / "agents").glob("*.md")}
+    skills = {path.parent.name for path in (tree / "skills").glob("*/SKILL.md")}
 
     dangling: list[str] = []
-    for path in sorted(TREE.rglob("*.md")):
-        where = str(path.relative_to(TREE))
-        parts = path.relative_to(TREE).parts
+    for path in sorted(tree.rglob("*.md")):
+        where = str(path.relative_to(tree))
+        parts = path.relative_to(tree).parts
         if parts[0] == "skills" and parts[2:3] == ("assets",):
             continue
         for lineno, line in enumerate(path.read_text().splitlines(), 1):
@@ -88,7 +80,20 @@ def main() -> int:
             for match in BARE_SKILL.finditer(line):
                 if match.group(1) not in skills:
                     dangling.append(f"{at}: `{match.group(0)[1:-1]}` is not a shipped skill")
+    return dangling
 
+
+def main() -> int:
+    hooks = sorted(path.parent.name for path in PLUGIN.glob("*/hooks/*/hook.toml"))
+    if hooks:
+        print(
+            f"check_refs: the plugin ships hooks ({', '.join(dict.fromkeys(hooks))}). "
+            "Add them to `exclude` on meridian-base in mars.toml.",
+            file=sys.stderr,
+        )
+        return 1
+
+    dangling = dangling_references(TREE)
     if dangling:
         for entry in dangling:
             print(entry)
@@ -99,7 +104,9 @@ def main() -> int:
         )
         return 1
 
-    print(f"check_refs: every reference resolves ({len(agents)} agents, {len(skills)} skills).")
+    agents = len(list((TREE / "agents").glob("*.md")))
+    skills = len(list((TREE / "skills").glob("*/SKILL.md")))
+    print(f"check_refs: every reference resolves ({agents} agents, {skills} skills).")
     return 0
 
 

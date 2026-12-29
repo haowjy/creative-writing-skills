@@ -1,0 +1,628 @@
+# How build_claude_ai.py turns plugin/claude into the claude.ai edition.
+
+# Skills the edition leaves out: Claude's built-in web search and fetch do the job of
+# webfetch and websearch, and ai-checker's model is too large a download for a cloud session.
+# The build drops their entries from agents' skill lists, and fails when any text
+# still names them or a word in `unmentioned`.
+leave_out = ["ai-checker", "webfetch", "websearch"]
+unmentioned = ["wfetch", "wsearch"]
+
+# Exact replacements. Each `old` must occur exactly once in its file after the copy
+# from plugin/claude, so an upstream edit to the passage fails the build: rewrite
+# the entry against the new text. `why` says what was wrong with the original.
+
+[[replace]]
+file = "skills/iceberg-theory/SKILL.md"
+why = "clean_read.py doesn't ship"
+old = '''
+links, `.context/` notes, `clean_read.py`, and margin comments.'''
+new = '''
+links, `.context/` notes, clean reads, and margin comments.'''
+
+[[replace]]
+file = "skills/iceberg-theory/SKILL.md"
+why = "clean_read.py doesn't ship; the same steps by hand"
+old = '''
+  - **Everywhere else:** write a throwaway review copy with
+    `resources/clean_read.py` (fixes still go in the noted file):
+    ```bash
+    python3 <skill-folder>/resources/clean_read.py ch01.md -o <review-dir>/ch01.md          # prose (default)
+    python3 <skill-folder>/resources/clean_read.py --mode focus ch01.md -o <review-dir>/ch01.md
+    ```
+'''
+new = '''
+  - **Everywhere else:** write a throwaway review copy (fixes still go in the
+    noted file). Copy the document, outside fenced code blocks delete every
+    `<!-- ... -->` and `%% ... %%` comment and a leading `[Notes](...)` line,
+    and for `prose` also turn each relative Markdown link into its plain label
+    (`[Mo Chi](../kb/characters/mo-chi.md)` becomes `Mo Chi`), keeping images
+    and `http`, `https` and `mailto` links. Search the copy for `<!--`, `-->`
+    and `%%` before handing it over.
+'''
+
+[[replace]]
+file = "skills/iceberg-theory/SKILL.md"
+why = "clean_read.py doesn't ship"
+old = '''
+    by hand rather than running `clean_read.py`.'''
+new = '''
+    by hand, around the markers.'''
+
+[[replace]]
+file = "skills/iceberg-theory/SKILL.md"
+why = "comment.py doesn't ship; the same file format by hand"
+old = '''
+- **Everywhere else:** use `resources/comment.py` (`-h` for list/reply/resolve):
+  ```bash
+  uv run <skill-folder>/resources/comment.py add ch01.md --quote "exact words" --body "Is he too cruel here?" --author <your-name>
+  ```
+'''
+new = '''
+- **Everywhere else:** write each comment as one Markdown file in a
+  `.comments/` folder beside the chapter (`chapters/.comments/<slug>.md`), the
+  form Meridian Flow imports: front matter with `status: open`, `author`,
+  `created`, and the quoted words; then an `On [Chapter](../ch01.md):` line and
+  the comment. Add replies below as `> **Name** · <date>` blockquotes, and set
+  `status: resolved` to resolve one. Where you can't write files, put the
+  comments in your reply, each opening with its quoted words.
+'''
+
+[[replace]]
+file = "skills/kb-capture/SKILL.md"
+why = "kb_metrics.py doesn't ship"
+old = '''
+Run `kb_metrics.py` when surveying, sweeping, adding pages to a growing folder
+or index, and before and after restructuring to inspect page sizes, crowded flat
+directories, heavy hubs, heaviest path-word chains, deep hops, and unreachable
+pages:
+
+```bash
+python3 <skill-folder>/scripts/kb_metrics.py <tree>
+python3 <skill-folder>/scripts/kb_metrics.py <tree> --topic <name>
+```
+
+(`--topic` traces fewest-hops and lightest-word paths to files whose path
+contains `<name>`; pass `--exclude <dir-or-glob>` to omit source archives.) On
+hosts without a shell, check page sizes and shortest link paths from the entry
+file directly.
+'''
+new = '''
+When surveying, sweeping, adding pages to a growing folder or index, and
+before and after restructuring, check page sizes, crowded flat directories,
+heavy hubs, deep hops, and unreachable pages: count the words on each page and
+follow the shortest link path from the entry file to the pages a topic needs.
+'''
+
+[[replace]]
+file = "skills/style-creator/SKILL.md"
+why = "style_stats.py doesn't ship"
+old = '''
+3. **Measure surface stats by script, never by eye.** For English or
+   Latin-script prose with double-quoted dialogue, wherever a shell is
+   available, run `scripts/style_stats.py` from this skill's folder on the
+   approved chapters or samples (`python3 <skill-folder>/scripts/style_stats.py
+   <files...>` — add `--voices` for multi-speaker dialogue). On CJK or
+   single-quoted manuscripts, read rhythm and dialogue balance directly from
+   the samples. Record the numbers in `kb/styles/style-sheet.md` (labeled
+   `style_stats.py`, so later comparisons run the same script) to spot drift in
+   *either* direction.'''
+new = '''
+3. **Measure surface stats by counting, never by eye.** Where you can run
+   code, count on the approved chapters or samples: sentence length (mean,
+   median, spread, short/long range), paragraph length, dialogue ratio, and
+   sentence openers, plus per-speaker sentence length and contractions for
+   multi-speaker dialogue. Otherwise read rhythm and dialogue balance directly
+   from the samples. Record the numbers in `kb/styles/style-sheet.md`, with
+   how you counted, so later comparisons count the same way, to spot drift in
+   *either* direction.'''
+
+[[replace]]
+file = "skills/style-creator/SKILL.md"
+why = "style_stats.py doesn't ship"
+old = '''
+2. **Check surface drift** with `scripts/style_stats.py` against the sample
+   baseline where a shell is available and the script fits the manuscript
+   (otherwise compare'''
+new = '''
+2. **Check surface drift** by counting the same stats against the sample
+   baseline where you can run code (otherwise compare'''
+
+[[replace]]
+file = "skills/style-creator/SKILL.md"
+why = "style_stats.py doesn't ship"
+old = '''
+  cover-the-tags check, and `style_stats.py --voices` collision warnings.
+- `scripts/style_stats.py`: deterministic Python 3 (stdlib-only) analyzer for
+  surface prose stats and `--voices` per-speaker dialogue metrics (English /
+  Latin-script double-quoted prose).
+'''
+new = '''
+  cover-the-tags check, and per-speaker collision checks.
+'''
+
+[[replace]]
+file = "skills/style-creator/resources/style-mechanics.md"
+why = "style_stats.py doesn't ship"
+old = '''
+short/long range with `scripts/style_stats.py` (noting short'''
+new = '''
+short/long range by counting (noting short'''
+
+[[replace]]
+file = "skills/style-creator/resources/style-mechanics.md"
+why = "style_stats.py doesn't ship"
+old = '''
+(measured by
+  `scripts/style_stats.py`).'''
+new = '''
+(counted, not
+  guessed).'''
+
+[[replace]]
+file = "skills/style-creator/resources/voices-and-style-sheet.md"
+why = "style_stats.py doesn't ship"
+old = '''
+1. **Deterministic check (`scripts/style_stats.py --voices`):** on drafts with
+   ≥5 attributed lines per speaker, compare per-speaker sentence length,
+   contractions/100w, `?` %, `!` %, and signature words used over twice the
+   cast's rate. A `voice-sound-alike` warning means two speakers converged
+   across the first four numeric metrics.'''
+new = '''
+1. **Counted check:** on drafts with ≥5 attributed lines per speaker, count
+   per-speaker sentence length, contractions/100w, `?` %, `!` %, and signature
+   words used over twice the cast's rate. Two speakers whose first four numbers
+   converge sound alike.'''
+
+[[replace]]
+file = "skills/style-creator/resources/voices-and-style-sheet.md"
+why = "style_stats.py and analyze.py don't ship"
+old = '''
+- **Measured surface baselines:** saved `scripts/style_stats.py` or
+  `/creative-writing-skills:story-review`'s `analyze.py` ranges per POV or narrative mode — label which
+  script produced each baseline and compare drafts with the same script so
+  metrics stay like-for-like.'''
+new = '''
+- **Measured surface baselines:** counted ranges per POV or narrative mode
+  (`/creative-writing-skills:story-review` `resources/baseline.md`) — record
+  how each baseline was counted and compare drafts the same way so metrics
+  stay like-for-like.'''
+
+[[replace]]
+file = "skills/story-review/SKILL.md"
+why = "comment.py doesn't ship"
+old = '''
+Margin Comments for `comment.py`).'''
+new = '''
+Margin Comments).'''
+
+[[replace]]
+file = "skills/story-review/SKILL.md"
+why = "analyze.py doesn't ship"
+old = '''
+guide, plus `analyze.py`.'''
+new = '''
+guide, plus mechanical counts.'''
+
+[[replace]]
+file = "skills/story-review/SKILL.md"
+why = "analyze.py doesn't ship"
+old = '''
+chapters with `analyze.py` and comparing'''
+new = '''
+chapters by counting and comparing'''
+
+[[replace]]
+file = "skills/story-review/resources/baseline.md"
+why = "analyze.py doesn't ship"
+old = '''
+Run `analyze.py` against each accepted chapter, wherever the author keeps
+them, and include the baseline summary in your report rather than writing a
+file. Run it from the project, with the script's full path: `<skill-folder>`
+is the story-review folder named when the skill loaded. It needs only Python 3.
+
+```bash
+for chapter in <path-to-accepted-chapters>; do
+    echo "=== $(basename "$chapter") ==="
+    python3 <skill-folder>/resources/prose-critique/analyze.py "$chapter"
+    echo ""
+done
+```
+'''
+new = '''
+Count each accepted chapter, wherever the author keeps them, and include the
+baseline summary in your report rather than writing a file. Where you can run
+code, count with it; otherwise sample several passages per chapter and say
+that you sampled. Per chapter, count sentence length (mean and standard
+deviation), sentence openers (pronoun, article, connective), dialogue ratio,
+words repeated within a few paragraphs, and pronoun distribution.
+'''
+
+[[replace]]
+file = "skills/story-review/resources/baseline.md"
+why = "analyze.py doesn't ship"
+old = '''
+Run the same script against the draft,'''
+new = '''
+Count the draft the same way,'''
+
+[[replace]]
+file = "skills/story-review/resources/baseline.md"
+why = "analyze.py and style_stats.py don't ship"
+old = '''
+Label which script
+produced the baseline (`analyze.py` or `style_stats.py`) and compare drafts
+using that same script so quote, opener, and sentence counts stay like-for-like.'''
+new = '''
+Record how the
+baseline was counted and compare drafts counted the same way so quote, opener,
+and sentence counts stay like-for-like.'''
+
+[[replace]]
+file = "skills/story-review/resources/prose-critique.md"
+why = "analyze.py doesn't ship"
+old = '''
+In a prose or voice pass on a chapter or longer, wherever you have a shell, run
+`analyze.py` and compare its sentence lengths,
+opener variety, dialogue ratio, repetition, and pronouns with the project's
+baseline (`resources/baseline.md`). It needs only Python 3; `<skill-folder>` is
+the `story-review` folder named when the skill loaded:
+
+```bash
+python3 <skill-folder>/resources/prose-critique/analyze.py <file.md> [window_size]
+```
+'''
+new = '''
+In a prose or voice pass on a chapter or longer, count its sentence lengths,
+opener variety, dialogue ratio, repetition, and pronouns, with code where you
+can run it, and compare them with the project's baseline
+(`resources/baseline.md`).
+'''
+
+[[replace]]
+file = "skills/research-web/SKILL.md"
+why = "wfetch and wsearch don't ship; curl reads as a download"
+old = '''
+Save the raw text of the pages you relied on in a `sources/` folder beside that file, by sending a command's output straight to disk:
+
+```bash
+mkdir -p "<findings-dir>/sources"
+wfetch "<url>" > "<findings-dir>/sources/<name>.md"
+```
+
+A built-in fetch or search tool may hand you a model's summary instead of the page, so quote from the saved text. Without `wfetch`, save a page with `curl -fsSL "<url>"`. When you searched with `wsearch`, save its output there too.'''
+new = '''
+Save the text of the pages you relied on in a `sources/` folder beside that file, as your fetch tool returned it.
+
+A built-in fetch or search tool may hand you a model's summary instead of the page, so quote only words it returned verbatim, and say which sources you saw only as a summary.'''
+
+[[replace]]
+file = "skills/research-web/resources/literature-review.md"
+why = "names credentials read from the environment"
+old = '''
+OpenAlex and Semantic Scholar need free keys (`OPENALEX_API_KEY`, `S2_API_KEY`): without them,'''
+new = '''
+OpenAlex and Semantic Scholar limit anonymous use:'''
+
+[[replace]]
+file = "skills/research-web/resources/trends.md"
+why = "wfetch doesn't ship; curl reads as a download"
+old = '''
+Published for reading by programs, no key needed. Read each with `wfetch --no-cache "<url>"` or
+`curl`:'''
+new = '''
+Published for reading by programs, no key needed. Fetch each fresh:'''
+
+[[replace]]
+file = "skills/research-web/resources/social.md"
+why = "meridian, codex, agy, grok and agent-reach CLIs don't exist in claude.ai and wfetch doesn't ship"
+old = '''
+## Reddit
+
+Reddit licenses its content to OpenAI, so an OpenAI model's built-in search opens whole threads.
+If you are one, search directly. If not, ask one:
+
+```bash
+meridian spawn --bg -m luna -p "<question>. Use only your built-in web search. Give each thread's URL, date and exact quotes with authors, and say which threads you opened."
+codex exec -s read-only --web-search live "<same question>" </dev/null     # without Meridian
+```
+
+Ask for whole comments: a long one can come back cut without saying so.
+
+If neither is available, a Google model's search (`meridian spawn --bg -m helium`, or `agy -p`)
+gives only a rough sense of opinion. It writes summaries and never opens the thread, and its
+quotes, links and dates can be wrong: don't quote or cite them. Don't read Reddit through `wfetch`,
+`agent-reach`, TinyFish or an archive dump.
+
+## X
+
+- Search: the tool your instructions name, else `grok -p "<what to find on X>"`, xAI's own.
+- One post: `wfetch "https://publish.twitter.com/oembed?omit_script=1&url=<post-url>"` returns its
+  text, author and date.
+- `agent-reach twitter` searches X as the user. X's rules forbid that and can suspend the account,
+  so use it only when the user has logged in to it and asks for it, a few searches at a time.
+- With none of these, `blocked`.
+'''
+new = '''
+## Reddit
+
+Reddit forbids scraping and blocks direct page fetches. Don't read Reddit by fetching its pages or
+through an archive dump. If your built-in web search can't open the threads you need, mark Reddit
+`blocked` and ask the writer to paste the thread or comments they care about.
+
+## X
+
+- One post: fetching `https://publish.twitter.com/oembed?omit_script=1&url=<post-url>` returns its
+  text, author and date.
+- Broad search isn't available without a connected X search tool: mark it `blocked` or ask the
+  writer to paste the posts.
+'''
+
+[[replace]]
+file = "skills/creative-writing-craft/resources/prose-modes.md"
+why = "the ai-checker skill is left out"
+old = '''
+scene's intended effect. Where there is a
+local shell, run `/creative-writing-skills:ai-checker` and reread what it flags.'''
+new = '''
+scene's intended effect.'''
+
+[[replace]]
+file = "skills/iceberg-theory/SKILL.md"
+why = "the ai-checker skill is left out"
+old = '''
+  chapters/scenes, `ai-checker`, POV-limited `writer` reading neighbors,'''
+new = '''
+  chapters/scenes, POV-limited `writer` reading neighbors,'''
+
+[[replace]]
+file = "skills/press/SKILL.md"
+why = "the ai-checker skill is left out"
+old = '''
+Reads), and run `/creative-writing-skills:ai-checker`. Leave prior scores, your defense of the piece,'''
+new = '''
+Reads). Leave prior scores, your defense of the piece,'''
+
+[[replace]]
+file = "skills/story-memory/resources/story-context.md"
+why = "the ai-checker skill is left out"
+old = '''
+`/creative-writing-skills:shared-dao` for continuity and editorial review; `/creative-writing-skills:ai-checker` for
+cadence where there is a local shell. For continuity,'''
+new = '''
+`/creative-writing-skills:shared-dao` for continuity and editorial review. For continuity,'''
+
+[[replace]]
+file = "skills/story-review/resources/prose-critique.md"
+why = "the ai-checker skill is left out"
+old = '''
+
+Then load `/creative-writing-skills:ai-checker` for a static AI-cadence check.
+'''
+new = '''
+'''
+
+[[replace]]
+file = "skills/story-workflow/resources/review-and-stuck.md"
+why = "the ai-checker skill is left out"
+old = '''
+Reports are evidence; weigh them against the author's intent and the page.
+`/creative-writing-skills:ai-checker` hits point to passages worth rereading, not a score to improve:
+chasing them strips out the warmth and wit that make prose read as human
+(`/creative-writing-skills:writing-principles`). Compare'''
+new = '''
+Reports are evidence; weigh them against the author's intent and the page.
+Compare'''
+
+[[replace]]
+file = "skills/project-setup/resources/local-projects.md"
+why = "install commands"
+old = '''
+with the author's OK (macOS: `xcode-select --install`; Windows:
+`winget install Git.Git`; Linux: the system package manager).'''
+new = '''
+with the author's OK, following Git's own instructions for their system
+(<https://git-scm.com/downloads>).'''
+
+[[replace]]
+file = "skills/media-production/SKILL.md"
+why = "the assembly program doesn't ship"
+old = '''
+guiding a human across tools or driving installed CLIs/MCPs (Higgsfield, commercial APIs, ComfyUI, FFmpeg).'''
+new = '''
+guiding a human across tools or driving connected generators (Higgsfield, commercial APIs, ComfyUI).'''
+
+[[replace]]
+file = "skills/media-production/SKILL.md"
+why = "impact_assemble.py doesn't ship"
+old = '''
+spending video credits (`python3 <skill-folder>/scripts/impact_assemble.py check-duration <file> --window <sec>` — accepts `75%–100%` of `--window` by default; pass `--min` and `--max` to set tighter bounds).'''
+new = '''
+spending video credits: a take should fill 75%–100% of its shot's window.'''
+
+[[replace]]
+file = "skills/media-production/SKILL.md"
+why = "impact_assemble.py doesn't ship"
+old = '''
+- Run `python3 <skill-folder>/scripts/impact_assemble.py -h` (requires
+  `ffmpeg`/`ffprobe`) for local `check-duration`, `hitstop`, `flash`,
+  `audio-vacuum`, and `place-sfx` helpers.
+'''
+new = '''
+- Give the author exact editor steps or FFmpeg commands for each hitstop,
+  flash, silence cut and SFX placement, with millisecond timestamps. The full
+  plugin for Claude Code runs these steps itself
+  (<https://github.com/haowjy/creative-writing-skills>).
+'''
+
+[[replace]]
+file = "skills/research-web/SKILL.md"
+why = "the websearch and webfetch skills are left out"
+old = '''
+Search and read with your built-in web tools first. Use the `websearch` and `webfetch` skills when those are missing, blocked or thin. Use a site's API'''
+new = '''
+Search and read with your built-in web search and fetch. When a page comes back blocked or empty, look for the same text at another address: the site's API, its RSS feed, or an archived copy (`https://web.archive.org/web/<url>`). Use a site's API'''
+
+[[replace]]
+file = "skills/project-setup/SKILL.md"
+why = "mars add is a package-manager install command"
+old = '''
+- `resources/meridian-cli.md`: meridian-cli, with the package installed by `mars add`.'''
+new = '''
+- `resources/meridian-cli.md`: meridian-cli, with the package managed by Mars.'''
+
+[[replace]]
+file = "skills/project-setup/resources/meridian-cli.md"
+why = "package-manager install command and meridian CLI commands"
+old = '''
+## Setup
+
+Add the package to the project, then sync it.
+
+```bash
+meridian mars add haowjy/creative-writing-skills
+meridian mars sync
+```
+
+Run `meridian` in the project directory. The session runs as `muse`; a new
+project runs the setup bootstrap on first launch.
+
+## First Session
+
+1. Run this setup skill if the project hasn't been set up yet. Answer the
+   interview; it writes the project's instruction file, the kb layout, and
+   style files when samples exist. Meridian gives each task its own work
+   directory, so setup does not need to create a project-level `work/`
+   directory.
+2. Start `muse` (or `meridian -a spark` for solo-drafting fiction, or
+   `meridian -a press` for nonfiction) and describe what you are working on. It
+   reads the project's instructions and the kb before proposing a next step.
+'''
+new = '''
+## Setup
+
+Follow the meridian-cli setup steps in the repository guide
+(<https://github.com/haowjy/creative-writing-skills>), then start a Meridian
+session in the project directory. The session runs as `muse`; a new project
+runs the setup bootstrap on first launch.
+
+## First Session
+
+1. Run this setup skill if the project hasn't been set up yet. Answer the
+   interview; it writes the project's instruction file, the kb layout, and
+   style files when samples exist. Meridian gives each task its own work
+   directory, so setup does not need to create a project-level `work/`
+   directory.
+2. Start `muse` (or `spark` for solo-drafting fiction, or `press` for
+   nonfiction) and describe what you are working on. It reads the project's
+   instructions and the kb before proposing a next step.
+'''
+
+[[replace]]
+file = "skills/correct/resources/installed-prompts.md"
+why = "meridian mars CLI command doesn't exist in claude.ai"
+old = '''
+- **Mars-managed project (`mars.toml` / `mars.lock`):**
+  1. Run `meridian mars why <item>` (or `mars why <item>`) to get the providing
+     **package name** only.
+  2. Look up `[dependencies.<package>]` in `mars.lock` for the installed
+     **version, repository URL, and commit**. Read `mars.lock`, not only
+     `mars.toml` (transitive dependencies appear in `mars.lock`), and take the
+     version from `mars.lock` rather than `why` (`why` can show the older
+     version where that item last changed). Note if the package was upgraded
+     after the failing session.'''
+new = '''
+- **Mars-managed project (`mars.toml` / `mars.lock`):**
+  1. Check `mars.lock` (not only `mars.toml`, since transitive dependencies
+     appear in `mars.lock`) to find the providing package's **version,
+     repository URL, and commit**.
+  2. Note if the package was upgraded after the failing session.'''
+
+[[replace]]
+file = "skills/media-production/SKILL.md"
+why = "scene-blocking in this edition does flat drawings, not gray 3D videos"
+old = '''
+### Mock the Shot in Gray 3D First
+
+When a shot depends on camera movement, positions or timing, mock it with
+`/creative-writing-skills:scene-blocking` (or ask the author to start it) and get the movement approved
+there, where a retake is free. Check the backend's live docs for whether it takes
+a reference video. If it does, send the mock with captions off and tell the model
+to keep its camera, positions and timing and ignore its gray look; keyframes and
+character sheets supply the look. If it doesn't, use the mock's stills as layout
+references for Keyframes A and B.'''
+new = '''
+### Mock the Layout First
+
+When a shot depends on positions, cover, or lines of sight, mock it with
+`/creative-writing-skills:scene-blocking` (text map or flat drawing) and get
+the layout approved before generating keyframes, where a retake is free. 3D
+camera and movement mocks need the full plugin in Claude Code
+(<https://github.com/haowjy/creative-writing-skills>).'''
+
+[[replace]]
+file = "skills/screen-and-sound-craft/SKILL.md"
+why = "scene-blocking in this edition does flat drawings, not rough 3D"
+old = '''
+To see a
+sequence in rough 3D before anything is drawn or generated, use
+`/creative-writing-skills:scene-blocking` the same way.'''
+new = '''
+To check
+positions, cover, and lines of sight as a text map or flat drawing before
+anything is drawn or generated, use `/creative-writing-skills:scene-blocking`
+the same way (3D mocks need the full plugin in Claude Code).'''
+
+[[replace]]
+file = "skills/media-production/SKILL.md"
+why = "impact_assemble.py doesn't ship"
+old = '''
+- `scripts/impact_assemble.py`: local Python 3 + FFmpeg CLI for voice-window
+  checks, decaying-vibration hitstop, impact flashes, stem silence carving,
+  and millisecond-accurate SFX placement.
+'''
+new = '''
+'''
+
+[[replace]]
+file = "skills/research-web/resources/literature-review.md"
+why = "a key and a value from the environment read as a credential"
+old = '''
+cut the search short. Unpaywall and Crossref want a real contact email from the environment or
+instructions; never invent one.'''
+new = '''
+cut the search short. Unpaywall and Crossref want a real contact email: ask the writer for one,
+and never invent it.'''
+
+[[replace]]
+file = "skills/research-web/resources/archives.md"
+why = "a key header reads as a credential"
+old = '''Search and Record APIs with a free key (`X-Api-Key`)'''
+new = '''Search and Record APIs with a free key'''
+
+[[replace]]
+file = "skills/research-web/resources/social.md"
+why = "the gh command line uses the user's own GitHub login"
+old = '''- **GitHub**: `gh search issues`; discussions only through GraphQL `search(type: DISCUSSION)`.'''
+new = '''- **GitHub**: search `github.com/search` with `type=issues` or `type=discussions`.'''
+
+# The portal may read `gh` as using the login stored on the user's machine.
+[[replace]]
+file = "skills/correct/resources/installed-prompts.md"
+old = '''
+Target the true source repository found in step 1. When `gh` is available,
+search open issues there first so you add evidence to an existing issue instead
+of opening a duplicate.
+'''
+new = '''
+Target the true source repository found in step 1. Search its open issues on
+the web first, so the human can add evidence to an existing issue instead of
+opening a duplicate.
+'''
+
+[[replace]]
+file = "skills/correct/resources/installed-prompts.md"
+old = '''
+spawn or chat IDs. Show the draft to the human and file it with `gh` only once
+they approve.'''
+new = '''
+spawn or chat IDs. Give the draft to the human to file.'''
