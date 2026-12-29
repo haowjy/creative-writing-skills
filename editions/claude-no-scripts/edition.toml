@@ -579,3 +579,27 @@ old = '''
   the saved notes and transcripts, plus the kb paths where findings belong'''
 new = '''
 '''
+
+[[replace]]
+file = "agents/kb-lead.md"
+why = "this edition doesn't read past sessions: directory policy 1G"
+old = '''
+Pass the work and session refs, what changed'''
+new = '''
+Pass the work refs, what changed'''
+
+[[replace]]
+file = "skills/kb-lead/SKILL.md"
+why = "this edition doesn't read past sessions: directory policy 1G"
+old = '''
+the work and session refs, what changed'''
+new = '''
+the work refs, what changed'''
+
+[[replace]]
+file = "skills/kb-capture/SKILL.md"
+why = "this edition doesn't read past sessions: directory policy 1G"
+old = '''
+the brief's work and session refs, what the'''
+new = '''
+the brief's work refs, what the'''
