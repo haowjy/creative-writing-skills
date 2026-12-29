@@ -40,10 +40,6 @@ exclude = [
     "protect-tmux-server",
 ]
 
-[dependencies.writing-sync]
-url = "https://github.com/haowjy/writing-sync"
-version = ">=0.2.0"
-
 [dependencies.ai-checker]
 url = "https://github.com/haowjy/ai-checker"
 version = ">=0.1.0"

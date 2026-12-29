@@ -49,7 +49,6 @@ Some skills have Claude use another service when the task you ask for needs it:
 | Skill | Service | What it receives |
 |---|---|---|
 | `research-web` and the research agents | Public websites, through Claude's web search and page reading | Search words and page addresses |
-| `writing-sync` | Your own Google Drive, if you connected it | The chapters you choose, after you've seen the list |
 | `atlas` | The public code hosts [jsDelivr](https://www.jsdelivr.com) and [esm](https://esm.sh), when you open a page it made | An ordinary web request for the page's display code. Your text isn't sent |
 
 Each service follows its own privacy policy. Questions: open an issue at
@@ -68,7 +67,7 @@ either add `haowjy/creative-writing-skills` as a marketplace from a repository o
 upload `creative-writing-skills-plugin.zip` from the
 [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest).
 
-**In Claude Code**, it also syncs to Google Docs, checks prose for AI patterns,
+**In Claude Code**, it also checks prose for AI patterns,
 and builds scene mockups:
 
 ```text

@@ -70,7 +70,6 @@ In addition to the craft skills above, the package bundles general-purpose skill
 - **`swarm`** — fan out parallel passes across angles or files and return one report.
 - **`atlas`** — builds a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs that opens in a browser.
 - **`research-web`** — web research with saved source notes.
-- **`writing-sync`** *(needs a shell)* — syncs chosen files to Google Docs for reading and brings edits back.
 - **`md-validation`** — checks Markdown links and Mermaid diagrams.
 
 **Invoke yourself when needed:**

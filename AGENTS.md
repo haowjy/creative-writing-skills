@@ -56,7 +56,7 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   in `mars.toml` names the hooks, which would act on a user's whole harness. When
   meridian-base adds a hook, add its name there; `scripts/check_refs.py` fails if the built
   plugin ships any hook.
-- **Destination sync and AI checking come from their own dependencies (`writing-sync`, `ai-checker`).** Don't vendor their skills here.
+- **AI checking comes from its own dependency (`ai-checker`).** Don't vendor its skill here.
 - **Project setup runs one walkthrough per environment.** `skills/project-setup` is
   `model-invocable: false` (users start it, agents never do); its resources hold
   one walkthrough per environment and `SKILL.md` loads exactly one.
