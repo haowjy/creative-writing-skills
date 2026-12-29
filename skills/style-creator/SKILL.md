@@ -99,10 +99,10 @@ python3 <skill-folder>/scripts/style_stats.py --voices <files...>   # also compa
 It reads English prose in Markdown, inline comments and all, with dialogue in
 double or single quotes; `-h` lists its counting rules. Where it prints `not
 measured` or `Check:`, pass that on with the numbers and judge that part by
-reading, never with a figure of your own. `--voices` counts only lines whose tag
-names the speaker, often a minority of the dialogue. With no shell, or in another
-language, read rhythm and dialogue balance from the pages and say that you
-didn't count.
+reading, never with a figure of your own. `--voices` counts a paragraph only when
+a tag naming the speaker stands next to every quote in it, often under a quarter
+of the dialogue. With no shell, or in another language, read rhythm and dialogue
+balance from the pages and say that you didn't count.
 
 Save numbers with the `rules` number the script prints on its first line. Before
 comparing with a saved baseline that has a different rules number or none,

@@ -125,10 +125,10 @@ python3 <skill-folder>/scripts/style_stats.py --voices <files...>   # also compa
 It reads English prose in Markdown, inline comments and all, with dialogue in
 double or single quotes; `-h` lists its counting rules. Where it prints `not
 measured` or `Check:`, pass that on with the numbers and judge that part by
-reading, never with a figure of your own. `--voices` counts only lines whose tag
-names the speaker, often a minority of the dialogue. With no shell, or in another
-language, read rhythm and dialogue balance from the pages and say that you
-didn't count.
+reading, never with a figure of your own. `--voices` counts a paragraph only when
+a tag naming the speaker stands next to every quote in it, often under a quarter
+of the dialogue. With no shell, or in another language, read rhythm and dialogue
+balance from the pages and say that you didn't count.
 
 Save numbers with the `rules` number the script prints on its first line. Before
 comparing with a saved baseline that has a different rules number or none,
@@ -140,18 +140,22 @@ sentence length (mean, median, standard deviation), paragraph length, dialogue
 share of words, first words of sentences, pronouns, and words of 5+ letters
 used 3+ times within 5 paragraphs. Count by these rules:
 
-- **Leave out** front matter, comments, code blocks, headings, images and link
-  addresses; keep link labels.
+- **Each file on its own,** then add the files up. Leave a file you can't measure
+  out of the total and say so.
+- **Leave out** front matter, comments, code blocks, headings, tables, images and
+  link addresses; keep link labels.
 - **Words:** "don't" is one, "half-open" is two. "I'd" counts as "I" among
   pronouns and first words.
 - **Sentences** end at `.`, `!`, `?` or an ellipsis, plus any closing quote, when
   a new sentence follows, and at the end of each paragraph. "Mr." and initials
   don't end one, and `"Stop!" Hale said.` is one sentence.
 - **Dialogue** is the text inside straight or curly quotes, double or single,
-  whichever the prose uses, when the closing quote follows punctuation. A quote
-  with no partner stops at its paragraph.
-- **Speakers:** count only paragraphs whose tag names one ("Hale said"). Never
-  guess who "he" is.
+  whichever that file uses for speech, when the closing quote follows
+  punctuation. Quotes inside a quote are part of it. A quote with no partner
+  counts only when the next paragraph opens with a quote, as a long speech does.
+  List the lines you weren't sure of.
+- **Speakers:** count a paragraph only when a tag that names one speaker ("Hale
+  said") stands next to every quote in it. Never guess who "he" is.
 
 Tell the author that the numbers are your own count and may be off, and that
 the full plugin, which can replace this edition in claude.ai too, measures with

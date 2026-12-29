@@ -6,22 +6,25 @@ Usage:
     python3 <style-creator folder>/scripts/style_stats.py <file.md> [more.md ...]
     python3 <style-creator folder>/scripts/style_stats.py --voices <file.md> [more.md ...]
 
-Several files give one report on all of them, then a line per file.
+Several files are each read on their own, then give one report on all of them
+and a line per file.
 
 Counting rules:
-- Left out: front matter, comments, fenced code, headings, tables, images, a
+- Left out: front matter, comments, fenced code, # headings, tables, images, a
   leading [Notes](...) line, link addresses. Link labels count.
 - Words: "don't" is one word, "half-open" is two, a number is one.
 - A sentence ends at . ! ? or an ellipsis, plus any closing quotes, when a new
   sentence follows, and at the end of every paragraph. Titles and initials
   ("Mr. Hale", "J. R. Hale") don't end one. "Stop!" Hale said. is one sentence.
-- Dialogue is text in double or single quotes, whichever the prose uses, whose
-  closing quote follows punctuation or comes before a dash. Quoted titles and
-  single words are not dialogue.
-- --voices uses only tags that name the speaker ("Hale said", "said Hale",
-  "I said"). It never works out who "he" is or who speaks an untagged line.
+- Dialogue is text in double or single quotes, whichever the file uses more for
+  speech, whose closing quote follows punctuation or comes before a dash. Quotes
+  inside a quote are part of it. Other quoted titles and phrases are not dialogue.
+- --voices counts a paragraph only when a tag that names one speaker ("Hale
+  said", "said Hale", "I said") stands next to every quote in it. It never works
+  out who "he" is or who speaks an untagged line.
 
-When it can't read something, it prints "not measured" or a "Check:" line.
+When it can't read something, it prints "not measured". A "Check:" line gives
+the lines it may have read wrong.
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ import html
 import re
 import statistics
 import sys
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from itertools import groupby
@@ -71,9 +75,9 @@ OPENERS = {
         "inside outside along among upon"
     ),
 }
-FUNCTION_WORDS = ALL_PRONOUNS.union(*OPENERS.values()) | vocab(
-    "is am are was were be been being have has had do does did will would could should can may "
-    "might must not no yes just like about what who whom whose which where why how all one two "
+MODALS = vocab("will would could should can may might must")
+FUNCTION_WORDS = ALL_PRONOUNS.union(*OPENERS.values()) | MODALS | vocab(
+    "is am are was were be been being have has had do does did not no yes just like about what who whom whose which where why how all one two "
     "there here now then than too very some any every each other another own same such only "
     "even ever never still again back also well more most much many"
 )
@@ -98,7 +102,8 @@ TITLES = (
     "Mr|Mrs|Ms|Mx|Dr|Prof|St|Mt|Capt|Lt|Sgt|Cpl|Pvt|Maj|Col|Gen|Cmdr|Rev|Hon|Fr|Gov|Sen|Rep|"
     "Insp|Supt|Messrs|Mme|Mlle"
 )
-NOT_NAMES = FUNCTION_WORDS | vocab(
+# Capitalized before a speech verb, a modal can only be a name: "Will said".
+NOT_NAMES = (FUNCTION_WORDS - MODALS) | vocab(
     "someone anyone everyone nobody everybody somebody anybody man woman boy girl voice voices "
     "nothing something suddenly finally later once"
 ) | vocab(TITLES.lower().replace("|", " "))
@@ -142,7 +147,7 @@ SPEECH_VERBS = (
     r"repeat(?:ed|s)|suggest(?:ed|s)|announce[ds]|mumble[ds]|exclaim(?:ed|s)|declare[ds]"
 )
 NAME_WORD = r"(?:[A-Z]['’])?[A-ZÀ-ÖØ-Þ]\w+"
-NAME = rf"(?:(?:{TITLES})\.?\s+)?{NAME_WORD}(?:[ -]{NAME_WORD})?"
+NAME = rf"(?:(?:{TITLES})\.?\s+)?{NAME_WORD}(?:[ -]{NAME_WORD}){{0,2}}"
 SPEAKER = (
     rf"(?:I|[Hh]e|[Ss]he|[Tt]hey|[Ww]e|[Yy]ou|[Ii]t|{NAME}|"
     r"(?:[Tt]he|[Aa]n?|[Mm]y|[Hh]is|[Hh]er|[Tt]heir|[Oo]ur|[Yy]our)\s+[\w-]+(?:\s[\w-]+)?)"
@@ -150,48 +155,75 @@ SPEAKER = (
 SPEAKER_VERB = rf"\s+(?:\w+ly\s+)?(?:{SPEECH_VERBS})\b(?!\s+nothing\b)"
 TAG_AFTER_RE = re.compile(
     rf"\s*[—–]?\s*(?:({SPEAKER}){SPEAKER_VERB}"
-    rf"|(?:{SPEECH_VERBS})\s+({SPEAKER})\b(?!['’]s|\s+and\s+(?:I|[A-Z])))"
+    rf"|(?:{SPEECH_VERBS})\s+({SPEAKER})\b(?!['’]s|,?[ -][A-Z]|,?\s+and\b))"
 )
-TAG_BEFORE_RE = re.compile(
-    rf"(?:^|[.!?…,;]\s+|\b(?:and|then|but)\s+)({SPEAKER}){SPEAKER_VERB}[^.!?…]*[,:]\s*$"
-)
+TOWARD = r"(?:\s+(?:to\s+)?[\w'’-]+)?"  # "softly", "Ben", "to him"
+TAG_ENDS_RE = re.compile(rf"{TOWARD}\s*[.,:;—–]?\s*$")
+TAG_BEFORE_RE = re.compile(rf"(?:^|[.!?…,;—–]|\b(?:then|but)\b)\s*({SPEAKER}){SPEAKER_VERB}{TOWARD}[,:]\s*$")
+# "Stop!" Hale said. and "Stop!" Hale's father said. are one sentence each.
+SENTENCE_GOES_ON_RE = re.compile(rf"(I|{NAME})(?:['’]s?(?:\s\w+){{1,2}}|\sand\s(?:I|{NAME}))?{SPEAKER_VERB}")
 
 # ---------- Markdown to paragraphs ----------
 
 
 @dataclass
+class Quote:
+    """One outermost pair of quotes. The offsets leave out the marks."""
+
+    start: int
+    end: int
+    single: bool
+    closed: bool
+    speech: bool
+
+
+@dataclass
 class Paragraph:
     text: str
-    file: str
-    line: int
-    speech: list[tuple[int, int]] = field(default_factory=list)
+    lines: list[int]  # the file's line number for each line joined into the text
+    breaks: list[int]  # offsets in the text where one line meets the next
     sentences: list[str] = field(default_factory=list)
+    quotes: list[Quote] = field(default_factory=list)
+    speech: list[Quote] = field(default_factory=list)
+
+    def line_at(self, offset: int) -> int:
+        return self.lines[bisect_left(self.breaks, offset)]
 
     @property
     def spoken(self) -> str:
         """The spoken text, with a comma that closes a quote before a finished
         tag ("Sit," he said. "Eat.") read as the period it stands for."""
         parts: list[str] = []
-        for i, (start, end) in enumerate(self.speech):
-            inner = self.text[start:end].strip()
-            following = self.speech[i + 1 : i + 2]
-            if following and inner.endswith(","):
-                if self.text[end + 1 : following[0][0] - 1].rstrip().endswith((".", "!", "?")):
-                    inner = inner[:-1] + "."
+        for i, quote in enumerate(self.speech):
+            inner = self.text[quote.start : quote.end].strip()
+            if inner.endswith(",") and self.around[i + 1].rstrip().endswith((".", "!", "?")):
+                inner = inner[:-1] + "."
             parts.append(inner)
         return " ".join(parts)
 
     @property
+    def around(self) -> list[str]:
+        """The narration before, between and after the spoken quotes."""
+        starts = [0, *(quote.end + 1 for quote in self.speech)]
+        ends = [*(quote.start - 1 for quote in self.speech), len(self.text)]
+        return [self.text[a:b] for a, b in zip(starts, ends)]
+
+    @property
     def narration(self) -> str:
-        parts, at = [], 0
-        for start, end in self.speech:
-            parts.append(self.text[at : start - 1])
-            at = end + 1
-        return " ".join([*parts, self.text[at:]])
+        return " ".join(self.around)
+
+
+@dataclass
+class Chapter:
+    path: Path
+    paragraphs: list[Paragraph] = field(default_factory=list)
+    style: str | None = None  # "double" or "single"; None when dialogue can't be measured
+    notes: list[str] = field(default_factory=list)
 
 
 SKIP = "\0"  # a line that held only something removed: neither text nor a blank line
 FENCE_RE = re.compile(r"[ \t]{0,3}(`{3,}|~{3,})")
+TABLE_RULE_RE = re.compile(r"\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?\s*$")
 COMMENT_RE = re.compile(r"<!--.*?-->|%%.*?%%", re.DOTALL)
 
 
@@ -221,6 +253,12 @@ def prose_lines(raw: str) -> list[str]:
     first = next((i for i, line in enumerate(lines) if line.strip(" \t" + SKIP)), None)
     if first is not None and re.fullmatch(r"\s*\[Notes\]\([^)]*\)\s*", lines[first]):
         lines[first] = SKIP
+    for i in range(1, len(lines)):
+        if TABLE_RULE_RE.match(lines[i]) and "|" in lines[i - 1]:
+            lines[i - 1] = ""
+            while i < len(lines) and "|" in lines[i]:
+                lines[i] = ""
+                i += 1
     return [strip_markup(line) for line in lines]
 
 
@@ -237,23 +275,26 @@ def strip_markup(line: str) -> str:
 
 
 def strip_emphasis(text: str) -> str:
-    text = re.sub(r"(?<!\\)(\*{1,3})(?=\S)(.+?)(?<=\S)(?<!\\)\1", r"\2", text)
-    text = re.sub(r"(?<![\w\\])(_{1,3})(?=\S)(.+?)(?<=\S)\1(?!\w)", r"\2", text)
+    text = re.sub(r"(?<!\\)(\*{1,3})(?=\S)(.+?)(?<=\S)(?<!\\)\1", r"\2", text, flags=re.DOTALL)
+    text = re.sub(r"(?<![\w\\])(_{1,3})(?=\S)(.+?)(?<=\S)\1(?!\w)", r"\2", text, flags=re.DOTALL)
     return re.sub(r"\\([!-/:-@\[-`{-~])", r"\1", text)
 
 
-def read_paragraphs(path: Path, notes: list[str]) -> list[Paragraph]:
-    raw = path.read_text(encoding="utf-8-sig")
-    lines = prose_lines(raw)
+def read_chapter(path: Path) -> Chapter:
+    chapter = Chapter(path)
+    notes = chapter.notes
+    lines = prose_lines(path.read_text(encoding="utf-8-sig"))
     text = "\n".join(lines)
+    tokens = words(text)
     cjk = len(CJK_RE.findall(text))
-    if cjk > len(words(text)):
-        notes.append(f"{path.name} is mostly Chinese, Japanese or Korean, so it was not measured.")
-        return []
+    known = sum(stem(word) in FUNCTION_WORDS for word in tokens)
+    if cjk > len(tokens) or (len(tokens) >= 50 and known < len(tokens) * 0.25):
+        notes.append("this doesn't read as English, so it was not measured.")
+        return chapter
     if cjk:
-        notes.append(f"{path.name}: {cjk} Chinese, Japanese or Korean characters were not counted.")
+        notes.append(f"{cjk} Chinese, Japanese or Korean characters were not counted.")
     if any(re.search(r"<!--|-->|%%", line) for line in lines):
-        notes.append(f"{path.name} has a comment that isn't closed; its text was counted as prose.")
+        notes.append("a comment isn't closed; its text was counted as prose.")
 
     blocks: list[list[tuple[int, str]]] = []
     for blank, group in groupby(enumerate(lines, 1), key=lambda item: not item[1].strip()):
@@ -267,14 +308,16 @@ def read_paragraphs(path: Path, notes: list[str]) -> list[Paragraph]:
     sentence_ends = sum(bool(re.search(r"[.!?…—][\"”'’*_)]*\s*$", line)) for line in inner_ends)
     if len(inner_ends) >= 3 and sentence_ends > len(inner_ends) * 0.6:
         blocks = [[item] for block in blocks for item in block]
-        notes.append(f"{path.name}: each line was read as a paragraph, because lines end where sentences do.")
+        notes.append("each line was read as a paragraph, because lines end where sentences do.")
 
-    paragraphs = []
     for block in blocks:
-        text = strip_emphasis(" ".join(line.strip() for _, line in block))
+        text = strip_emphasis("\n".join(line.strip() for _, line in block))
         if words(text):
-            paragraphs.append(Paragraph(text, path.name, block[0][0]))
-    return paragraphs
+            breaks = [i for i, char in enumerate(text) if char == "\n"]
+            text = text.replace("\n", " ")
+            chapter.paragraphs.append(Paragraph(text, [n for n, _ in block], breaks, split_sentences(text)))
+    mark_speech(chapter)
+    return chapter
 
 
 # ---------- words and sentences ----------
@@ -301,8 +344,8 @@ def ends_sentence(text: str, m: re.Match[str]) -> bool:
             return following.isupper()
         return True
     if m["mark"] != "." and re.search(r"[\"”'’]", closed):
-        tag = TAG_AFTER_RE.match(text, m.end())
-        if tag and named_speaker(tag[1] or tag[2]):
+        tag = SENTENCE_GOES_ON_RE.match(text, m.end())
+        if tag and is_name(tag[1]):
             return False
     if not re.search(r"[!?]", m["mark"]) and m["mark"] != ".":
         stammer = re.search(r"\w+$", before)
@@ -321,6 +364,12 @@ def split_sentences(text: str) -> list[str]:
     return [part for part in parts if words(part)]
 
 
+def is_name(who: str) -> bool:
+    """Whether a tag's subject is "I" or a name, not "He" or "The man"."""
+    first = re.sub(rf"^(?:{TITLES})\.?\s+", "", who).split()[0]
+    return who == "I" or (first[0].isupper() and first.lower() not in NOT_NAMES)
+
+
 # ---------- dialogue ----------
 
 # Dropped-letter words that open with an apostrophe, not a quote.
@@ -330,100 +379,113 @@ ELISION_RE = re.compile(
 OTHER_MARKS_RE = re.compile(r"[«»„「『—–]")
 
 
-def find_speech(text: str, single: bool, continues: bool) -> tuple[list[tuple[int, int]], bool]:
-    """Spoken spans in one paragraph (without their quotes), and whether a quote
-    has no partner. `continues` says the next paragraph opens with a quote, which
-    is how a speech that runs on leaves this one open."""
-    marks = "'‘’" if single else '"“”'
-    spans: list[tuple[int, int]] = []
-    start: int | None = None
-    unmatched = False
-    for i, char in enumerate(text):
-        if char not in marks:
+MARKS = {False: "\"“”", True: "'‘’"}
+
+
+def opens(text: str, i: int) -> bool:
+    char, prev, after = text[i], text[i - 1 : i] if i else "", text[i + 1 : i + 2]
+    if char in "”’" or not after.strip() or (char in "'‘" and i and ELISION_RE.match(text, i + 1)):
+        return False
+    return char in "“‘" or not prev.strip() or prev in "([" or (prev in "—–-\"“'‘" and after.isalnum())
+
+
+def introduced(text: str, start: int) -> bool:
+    """Whether a quote opens its paragraph or follows punctuation, as speech does."""
+    before = text[: start - 1].rstrip()
+    return not before or not before[-1].isalnum()
+
+
+def find_quotes(text: str, following: str) -> list[Quote]:
+    """The outermost quotes in one paragraph. `following` is the next paragraph:
+    a speech that runs on leaves this one open and opens that one with a quote."""
+    quotes: list[Quote] = []
+    at = 0
+    while at < len(text):
+        i, at = at, at + 1
+        single = text[i] in MARKS[True]
+        if text[i] not in MARKS[single]:
             continue
-        prev, after = text[i - 1 : i], text[i + 1 : i + 2]
-        opens = bool(after.strip()) and (not prev or prev.isspace() or prev in "([—–-\"“'‘")
-        closes = bool(prev.strip()) and not after.isalnum()
-        if opens and closes:
-            opens = char in "“‘" or (char in "\"'" and after.isalnum())
-        if single and opens:
-            opens = char != "’" and not (i and ELISION_RE.match(text, i + 1))
-        if opens:
-            unmatched |= start is not None and not single
-            start = i + 1
-        elif closes or (start is not None and not single):
-            punctuated = prev in ".,!?…—–-;:\"”'’" or after in ("—", "–") or text[i + 1 : i + 3] == "--"
-            if single and not punctuated:
-                continue  # an apostrophe ("the dogs' bowl") or a quoted word
-            if start is None:
-                unmatched = True
-            elif punctuated:
-                spans.append((start, i))
-            start = None
-    if start is not None:
-        if continues:
-            spans.append((start, len(text)))
-        elif not single or start == 1:
-            unmatched = True
-    return spans, unmatched
+        if not opens(text, i):
+            if not single or (text[i - 1 : i] in tuple(".,!?…") and not text[at : at + 1].isalnum()):
+                quotes.append(Quote(at, at, single, closed=False, speech=False))
+            continue
+        # Apostrophes look like single quotes. A closing one with no punctuation
+        # ("the dogs' bowl") ends the quote only if no better one follows, and an
+        # opening one ("your 'satiable curiosity") starts a new quote only after
+        # punctuation or once this one could have ended.
+        end, speech, limit = None, False, len(text)
+        for j in range(at, len(text)):
+            if text[j] not in MARKS[single]:
+                continue
+            if opens(text, j) and (not single or end is not None or introduced(text, j + 1)):
+                limit = j
+                break
+            if single and (text[j + 1 : j + 2].isalnum() or not text[j - 1].strip() or opens(text, j)):
+                continue
+            speech = text[j - 1] in ".,!?…—–-;:\"”'’" or text[j + 1 : j + 3].startswith(("—", "–", "--"))
+            end = j if speech or end is None else end
+            if speech or not single:
+                break
+        if end is not None:
+            quotes.append(Quote(at, end, single, closed=True, speech=speech))
+            at = end + 1
+        elif not single or introduced(text, at):
+            runs_on = limit == len(text) and following[:1] in tuple(MARKS[single]) and opens(following, 0)
+            quotes.append(Quote(at, limit, single, closed=False, speech=runs_on))
+            at = limit
+    return quotes
 
 
-def mark_speech(paragraphs: list[Paragraph], notes: list[str]) -> str | None:
-    """Fill in each paragraph's speech. Returns the quote style, or None when
-    dialogue can't be measured."""
-
-    def scan(single: bool) -> list[tuple[list[tuple[int, int]], bool]]:
-        marks = "'‘" if single else '"“'
-        return [
-            find_speech(p.text, single, i + 1 < len(paragraphs) and paragraphs[i + 1].text[0] in marks)
-            for i, p in enumerate(paragraphs)
-        ]
-
-    def score(found: list[tuple[list[tuple[int, int]], bool]]) -> int:
-        return sum(len(spans) + bool(spans and spans[0][0] == 1) for spans, _ in found)
-
-    double, single = scan(False), scan(True)
-    style = "single" if score(single) > score(double) else "double"
-    main, other = (single, double) if style == "single" else (double, single)
-    spoken = sum(bool(spans) for spans, _ in main)
-    unmatched = [p for p, (_, bad) in zip(paragraphs, main) if bad]
+def mark_speech(chapter: Chapter) -> None:
+    """Find the quotes, decide which kind this file uses for speech, and fill in
+    each paragraph's speech from it."""
+    paragraphs, notes = chapter.paragraphs, chapter.notes
+    following = [*(p.text for p in paragraphs[1:]), ""]
+    for paragraph, text in zip(paragraphs, following):
+        paragraph.quotes = find_quotes(paragraph.text, text)
+    found = [(p, q) for p in paragraphs for q in p.quotes]
+    kinds = Counter(q.single for _, q in found if q.speech)
+    single = kinds[True] > kinds[False]
+    main = [(p, q) for p, q in found if q.single == single]
+    unmatched = [(p, q) for p, q in main if not q.closed and not q.speech]
     foreign = sum(bool(OTHER_MARKS_RE.match(p.text)) for p in paragraphs)
-    if foreign >= 3 and foreign > spoken:
+    if foreign >= 3 and foreign > kinds[single]:
         notes.append(f"{foreign} paragraphs open with a dash or marks like « or „, which the script can't read as speech.")
-        return None
-    if unmatched and len(unmatched) > spoken * 0.2:
+        return
+    if len(unmatched) > kinds[single] * 0.2 and len(unmatched) > 1:
         notes.append(f"too many quotes have no partner to tell speech from narration ({places(unmatched)}).")
-        return None
-    if not spoken:
-        notes.append("no quoted speech found. If characters speak here, the script can't read how it is marked.")
-        return None
-
+        return
     if unmatched:
-        notes.append(f"a quote has no partner, so dialogue there may be miscounted ({places(unmatched)}).")
+        notes.append(f"a quote has no partner, so its text was not counted as dialogue ({places(unmatched)}).")
+    if not kinds:
+        notes.append("no quoted speech found. If characters speak here, the script can't read how it is marked.")
+        return
     if foreign >= 3:
         notes.append(f"{foreign} paragraphs open with a dash or marks like « or „; any speech in them was not counted.")
-    stray = [
-        p
-        for p, (spans, _), (others, _) in zip(paragraphs, main, other)
-        if any(not any(a <= s < b for a, b in spans) for s, _ in others)
-    ]
-    if len(stray) >= 2:
-        notes.append(f"the prose uses {style} quotes; speech in the other kind was not counted ({places(stray)}).")
-    for paragraph, (spans, _) in zip(paragraphs, main):
-        paragraph.speech = spans
-    return style
+
+    chapter.style = "single" if single else "double"
+    for paragraph, quote in main:
+        if quote.speech:
+            paragraph.speech.append(quote)
+    if other := [(p, q) for p, q in found if q.speech and q.single != single]:
+        notes.append(f"speech is in {chapter.style} quotes; text in the other kind was not counted ({places(other)}).")
+    if open_ended := [(p, q) for p, q in main if q.speech and not q.closed]:
+        notes.append(f"a quote left open was read as speech that runs on into the next paragraph ({places(open_ended)}).")
+    if unsure := [(p, q) for p, q in main if q.closed and q.speech and not introduced(p.text, q.start)]:
+        notes.append(f"counted as dialogue, but may be a quoted phrase ({places(unsure)}).")
+    if unsure := [(p, q) for p, q in main if q.closed and not q.speech and introduced(p.text, q.start)]:
+        notes.append(f"not counted as dialogue, but may be speech missing its punctuation ({places(unsure)}).")
 
 
-def places(paragraphs: list[Paragraph]) -> str:
-    several = len({p.file for p in paragraphs}) > 1
-    shown = [f"{p.file}:{p.line}" if several else str(p.line) for p in paragraphs[:5]]
-    more = f" and {len(paragraphs) - 5} more" if len(paragraphs) > 5 else ""
-    return ("" if several else "line ") + ", ".join(shown) + more
+def places(found: list[tuple[Paragraph, Quote]]) -> str:
+    lines = list(dict.fromkeys(p.line_at(q.start) for p, q in found))
+    more = f" and {len(lines) - 5} more" if len(lines) > 5 else ""
+    return ("lines " if len(lines) > 1 else "line ") + ", ".join(map(str, lines[:5])) + more
 
 
 def longest_bare_run(paragraphs: list[Paragraph]) -> int:
-    runs = groupby(paragraphs, key=lambda p: (p.file, bool(p.speech) and not words(p.narration)))
-    return max((len(list(run)) for (_, bare), run in runs if bare), default=0)
+    runs = groupby(paragraphs, key=lambda p: bool(p.speech) and not words(p.narration))
+    return max((len(list(run)) for bare, run in runs if bare), default=0)
 
 
 # ---------- report ----------
@@ -437,7 +499,8 @@ def percentile(values: list[int], share: float) -> float:
     return ordered[low] + (ordered[high] - ordered[low]) * (at - low)
 
 
-def mattr(tokens: list[str], window: int = 500) -> float:
+def different_words(tokens: list[str], window: int = 500) -> float:
+    """Mean number of different words over every stretch of `window` words."""
     counts = Counter(tokens[:window])
     total = len(counts)
     for leaving, entering in zip(tokens, tokens[window:]):
@@ -446,7 +509,7 @@ def mattr(tokens: list[str], window: int = 500) -> float:
             del counts[leaving]
         counts[entering] += 1
         total += len(counts)
-    return total / (len(tokens) - window + 1) / window
+    return total / (len(tokens) - window + 1)
 
 
 def opener_kinds(sentences: list[str]) -> Counter[str]:
@@ -470,47 +533,54 @@ def name_words(sentences: list[str]) -> set[str]:
     return capitalized - lowercase
 
 
-def repetitions(paragraphs: list[Paragraph], names: set[str], window: int) -> list[str]:
+def repetitions(paragraphs: list[Paragraph], names: set[str], window: int) -> list[tuple[int, int, str, str]]:
+    """(minus the count, paragraphs spanned, word, lines), so that sorting puts
+    the most repeated first."""
     found = []
-    several = len({p.file for p in paragraphs}) > 1
-    for file, group in groupby(paragraphs, key=lambda p: p.file):
-        uses: dict[str, list[tuple[int, int]]] = defaultdict(list)
-        for i, paragraph in enumerate(group):
-            for word in words(paragraph.text):
-                if len(word) >= 5 and word.isalpha() and word not in UNHEARD and word not in names:
-                    uses[word].append((i, paragraph.line))
-        for word, spots in uses.items():
-            # Join uses into one cluster while any three in a row fit the window.
-            clusters: list[list[tuple[int, int]]] = []
-            for k in range(len(spots) - 2):
-                if spots[k + 2][0] - spots[k][0] >= window:
-                    continue
-                if clusters and spots[k][0] <= clusters[-1][-1][0] and spots[k + 1] in clusters[-1]:
-                    clusters[-1].append(spots[k + 2])
-                else:
-                    clusters.append(list(spots[k : k + 3]))
-            for cluster in clusters:
-                first, last = cluster[0][1], cluster[-1][1]
-                where = f"line {first}" if first == last else f"lines {first}-{last}"
-                found.append((-len(cluster), cluster[-1][0] - cluster[0][0], word, f"{file} {where}" if several else where))
-    return [f"{word} {-count}x ({where})" for count, _, word, where in sorted(found)]
+    uses: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    for i, paragraph in enumerate(paragraphs):
+        for m in WORD_RE.finditer(paragraph.text):
+            word = m[0].lower()
+            if len(word) >= 5 and word.isalpha() and word not in UNHEARD and word not in names:
+                uses[word].append((i, paragraph.line_at(m.start())))
+    for word, spots in uses.items():
+        # Join uses into one cluster while any three in a row fit the window.
+        clusters: list[list[tuple[int, int]]] = []
+        end = 0  # one past the last use in the newest cluster
+        for k in range(len(spots) - 2):
+            if spots[k + 2][0] - spots[k][0] >= window:
+                continue
+            if k + 2 == end:
+                clusters[-1].append(spots[k + 2])
+            else:
+                clusters.append(spots[k : k + 3])
+            end = k + 3
+        for cluster in clusters:
+            first, last = cluster[0][1], cluster[-1][1]
+            where = f"line {first}" if first == last else f"lines {first}-{last}"
+            found.append((-len(cluster), cluster[-1][0] - cluster[0][0], word, where))
+    return found
 
 
 def pct(part: float, whole: float) -> str:
     return f"{part / whole * 100:.1f}%" if whole else "0.0%"
 
 
-def report(label: str, paragraphs: list[Paragraph], notes: list[str], window: int) -> str | None:
+def dialogue_share(paragraphs: list[Paragraph]) -> str:
+    return pct(sum(len(words(p.spoken)) for p in paragraphs), sum(len(words(p.text)) for p in paragraphs))
+
+
+def report(chapters: list[Chapter], window: int) -> None:
+    several = len(chapters) > 1
+    label = f"{len(chapters)} files" if several else str(chapters[0].path)
+    notes = [f"{c.path}: {note}" if several else note for c in chapters for note in c.notes]
+    chapters = [c for c in chapters if c.paragraphs]
+    paragraphs = [p for c in chapters for p in c.paragraphs]
+    if not paragraphs:
+        print("\n".join([f"{label}: no English prose to measure.", *(f"Check: {note}" for note in notes)]))
+        return
     text = "\n\n".join(p.text for p in paragraphs)
     tokens = words(text)
-    if not tokens:
-        print("\n".join([f"{label}: no English prose to measure.", *(f"Check: {note}" for note in notes)]))
-        return None
-    english = len(tokens) < 50 or sum(stem(w) in FUNCTION_WORDS for w in tokens) > len(tokens) * 0.25
-    if not english:
-        notes.append("this doesn't read as English, so openers, word choice and pronouns were not measured.")
-
-    style = mark_speech(paragraphs, notes)
     sentences = [s for p in paragraphs for s in p.sentences]
     lengths = [len(words(s)) for s in sentences]
     sizes = [len(words(p.text)) for p in paragraphs]
@@ -531,122 +601,123 @@ def report(label: str, paragraphs: list[Paragraph], notes: list[str], window: in
         f"Paragraphs: median {statistics.median(sizes):g}w, 90th percentile {percentile(sizes, 0.9):.0f}w; "
         f"one sentence {pct(sum(len(p.sentences) == 1 for p in paragraphs), len(paragraphs))}"
     )
-    if style:
+    quoted = [c for c in chapters if c.style]
+    if quoted:
+        members = [p for c in quoted for p in c.paragraphs]
+        kinds = " and ".join(sorted({c.style for c in quoted}))
+        partial = f", measured in {len(quoted)} of {len(chapters)} files" if len(quoted) < len(chapters) else ""
         print(
-            f"Dialogue ({style} quotes): {pct(sum(len(words(p.spoken)) for p in paragraphs), total)} of words, "
-            f"{pct(sum(bool(p.speech) for p in paragraphs), len(paragraphs))} of paragraphs; "
-            f"longest run with no narration {longest_bare_run(paragraphs)} paragraphs"
+            f"Dialogue ({kinds} quotes{partial}): {dialogue_share(members)} of words, "
+            f"{pct(sum(bool(p.speech) for p in members), len(members))} of paragraphs; "
+            f"longest run with no narration {max(longest_bare_run(c.paragraphs) for c in quoted)} paragraphs"
         )
     else:
         print("Dialogue: not measured")
 
-    if english:
-        kinds = opener_kinds(sentences)
-        firsts = [words(s)[0] for s in sentences]
-        print(
-            "Sentence openers: "
-            + ", ".join(f"{kind} {pct(kinds[kind], len(firsts))}" for kind in [*OPENERS, "other"])
-            + f"; -ing word {pct(sum(map(is_participle, firsts)), len(firsts))}"
-        )
+    openers = opener_kinds(sentences)
+    firsts = [words(s)[0] for s in sentences]
+    print(
+        "Sentence openers: "
+        + ", ".join(f"{kind} {pct(openers[kind], len(firsts))}" for kind in [*OPENERS, "other"])
+        + f"; -ing word {pct(sum(map(is_participle, firsts)), len(firsts))}"
+    )
     print(
         "Punctuation per 1,000 words: "
         + ", ".join(f"{name} {len(regex.findall(text)) / total * 1000:.1f}" for name, regex in PUNCTUATION.items())
     )
-    names = name_words(sentences)
-    if english:
-        adverbs = sum(len(w) >= 5 and w.endswith("ly") and w not in NOT_ADVERBS and w not in names for w in tokens)
-        tails = sum(is_participle(word) for word in ING_TAIL_RE.findall(text))
-        variety = f"{mattr(tokens):.3f}" if total >= 500 else "not measured under 500 words"
-        print(
-            f"Word choice: contractions {len(CONTRACTION_RE.findall(text)) / total * 100:.1f} per 100 words, "
-            f"-ly adverbs {adverbs / total * 1000:.1f} and \", ...ing\" {tails / total * 1000:.1f} per 1,000; "
-            f"different words per 500: {variety}"
+    adverbs, repeated = 0, []
+    for chapter in chapters:
+        names = name_words([s for p in chapter.paragraphs for s in p.sentences])
+        adverbs += sum(
+            len(w) >= 5 and w.endswith("ly") and w not in NOT_ADVERBS and w not in names
+            for p in chapter.paragraphs
+            for w in words(p.text)
         )
-        groups = {"all text": tokens}
-        if style:
-            groups["outside quotes"] = [w for p in paragraphs for w in words(p.narration)]
-        for where, group in groups.items():
-            counts = Counter(map(stem, group))
-            print(
-                f"Pronouns, {where}: "
-                + ", ".join(f"{name} {pct(sum(counts[w] for w in forms), len(group))}" for name, forms in PRONOUNS.items())
-            )
-    repeated = repetitions(paragraphs, names, window)
+        prefix = f"{chapter.path} " if several else ""
+        repeated += [(*rank, prefix + where) for *rank, where in repetitions(chapter.paragraphs, names, window)]
+    tails = sum(is_participle(word) for word in ING_TAIL_RE.findall(text))
+    variety = f"{different_words(tokens):.0f}" if total >= 500 else "not measured under 500 words"
+    print(
+        f"Word choice: contractions {len(CONTRACTION_RE.findall(text)) / total * 100:.1f} per 100 words, "
+        f"-ly adverbs {adverbs / total * 1000:.1f} and \", ...ing\" {tails / total * 1000:.1f} per 1,000; "
+        f"different words in each 500, on average: {variety}"
+    )
+    groups = {"all text": tokens}
+    if quoted:
+        groups["outside quotes"] = [w for c in quoted for p in c.paragraphs for w in words(p.narration)]
+    for where, group in groups.items():
+        counts = Counter(map(stem, group))
+        print(
+            f"Pronouns, {where}: "
+            + ", ".join(f"{name} {pct(sum(counts[w] for w in forms), len(group))}" for name, forms in PRONOUNS.items())
+        )
     print(
         f"Repeated 3+ times within {window} paragraphs: "
-        + (", ".join(repeated[:12]) or "none")
+        + (", ".join(f"{word} {-count}x ({where})" for count, _, word, where in sorted(repeated)[:12]) or "none")
         + (f", and {len(repeated) - 12} more" if len(repeated) > 12 else "")
     )
-    return style
 
 
 def is_participle(word: str) -> bool:
     return len(word) > 4 and word.endswith("ing") and word not in NOT_PARTICIPLES
 
 
-def print_per_file(paragraphs: list[Paragraph], style: str | None) -> None:
+def print_per_file(chapters: list[Chapter]) -> None:
     print("\nPer file: words, sentence mean / median / std dev, dialogue share of words, pronoun openers")
-    for file, group in groupby(paragraphs, key=lambda p: p.file):
-        members = list(group)
-        sentences = [s for p in members for s in p.sentences]
+    for chapter in chapters:
+        if not chapter.paragraphs:
+            print(f"  {chapter.path}: not measured")
+            continue
+        sentences = [s for p in chapter.paragraphs for s in p.sentences]
         lengths = [len(words(s)) for s in sentences]
-        total = sum(len(words(p.text)) for p in members)
-        spoken = pct(sum(len(words(p.spoken)) for p in members), total) if style else "not measured"
         print(
-            f"  {file}: {total:,}, {statistics.fmean(lengths):.1f} / {statistics.median(lengths):g} / "
-            f"{statistics.pstdev(lengths):.1f}, {spoken}, {pct(opener_kinds(sentences)['pronoun'], len(sentences))}"
+            f"  {chapter.path}: {sum(len(words(p.text)) for p in chapter.paragraphs):,}, "
+            f"{statistics.fmean(lengths):.1f} / {statistics.median(lengths):g} / {statistics.pstdev(lengths):.1f}, "
+            f"{dialogue_share(chapter.paragraphs) if chapter.style else 'not measured'}, "
+            f"{pct(opener_kinds(sentences)['pronoun'], len(sentences))}"
         )
 
 
 # ---------- voices ----------
 
 
-def named_speaker(who: str) -> str | None:
-    if who == "I":
-        return "I (narrator)"
-    name = re.sub(rf"^(?:{TITLES})\.?\s+", "", who)
-    return who if name[0].isupper() and name.split()[0].lower() not in NOT_NAMES else None
-
-
-def tagged_speakers(paragraph: Paragraph) -> set[str | None]:
-    """Speakers the tags give; None stands for a pronoun or a description."""
-    found: set[str | None] = set()
-    at = 0
-    for start, end in paragraph.speech:
-        before = TAG_BEFORE_RE.search(paragraph.text[at : start - 1])
-        if before:
-            found.add(named_speaker(before[1]))
-        if not paragraph.text[start:end].endswith("."):
-            after = TAG_AFTER_RE.match(paragraph.text, end + 1)
-            if after:
-                found.add(named_speaker(after[1] or after[2]))
-        at = end + 1
+def tagged_speakers(paragraph: Paragraph) -> list[set[str]]:
+    """For each spoken quote, the subjects of the tags next to it."""
+    found: list[set[str]] = [set() for _ in paragraph.speech]
+    for i, between in enumerate(paragraph.around):
+        if before := TAG_BEFORE_RE.search(between):
+            if i < len(found):
+                found[i].add(before[1])
+        if i and not paragraph.text[: paragraph.speech[i - 1].end].endswith("."):
+            if after := TAG_AFTER_RE.match(between):
+                found[i - 1].add(after[1] or after[2])
+                if i < len(found) and TAG_ENDS_RE.match(between, after.end()):
+                    found[i].add(after[1] or after[2])
     return found
 
 
-def print_voices(paragraphs: list[Paragraph], min_lines: int) -> None:
+def print_voices(chapters: list[Chapter], min_lines: int) -> None:
     lines: dict[str, list[str]] = defaultdict(list)
     spoken = unnamed = untagged = 0
-    for paragraph in paragraphs:
-        if not paragraph.speech:
-            continue
+    for paragraph in (p for c in chapters for p in c.paragraphs if p.speech):
         spoken += 1
-        speakers = tagged_speakers(paragraph)
-        if len(speakers) == 1 and None not in speakers:
-            lines[speakers.pop()].append(paragraph.spoken)
-        elif speakers:
-            unnamed += 1
-        else:
+        tags = tagged_speakers(paragraph)
+        speakers = set().union(*tags)
+        if not all(tags):
             untagged += 1
+        elif len(speakers) == 1 and is_name(speaker := speakers.pop()):
+            lines["I (narrator)" if speaker == "I" else speaker].append(paragraph.spoken)
+        else:
+            unnamed += 1
 
     named = spoken - unnamed - untagged
     print(
-        f"\nVoices: {named} of {spoken} spoken paragraphs have a tag that names the speaker. Left out: {unnamed} "
-        f'tagged only "he", "the woman" or two speakers, {untagged} with no tag.'
+        f"\nVoices: {named} of {spoken} spoken paragraphs have a tag that names the speaker next to every quote. "
+        f'Left out: {unnamed} tagged "he", "the woman" or two speakers, {untagged} with a quote that has no tag.'
     )
     if named < spoken / 2:
         print("Check: these numbers cover less than half the dialogue. Judge the voices by reading the rest.")
-    if len({p.file for p in paragraphs}) > 1 and "I (narrator)" in lines:
+    if len(chapters) > 1 and "I (narrator)" in lines:
         print("Check: \"I\" is counted as one speaker across the files. Run each narrator's chapters separately.")
 
     measured: dict[str, tuple[float, float, float, float]] = {}
@@ -707,26 +778,22 @@ def main() -> int:
     if args.window < 1 or args.min_lines < 1:
         parser.error("--window and --min-lines must be 1 or more")
 
-    notes: list[str] = []
-    paragraphs: list[Paragraph] = []
+    chapters: list[Chapter] = []
     for path in args.files:
         try:
-            paragraphs += read_paragraphs(path, notes)
+            chapters.append(read_chapter(path))
         except OSError as error:
             print(f"Can't read {path}: {error.strerror}", file=sys.stderr)
             return 1
         except UnicodeDecodeError:
             print(f"Can't read {path}: it isn't UTF-8 text. Save it as UTF-8 and run again.", file=sys.stderr)
             return 1
-    for paragraph in paragraphs:
-        paragraph.sentences = split_sentences(paragraph.text)
 
-    label = args.files[0].name if len(args.files) == 1 else f"{len(args.files)} files"
-    style = report(label, paragraphs, notes, args.window)
-    if len(args.files) > 1 and paragraphs:
-        print_per_file(paragraphs, style)
-    if args.voices and style:
-        print_voices(paragraphs, args.min_lines)
+    report(chapters, args.window)
+    if len(chapters) > 1:
+        print_per_file(chapters)
+    if args.voices and any(c.style for c in chapters):
+        print_voices(chapters, args.min_lines)
     return 0
 
 
