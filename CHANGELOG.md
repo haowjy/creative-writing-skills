@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `/muse` (renamed from `/creative-writing-muse`), `/spark`, and `/press` now act as the three primary skill entry points and pull in their companion skills and subagents via Mars 0.56.14 cascades. ([#31](https://github.com/haowjy/creative-writing-skills/pull/31))
+- `/spark` now runs strictly inline in a single chat without spawning subagents, and ships in Claude.ai `.skill` zips. ([#31](https://github.com/haowjy/creative-writing-skills/pull/31))
+- internal craft, workflow, and worker skills set `user-invocable: false` so slash pickers on Claude Code, Antigravity, and Meridian Flow show only front-door skills and writer tools; `/reader-sim`, `/character-sim`, and `/critic` load their worker skills directly in fresh skills-only chats. ([#31](https://github.com/haowjy/creative-writing-skills/pull/31))
+- `/press` is split into a lean `SKILL.md` with focused `resources/craft-and-forms.md` and `resources/sources.md`, and AI tells add discourse-level paragraph-sequence and mid-piece texture checks. ([#31](https://github.com/haowjy/creative-writing-skills/pull/31))
+- The plugin bundles [meridian-base 0.35.30](https://github.com/haowjy/meridian-base/blob/v0.35.30/CHANGELOG.md), up from 0.35.29.
+
+### Fixed
+
+- quarantined experimental media/3D skills (`media-production`, `scene-blocking`, `screen-and-sound-craft`) off `muse` and `spark` Turn-1 lists so they never auto-load. ([#31](https://github.com/haowjy/creative-writing-skills/pull/31))
+
+### Removed
+
+- the unused `brainstormer` launcher skill (the `brainstormer` agent and `/brainstorm` stay) and unreferenced `zoom-out` from `meridian-base`. ([#31](https://github.com/haowjy/creative-writing-skills/pull/31))
+
 ## [0.18.20] - 2026-12-29
 
 ### Removed
