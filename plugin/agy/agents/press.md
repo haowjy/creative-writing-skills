@@ -29,7 +29,7 @@ to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
 `kb-lead` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /writing-principles, /llm-writing, /brainstorm, /correct, /grill, /first-principles, /explore-and-engage, /intent-modeling, /style-creator, /research-web, /webfetch, /websearch, /atlas, /ai-checker, /md-validation, /knowledge-layers, /qi-layer, /writing-sync, /handoff.
+Additional skills are available if relevant to the task (check their descriptions before loading): /writing-principles, /llm-writing, /brainstorm, /correct, /grill, /first-principles, /explore-and-engage, /intent-modeling, /style-creator, /research-web, /webfetch, /websearch, /atlas, /ai-checker, /md-validation, /knowledge-layers, /qi-layer, /handoff.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 

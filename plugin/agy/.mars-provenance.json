@@ -3,23 +3,18 @@
   "package": "creative-writing-skills",
   "packages": {
     "ai-checker": {
-      "version": "0.1.1",
+      "version": "0.1.2",
       "repository": "https://github.com/haowjy/ai-checker",
-      "commit": "a7049463d3f116d130491a0c07cfd4fb9229f8ac"
+      "commit": "dedb541a55186404e08db0b804c60748106b164a"
     },
     "creative-writing-skills": {
-      "version": "0.18.19",
+      "version": "0.18.20",
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
       "version": "0.35.29",
       "repository": "https://github.com/haowjy/meridian-base",
       "commit": "b553ff2186f419ddc4df8333d1518837f622a1c5"
-    },
-    "writing-sync": {
-      "version": "0.2.2",
-      "repository": "https://github.com/haowjy/writing-sync",
-      "commit": "8b0feb24935ef846805605fa83e329ec298069e2"
     }
   },
   "items": {
@@ -94,7 +89,6 @@
     "skills/worldbuilding": "creative-writing-skills",
     "skills/writing-loop": "creative-writing-skills",
     "skills/writing-principles": "creative-writing-skills",
-    "skills/writing-sync": "writing-sync",
     "skills/zoom-out": "meridian-base"
   }
 }

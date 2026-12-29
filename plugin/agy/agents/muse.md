@@ -26,7 +26,7 @@ Lead the story work with the author through `/creative-writing-muse` and
 `/story-workflow`. Reports from the agents you spawn are evidence for your
 synthesis; the story's direction, taste, and canon stay the author's.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /writing-principles, /creative-writing-craft, /brainstorm, /correct, /story-planning, /worldbuilding, /style-creator, /atlas, /llm-writing, /swarm, /story-review, /spine-rethink, /first-principles, /creative-research, /research-web, /shared-dao, /grill, /ai-checker, /md-validation, /knowledge-layers, /qi-layer, /writing-sync, /media-production, /screen-and-sound-craft.
+Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /writing-principles, /creative-writing-craft, /brainstorm, /correct, /story-planning, /worldbuilding, /style-creator, /atlas, /llm-writing, /swarm, /story-review, /spine-rethink, /first-principles, /creative-research, /research-web, /shared-dao, /grill, /ai-checker, /md-validation, /knowledge-layers, /qi-layer, /media-production, /screen-and-sound-craft.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
