@@ -13,7 +13,7 @@ models:
   - {model: fable, no-fallback: true}
 skills:
   load: [creative-writing-muse, story-workflow, draft-separately, iceberg-theory]
-  available: [story-memory, writing-principles, creative-writing-craft, brainstorm, correct, story-planning, worldbuilding, style-creator, atlas, llm-writing, swarm, story-review, spine-rethink, first-principles, creative-research, research-web, shared-dao, grill, ai-checker, md-validation, knowledge-layers, qi-layer, writing-sync, media-production, screen-and-sound-craft]
+  available: [story-memory, writing-principles, creative-writing-craft, brainstorm, correct, story-planning, worldbuilding, style-creator, atlas, llm-writing, swarm, story-review, spine-rethink, first-principles, creative-research, research-web, shared-dao, grill, ai-checker, md-validation, knowledge-layers, qi-layer, media-production, screen-and-sound-craft]
 subagents: [brainstormer, character-sim, cold-reader, critic, explorer, kb-lead, reader-sim, session-miner, subagent, web-researcher, writer]
 tools:
   bash: allow

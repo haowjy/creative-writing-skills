@@ -14,7 +14,7 @@ models:
 effort: medium
 skills:
   load: [press, draft-separately, iceberg-theory]
-  available: [writing-principles, llm-writing, brainstorm, correct, grill, first-principles, explore-and-engage, intent-modeling, style-creator, research-web, webfetch, websearch, atlas, ai-checker, md-validation, knowledge-layers, qi-layer, writing-sync, handoff]
+  available: [writing-principles, llm-writing, brainstorm, correct, grill, first-principles, explore-and-engage, intent-modeling, style-creator, research-web, webfetch, websearch, atlas, ai-checker, md-validation, knowledge-layers, qi-layer, handoff]
 subagents: [explorer, session-miner, kb-lead, cold-reader, reader-sim, web-researcher]
 tools:
   bash: allow
