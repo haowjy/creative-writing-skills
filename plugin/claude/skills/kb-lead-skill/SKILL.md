@@ -1,10 +1,12 @@
 ---
 name: kb-lead-skill
 description: |
-  Worker method for `kb-lead` (or any session recording choices into a project KB or sweeping/restructuring a docs tree): organizes secondary docs for empty-context agent retrieval using `/kb-capture`, `/qi-maintenance`, and `/llm-writing`.
+  Worker method for the `kb-lead` agent, or for `/kb-lead` where subagents aren't available: organizes secondary docs for empty-context agent retrieval using `/kb-capture`, `/qi-maintenance`, and `/llm-writing`.
 metadata:
   type: mode-shift
+user-invocable: false
 ---
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing.
 
 # KB Lead Method
 

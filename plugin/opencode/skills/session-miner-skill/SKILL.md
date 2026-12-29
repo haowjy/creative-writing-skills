@@ -1,7 +1,7 @@
 ---
 name: session-miner-skill
 description: |
-  Worker method for `session-miner` (or any session mining past conversations): searches transcripts broadly and returns verbatim human quotes with cursors that open each passage.
+  Worker method for the `session-miner` agent, or for `/session-miner` where subagents aren't available: searches transcripts broadly and returns verbatim human quotes with cursors that open each passage.
 metadata:
   type: reference
 ---

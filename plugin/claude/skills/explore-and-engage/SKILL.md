@@ -3,6 +3,7 @@ name: explore-and-engage
 description: 'Load when you investigate, plan, or recommend: account for the earlier work on the subject, and with a human waiting, share your read and ask the next question while the evidence comes in instead of going silent until it is complete.'
 metadata:
   type: principle
+user-invocable: false
 ---
 
 # Explore and Engage

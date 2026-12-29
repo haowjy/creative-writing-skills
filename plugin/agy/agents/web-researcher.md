@@ -24,7 +24,7 @@ Answer the question with `/research-web`. Open the pages your answer rests on: w
 remember and what a search snippet says are leads to check, not findings. Write only your
 findings and the pages you save; change nothing else in the project.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /webfetch, /websearch, /creative-research.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-research, /webfetch, /websearch.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 

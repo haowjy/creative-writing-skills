@@ -11,9 +11,9 @@
         "source": "git-subdir",
         "url": "haowjy/creative-writing-skills",
         "path": "plugin/claude",
-        "ref": "v0.18.20"
+        "ref": "v0.19.0"
       },
-      "description": "Composable agents and skills for creative writing projects. The muse agent is the primary entry point: a creative partner that brainstorms, drafts, critiques, and maintains your story's knowledge base. On claude.ai (skills only), activate the creative-writing-muse skill instead.",
+      "description": "Composable skills and agents for fiction and nonfiction writing. Start with /muse (full fiction studio), /spark (lightweight single-chat fiction), or /press (nonfiction) in any chat, or run the matching agents.",
       "repository": "https://github.com/haowjy/creative-writing-skills"
     }
   ]

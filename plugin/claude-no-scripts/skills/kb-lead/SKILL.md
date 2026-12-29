@@ -1,6 +1,6 @@
 ---
 name: kb-lead
-description: "Capture settled choices into the project KB or sweep/restructure a docs tree: briefs and spawns `kb-lead`, or guides invoking `/kb-lead-skill` where subagents aren't available."
+description: "Capture settled choices into the project KB or sweep/restructure a docs tree: briefs and spawns `kb-lead`, or runs `/kb-lead-skill` inline where subagents aren't available."
 disable-model-invocation: true
 ---
 
@@ -13,8 +13,8 @@ Delegate secondary-doc capture, KB updates, or a docs-tree sweep to `kb-lead`.
 2. **Spawn `kb-lead`:** on a host with subagents, spawn `kb-lead` with that
    brief, then review its report (changes, cold-read findings, contradictions,
    and gaps) and handle any push it leaves to you.
-3. **Without subagents (skills-only hosts):** ask the user to invoke
-   `/creative-writing-skills:kb-lead-skill`, `/creative-writing-skills:kb-capture`, `/creative-writing-skills:qi-maintenance`, and `/creative-writing-skills:llm-writing` in
-   this chat, then run the update. Give the user the changed pages for a cold
-   read in a fresh chat (`/creative-writing-skills:cold-reader-skill` and `/creative-writing-skills:llm-writing`), and report
-   the pages as not cold-read until that comes back.
+3. **Without subagents (skills-only hosts):** load `/creative-writing-skills:kb-lead-skill` directly in
+   this chat (it pulls in `/creative-writing-skills:kb-capture`, `/creative-writing-skills:qi-maintenance`, and `/creative-writing-skills:llm-writing`)
+   and run the update. Give the user the changed pages and target reader to
+   paste into a fresh chat with `/creative-writing-skills:cold-reader`, and report the pages as not
+   cold-read until that comes back.

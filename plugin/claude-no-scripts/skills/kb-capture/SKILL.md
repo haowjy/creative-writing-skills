@@ -1,6 +1,7 @@
 ---
 name: kb-capture
 description: Use when capturing what holds now into the KB, and leaving its work item current.
+user-invocable: false
 ---
 
 # KB Capture

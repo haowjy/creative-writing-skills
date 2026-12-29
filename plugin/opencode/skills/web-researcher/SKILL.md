@@ -1,7 +1,7 @@
 ---
 name: web-researcher
 description: |
-  Research external facts (docs, upstream issues, changelogs, papers, forums, model behavior): briefs and spawns `web-researcher`, or guides invoking `/research-web` without subagents.
+  Research external facts (docs, upstream issues, changelogs, papers, forums, model behavior): briefs and spawns `web-researcher`, or runs `/research-web` inline without subagents.
 metadata:
   type: mode-shift
 ---
@@ -14,5 +14,5 @@ Verify external facts from primary sources before designing or recommending.
    that matter, and where to write findings (if they should be saved to a file).
 2. **Spawn `web-researcher`:** on a host with subagents, spawn `web-researcher`
    with that brief.
-3. **Without subagents (skills-only hosts):** ask the user to invoke
-   `/creative-writing-skills:research-web` in this chat, then verify the primary sources directly.
+3. **Without subagents (skills-only hosts):** load `/creative-writing-skills:research-web` directly in
+   this chat, then verify the primary sources.

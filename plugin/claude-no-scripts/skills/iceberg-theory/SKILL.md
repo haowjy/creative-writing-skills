@@ -1,6 +1,7 @@
 ---
 name: iceberg-theory
 description: "Load before outlining, drafting, revising, or preparing clean reads for blind reviewers (fiction, essays, docs, or READMEs): inline comments on beats and load-bearing paragraphs, links, `.context/` notes, clean reads, and margin comments."
+user-invocable: false
 ---
 
 # Iceberg Theory

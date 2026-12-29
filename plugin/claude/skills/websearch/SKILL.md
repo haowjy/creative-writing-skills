@@ -3,6 +3,7 @@ name: websearch
 description: 'Use your built-in web search first. Load when you have none, or its results came back blocked or thin: `wsearch` through SearXNG or TinyFish.'
 metadata:
   type: reference
+user-invocable: false
 ---
 
 # Web Search

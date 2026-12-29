@@ -4,6 +4,7 @@ description: |
   Load when inventing, naming, recording, briefing a scene from, or checking anything in a story's world: character and place names, book and chapter titles, magic or tech rules, cultures, classes, religions, factions, geography, history, and what each kind of person would know or believe.
 metadata:
   type: reference
+disable-slash-command: true
 ---
 
 # Worldbuilding

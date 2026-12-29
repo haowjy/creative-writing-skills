@@ -138,15 +138,13 @@ as text to save.
 Do not stop at "setup complete." Briefly orient the author on what is ready and
 how to continue in their environment:
 
-- **Where agents run** (Meridian Flow, meridian-cli, Claude Code, Cowork,
-  Cursor, OpenCode, Grok, Antigravity): `spark` for solo-drafting fiction (drafts inline
-  and spawns clean-context checks when needed), `muse` for a delegating fiction
-  lead (hands drafts to `writer` and runs multi-lane production), or `press`
-  for non-fiction (plus optional skills like `reader-sim`, `character-sim`, or
-  `atlas` when installed).
-- **On skill-only hosts** (claude.ai, Claude Desktop chat, Codex):
-  turn on `creative-writing-muse` for fiction or `press` for
-  non-fiction.
+- **Start with a skill (works everywhere):** `/creative-writing-skills:muse` for a full multi-agent
+  fiction studio (delegates drafting and proactive checks where agents run),
+  `/creative-writing-skills:spark` for lightweight single-chat fiction (no subagent spawning), or
+  `/creative-writing-skills:press` for non-fiction — plus writer tools like `/creative-writing-skills:style-creator`,
+  `/creative-writing-skills:reader-sim`, `/creative-writing-skills:critic`, and `/creative-writing-skills:character-sim`.
+- **Or start a dedicated agent** (Meridian Flow, meridian-cli, Claude Code,
+  Cowork, Cursor, OpenCode, Grok, Antigravity): `muse`, `spark`, or `press`.
 
 Then ask what they want to tackle first (*"Anything else I should know? Your
 idea, your style, where you're stuck"*) and move straight into their first real

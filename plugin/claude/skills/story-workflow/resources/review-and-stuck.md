@@ -54,13 +54,15 @@ Tell the author what you think is actually wrong and propose one of these:
   instead.
 - **Step up one level:** revisit the scene's premise, whose POV it's in, where
   it starts or ends, or whether to cut or merge it before editing another line.
-- **Cold redraft in a fresh context:** hand a fresh `writer` a cold-redraft
-  brief (`/creative-writing-skills:story-memory` for what to leave out; `/creative-writing-skills:creative-writing-craft` for
-  cold-redraft mode).
+- **Cold redraft from a fresh context:** write a cold-redraft brief without the
+  failed prose (`/creative-writing-skills:story-memory` for what to leave out; `/creative-writing-skills:creative-writing-craft`
+  for cold-redraft mode) for a fresh `writer` (or a fresh chat when running
+  without subagents).
 - **Break same-axis brainstorming:** load `/creative-writing-skills:brainstorm` to ban the shared
-  default assumption and change a real structural variable, spawn 2 to 3
-  `brainstormer`s on distinct angles with that assumption banned, load
+  default assumption and change a real structural variable (fanning out 2 to 3
+  `brainstormer`s on distinct angles where subagents are used), load
   `/creative-writing-skills:creative-research` to pull real-world cases, legends, primary sources, and
   comparable works for fresh grounding, or, when the question is how it reads on
-  the page, run 2 to 3 blind contrasting `writer` takes. Put the fork to the
-  author instead of guessing again.
+  the page, produce 2 to 3 contrasting takes (blind parallel `writer` takes
+  where subagents are used). Put the fork to the author instead of guessing
+  again.

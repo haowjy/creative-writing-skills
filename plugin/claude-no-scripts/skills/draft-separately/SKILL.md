@@ -1,6 +1,7 @@
 ---
 name: draft-separately
 description: "Load before writing, rewriting, or running a loop on any chapter, article, doc, README, or project page: which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat."
+user-invocable: false
 ---
 
 # Draft Separately

@@ -4,6 +4,7 @@ description: |
   Worker method for `explorer` (or any session doing a read-only codebase/docs fact-finding sweep): gathers raw file paths, line references, snippets, and doc-vs-source contradictions without writing files.
 metadata:
   type: reference
+disable-slash-command: true
 ---
 
 # Explorer Method

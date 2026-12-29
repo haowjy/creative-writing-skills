@@ -1,6 +1,7 @@
 ---
 name: llm-writing
 description: 'Load before you write a report to the user, doc, prompt, README, KB page, AGENTS.md or .context/ page, changelog entry, issue, commit message or PR body: name the reader and what they know, write to them in plain words, and strip default LLM phrasing.'
+user-invocable: false
 ---
 
 # LLM Writing

@@ -5,11 +5,11 @@ description: |
 metadata:
   type: mode-shift
 ---
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:research-web.
 
 # Creative Research
 
-Shift into active grounding and inspiration research. Load `/creative-writing-skills:research-web` if it
-is available and not already loaded. Follow the project's `AGENTS.md` and
+Shift into active grounding and inspiration research. Follow the project's `AGENTS.md` and
 existing research layout wherever they differ from these defaults.
 
 Separate evidence from story calls: research surfaces real material, working

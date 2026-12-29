@@ -1,15 +1,15 @@
 ---
 name: character-sim
 description: |
-  Run an in-character conversation or POV-bounded post-draft voice/agency check: assembles POV-safe context (character sheet, voice sheet, prior memory) and spawns `character-sim`, or hands the POV-safe bundle to a fresh chat with `/character-sim-skill` where subagents aren't available.
+  Run an in-character conversation or POV-bounded post-draft voice/agency check: assembles POV-safe context (character sheet, voice sheet, prior memory) and spawns `character-sim`, or runs/prepares a POV-bounded pass on skills-only hosts.
 metadata:
   type: mode-shift
 ---
 
-# Character Simulation Launcher
+# Character Simulation
 
-Prepare a POV-bounded context so the character speaks and checks strictly from
-what they know at this moment in the story.
+Run a POV-bounded session so the character speaks and checks strictly from what
+they know at this moment in the story.
 
 1. **Name the character, moment, and task:** in-character conversation (voice
    discovery, relationship testing) or a post-draft voice/agency check on a
@@ -24,5 +24,8 @@ what they know at this moment in the story.
 3. **Run the simulation:**
    - **Where `character-sim` can be spawned:** spawn `character-sim` with only
      that POV-safe brief.
-   - **Without subagents (skills-only hosts):** hand the user the POV-safe
-     bundle and moment to paste into a fresh chat with `/character-sim-skill`.
+   - **Without subagents (skills-only hosts):** if this is already a fresh chat
+     containing only POV-safe context and the moment, load
+     `/character-sim-skill` and run it directly. If this chat holds spoilers or
+     planned outcomes, hand the user the POV-safe bundle to paste into a fresh
+     chat with `/character-sim`.

@@ -3,6 +3,7 @@ name: qi-maintenance
 description: 'Load when you make durable changes to a project''s files: keeps the colocated AGENTS.md and .context/ docs true.'
 metadata:
   type: guardrail
+disable-slash-command: true
 ---
 
 # Qi Maintenance

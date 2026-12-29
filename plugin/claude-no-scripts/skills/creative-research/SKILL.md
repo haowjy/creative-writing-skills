@@ -1,12 +1,13 @@
 ---
 name: creative-research
 description: "Load when a story, character, or scene leans on details you'd otherwise guess at, or needs fresh real-world or comparable-story material: finds the real history, legends, trades, and behavior behind it, and how other stories handled it and readers took it."
+user-invocable: false
 ---
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:research-web.
 
 # Creative Research
 
-Shift into active grounding and inspiration research. Load `/creative-writing-skills:research-web` if it
-is available and not already loaded. Follow the project's `AGENTS.md` and
+Shift into active grounding and inspiration research. Follow the project's `AGENTS.md` and
 existing research layout wherever they differ from these defaults.
 
 Separate evidence from story calls: research surfaces real material, working

@@ -20,7 +20,8 @@ node serve.mjs example/atlas.config.mjs    # http://localhost:4848/atlas/
 ## Adopting it
 
 1. Install this directory from a meridian-base release; don't copy it. v0.35.29 is the first that
-   installs. To upgrade, change the tag.
+   installs. To upgrade, change the tag. Adding it to a `package.json` needs pnpm 11 or later: pnpm 10
+   leaves the folder out of its lockfile, so a clean install gets the whole repository and no engine.
 
    ```sh
    pnpm add -D "@haowjy/atlas@github:haowjy/meridian-base#v<version>&path:/skills/atlas/assets/atlas"

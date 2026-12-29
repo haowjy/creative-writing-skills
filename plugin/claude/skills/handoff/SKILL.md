@@ -3,6 +3,7 @@ name: handoff
 description: 'Use when work belongs to a new interactive lead the user will steer, or your own work needs a fresh session: writes the new session''s opening brief and has the user start it.'
 metadata:
   type: mode-shift
+disable-model-invocation: true
 argument-hint: What will the new session work on?
 ---
 

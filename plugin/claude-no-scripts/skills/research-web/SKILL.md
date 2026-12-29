@@ -1,6 +1,7 @@
 ---
 name: research-web
 description: Load when a question depends on external facts (docs, upstream issues, changelogs, papers, forum discussion) that may postdate training data.
+user-invocable: false
 ---
 
 # Research Web

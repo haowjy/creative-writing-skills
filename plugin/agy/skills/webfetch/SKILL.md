@@ -3,6 +3,7 @@ name: webfetch
 description: 'Use your built-in page fetch first. Load when you have none, its result came back blocked or nearly empty, or you need the page''s exact text: `wfetch` renders JavaScript and escalates past blocks.'
 metadata:
   type: reference
+disable-slash-command: true
 ---
 
 # Web Fetch

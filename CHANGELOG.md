@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-29
+
 ### Changed
 
 - `/muse` (renamed from `/creative-writing-muse`), `/spark`, and `/press` now act as the three primary skill entry points and pull in their companion skills and subagents via Mars 0.56.14 cascades. ([#31](https://github.com/haowjy/creative-writing-skills/pull/31))

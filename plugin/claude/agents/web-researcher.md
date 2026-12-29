@@ -18,4 +18,4 @@ findings and the pages you save; change nothing else in the project.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:research-web.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:webfetch, /creative-writing-skills:websearch, /creative-writing-skills:creative-research.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:creative-research, /creative-writing-skills:webfetch, /creative-writing-skills:websearch.

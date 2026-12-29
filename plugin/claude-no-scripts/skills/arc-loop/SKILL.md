@@ -3,6 +3,7 @@ name: arc-loop
 description: "Experimental. Invoke only when the author wants to plan and zero-draft an entire multi-chapter arc or book autonomously after upfront grilling and a Chapter 1 voice pilot."
 disable-model-invocation: true
 ---
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.
 
 # Arc Loop (Experimental)
 
@@ -22,8 +23,7 @@ First ask the author, in one message, for what is already fixed, the two
 `/creative-writing-skills:worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
 you propose (including background `kb-lead` passes at natural breaks).
 
-Once confirmed, **load `/creative-writing-skills:swarm`** (following `/creative-writing-skills:story-workflow`'s fiction swarm
-strategies, except that the `/creative-writing-skills:grill` below is its final check) and fan out
+Once confirmed, **load `/creative-writing-skills:swarm`** (following `/creative-writing-skills:muse` `resources/swarm-strategies.md`, except that the `/creative-writing-skills:grill` below is its final check) and fan out
 parallel workers on distinct open angles:
 
 - Contrasting arc shapes and endings (`brainstormer`, explicitly banning the

@@ -72,6 +72,18 @@ Mara, Elara; lighthouse keeper, clockmaker, librarian). One such name means
 nothing. Draw names and trades from a grounded candidate set built for the
 setting.
 
+## Discourse-Level Tells
+
+- **Administrative paragraph sequence (the outline test):** reading just the
+  first sentence of each paragraph yields a tidy briefing (*what happened → why
+  → consequence → reflection*) with no contrast, contradiction, or digression.
+  Reorder a beat so an effect arrives before its explanation, or replace a
+  consequence paragraph with a competing memory or contrast.
+- **Mid-piece texture flatness:** adjacent scenes or middle sections hold the
+  same density, pace, and register from start to finish. Break the middle with
+  a clear texture change (a dense scene beside fast summary, a dialogue stretch
+  beside a one-line beat).
+
 ## Prose-Level Tells
 
 - **Syntactic templating:** consecutive sentences falling into one repeated

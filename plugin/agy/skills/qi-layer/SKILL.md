@@ -3,6 +3,7 @@ name: qi-layer
 description: 'Use when writing or maintaining AGENTS.md or .context/CONTEXT.md: AGENTS.md loads automatically, so it keeps only what matters most.'
 metadata:
   type: reference
+disable-slash-command: true
 ---
 
 # qi-layer

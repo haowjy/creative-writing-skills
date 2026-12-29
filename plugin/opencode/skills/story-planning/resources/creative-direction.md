@@ -17,7 +17,8 @@ the same kind of reveal.
 **Show what each option gains and costs.** Sketch a few lines of prose where the
 difference is one of feel, so the author can react to a page instead of a
 description. Their reaction is the test. For a blind reality or feel read on a
-bare pitch or sample, spawn `reader-sim` (`/creative-writing-skills:story-workflow`). Once the options
+bare pitch or sample, run a blind read (`reader-sim` in `/creative-writing-skills:muse`, or a fresh
+chat). Once the options
 are down to a shortlist, recommend one option, name the tension it leaves, and
 let them decide.
 

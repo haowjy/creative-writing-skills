@@ -1,7 +1,7 @@
 ---
 name: cold-reader
 description: |
-  Run a cold read on durable text (KB pages, AGENTS.md, docs, PR bodies, prompts): strips work context and spawns `cold-reader`, or hands clean paths and reader info to a fresh chat with `/cold-reader-skill` without subagents.
+  Run a cold read on durable text (KB pages, AGENTS.md, docs, PR bodies, prompts): strips work context and spawns `cold-reader`, or runs `/cold-reader-skill` in a fresh chat without subagents.
 metadata:
   type: mode-shift
 ---
@@ -17,6 +17,7 @@ Check durable prose with a reader who wasn't part of the work (`/llm-writing`
 2. **Spawn `cold-reader`:** on a host with subagents, spawn `cold-reader` with
    that clean brief, then judge each finding yourself (acting on findings per
    `/llm-writing` `resources/cold-read.md`).
-3. **Without subagents (skills-only hosts):** hand the user the pages and
-   target reader to paste into a fresh chat with `/cold-reader-skill` and
-   `/llm-writing`.
+3. **Without subagents (skills-only hosts):** if this chat already has only the
+   pages and target reader (no prior work context), load `/cold-reader-skill`
+   directly and run the cold read here. Otherwise hand the user the pages and
+   target reader to paste into a fresh chat with `/cold-reader`.

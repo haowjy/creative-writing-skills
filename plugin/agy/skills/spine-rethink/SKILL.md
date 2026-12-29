@@ -4,6 +4,7 @@ description: |
   Use when you're about to fix the same spot a second time or explain away an earlier choice, when a story stays flat after revision, or when the author wants to tear down a premise, arc, chapter, or scene: drops the sunk cost and asks what should be there at all.
 metadata:
   type: mode-shift
+disable-slash-command: true
 ---
 
 # Spine Rethink

@@ -25,6 +25,8 @@ The full text of the skills below is already loaded. Relative paths in a skill s
 
 Files: `skills/cold-reader-skill/`
 
+Load these skills before starting, unless they are already in your context: /llm-writing.
+
 # Cold Reader Method
 
 Read each page you were given as its named reader: someone who wasn't part

@@ -3,6 +3,7 @@ name: shared-dao
 description: 'Load when a concept has two names, a name has two meanings, or you are about to coin a term: resolve it early, one name per concept, in the project''s vocab files.'
 metadata:
   type: principle
+disable-slash-command: true
 ---
 
 # Shared Dao

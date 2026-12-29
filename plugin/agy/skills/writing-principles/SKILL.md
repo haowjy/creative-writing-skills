@@ -4,6 +4,7 @@ description: |
   Load before drafting, revising, or critiquing any fiction or nonfiction (chapters, essays, articles, guides, docs): reader trust, economy, and LLM writing habits (defending what's already there, AI tells).
 metadata:
   type: principle
+disable-slash-command: true
 ---
 
 # Writing Principles

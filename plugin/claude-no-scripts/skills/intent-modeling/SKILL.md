@@ -1,6 +1,7 @@
 ---
 name: intent-modeling
 description: 'Use before acting on human instructions: separate what they said from what they meant.'
+user-invocable: false
 ---
 
 # Intent Modeling

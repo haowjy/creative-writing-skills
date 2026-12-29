@@ -1,9 +1,10 @@
 ---
 name: character-sim-skill
 description: |
-  Worker method for `character-sim` (or a fresh skills-only chat): speak as a character from what they know, how they talk, and what they feel now, or run a POV-bounded post-draft voice and agency check.
+  Worker method for the `character-sim` agent, or for `/character-sim` in a fresh chat without subagents: speak as a character from what they know, how they talk, and what they feel now, or run a POV-bounded post-draft voice and agency check.
 metadata:
   type: mode-shift
+disable-slash-command: true
 ---
 
 # Character Simulation

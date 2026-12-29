@@ -24,13 +24,15 @@ tools:
 Follow `/kb-lead-skill`. Commit each version-controlled tree you touched and
 leave pushing to your caller.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /knowledge-layers, /work-artifacts, /qi-layer, /shared-dao, /intent-modeling, /shared-workspace, /md-validation, /story-memory.
+Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /knowledge-layers, /work-artifacts, /qi-layer, /shared-dao, /intent-modeling, /shared-workspace, /md-validation.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
 # Skill: /kb-lead-skill (loaded)
 
 Files: `skills/kb-lead-skill/`
+
+Load these skills before starting, unless they are already in your context: /kb-capture, /qi-maintenance, /llm-writing.
 
 # KB Lead Method
 

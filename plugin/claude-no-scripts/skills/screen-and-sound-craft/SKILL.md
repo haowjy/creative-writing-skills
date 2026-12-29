@@ -1,6 +1,7 @@
 ---
 name: screen-and-sound-craft
 description: "Experimental. Load when the source or the output is a storyboard, animation, film, video, images, sound, or music: adapting prose to screen or audio, writing prose from a clip or track, or reviewing a cut or mix. Not for prose-only work."
+disable-model-invocation: true
 ---
 
 # Screen and Sound Craft (Experimental)

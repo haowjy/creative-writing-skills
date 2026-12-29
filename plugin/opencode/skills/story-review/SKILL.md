@@ -5,6 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:writing-principles.
 
 # Story Review
 
