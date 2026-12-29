@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- a text-only edition of the plugin in `plugin/claude-ai/`, built by `scripts/build_claude_ai.py`, for Claude's plugin directory (chat and Cowork). It leaves out `webfetch`, `websearch` and `ai-checker`, and its `atlas`, `writing-sync` and `scene-blocking` work without programs. ([#23](https://github.com/haowjy/creative-writing-skills/pull/23))
+
+### Changed
+
+- `story-review` and `iceberg-theory` now refer to Meridian Flow's split comment tools instead of the retired single `comment` tool. ([#24](https://github.com/haowjy/creative-writing-skills/pull/24))
+- The plugin bundles [meridian-base 0.35.29](https://github.com/haowjy/meridian-base/blob/v0.35.29/CHANGELOG.md), up from 0.35.26.
+- The plugin bundles [writing-sync 0.2.2](https://github.com/haowjy/writing-sync/blob/v0.2.2/CHANGELOG.md), up from 0.2.1.
+
 ## [0.18.13] - 2026-12-28
 
 - Rebuild plugin against `meridian-base` v0.35.26 (`kb-capture` source-verification scope).
