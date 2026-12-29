@@ -597,6 +597,7 @@ def report(chapters: list[Chapter], window: int) -> None:
         f"7w or less {pct(sum(n <= 7 for n in lengths), len(lengths))}, "
         f"25w or more {pct(sum(n >= 25 for n in lengths), len(lengths))}"
     )
+    # Paragraph and dialogue-run measures follow computeProseMetrics in zenstory-ai/oh-story (MIT).
     print(
         f"Paragraphs: median {statistics.median(sizes):g}w, 90th percentile {percentile(sizes, 0.9):.0f}w; "
         f"one sentence {pct(sum(len(p.sentences) == 1 for p in paragraphs), len(paragraphs))}"
@@ -758,6 +759,7 @@ def print_voices(chapters: list[Chapter], min_lines: int) -> None:
             + (f"; words the others use less: {', '.join(favorites)}" if favorites and len(measured) > 1 else "")
         )
     if len(measured) > 1:
+        # Method and cutoffs from danjdewhurst/story-skills (MIT): VOICE_THRESHOLDS in src/voices.js.
         speakers = list(measured)
         alike = [
             f"{a} and {b}"
