@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.17] - 2026-12-29
+
 ### Changed
 
 - plain `meridian` starts `muse` in a project that uses this package, unless you set another default agent. ([#27](https://github.com/haowjy/creative-writing-skills/pull/27))
