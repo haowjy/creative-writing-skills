@@ -122,18 +122,18 @@ agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/p
 
 #### Meridian CLI
 
-First install [Meridian CLI](https://github.com/haowjy/meridian-cli) and make sure at least one agentic coding tool (Claude Code, Codex, OpenCode, Antigravity, or Pi) is installed. Then initialize your project folder, link your tool's directory (`.claude`, `.codex`, `.opencode`, `.agy`, or `.pi`), and launch:
+First install [Meridian CLI](https://github.com/haowjy/meridian-cli) 0.45 or later and make sure at least one agentic coding tool (Claude Code, Codex, OpenCode, Antigravity, or Pi) is installed. Then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and launch:
 
 ```bash
-meridian init --add haowjy/creative-writing-skills --link .claude
-# Optional: link a second tool so specialist passes can run across models
-# meridian mars link .codex
-meridian -a muse
+meridian init --add haowjy/creative-writing-skills --link claude
+# Optional: link several tools so specialist passes can run across models
+# meridian init --add haowjy/creative-writing-skills --link claude,codex
+meridian
 ```
 
-*(Or run `meridian bootstrap --add haowjy/creative-writing-skills --link .claude` to initialize, install, and launch guided project setup in one step.)*
+*(Or run `meridian bootstrap --add haowjy/creative-writing-skills --link claude` to initialize, install, and launch guided project setup in one step.)*
 
-Use `meridian -a spark` for solo fiction or `meridian -a press` for nonfiction (to make `muse` the default for bare `meridian`, run `meridian config set primary.agent muse`). See **[docs/install.md](docs/install.md)** for the full compatibility matrix and host limitations.
+`meridian` starts `muse`, unless you set another default agent. Use `meridian -a spark` for solo fiction or `meridian -a press` for nonfiction. See **[docs/install.md](docs/install.md)** for the full compatibility matrix and host limitations.
 
 ### 2. Run project setup once
 
@@ -150,7 +150,7 @@ It interviews you, collects writing samples, adapts to whatever folder layout yo
 Start with **`muse`** for fiction (`spark` to draft inline in the same chat, `press` for nonfiction).
 
 **How to start:**
-- **Meridian CLI:** `meridian -a muse`, `meridian -a spark`, or `meridian -a press`
+- **Meridian CLI:** `meridian` (or `meridian -a muse` if your default is another agent), `meridian -a spark`, or `meridian -a press`
 - **Claude Code:** `claude --agent creative-writing-skills:muse` (replace `muse` with `spark` or `press`)
 - **Antigravity:** `agy --agent muse` (or `spark` / `press`)
 - **Grok Build, OpenCode:** start a session and select the `muse` (or `spark` / `press`) agent

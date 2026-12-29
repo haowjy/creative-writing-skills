@@ -7,8 +7,11 @@ authors = ["Jimmy Yao <dev.jimm.py@gmail.com>"]
 homepage = "https://github.com/haowjy/creative-writing-skills"
 repository = "https://github.com/haowjy/creative-writing-skills"
 license = "Apache-2.0"
-requires-mars = ">=0.55.9"
-requires-meridian = ">=0.30.0"
+requires-mars = ">=0.56.2"
+requires-meridian = ">=0.45.0"
+
+[package.primary]
+agent = "muse"
 
 [package.agents.web-researcher.skills]
 available = ["...", "creative-research"]
