@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- the README of the edition in Claude's plugin directory names every outside service a skill can use and what that service receives, and says that nothing reaches the developer. ([#26](https://github.com/haowjy/creative-writing-skills/pull/26))
+
 ## [0.18.15] - 2026-12-29
 
 ### Added
