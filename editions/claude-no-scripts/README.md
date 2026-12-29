@@ -51,7 +51,7 @@ Some skills have Claude use another service when the task you ask for needs it:
 | `research-web` and the research agents | Public websites, through Claude's web search and page reading | Search words and page addresses |
 | `writing-sync` | Your own Google Drive, if you connected it | The chapters you choose, after you've seen the list |
 | `media-production` | The image, video or audio generator you connected or run, such as Higgsfield, FLUX or ElevenLabs | Your prompts, and the reference images or audio you use. Paid work waits for your approval |
-| `atlas` | `cdn.jsdelivr.net` and `esm.sh`, when you open a page it made | An ordinary web request for the page's display code. Your text isn't sent |
+| `atlas` | The public code hosts [jsDelivr](https://www.jsdelivr.com) and [esm](https://esm.sh), when you open a page it made | An ordinary web request for the page's display code. Your text isn't sent |
 
 `session-miner` can look through your earlier Claude sessions, where Claude has
 access to them, to find what you said. What it finds stays in your conversation.
