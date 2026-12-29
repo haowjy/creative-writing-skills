@@ -224,9 +224,9 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 
 | Skill | Responsibility |
 |---|---|
-| `muse` | Full multi-agent fiction studio method (delegates drafting to `writer`, proactive checks, cascades `story-workflow`, `draft-separately`, `iceberg-theory`, and specialist subagents) |
+| `muse` | Full multi-agent fiction studio method (delegates drafting to `writer`, proactive checks, parallel fiction `/swarm` patterns in `resources/swarm-strategies.md`, cascades `story-workflow`, `draft-separately`, `iceberg-theory`, and specialist subagents) |
 | `spark` | Lightweight single-chat fiction method: plans, drafts, revises, and checks inline in one session without spawning subagents |
-| `story-workflow` | *(Internal)* Shared fiction lifecycle, stuck-loop moves (`resources/review-and-stuck.md`), and parallel fiction `/swarm` patterns (`resources/swarm-strategies.md`) |
+| `story-workflow` | *(Internal)* Shared fiction lifecycle and stuck-loop moves (`resources/review-and-stuck.md`) |
 | `writing-loop` | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, nonfiction): states its plan and runs immediately, stopping at taste or round cap |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
 | `writing-principles` | Universal reader trust, economy, ranked precedence, and consolidated fiction/general AI tells (`resources/ai-tells.md`; nonfiction tells live in `/press`) |

@@ -31,8 +31,7 @@ First ask the author, in one message, for what is already fixed, the two
 `/worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
 you propose (including background `kb-lead` passes at natural breaks).
 
-Once confirmed, **load `/swarm`** (following `/story-workflow`'s fiction swarm
-strategies, except that the `/grill` below is its final check) and fan out
+Once confirmed, **load `/swarm`** (following `/muse` `resources/swarm-strategies.md`, except that the `/grill` below is its final check) and fan out
 parallel workers on distinct open angles:
 
 - Contrasting arc shapes and endings (`brainstormer`, explicitly banning the

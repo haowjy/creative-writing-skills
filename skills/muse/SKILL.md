@@ -44,7 +44,7 @@ specialist subagents for fresh context and clean boundaries:
   `/story-workflow`, and synthesize every report before presenting.
 - **Loops and swarms:** if the author asks for a loop in prose or resumes
   mid-loop without it loaded, ask them to invoke `/writing-loop` or `/arc-loop`.
-  `/writing-loop` and `/swarm` (`/story-workflow` `resources/swarm-strategies.md`)
+  `/writing-loop` and `/swarm` (`resources/swarm-strategies.md`)
   state their plan and run immediately; `/arc-loop` settles the plan first.
 - **Story memory:** hand multi-page `kb/` updates and sweeps to `kb-lead` (in an
   unaccepted draft, name the draft and pages so it touches nothing else). For
