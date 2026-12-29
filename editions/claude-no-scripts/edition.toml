@@ -1,4 +1,4 @@
-# How build_claude_ai.py turns plugin/claude into the claude.ai edition.
+# How build_claude_no_scripts.py turns plugin/claude into the no-scripts edition.
 
 # Skills the edition leaves out: Claude's built-in web search and fetch do the job of
 # webfetch and websearch, and ai-checker's model is too large a download for a cloud session.
@@ -60,9 +60,26 @@ old = '''
 new = '''
 - **Everywhere else:** write each comment as one Markdown file in a
   `.comments/` folder beside the chapter (`chapters/.comments/<slug>.md`), the
-  form Meridian Flow imports: front matter with `status: open`, `author`,
-  `created`, and the quoted words; then an `On [Chapter](../ch01.md):` line and
-  the comment. Add replies below as `> **Name** · <date>` blockquotes, and set
+  form Meridian Flow imports:
+  ```markdown
+  ---
+  status: open
+  author: <your name>
+  created: '2026-01-31T09:30:00Z'
+  quote: 'the exact words'
+  prefix: 'up to 32 characters before the quote on its line'
+  suffix: 'up to 32 characters after it on its line'
+  tags: []
+  ---
+
+  On [Chapter title](../ch01.md):
+
+  Is he too cruel here?
+  ```
+  Copy `prefix` and `suffix` exactly, spaces and markup included, so the comment
+  finds its passage when the quote appears twice; leave either out when the quote
+  starts or ends its line. In single-quoted values, write an apostrophe twice.
+  Add replies below as `> **Name** · <date>` blockquotes, and set
   `status: resolved` to resolve one. Where you can't write files, put the
   comments in your reply, each opening with its quoted words.
 '''
@@ -95,97 +112,56 @@ follow the shortest link path from the entry file to the pages a topic needs.
 
 [[replace]]
 file = "skills/style-creator/SKILL.md"
-why = "style_stats.py doesn't ship"
+why = "style_stats.py doesn't ship; its counting rules by hand"
 old = '''
-3. **Measure surface stats by script, never by eye.** For English or
-   Latin-script prose with double-quoted dialogue, wherever a shell is
-   available, run `scripts/style_stats.py` from this skill's folder on the
-   approved chapters or samples (`python3 <skill-folder>/scripts/style_stats.py
-   <files...>` — add `--voices` for multi-speaker dialogue). On CJK or
-   single-quoted manuscripts, read rhythm and dialogue balance directly from
-   the samples. Record the numbers in `kb/styles/style-sheet.md` (labeled
-   `style_stats.py`, so later comparisons run the same script) to spot drift in
-   *either* direction.'''
-new = '''
-3. **Measure surface stats by counting, never by eye.** Where you can run
-   code, count on the approved chapters or samples: sentence length (mean,
-   median, spread, short/long range), paragraph length, dialogue ratio, and
-   sentence openers, plus per-speaker sentence length and contractions for
-   multi-speaker dialogue. Otherwise read rhythm and dialogue balance directly
-   from the samples. Record the numbers in `kb/styles/style-sheet.md`, with
-   how you counted, so later comparisons count the same way, to spot drift in
-   *either* direction.'''
+Count by script, never by eye. Wherever there is a shell (`<skill-folder>` is
+this skill's folder; it needs only Python 3):
 
-[[replace]]
-file = "skills/style-creator/SKILL.md"
-why = "style_stats.py doesn't ship"
-old = '''
-2. **Check surface drift** with `scripts/style_stats.py` against the sample
-   baseline where a shell is available and the script fits the manuscript
-   (otherwise compare'''
-new = '''
-2. **Check surface drift** by counting the same stats against the sample
-   baseline where you can run code (otherwise compare'''
+```bash
+python3 <skill-folder>/scripts/style_stats.py <files...>            # several files also get a line each
+python3 <skill-folder>/scripts/style_stats.py --voices <files...>   # also compares the speakers
+```
 
-[[replace]]
-file = "skills/style-creator/SKILL.md"
-why = "style_stats.py doesn't ship"
-old = '''
-  cover-the-tags check, and `style_stats.py --voices` collision warnings.
-- `scripts/style_stats.py`: deterministic Python 3 (stdlib-only) analyzer for
-  surface prose stats and `--voices` per-speaker dialogue metrics (English /
-  Latin-script double-quoted prose).
+It reads English prose in Markdown, inline comments and all, with dialogue in
+double or single quotes; `-h` lists its counting rules. Where it prints `not
+measured` or `Check:`, pass that on with the numbers and judge that part by
+reading, never with a figure of your own. `--voices` counts only lines whose tag
+names the speaker, often a minority of the dialogue. With no shell, or in another
+language, read rhythm and dialogue balance from the pages and say that you
+didn't count.
+
+Save numbers with the `rules` number the script prints on its first line. Before
+comparing with a saved baseline that has a different rules number or none,
+measure its chapters again.
 '''
 new = '''
-  cover-the-tags check, and per-speaker collision checks.
+Where you can run code, write some that counts, never count by eye: words,
+sentence length (mean, median, standard deviation), paragraph length, dialogue
+share of words, first words of sentences, pronouns, and words of 5+ letters
+used 3+ times within 5 paragraphs. Count by these rules:
+
+- **Leave out** front matter, comments, code blocks, headings, images and link
+  addresses; keep link labels.
+- **Words:** "don't" is one, "half-open" is two. "I'd" counts as "I" among
+  pronouns and first words.
+- **Sentences** end at `.`, `!`, `?` or an ellipsis, plus any closing quote, when
+  a new sentence follows, and at the end of each paragraph. "Mr." and initials
+  don't end one, and `"Stop!" Hale said.` is one sentence.
+- **Dialogue** is the text inside straight or curly quotes, double or single,
+  whichever the prose uses, when the closing quote follows punctuation. A quote
+  with no partner stops at its paragraph.
+- **Speakers:** count only paragraphs whose tag names one ("Hale said"). Never
+  guess who "he" is.
+
+Tell the author that the numbers are your own count and may be off, and that
+the full plugin, which can replace this edition in claude.ai too, measures with
+a tested script (<https://github.com/haowjy/creative-writing-skills>, "Claude.ai"
+in its install guide). Where you can't run code, or the prose isn't English, read
+rhythm and dialogue balance from the pages and say that you didn't count.
+
+Save numbers marked as your own count, with the rules above, and compare them
+only with numbers counted the same way.
 '''
-
-[[replace]]
-file = "skills/style-creator/resources/style-mechanics.md"
-why = "style_stats.py doesn't ship"
-old = '''
-short/long range with `scripts/style_stats.py` (noting short'''
-new = '''
-short/long range by counting (noting short'''
-
-[[replace]]
-file = "skills/style-creator/resources/style-mechanics.md"
-why = "style_stats.py doesn't ship"
-old = '''
-(measured by
-  `scripts/style_stats.py`).'''
-new = '''
-(counted, not
-  guessed).'''
-
-[[replace]]
-file = "skills/style-creator/resources/voices-and-style-sheet.md"
-why = "style_stats.py doesn't ship"
-old = '''
-1. **Deterministic check (`scripts/style_stats.py --voices`):** on drafts with
-   ≥5 attributed lines per speaker, compare per-speaker sentence length,
-   contractions/100w, `?` %, `!` %, and signature words used over twice the
-   cast's rate. A `voice-sound-alike` warning means two speakers converged
-   across the first four numeric metrics.'''
-new = '''
-1. **Counted check:** on drafts with ≥5 attributed lines per speaker, count
-   per-speaker sentence length, contractions/100w, `?` %, `!` %, and signature
-   words used over twice the cast's rate. Two speakers whose first four numbers
-   converge sound alike.'''
-
-[[replace]]
-file = "skills/style-creator/resources/voices-and-style-sheet.md"
-why = "style_stats.py and analyze.py don't ship"
-old = '''
-- **Measured surface baselines:** saved `scripts/style_stats.py` or
-  `/creative-writing-skills:story-review`'s `analyze.py` ranges per POV or narrative mode — label which
-  script produced each baseline and compare drafts with the same script so
-  metrics stay like-for-like.'''
-new = '''
-- **Measured surface baselines:** counted ranges per POV or narrative mode
-  (`/creative-writing-skills:story-review` `resources/baseline.md`) — record
-  how each baseline was counted and compare drafts the same way so metrics
-  stay like-for-like.'''
 
 [[replace]]
 file = "skills/story-review/SKILL.md"
@@ -194,89 +170,6 @@ old = '''
 Margin Comments for `comment.py`).'''
 new = '''
 Margin Comments).'''
-
-[[replace]]
-file = "skills/story-review/SKILL.md"
-why = "analyze.py doesn't ship"
-old = '''
-guide, plus `analyze.py`.'''
-new = '''
-guide, plus mechanical counts.'''
-
-[[replace]]
-file = "skills/story-review/SKILL.md"
-why = "analyze.py doesn't ship"
-old = '''
-chapters with `analyze.py` and comparing'''
-new = '''
-chapters by counting and comparing'''
-
-[[replace]]
-file = "skills/story-review/resources/baseline.md"
-why = "analyze.py doesn't ship"
-old = '''
-Run `analyze.py` against each accepted chapter, wherever the author keeps
-them, and include the baseline summary in your report rather than writing a
-file. Run it from the project, with the script's full path: `<skill-folder>`
-is the story-review folder named when the skill loaded. It needs only Python 3.
-
-```bash
-for chapter in <path-to-accepted-chapters>; do
-    echo "=== $(basename "$chapter") ==="
-    python3 <skill-folder>/resources/prose-critique/analyze.py "$chapter"
-    echo ""
-done
-```
-'''
-new = '''
-Count each accepted chapter, wherever the author keeps them, and include the
-baseline summary in your report rather than writing a file. Where you can run
-code, count with it; otherwise sample several passages per chapter and say
-that you sampled. Per chapter, count sentence length (mean and standard
-deviation), sentence openers (pronoun, article, connective), dialogue ratio,
-words repeated within a few paragraphs, and pronoun distribution.
-'''
-
-[[replace]]
-file = "skills/story-review/resources/baseline.md"
-why = "analyze.py doesn't ship"
-old = '''
-Run the same script against the draft,'''
-new = '''
-Count the draft the same way,'''
-
-[[replace]]
-file = "skills/story-review/resources/baseline.md"
-why = "analyze.py and style_stats.py don't ship"
-old = '''
-Label which script
-produced the baseline (`analyze.py` or `style_stats.py`) and compare drafts
-using that same script so quote, opener, and sentence counts stay like-for-like.'''
-new = '''
-Record how the
-baseline was counted and compare drafts counted the same way so quote, opener,
-and sentence counts stay like-for-like.'''
-
-[[replace]]
-file = "skills/story-review/resources/prose-critique.md"
-why = "analyze.py doesn't ship"
-old = '''
-In a prose or voice pass on a chapter or longer, wherever you have a shell, run
-`analyze.py` and compare its sentence lengths,
-opener variety, dialogue ratio, repetition, and pronouns with the project's
-baseline (`resources/baseline.md`). It needs only Python 3; `<skill-folder>` is
-the `story-review` folder named when the skill loaded:
-
-```bash
-python3 <skill-folder>/resources/prose-critique/analyze.py <file.md> [window_size]
-```
-'''
-new = '''
-In a prose or voice pass on a chapter or longer, count its sentence lengths,
-opener variety, dialogue ratio, repetition, and pronouns, with code where you
-can run it, and compare them with the project's baseline
-(`resources/baseline.md`).
-'''
 
 [[replace]]
 file = "skills/research-web/SKILL.md"

@@ -15,7 +15,7 @@ models:
 effort: medium
 skills:
   load: [story-review, writing-principles]
-  available: [iceberg-theory, story-memory, creative-writing-craft, spine-rethink, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
+  available: [iceberg-theory, style-creator, story-memory, creative-writing-craft, spine-rethink, worldbuilding, research-web, websearch, webfetch, shared-dao, ai-checker]
 tools:
   bash: allow
   read: allow

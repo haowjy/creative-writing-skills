@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build `plugin/claude-ai/`, the text-only edition submitted to Claude's plugin directory.
+"""Build `plugin/claude-no-scripts/`, the no-scripts edition submitted to Claude's plugin directory.
 
 The directory takes only text from an unverified publisher: no programs, no
 commands that run a shipped file or install something, no credentials read from
@@ -7,10 +7,10 @@ the machine, flat frontmatter, and 500 KiB of text in all. Claude Code users kee
 the full plugin in `plugin/claude`; this script derives the directory copy from it:
 
 1. Copy every agent and every skill's Markdown from `plugin/claude`, leaving out
-   the skills `editions/claude-ai/edition.toml` lists in `leave_out` (and their
+   the skills `editions/claude-no-scripts/edition.toml` lists in `leave_out` (and their
    entries in agents' skill lists), `assets/`, `tests/` and `test/` folders, and
    every file that isn't Markdown.
-2. Replace each skill that has a folder in `editions/claude-ai/text-only/` with
+2. Replace each skill that has a folder in `editions/claude-no-scripts/text-only/` with
    that folder: the hand-written version of a skill built around a program.
 3. Apply the exact replacements in `edition.toml`. Each
    `old` must occur exactly once in its file, so an upstream edit to a replaced
@@ -19,10 +19,10 @@ the full plugin in `plugin/claude`; this script derives the directory copy from 
    takes.
 5. Add the edition's README and icon, the repo's LICENSE and the plugin manifest.
 6. Check the result against every directory rule a script can check
-   (`editions/claude-ai/AGENTS.md` lists the ones it can't).
+   (`editions/claude-no-scripts/AGENTS.md` lists the ones it can't).
 
 Usage:
-    python3 scripts/build_claude_ai.py
+    python3 scripts/build_claude_no_scripts.py
 
 Run it after every `mars build plugin`: it reads `plugin/claude`, and Mars replaces all of
 `plugin/`, this copy included.
@@ -43,8 +43,8 @@ from check_refs import dangling_references  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "plugin" / "claude"
-EDITION = REPO / "editions" / "claude-ai"
-OUT = REPO / "plugin" / "claude-ai"
+EDITION = REPO / "editions" / "claude-no-scripts"
+OUT = REPO / "plugin" / "claude-no-scripts"
 
 # A skill's prose is all the edition copies: programs, their data, tests and
 # assets stay in the full plugin.
@@ -101,7 +101,7 @@ TEXT_RULES = [
 
 
 # The keys other publishers' plugins have passed the portal with. It doesn't publish its list;
-# `editions/claude-ai/AGENTS.md` says where these come from.
+# `editions/claude-no-scripts/AGENTS.md` says where these come from.
 ALLOWED_AGENT_KEYS = {"name", "description", "model", "effort", "tools", "disallowedTools"}
 ALLOWED_SKILL_KEYS = {
     "name", "description", "argument-hint", "disable-model-invocation", "user-invocable",
@@ -154,7 +154,7 @@ def apply_text_only(dest: Path) -> None:
         target = dest / "skills" / folder.name
         if not target.is_dir():
             raise BuildError(
-                f"editions/claude-ai/text-only/{folder.name}: the plugin ships no such skill"
+                f"editions/claude-no-scripts/text-only/{folder.name}: the plugin ships no such skill"
             )
         shutil.rmtree(target)
         shutil.copytree(folder, target)
@@ -366,24 +366,24 @@ def build(dest: Path, spec: dict) -> None:
 
 def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
-        dest = Path(tmp) / "claude-ai"
+        dest = Path(tmp) / "claude-no-scripts"
         spec = tomllib.loads((EDITION / "edition.toml").read_text())
         try:
             build(dest, spec)
         except BuildError as error:
-            print(f"build_claude_ai: {error}", file=sys.stderr)
+            print(f"build_claude_no_scripts: {error}", file=sys.stderr)
             return 1
         problems, text_bytes = check(dest, spec)
         if problems:
             print("\n".join(problems))
-            print(f"\nbuild_claude_ai: {len(problems)} directory rule(s) broken.", file=sys.stderr)
+            print(f"\nbuild_claude_no_scripts: {len(problems)} directory rule(s) broken.", file=sys.stderr)
             return 1
         if OUT.exists():
             shutil.rmtree(OUT)
         shutil.copytree(dest, OUT)
     agents = len(list(OUT.glob("agents/*.md")))
     skills = len(list(OUT.glob("skills/*/SKILL.md")))
-    print(f"build_claude_ai: wrote plugin/claude-ai/ ({agents} agents, {skills} skills, {text_bytes / 1024:.1f} KiB text).")
+    print(f"build_claude_no_scripts: wrote plugin/claude-no-scripts/ ({agents} agents, {skills} skills, {text_bytes / 1024:.1f} KiB text).")
     return 0
 
 

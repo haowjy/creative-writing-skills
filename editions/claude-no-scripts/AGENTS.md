@@ -1,16 +1,18 @@
-# claude.ai edition sources
+# No-scripts edition sources
 
-`plugin/claude-ai/` is the text-only copy of the plugin that is submitted
-to Claude's plugin directory for chat and Cowork users. `scripts/build_claude_ai.py`
+`plugin/claude-no-scripts/` is the copy of the plugin that is submitted to Claude's
+plugin directory for chat and Cowork users. `scripts/build_claude_no_scripts.py`
 builds it from `plugin/claude` and the sources here; never edit the copy by hand.
 The directory takes only text from an unverified publisher, so the copy ships no
 programs and its text never tells Claude to run one, install one, or read a key from
-the user's machine. The portal's rules are in `directory-rules.md`, copied from its
-Validate report; Anthropic doesn't publish them.
+the user's machine. claude.ai itself does run scripts: its users can install the full
+plugin from the marketplace or a release zip in place of this edition. The portal's
+rules are in `directory-rules.md`, copied from its Validate report; Anthropic doesn't
+publish them.
 
 - `README.md`: the listing's README, for a fiction writer with no terminal. Keep at
-  least three example prompts (directory policy 3E) and the line sending Claude Code
-  users to the full plugin.
+  least three example prompts (directory policy 3E) and the section offering claude.ai
+  and Claude Code users the full plugin in place of this edition.
 - `text-only/<skill>/`: a hand-written skill that replaces the built one whole, for
   skills built around a program. Its description promises only what it does without
   the program, and it names the full plugin for the rest. A folder whose skill the
