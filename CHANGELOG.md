@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- `writing-sync`, which copied chosen files to Google Docs and back, no longer comes with this package. It is still available on its own from [haowjy/writing-sync](https://github.com/haowjy/writing-sync). ([#30](https://github.com/haowjy/creative-writing-skills/pull/30))
+
 ## [0.18.19] - 2026-12-29
 
 ### Removed
