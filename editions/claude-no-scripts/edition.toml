@@ -1,10 +1,11 @@
 # How build_claude_no_scripts.py turns plugin/claude into the no-scripts edition.
 
 # Skills the edition leaves out: Claude's built-in web search and fetch do the job of
-# webfetch and websearch, and ai-checker's model is too large a download for a cloud session.
+# webfetch and websearch, ai-checker's model is too large a download for a cloud session,
+# and directory policy 4B refuses AI image, video and audio generation (media-production).
 # The build drops their entries from agents' skill lists, and fails when any text
 # still names them or a word in `unmentioned`.
-leave_out = ["ai-checker", "webfetch", "websearch"]
+leave_out = ["ai-checker", "media-production", "webfetch", "websearch"]
 unmentioned = ["wfetch", "wsearch"]
 
 # Exact replacements. Each `old` must occur exactly once in its file after the copy
@@ -326,37 +327,6 @@ with the author's OK, following Git's own instructions for their system
 (<https://git-scm.com/downloads>).'''
 
 [[replace]]
-file = "skills/media-production/SKILL.md"
-why = "the assembly program doesn't ship"
-old = '''
-guiding a human across tools or driving installed CLIs/MCPs (Higgsfield, commercial APIs, ComfyUI, FFmpeg).'''
-new = '''
-guiding a human across tools or driving connected generators (Higgsfield, commercial APIs, ComfyUI).'''
-
-[[replace]]
-file = "skills/media-production/SKILL.md"
-why = "impact_assemble.py doesn't ship"
-old = '''
-spending video credits (`python3 <skill-folder>/scripts/impact_assemble.py check-duration <file> --window <sec>` — accepts `75%–100%` of `--window` by default; pass `--min` and `--max` to set tighter bounds).'''
-new = '''
-spending video credits: a take should fill 75%–100% of its shot's window.'''
-
-[[replace]]
-file = "skills/media-production/SKILL.md"
-why = "impact_assemble.py doesn't ship"
-old = '''
-- Run `python3 <skill-folder>/scripts/impact_assemble.py -h` (requires
-  `ffmpeg`/`ffprobe`) for local `check-duration`, `hitstop`, `flash`,
-  `audio-vacuum`, and `place-sfx` helpers.
-'''
-new = '''
-- Give the author exact editor steps or FFmpeg commands for each hitstop,
-  flash, silence cut and SFX placement, with millisecond timestamps. The full
-  plugin for Claude Code runs these steps itself
-  (<https://github.com/haowjy/creative-writing-skills>).
-'''
-
-[[replace]]
 file = "skills/research-web/SKILL.md"
 why = "the websearch and webfetch skills are left out"
 old = '''
@@ -440,50 +410,38 @@ new = '''
   2. Note if the package was upgraded after the failing session.'''
 
 [[replace]]
-file = "skills/media-production/SKILL.md"
-why = "scene-blocking in this edition does flat drawings, not gray 3D videos"
-old = '''
-### Mock the Shot in Gray 3D First
-
-When a shot depends on camera movement, positions or timing, mock it with
-`/creative-writing-skills:scene-blocking` (or ask the author to start it) and get the movement approved
-there, where a retake is free. Check the backend's live docs for whether it takes
-a reference video. If it does, send the mock with captions off and tell the model
-to keep its camera, positions and timing and ignore its gray look; keyframes and
-character sheets supply the look. If it doesn't, use the mock's stills as layout
-references for Keyframes A and B.'''
-new = '''
-### Mock the Layout First
-
-When a shot depends on positions, cover, or lines of sight, mock it with
-`/creative-writing-skills:scene-blocking` (text map or flat drawing) and get
-the layout approved before generating keyframes, where a retake is free. 3D
-camera and movement mocks need the full plugin in Claude Code
-(<https://github.com/haowjy/creative-writing-skills>).'''
-
-[[replace]]
 file = "skills/screen-and-sound-craft/SKILL.md"
-why = "scene-blocking in this edition does flat drawings, not rough 3D"
+why = "media-production doesn't ship, and scene-blocking in this edition does flat drawings"
 old = '''
-To see a
+For tool selection, model guardrails,
+API/CLI execution, and deterministic FFmpeg/audio assembly, load
+`/creative-writing-skills:media-production`, or ask the author to start it if you can't. To see a
 sequence in rough 3D before anything is drawn or generated, use
 `/creative-writing-skills:scene-blocking` the same way.'''
 new = '''
-To check
+This edition plans and reviews; it doesn't generate images, video or sound. To check
 positions, cover, and lines of sight as a text map or flat drawing before
 anything is drawn or generated, use `/creative-writing-skills:scene-blocking`
 the same way (3D mocks need the full plugin in Claude Code).'''
 
 [[replace]]
-file = "skills/media-production/SKILL.md"
-why = "impact_assemble.py doesn't ship"
+file = "skills/screen-and-sound-craft/SKILL.md"
+why = "media-production doesn't ship"
 old = '''
-- `scripts/impact_assemble.py`: local Python 3 + FFmpeg CLI for voice-window
-  checks, decaying-vibration hitstop, impact flashes, stem silence carving,
-  and millisecond-accurate SFX placement.
-'''
+Not for prose-only work. To generate media, add `/media-production`.'''
 new = '''
-'''
+Not for prose-only work.'''
+
+[[replace]]
+file = "skills/screen-and-sound-craft/resources/cross-medium-translation.md"
+why = "media-production doesn't ship"
+old = '''
+4. **Handoff:** stop here if the author wanted a storyboard, director's brief,
+   or prose pacing diagnosis. Load `/creative-writing-skills:media-production` when ready to generate
+   or assemble assets.'''
+new = '''
+4. **Handoff:** give the author the storyboard, director's brief, or prose
+   pacing diagnosis.'''
 
 [[replace]]
 file = "skills/research-web/resources/literature-review.md"
