@@ -34,15 +34,14 @@ publish them.
   the directives it teaches always match the runtime a page loads. Refresh the
   snapshot, pin included, on purpose when a newer runtime is worth it; the upstream
   `atlas` changing doesn't break this copy.
-- **`media-production` is patched, not hand-written:** its only program is an FFmpeg
-  helper, and the rest is a production method worth keeping current.
-- **Every skill and agent ships except three** (the owner's call): `webfetch` and
-  `websearch`, because Claude's built-in web search and fetch do their job, and
-  `ai-checker`, because its model is too large a download for a cloud session. The
-  craft review by reading covers what `ai-checker` added. `media-production` and
-  `session-miner` ship, though directory policy on AI media and chat history may
-  refuse them; if the submission is refused for them, add them to `leave_out` and
-  resubmit.
+- **Every skill and agent ships except four** (the owner's call): `webfetch` and
+  `websearch`, because Claude's built-in web search and fetch do their job;
+  `ai-checker`, because its model is too large a download for a cloud session (the
+  craft review by reading covers what it added); and `media-production`, because
+  directory policy 4B refuses AI image, video and audio generation. The directory
+  refused v0.18.17 without naming a file. `session-miner` still ships, though policy
+  1G bars reading chat history: if the next version is refused too, add it and
+  `session-miner-skill` to `leave_out`.
 - **Frontmatter keeps only keys the portal is known to take:** `name`, `description`,
   `model`, `effort`, `tools` and `disallowedTools` on agents; `name`, `description`, `argument-hint`,
   `disable-model-invocation` and `user-invocable` on skills. The portal doesn't
