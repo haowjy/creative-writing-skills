@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+### Added
+
+- `style_stats.py` reads dialogue in single quotes, shows pronouns outside dialogue, gives line numbers for nearby repeats, and prints "not measured" when it can't read how dialogue is marked. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+- `style_stats.py` prints a "Check:" line with line numbers for passages it may have read wrong, such as a quote left open or a quoted phrase that looks like speech. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+- `style_stats.py` says how many places may or may not end a sentence, such as `"Please!" James begged.`, and the lowest and highest sentence count they allow. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+
+### Changed
+
+- `story-review` and `style-creator` measure prose with one script, `style_stats.py`; `analyze.py` is gone. Baselines saved from either script no longer compare: measure those chapters again. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+- the edition in Claude's plugin directory moves from `plugin/claude-ai` to `plugin/claude-no-scripts`. The plugin's name is the same. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+- that edition counts by the script's rules, says the count is its own, and offers claude.ai users the full plugin, which has the script. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+- the install guide says which zip to upload to Claude.ai, that the marketplace needs no folder path, and to add `style-creator` when uploading skills one at a time. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+
+### Fixed
+
+- sentence counts handle closing quotes, "Mr." and dialogue tags, and "I'd" or "he's" now count as pronouns. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+- `style_stats.py --voices` counts a paragraph only when a tag naming one speaker for certain stands next to every quote in it. It used to credit some lines to whoever the narration mentioned. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+- comment files written by the directory edition now carry the text around the quote, so Meridian Flow can place a comment whose quote appears twice. ([#25](https://github.com/haowjy/creative-writing-skills/pull/25))
+
 ## [0.18.14] - 2026-12-29
 
 ### Added
