@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Serves the atlas without a dev server of your own: `node tools/atlas/serve.mjs <config> [port]`,
+ * Serves the atlas without a dev server of your own: `atlas-md-serve <config> [port]`,
  * then open http://localhost:<port>/atlas/. Same server code as the Vite plugin.
  */
 import { createServer } from "node:http";

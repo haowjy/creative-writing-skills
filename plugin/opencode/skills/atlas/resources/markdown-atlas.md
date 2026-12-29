@@ -13,8 +13,8 @@ For software-specific atlas config (`arrows.imports`, `Paths`, `services`,
 
 ## Build and Serve It
 
-Copy `assets/atlas/` into the project (e.g. `tools/atlas/`), unchanged. Then
-write an `atlas.config.mjs` (`<config>` below) beside a folder of pages, starting
+Install the engine as a package; `assets/atlas/README.md` ("Adopting it") has the
+command. Then write an `atlas.config.mjs` (`<config>` below) beside a folder of pages, starting
 from `assets/atlas/example/atlas.config.mjs` and its `architecture/` folder. The
 config names the pages directory, maps the viewer's colors to the project's own
 tokens, and turns on checks; drop the example's checks (`services`, `coverage`,
@@ -22,15 +22,13 @@ tokens, and turns on checks; drop the example's checks (`services`, `coverage`,
 `assets/atlas/README.md` holds the page format (box sections, items, frames,
 positions), the config keys and the check rules.
 
-Fix the engine in the `/creative-writing-skills:atlas` skill, never in the project's copy, and copy it
-again in the same change that upgrades the skill. If the project installs this
-skill at `.mars/skills/atlas/`, `tools/atlas/check.mjs` compares the two and
-fails until they match.
+An older project may hold a copy of the engine in `tools/atlas/`. Replace it: install
+the package, point the project's scripts and imports at it, and delete the folder.
 
-Serve it (`node tools/atlas/serve.mjs <config>`) and inspect every page in a
+Serve it (`atlas-md-serve <config>`) and inspect every page in a
 browser at desktop and phone width: check for colliding labels, diagrams you
 can't take in at a glance, or boxes whose role doesn't read without the details
-panel. Run `node tools/atlas/check.mjs <config>` and fix pages until it passes.
+panel. Run `atlas-md-check <config>` and fix pages until it passes.
 
 ## Draw Each Page
 
@@ -49,7 +47,7 @@ panel. Run `node tools/atlas/check.mjs <config>` and fix pages until it passes.
   follows the `flowchart LR|RL|TD|TB|BT` header. A page whose main path loops
   back, or that reads wrong, gets saved positions: drag boxes in the viewer and
   press "Save layout" in the legend, or write `%% at <box id> <x> <y>` lines
-  yourself (`node tools/atlas/layout.mjs <config> <page>` prints ELK's as a
+  yourself (`atlas-md-layout <config> <page>` prints ELK's as a
   start) and rerun the check. Put what flows in on one side, what flows out on
   the other, and the box everything meets in the middle, so the arrows are short.
 - **Arrows say what flows or binds**, in a few words ("claims the run", "owes a
@@ -82,12 +80,12 @@ is still true is yours to read.
 
 ## Converting to HTML Atlas
 
-When migrating a `tools/atlas/` folder to the HTML Atlas (`SKILL.md`):
+When migrating a Markdown atlas to the HTML Atlas (`SKILL.md`):
 
 - Translate each Mermaid `flowchart` into a `::: graph` block (`subgraph` → `group ... end`, boxes → nodes, arrows → edges).
 - Move `## <box-id>` prose and `- Paths:` into `::: cards` (`{#id .kind}`) or `## <box-id>` with `- File: path:line` and frontmatter `source:`.
 - Convert child pages (`- Opens: child.md`) into either embedded child `::: graph` views (`opens="child"`) or linked subpages (`- Opens: child.html` with `parent: index.html | Hub Title`).
 - Convert `- Shot: <id>` references into `::: shot` blocks pointing at `manifest: screens.json`.
 - Validate all pages with `node <skill-dir>/scripts/atlas-check.mjs index.html
-  [subpages...]`. Keep `tools/atlas/check.mjs` only if the repo still requires
+  [subpages...]`. Keep `atlas-md-check` only if the repo still requires
   CI import/coverage checks (`arrows.imports`, `coverage`, `dependencies`).

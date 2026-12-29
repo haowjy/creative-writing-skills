@@ -1,6 +1,13 @@
 {
-  "type": "module",
+  "name": "@haowjy/atlas",
+  "version": "0.0.0",
   "private": true,
+  "type": "module",
+  "bin": {
+    "atlas-md-check": "check.mjs",
+    "atlas-md-layout": "layout.mjs",
+    "atlas-md-serve": "serve.mjs"
+  },
   "scripts": {
     "test": "node --test"
   }

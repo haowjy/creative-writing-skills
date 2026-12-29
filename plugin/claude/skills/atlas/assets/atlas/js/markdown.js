@@ -8,7 +8,7 @@ import { resolveHref, slug } from "./pages.js";
 import { el } from "./shell.js";
 
 // Mermaid is 3.5 MB, so it loads from jsDelivr on demand when the first Read-mode diagram is
-// drawn (React, React Flow and marked are vendored under vendor/).
+// drawn.
 const MERMAID = {
   src: "https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js",
   integrity: "sha384-T/0lMUdJpd2S1ZHtRiofG3htU3xPCrFVeAQ1UUE2TJwlEJSV5NUwn30kP28n238E",

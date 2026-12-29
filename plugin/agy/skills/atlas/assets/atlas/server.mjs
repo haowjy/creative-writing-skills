@@ -1,7 +1,7 @@
 /**
  * The viewer's server side, for any dev server: what a request path under `/atlas/` gets.
  *   /atlas/                  index.html
- *   /atlas/<engine file>     js/, styles/, vendor/ of this directory
+ *   /atlas/<engine file>     js/, styles/ of this directory
  *   /atlas/atlas.config.mjs    the project's config file, whatever it is called on disk
  *   /atlas/tokens.css        the project's colors, built from its token files (tokens.mjs)
  *   /atlas/repo/<path>       a repo file as text (or an image), or a directory as JSON
@@ -35,8 +35,7 @@ const IMAGE_TYPES = {
   ".webp": "image/webp",
 };
 /** Engine files the browser may load; the example, check and server code stay out. */
-const ENGINE_FILES =
-  /^\/(?:index\.html|js\/[\w.-]+\.js|styles\/[\w.-]+\.css|vendor\/[\w.-]+\.(?:css|js))$/;
+const ENGINE_FILES = /^\/(?:index\.html|js\/[\w.-]+\.js|styles\/[\w.-]+\.css)$/;
 const REFRESH_MS = 2000;
 const MAX_COORD = 1_000_000;
 
@@ -340,7 +339,7 @@ export async function createAtlasServer(configFile) {
 const PAGE_CSP = [
   "default-src 'none'",
   "script-src 'self' https://cdn.jsdelivr.net",
-  "style-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "connect-src 'self'",

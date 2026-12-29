@@ -42,7 +42,7 @@ Keep each decision and its reason in a work-directory list as they decide;
 at natural breaks, hand that list to a background `kb-lead` (loading
 `/story-memory` and following the project's `AGENTS.md`) to record or
 refactor current decisions in `kb/` (withheld truths on spoiler pages). Wait for
-any in-flight `kb-lead` pass before dispatching writers that read `kb/`.
+any running `kb-lead` to finish before dispatching writers that read `kb/`.
 
 Save the **Arc Blueprint** in the work directory: reader promise, pacing style,
 POV contract, tonal register, ending and its real cost, current invariants and

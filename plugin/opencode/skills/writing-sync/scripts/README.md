@@ -100,5 +100,3 @@ The rest of the repair commands (`resume-batches`, `repair-created-layout`,
 (`application.py`, `auth.py`, …). Google I/O is `google.py`. Bindings and
 journals are `state.py`, on disk next to the user's state home, not in this
 repo.
-
-Tests: `../tests`. Fake Drive unless you opt into a live runner.

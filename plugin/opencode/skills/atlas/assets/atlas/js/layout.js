@@ -28,11 +28,7 @@ let elkPromise = null;
 async function getElk() {
   if (!elkPromise) {
     elkPromise = (async () => {
-      // Browser sets globalThis.ELK via <script>; Bun exports mod.default; Node sets globalThis.ELK via UMD side effect.
-      const ELK =
-        globalThis.ELK ??
-        (await import("../vendor/elk-0.10.0.bundled.js")).default ??
-        globalThis.ELK;
+      const ELK = globalThis.ELK ?? (await (await import("../elk.mjs")).loadElk());
       // Bun defines globalThis.self without document, making elk-worker skip module.exports.
       if (typeof document === "undefined" && typeof globalThis.self !== "undefined") {
         const prev = globalThis.self;

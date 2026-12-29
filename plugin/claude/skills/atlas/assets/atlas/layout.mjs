@@ -2,7 +2,7 @@
 /**
  * Lays out atlas pages with ELK layered and prints or writes their `%% at` box position lines.
  * Usage:
- *   node tools/atlas/layout.mjs <config> [page...] [--write] [--only-missing]
+ *   atlas-md-layout <config> [page...] [--write] [--only-missing]
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -12,7 +12,7 @@ import { layoutPage } from "./js/layout.js";
 import { loadLevelPages, positionLines, replacePositionLines } from "./js/pages.js";
 
 const usage = `Usage:
-  node layout.mjs <path to atlas.config.mjs> [page...] [--write] [--only-missing]
+  atlas-md-layout <path to atlas.config.mjs> [page...] [--write] [--only-missing]
 
 Options:
   --write          Write %% at lines into each page file in place

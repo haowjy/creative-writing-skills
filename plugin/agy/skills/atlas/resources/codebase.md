@@ -30,7 +30,7 @@ relationship map is software or a codebase.
 
 ## Codebase Checks in the Durable Markdown Atlas
 
-When adopting `assets/atlas/` as `tools/atlas/` in a software repo, these config
+In a software repo that uses the Markdown atlas, these config
 keys in `atlas.config.mjs` hold the map to the source tree (full reference in
 `assets/atlas/README.md`):
 
@@ -47,8 +47,4 @@ keys in `atlas.config.mjs` hold the map to the source tree (full reference in
 - `screens`: checks that every `Shot` image, pixel bound, `map` route, and
   `code` path resolves.
 
-To migrate an older project-local copy of the engine, replace it with
-`assets/atlas/` unchanged, update scripts, dev-server plugin imports, viewer
-URLs, and docs, and put `node tools/atlas/check.mjs <config>` in the
-repository's check gate. Note in the repo's `AGENTS.md` that engine fixes land
-in `/atlas` first and are copied in unchanged.
+Put `atlas-md-check <config>` in the repository's check gate.

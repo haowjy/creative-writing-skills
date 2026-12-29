@@ -62,17 +62,13 @@ How the viewer and server work, for changing them. The rules an edit must keep a
   that list.
 - The theme toggle sets the config's `tokens.dark` attribute on `<html>`; with no choice pinned it
   follows the system.
-- React, ReactDOM, `@xyflow/react`, `elkjs` (`vendor/elk-0.10.0.bundled.js`), and `marked` load from [`vendor/`](../vendor), the same files the
-  explainer starters copy. A page published as a claude.ai artifact can't ship them, so
-  `scripts/publish-artifact.mjs` points its copies of the page's HTML files at the pinned CDN builds in `init-explainer.mjs`'s `cdn`
-  table, with `integrity` hashed from these files. The viewer and an explainer opened from disk share the map renderer, details panel
-  and [full-screen controller](../js/fullscreen.js). Mermaid loads from the CDN in [`js/markdown.js`](../js/markdown.js),
-  pinned with its `sha384`. `@xyflow/react`'s UMD build wants a `jsxRuntime` global, which
+- React, ReactDOM, `@xyflow/react`, `elkjs` and `marked` load from the CDN with the page, and Mermaid with the first
+  diagram ([`js/markdown.js`](../js/markdown.js)), each pinned with its `sha384`. `@xyflow/react`'s UMD build wants a `jsxRuntime` global, which
   [`js/jsx-runtime.js`](../js/jsx-runtime.js) maps onto React.
 
 ## Map layout
 
-- [`layout.js`](../js/layout.js) is async and uses ELK layered (`vendor/elk-0.10.0.bundled.js`). It honors the page's
+- [`layout.js`](../js/layout.js) is async and uses ELK layered (outside a browser, from [`elk.mjs`](../elk.mjs)). It honors the page's
   `flowchart` direction, gives numbered arrows higher straightness and direction priority, sizes arrow
   labels with the level's `labelSize`, and passes note links as edges so a note sits near its box.
 - Frames are ELK compound nodes (`elk.hierarchyHandling: INCLUDE_CHILDREN`, padded by `frames.js`'s

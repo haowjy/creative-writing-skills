@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.18.14] - 2026-12-29
+
 ### Added
 
 - a text-only edition of the plugin in `plugin/claude-ai/`, built by `scripts/build_claude_ai.py`, for Claude's plugin directory (chat and Cowork). It leaves out `webfetch`, `websearch` and `ai-checker`, and its `atlas`, `writing-sync` and `scene-blocking` work without programs. ([#23](https://github.com/haowjy/creative-writing-skills/pull/23))

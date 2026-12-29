@@ -32,7 +32,7 @@ Enough to stay in voice and on canon:
   to leave ambiguous, and which parts of the plan are still trials.
 - **Inline comments and links:** follow `/iceberg-theory` (including its
   POV-limited linking and concealed-identity rules). For a revision,
-  pass the chapter with its comments, so the writer sees the reasons in
+  give the chapter with its comments, so the writer sees the reasons in
   them. When passing excerpts instead of full project files, list exact relative link targets for entities, notes, or safe outline beats,
   and tell a POV-limited writer (on drafts and revisions alike) not to open
   unpassed linked pages.
@@ -55,7 +55,7 @@ Enough to stay in voice and on canon:
   attaching long stretches of earlier chapters. When a beat from an older
   chapter needs exact wording, point to its `#heading` section or `#:~:text=...`
   quote anchor so the writer reads only that passage. For a POV-limited writer,
-  pass neighboring chapters as `prose` clean reads (`/iceberg-theory`) so their
+  give neighboring chapters as `prose` clean reads (`/iceberg-theory`) so their
   inline comments cannot leak secrets.
 - **Vocab:** the entries for invented terms, faction and magic names, titles, and
   relationship labels the scene uses. Pass them rather than sending the writer

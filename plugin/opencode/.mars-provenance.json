@@ -8,18 +8,18 @@
       "commit": "a7049463d3f116d130491a0c07cfd4fb9229f8ac"
     },
     "creative-writing-skills": {
-      "version": "0.18.13",
+      "version": "0.18.14",
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
-      "version": "0.35.26",
+      "version": "0.35.29",
       "repository": "https://github.com/haowjy/meridian-base",
-      "commit": "17f7a22ba07fd11a2b8a86f66dc6df5687af81e9"
+      "commit": "b553ff2186f419ddc4df8333d1518837f622a1c5"
     },
     "writing-sync": {
-      "version": "0.2.1",
+      "version": "0.2.2",
       "repository": "https://github.com/haowjy/writing-sync",
-      "commit": "cbfb17cc9c233df62e3de7ac3d9137bcc2fea0d5"
+      "commit": "8b0feb24935ef846805605fa83e329ec298069e2"
     }
   },
   "items": {

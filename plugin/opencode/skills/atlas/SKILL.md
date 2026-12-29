@@ -143,4 +143,4 @@ nadia -> tobin : "mentored by"
 - **Screenshots, regions, video & terminal clips:** `resources/media.md`.
 - **Software or codebase subjects:** `resources/codebase.md` (commit stamps, source paths, state machines).
 - **Dense graphs, state machines, or Mermaid diagrams:** `resources/diagrams.md` (label length, crossing arrows, framing, Mermaid validation).
-- **Durable repo Markdown atlas (`tools/atlas/` — only when a repo already uses it or requests CI-checked Markdown diagrams):** `resources/markdown-atlas.md`.
+- **Durable repo Markdown atlas (`atlas.config.mjs` — only when a repo already uses it or requests CI-checked Markdown diagrams):** `resources/markdown-atlas.md`.

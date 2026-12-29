@@ -1,7 +1,7 @@
 /*
  * A toy project for the atlas engine: two level pages, one journey, a fake source tree.
- * Check it:  node tools/atlas/check.mjs tools/atlas/example/atlas.config.mjs
- * View it:   node tools/atlas/serve.mjs tools/atlas/example/atlas.config.mjs
+ * Check it:  node check.mjs example/atlas.config.mjs
+ * View it:   node serve.mjs example/atlas.config.mjs
  * The README next to the engine explains every key.
  */
 export default {

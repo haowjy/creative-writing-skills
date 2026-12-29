@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { checkDependencies } from "./check-dependencies.mjs";
@@ -114,7 +114,6 @@ export async function runCheck(configFile) {
     : 0;
   if (config.arrows?.imports) checkImportArrows({ repo, boxes, levels, imports, fail });
 
-  checkEngineCopy(repo, fail);
   checkTokens(config, repo, fail);
 
   const edgeCount = levels.reduce((n, l) => n + (l.page.mermaid?.edges.length ?? 0), 0);
@@ -259,32 +258,6 @@ function checkImportArrows({ repo, boxes, levels, imports, fail }) {
     }
 }
 
-function checkEngineCopy(repo, fail) {
-  // CI skips the comparison when the skill isn't installed. Fix the skill, not the copy.
-  const skill = join(repo, ".mars/skills/atlas/assets/atlas");
-  if (existsSync(skill) && resolve(skill) !== resolve(here)) {
-    const files = (dir, at = "") =>
-      readdirSync(join(dir, at), { withFileTypes: true }).flatMap((entry) => {
-        const path = at ? `${at}/${entry.name}` : entry.name;
-        if (path === "example" || path === "node_modules") return [];
-        return entry.isDirectory() ? files(dir, path) : [path];
-      });
-    const ours = new Set(files(here));
-    const theirs = files(skill);
-    const differ = theirs.filter(
-      (f) =>
-        !ours.has(f) ||
-        readFileSync(join(here, f), "utf8") !== readFileSync(join(skill, f), "utf8"),
-    );
-    differ.push(...[...ours].filter((f) => !theirs.includes(f)));
-    if (differ.length)
-      fail(
-        relative(repo, here) || ".",
-        `differs from the /atlas skill's engine (${differ.slice(0, 3).join(", ")}${differ.length > 3 ? ", …" : ""}). Copy it again: rm -rf ${relative(repo, here)} && cp -r .mars/skills/atlas/assets/atlas ${relative(repo, here)}`,
-      );
-  }
-}
-
 function checkTokens(config, repo, fail) {
   // Only the token files hold a color; the page sheet paints with --map-* roles, each of which the
   // config maps to a token, or mixes from such roles itself.
@@ -336,7 +309,8 @@ function checkTokens(config, repo, fail) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// An installed package runs through a link, and Node names this module by its real path.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { problems, summary } = await runCheck(process.argv[2] ?? "");
   if (problems.length) {
     console.error(`atlas: ${problems.length} problem${problems.length === 1 ? "" : "s"}`);

@@ -44,7 +44,7 @@ Your notes file holds every finding, by topic. The memo says what you covered
 and the story style you judged by, ranks what matters most, and links to the
 notes. On a chapter, a finding about a passage also goes on that passage as a
 margin comment — quote a few link-free words from within one paragraph (in
-Meridian Flow, use the `comment` tool; elsewhere, load `/creative-writing-skills:iceberg-theory` §
+Meridian Flow, use the comment tools; elsewhere, load `/creative-writing-skills:iceberg-theory` §
 Margin Comments for `comment.py`). A later writer limited to the POV character's knowledge reads open margin
 comments, so keep any secret or later-twist reasoning in your notes only; if you
 leave a margin comment on the passage, say what to change without saying why.

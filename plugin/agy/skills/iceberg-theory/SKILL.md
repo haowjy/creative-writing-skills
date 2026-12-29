@@ -137,7 +137,7 @@ passage-level critique findings (`critic`) and open calls (`muse`, `spark`,
 comments before revising; whoever fixes a thread replies and resolves it,
 leaving author calls open.
 
-- **In Meridian Flow:** use the `comment` tool (never edit `.comments/` raw).
+- **In Meridian Flow:** use the comment tools (never edit `.comments/` raw).
 - **Everywhere else:** use `resources/comment.py` (`-h` for list/reply/resolve):
   ```bash
   uv run <skill-folder>/resources/comment.py add ch01.md --quote "exact words" --body "Is he too cruel here?" --author <your-name>
