@@ -13,6 +13,9 @@ publish them.
 - `README.md`: the listing's README, for a fiction writer with no terminal. Keep at
   least three example prompts (directory policy 3E) and the section offering claude.ai
   and Claude Code users the full plugin in place of this edition.
+  "Privacy and outside services" is what the submission form's data answers point to:
+  when a skill starts or stops using an outside service, change the table with it. The
+  directory can refuse a plugin that sends data somewhere it doesn't name.
 - `text-only/<skill>/`: a hand-written skill that replaces the built one whole, for
   skills built around a program. Its description promises only what it does without
   the program, and it names the full plugin for the rest. A folder whose skill the
