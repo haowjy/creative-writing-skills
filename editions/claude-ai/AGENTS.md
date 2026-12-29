@@ -1,8 +1,8 @@
 # claude.ai edition sources
 
-`claude-ai/` at the repo root is the text-only copy of the plugin that is submitted
+`plugin/claude-ai/` is the text-only copy of the plugin that is submitted
 to Claude's plugin directory for chat and Cowork users. `scripts/build_claude_ai.py`
-builds it from `plugin/claude` and the sources here; never edit `claude-ai/` by hand.
+builds it from `plugin/claude` and the sources here; never edit the copy by hand.
 The directory takes only text from an unverified publisher, so the copy ships no
 programs and its text never tells Claude to run one, install one, or read a key from
 the user's machine. The portal's rules are in `directory-rules.md`, copied from its
@@ -39,16 +39,15 @@ Validate report; Anthropic doesn't publish them.
   refuse them; if the submission is refused for them, add them to `leave_out` and
   resubmit.
 - **Frontmatter keeps only keys the portal is known to take:** `name`, `description`,
-  `model`, `effort` and `tools` on agents; `name`, `description`, `argument-hint`,
+  `model`, `effort`, `tools` and `disallowedTools` on agents; `name`, `description`, `argument-hint`,
   `disable-model-invocation` and `user-invocable` on skills. The portal doesn't
-  publish its list or name the key it refuses. Another publisher tested `effort`,
+  publish its list, but its report names the file and key of each one it refuses. Another publisher tested `effort`,
   `argument-hint`, `disable-model-invocation` and `user-invocable` one at a time
   (<https://github.com/inbrace-tech/claude-plugins/pull/191>). Before adding a key,
   validate it in the portal on a branch.
-- **Agents say their tool limits instead of declaring them:** `disallowedTools` isn't a
-  key known to pass, so the build turns it into a "Don't ..." sentence. That is weaker than
-  the full plugin, where the tools are gone. `skills` goes too, because each agent's
-  text already says which skills to load, and the build fails if it doesn't.
+- **Agents lose `skills`:** the portal refuses it (`LOCAL_CODE_FRONTMATTER_KEY`). Each
+  agent's text already says which skills to load, and the build fails if it doesn't.
+  `disallowedTools` passes and stays, so the blind reader still can't search the web.
 - **No `.gitattributes` with `export-ignore`:** the portal refuses the repository.
 
 ## What the build can't check
@@ -62,6 +61,6 @@ dangling skill references). It can't check:
   from prose;
 - whether a description matches what the skill does (policy 2B);
 - the portal's safety scan and policy review;
-- the icon: a square PNG of 512 to 2048 px saved as `icon.png` here, which the
-  build copies to `claude-ai/.claude-plugin/icon.png`. The portal takes it only the
-  first time the plugin is saved there.
+- the icon, `icon.png` here: Meridian's compass, drawn at 1024 px from Meridian Flow's
+  `apps/app/public/favicon.svg`. The portal takes it only the first time the plugin is
+  saved there, so changing the file later changes nothing in the listing.

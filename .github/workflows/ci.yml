@@ -45,8 +45,12 @@ jobs:
 
       # Between releases the committed tree is the last release's; every check below
       # reads this fresh build.
-      - name: Build the plugin
-        run: mars build plugin
+      # Mars replaces all of `plugin/`, so the claude.ai edition is built after it. That
+      # build fails on a directory rule or an `edition.toml` passage that no longer matches.
+      - name: Build the plugin and its claude.ai edition
+        run: |
+          mars build plugin
+          python3 scripts/build_claude_ai.py
 
       - name: Validate package
         run: mars check
@@ -57,7 +61,7 @@ jobs:
           changed=$(git diff --name-only -- plugin .claude-plugin .cursor-plugin package.json)
           untracked=$(git ls-files --others --exclude-standard -- plugin .claude-plugin .cursor-plugin package.json)
           if [ -n "$changed$untracked" ]; then
-            echo "::error::Committed plugin output is stale. Run 'mars build plugin' and commit the result."
+            echo "::error::Committed plugin output is stale. Run 'mars build plugin', then 'python3 scripts/build_claude_ai.py', and commit the result."
             printf '%s\n' "$changed" "$untracked"
             exit 1
           fi
@@ -65,19 +69,8 @@ jobs:
       - name: Check every agent and skill reference resolves
         run: python3 scripts/check_refs.py
 
-      # Every run builds claude-ai/ from the fresh plugin/claude so broken
-      # edition.toml replacements or directory rules fail on the PR. Releases
-      # also require the committed claude-ai/ tree to match that build.
-      - name: Check the claude.ai edition
-        env:
-          RELEASE: ${{ inputs.release }}
-        run: |
-          if [ "$RELEASE" = true ]; then
-            python3 scripts/build_claude_ai.py --check
-          else
-            python3 scripts/build_claude_ai.py
-          fi
-          claude plugins validate claude-ai --profile directory
+      - name: Validate the claude.ai edition
+        run: claude plugins validate plugin/claude-ai --profile directory --strict
 
       - name: Validate Claude plugin (manifest + components)
         run: claude plugins validate plugin/claude

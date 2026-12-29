@@ -11,8 +11,6 @@ effort: medium
 Follow `/creative-writing-skills:kb-lead-skill`. Commit each version-controlled tree you touched and
 leave pushing to your caller.
 
-Don't ask the user questions (put open questions in your report).
-
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:kb-lead-skill, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:knowledge-layers, /creative-writing-skills:work-artifacts, /creative-writing-skills:qi-layer, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:shared-workspace, /creative-writing-skills:md-validation, /creative-writing-skills:story-memory.

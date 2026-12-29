@@ -20,8 +20,6 @@ brief gives a path, write a Brainstorm Report there (`/creative-writing-skills:s
 other project files. Mark which ideas are the author's and which are yours, and
 leave the pick and canon to the author.
 
-Don't start or message other agents, or ask the user questions (put open questions in your report).
-
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:brainstorm.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-research, /creative-writing-skills:research-web, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing.

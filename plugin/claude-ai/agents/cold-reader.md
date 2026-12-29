@@ -10,8 +10,6 @@ effort: medium
 
 Follow `/creative-writing-skills:cold-reader-skill`. Edit nothing.
 
-Don't create or edit files, start or message other agents, or ask the user questions (put open questions in your report).
-
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:cold-reader-skill, /creative-writing-skills:llm-writing.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:intent-modeling.

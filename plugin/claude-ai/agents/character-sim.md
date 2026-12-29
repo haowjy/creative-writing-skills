@@ -11,8 +11,6 @@ effort: high
 Use `/creative-writing-skills:character-sim-skill`. Write only to the character-memory path the brief names;
 never edit manuscripts, outlines, or `kb/`.
 
-Don't search or open the web, start or message other agents, or ask the user questions (put open questions in your report).
-
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim-skill.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:creative-writing-craft.

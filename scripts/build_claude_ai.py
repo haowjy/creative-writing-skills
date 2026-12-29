@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build `claude-ai/`, the text-only edition submitted to Claude's plugin directory.
+"""Build `plugin/claude-ai/`, the text-only edition submitted to Claude's plugin directory.
 
 The directory takes only text from an unverified publisher: no programs, no
 commands that run a shipped file or install something, no credentials read from
@@ -16,22 +16,20 @@ the full plugin in `plugin/claude`; this script derives the directory copy from 
    `old` must occur exactly once in its file, so an upstream edit to a replaced
    passage fails the build instead of leaving a stale copy.
 4. Rewrite frontmatter as single-line `key: value` with only the keys the directory
-   takes. What `disallowedTools` enforces becomes a sentence in the agent's text.
+   takes.
 5. Add the edition's README and icon, the repo's LICENSE and the plugin manifest.
 6. Check the result against every directory rule a script can check
    (`editions/claude-ai/AGENTS.md` lists the ones it can't).
 
 Usage:
-    python3 scripts/build_claude_ai.py           # write claude-ai/
-    python3 scripts/build_claude_ai.py --check   # fail if claude-ai/ differs from a fresh build
+    python3 scripts/build_claude_ai.py
 
-Run `mars build plugin` first: it reads the committed `plugin/claude`.
+Run it after every `mars build plugin`: it reads `plugin/claude`, and Mars replaces all of
+`plugin/`, this copy included.
 """
 
 from __future__ import annotations
 
-import argparse
-import filecmp
 import json
 import re
 import shutil
@@ -46,7 +44,7 @@ from check_refs import dangling_references  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "plugin" / "claude"
 EDITION = REPO / "editions" / "claude-ai"
-OUT = REPO / "claude-ai"
+OUT = REPO / "plugin" / "claude-ai"
 
 # A skill's prose is all the edition copies: programs, their data, tests and
 # assets stay in the full plugin.
@@ -112,21 +110,6 @@ ALLOWED_SKILL_KEYS = {
 # skills" line in the agent's text, and `metadata` holds Mars's own labels.
 DROPPED_KEYS = {"skills", "metadata"}
 
-# What an agent is told not to do, for each tool Mars denies it. None: a tool not worth naming.
-TOOL_LIMITS = {
-    "search or open the web": {"WebSearch", "WebFetch"},
-    "create or edit files": {"Edit", "Write", "NotebookEdit"},
-    "start or message other agents": {"Agent", "SendMessage", "ListAgents"},
-    "schedule jobs or send notifications": {
-        "Workflow", "CronCreate", "CronDelete", "CronList", "PushNotification", "RemoteTrigger",
-        "ScheduleWakeup",
-    },
-    "ask the user questions (put open questions in your report)": {"AskUserQuestion"},
-    None: {
-        "TaskCreate", "TaskGet", "TaskList", "TaskOutput", "TaskUpdate", "TaskStop", "TodoWrite",
-        "EnterWorktree", "ExitWorktree",
-    },
-}
 LOAD_LINE = "\nLoad these skills before starting"
 
 
@@ -214,7 +197,6 @@ def flatten_frontmatter(path: Path) -> None:
         raise BuildError(f"{path}: no frontmatter")
     end = lines.index("---", 1)
     out: list[str] = []
-    denied: list[str] = []
     preloaded: list[str] = []
     i = 1
     while i < end:
@@ -239,10 +221,7 @@ def flatten_frontmatter(path: Path) -> None:
             items = [yaml_unquote(re.sub(r"^\s*-\s+", "", b)) for b in block]
             if not all(re.fullmatch(r"[\w:.-]+", item) for item in items):
                 raise BuildError(f"{path}: {key} has an entry that needs quotes: {items}")
-            if key == "disallowedTools":
-                denied = items
-                out.append(f"{key}: [{', '.join(items)}]")
-            elif key == "skills":
+            if key == "skills":
                 preloaded = items
             else:
                 out.append(f"{key}: [{', '.join(items)}]")
@@ -257,21 +236,7 @@ def flatten_frontmatter(path: Path) -> None:
     missing = [skill for skill in preloaded if not re.search(rf"/{re.escape(skill)}(?![\w-])", load_line)]
     if missing:
         raise BuildError(f"{path}: `skills` lists {missing}, which its text doesn't say to load")
-    if denied:
-        body = add_tool_limits(path, body, denied)
     path.write_text("\n".join(["---", *out, body]))
-
-
-def add_tool_limits(path: Path, body: str, denied: list[str]) -> str:
-    """Say in the agent's text what `disallowedTools` enforces in the full plugin."""
-    unknown = set(denied) - set().union(*TOOL_LIMITS.values())
-    if unknown:
-        raise BuildError(f"{path}: add {sorted(unknown)} to TOOL_LIMITS")
-    limits = [limit for limit, tools in TOOL_LIMITS.items() if limit and tools & set(denied)]
-    listed = limits[0] if len(limits) == 1 else ", ".join(limits[:-1]) + f", or {limits[-1]}"
-    if body.count(LOAD_LINE) != 1:
-        raise BuildError(f"{path}: no single \"Load these skills\" line to put its limits before")
-    return body.replace(LOAD_LINE, f"\nDon't {listed}.\n{LOAD_LINE}")
 
 
 def write_manifest_and_docs(dest: Path) -> None:
@@ -397,19 +362,7 @@ def build(dest: Path, spec: dict) -> None:
     write_manifest_and_docs(dest)
 
 
-def same_tree(a: Path, b: Path) -> list[str]:
-    files_a = {p.relative_to(a) for p in a.rglob("*") if p.is_file()}
-    files_b = {p.relative_to(b) for p in b.rglob("*") if p.is_file()}
-    differ = [str(p) for p in sorted(files_a ^ files_b)]
-    differ += [str(p) for p in sorted(files_a & files_b) if not filecmp.cmp(a / p, b / p, shallow=False)]
-    return differ
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--check", action="store_true", help="fail if claude-ai/ is stale")
-    args = parser.parse_args()
-
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp) / "claude-ai"
         spec = tomllib.loads((EDITION / "edition.toml").read_text())
@@ -423,24 +376,12 @@ def main() -> int:
             print("\n".join(problems))
             print(f"\nbuild_claude_ai: {len(problems)} directory rule(s) broken.", file=sys.stderr)
             return 1
-        if args.check:
-            differ = same_tree(dest, OUT) if OUT.is_dir() else ["claude-ai/ is missing"]
-            if differ:
-                print("\n".join(differ))
-                print(
-                    "\nbuild_claude_ai: claude-ai/ is stale. Run "
-                    "`python3 scripts/build_claude_ai.py` and commit the result.",
-                    file=sys.stderr,
-                )
-                return 1
-            print(f"build_claude_ai: claude-ai/ is current ({text_bytes / 1024:.1f} KiB text).")
-            return 0
         if OUT.exists():
             shutil.rmtree(OUT)
         shutil.copytree(dest, OUT)
     agents = len(list(OUT.glob("agents/*.md")))
     skills = len(list(OUT.glob("skills/*/SKILL.md")))
-    print(f"build_claude_ai: wrote claude-ai/ ({agents} agents, {skills} skills, {text_bytes / 1024:.1f} KiB text).")
+    print(f"build_claude_ai: wrote plugin/claude-ai/ ({agents} agents, {skills} skills, {text_bytes / 1024:.1f} KiB text).")
     return 0
 
 

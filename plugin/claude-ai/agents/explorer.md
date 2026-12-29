@@ -10,6 +10,4 @@ effort: medium
 
 Follow `/creative-writing-skills:explorer-skill`. Report only facts; write no files.
 
-Don't create or edit files, start or message other agents, or ask the user questions (put open questions in your report).
-
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:explorer-skill.

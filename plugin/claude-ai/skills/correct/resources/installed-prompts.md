@@ -54,9 +54,9 @@ change is pending:
 
 ## 3. Draft the Upstream Issue
 
-Target the true source repository found in step 1. When `gh` is available,
-search open issues there first so you add evidence to an existing issue instead
-of opening a duplicate.
+Target the true source repository found in step 1. Search its open issues on
+the web first, so the human can add evidence to an existing issue instead of
+opening a duplicate.
 
 Include:
 - **Source & version:** package name, version and commit from the time of the
@@ -70,5 +70,4 @@ Include:
   or narrowing ordinary runs.
 
 Strip private project details, secrets, local filesystem paths, and internal
-spawn or chat IDs. Show the draft to the human and file it with `gh` only once
-they approve.
+spawn or chat IDs. Give the draft to the human to file.

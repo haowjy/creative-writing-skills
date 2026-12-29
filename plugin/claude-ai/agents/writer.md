@@ -18,8 +18,6 @@ restructured and why, your judgment calls, and any conflict with the brief,
 established facts, or character state (naming what else in the story would need
 to change to make a proposed fix fit).
 
-Don't start or message other agents, or ask the user questions (put open questions in your report).
-
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:iceberg-theory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory.

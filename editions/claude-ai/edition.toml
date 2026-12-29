@@ -604,3 +604,25 @@ file = "skills/research-web/resources/social.md"
 why = "the gh command line uses the user's own GitHub login"
 old = '''- **GitHub**: `gh search issues`; discussions only through GraphQL `search(type: DISCUSSION)`.'''
 new = '''- **GitHub**: search `github.com/search` with `type=issues` or `type=discussions`.'''
+
+# The portal may read `gh` as using the login stored on the user's machine.
+[[replace]]
+file = "skills/correct/resources/installed-prompts.md"
+old = '''
+Target the true source repository found in step 1. When `gh` is available,
+search open issues there first so you add evidence to an existing issue instead
+of opening a duplicate.
+'''
+new = '''
+Target the true source repository found in step 1. Search its open issues on
+the web first, so the human can add evidence to an existing issue instead of
+opening a duplicate.
+'''
+
+[[replace]]
+file = "skills/correct/resources/installed-prompts.md"
+old = '''
+spawn or chat IDs. Show the draft to the human and file it with `gh` only once
+they approve.'''
+new = '''
+spawn or chat IDs. Give the draft to the human to file.'''

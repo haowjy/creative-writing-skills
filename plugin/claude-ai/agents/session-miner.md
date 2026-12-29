@@ -10,6 +10,4 @@ effort: medium
 
 Follow `/creative-writing-skills:session-miner-skill`. Return the quotes in your report; write no files.
 
-Don't search or open the web, create or edit files, start or message other agents, schedule jobs or send notifications, or ask the user questions (put open questions in your report).
-
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:session-miner-skill.
