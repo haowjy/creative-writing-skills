@@ -45,15 +45,16 @@ jobs:
 
       # Between releases the committed tree is the last release's; every check below
       # reads this fresh build.
-      # Mars replaces all of `plugin/`, so the claude.ai edition is built after it. That
-      # build fails on a directory rule or an `edition.toml` passage that no longer matches.
-      - name: Build the plugin and its claude.ai edition
-        run: |
-          mars build plugin
-          python3 scripts/build_claude_ai.py
+      - name: Build the plugin
+        run: mars build plugin
 
       - name: Validate package
         run: mars check
+
+      # After Mars's two steps: its build deletes this folder and its check warns about it.
+      # Fails on a directory rule or an `edition.toml` passage that no longer matches.
+      - name: Build the claude.ai edition
+        run: python3 scripts/build_claude_ai.py
 
       - name: Check committed plugin output is up to date
         if: inputs.release

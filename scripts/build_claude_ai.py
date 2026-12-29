@@ -225,6 +225,8 @@ def flatten_frontmatter(path: Path) -> None:
                 preloaded = items
             else:
                 out.append(f"{key}: [{', '.join(items)}]")
+        elif key == "skills" and value not in {"", "[]"}:
+            raise BuildError(f"{path}: `skills` is on one line, which this build doesn't read")
         elif key in DROPPED_KEYS:
             continue
         elif value and not block:
