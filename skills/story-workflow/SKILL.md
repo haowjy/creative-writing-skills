@@ -122,8 +122,8 @@ Before showing a new or substantially revised draft, bring changed story pages
 and the chapter/arc catch-up summary up to date inside it (and keep a
 spoiler-free route line in the folder's `AGENTS.md` pointing to where summaries
 and `*-memory.md` live so later sessions work from summaries first). Skip outline, KB, and summary updates after a small edit that changes no beat,
-fact, or canon; when an edit does change one, update every affected page in one
-pass before you show it. Keep style notes, baselines, and recurring craft issues apart from canon.
+fact, or canon; when an edit does change one, update every affected page
+together before you show it. Keep style notes, baselines, and recurring craft issues apart from canon.
 `kb-lead` handles multi-page updates and sweeps from the chapters and decisions
 you pass; in an unaccepted draft, name the draft and pages so it touches nothing
 else.

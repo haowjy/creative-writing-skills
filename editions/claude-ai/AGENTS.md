@@ -61,6 +61,9 @@ dangling skill references). It can't check:
   from prose;
 - whether a description matches what the skill does (policy 2B);
 - the portal's safety scan and policy review;
+- the portal's credential warning, which reads the word "pass" as the `pass` password
+  manager's command: it flagged "`kb-lead` pass before" in `arc-loop`. Reword the skill
+  when that happens; the warning's arrow in the portal shows the words it matched;
 - the icon, `icon.png` here: Meridian's compass, drawn at 1024 px from Meridian Flow's
   `apps/app/public/favicon.svg`. The portal takes it only the first time the plugin is
   saved there, so changing the file later changes nothing in the listing.
