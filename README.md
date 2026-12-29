@@ -122,12 +122,12 @@ agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/p
 
 #### Meridian CLI
 
-First install [Meridian CLI](https://github.com/haowjy/meridian-cli) and make sure at least one agentic coding tool (Claude Code, Codex, OpenCode, Antigravity, or Pi) is installed. Then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and launch:
+First install [Meridian CLI](https://github.com/haowjy/meridian-cli) 0.45 or later and make sure at least one agentic coding tool (Claude Code, Codex, OpenCode, Antigravity, or Pi) is installed. Then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and launch:
 
 ```bash
 meridian init --add haowjy/creative-writing-skills --link claude
-# Optional: link a second tool so specialist passes can run across models
-# meridian mars link codex
+# Optional: link several tools so specialist passes can run across models
+# meridian init --add haowjy/creative-writing-skills --link claude,codex
 meridian
 ```
 

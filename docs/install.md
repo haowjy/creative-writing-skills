@@ -27,12 +27,12 @@ On file-based apps with agents, `muse` runs the bundled [`clean_read.py`](../ski
 
 [Meridian CLI](https://github.com/haowjy/meridian-cli) wraps the agentic coding tools you already have installed (Claude Code, Codex, OpenCode, Grok Build, Antigravity, and Pi), replaces their coding system prompt for the writing session without changing your normal coding setup, and lets specialist passes run across different tools and models.
 
-First install [Meridian CLI](https://github.com/haowjy/meridian-cli) and have at least one agentic coding tool installed, then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and add this package:
+First install [Meridian CLI](https://github.com/haowjy/meridian-cli) 0.45 or later and have at least one agentic coding tool installed, then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and add this package:
 
 ```bash
 meridian init --add haowjy/creative-writing-skills --link claude
-# Link additional tools if you want specialist passes to run across models:
-# meridian mars link codex
+# Link several tools if you want specialist passes to run across models:
+# meridian init --add haowjy/creative-writing-skills --link claude,codex
 meridian
 ```
 
