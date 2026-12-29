@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- plain `meridian` starts `muse` in a project that uses this package, unless you set another default agent. ([#27](https://github.com/haowjy/creative-writing-skills/pull/27))
+- this package needs Meridian 0.45. On an older version, upgrade Meridian before you update the package; otherwise syncing stops with an error. ([#27](https://github.com/haowjy/creative-writing-skills/pull/27))
+- the setup steps link tools by name (`--link claude`), and several at once with a comma (`--link claude,codex`). ([#27](https://github.com/haowjy/creative-writing-skills/pull/27))
+
 ## [0.18.16] - 2026-12-29
 
 ### Added
