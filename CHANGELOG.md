@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- the edition in Claude's plugin directory no longer includes `session-miner`, because the directory doesn't allow plugins that read past chats. The full plugin keeps it. ([#29](https://github.com/haowjy/creative-writing-skills/pull/29))
+
 ## [0.18.18] - 2026-12-29
 
 ### Removed
