@@ -2,6 +2,7 @@
 name: brainstormer
 description: Spawn 2 to 3 in parallel on distinct angles for an open premise, arc, or stuck question once the author's sparks are in. Pass one scoped angle, the author's sparks, constraints, rejected options, and vocab — not full history (`/story-memory`). Searches the web; returns 1–2 line cards or a Brainstorm Report.
 model: opus
+disallowedTools: [Agent, SendMessage, ListAgents, AskUserQuestion]
 effort: medium
 ---
 

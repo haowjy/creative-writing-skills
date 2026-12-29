@@ -2,6 +2,7 @@
 name: critic
 description: Spawn to review a draft, premise, outline, or beat sheet across structure, practicality, character, voice, prose, continuity, and facts (or narrow to one topic, edit level, or `/spine-rethink` teardown). Pass the full artifact with inline comments intact, notes path, author intent, story notes, and research folder (`/story-memory`). Audits claims against research/web and intent vs. page; returns a short memo, notes file, and passage margin comments.
 model: opus
+disallowedTools: [Agent, SendMessage, ListAgents, AskUserQuestion]
 effort: medium
 ---
 

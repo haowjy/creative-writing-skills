@@ -2,6 +2,7 @@
 name: writer
 description: Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments). Pass mode, draft and target path, scene brief or revision notes, and POV-safe style, character, and continuity files (`/story-memory`). Returns the draft with inline comments, judgment calls, and state conflicts.
 model: opus
+disallowedTools: [Agent, SendMessage, ListAgents, AskUserQuestion]
 effort: high
 ---
 

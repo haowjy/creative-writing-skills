@@ -104,14 +104,13 @@ TEXT_RULES = [
 
 # The keys other publishers' plugins have passed the portal with. It doesn't publish its list;
 # `editions/claude-ai/AGENTS.md` says where these come from.
-ALLOWED_AGENT_KEYS = {"name", "description", "model", "effort", "tools"}
+ALLOWED_AGENT_KEYS = {"name", "description", "model", "effort", "tools", "disallowedTools"}
 ALLOWED_SKILL_KEYS = {
     "name", "description", "argument-hint", "disable-model-invocation", "user-invocable",
 }
 # Mars writes these and the directory doesn't take them. `skills` repeats the "Load these
-# skills" line in the agent's text, `disallowedTools` becomes a sentence there, and `metadata`
-# holds Mars's own labels.
-DROPPED_KEYS = {"skills", "disallowedTools", "metadata"}
+# skills" line in the agent's text, and `metadata` holds Mars's own labels.
+DROPPED_KEYS = {"skills", "metadata"}
 
 # What an agent is told not to do, for each tool Mars denies it. None: a tool not worth naming.
 TOOL_LIMITS = {
@@ -242,6 +241,7 @@ def flatten_frontmatter(path: Path) -> None:
                 raise BuildError(f"{path}: {key} has an entry that needs quotes: {items}")
             if key == "disallowedTools":
                 denied = items
+                out.append(f"{key}: [{', '.join(items)}]")
             elif key == "skills":
                 preloaded = items
             else:
