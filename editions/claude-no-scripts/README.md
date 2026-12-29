@@ -52,9 +52,6 @@ Some skills have Claude use another service when the task you ask for needs it:
 | `writing-sync` | Your own Google Drive, if you connected it | The chapters you choose, after you've seen the list |
 | `atlas` | The public code hosts [jsDelivr](https://www.jsdelivr.com) and [esm](https://esm.sh), when you open a page it made | An ordinary web request for the page's display code. Your text isn't sent |
 
-`session-miner` can look through your earlier Claude sessions, where Claude has
-access to them, to find what you said. What it finds stays in your conversation.
-
 Each service follows its own privacy policy. Questions: open an issue at
 <https://github.com/haowjy/creative-writing-skills/issues>.
 

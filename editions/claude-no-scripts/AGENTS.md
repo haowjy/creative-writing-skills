@@ -20,7 +20,7 @@ publish them.
   skills built around a program. Its description promises only what it does without
   the program, and it names the full plugin for the rest. A folder whose skill the
   plugin no longer ships fails the build.
-- `edition.toml`: the skills the copy leaves out, and exact passages rewritten in
+- `edition.toml`: the skills and agents the copy leaves out, and exact passages rewritten in
   otherwise text skills. When the build fails because an `old` no longer matches
   once, the passage changed upstream: rewrite the entry against the new text, so the
   copy never keeps a stale version. When it fails because text names a left-out
@@ -34,14 +34,14 @@ publish them.
   the directives it teaches always match the runtime a page loads. Refresh the
   snapshot, pin included, on purpose when a newer runtime is worth it; the upstream
   `atlas` changing doesn't break this copy.
-- **Every skill and agent ships except four** (the owner's call): `webfetch` and
+- **Every skill and agent ships except these** (the owner's call): `webfetch` and
   `websearch`, because Claude's built-in web search and fetch do their job;
   `ai-checker`, because its model is too large a download for a cloud session (the
-  craft review by reading covers what it added); and `media-production`, because
-  directory policy 4B refuses AI image, video and audio generation. The directory
-  refused v0.18.17 without naming a file. `session-miner` still ships, though policy
-  1G bars reading chat history: if the next version is refused too, add it and
-  `session-miner-skill` to `leave_out`.
+  craft review by reading covers what it added); `media-production`, because
+  directory policy 4B refuses AI image, video and audio generation; and the
+  `session-miner` agent with its two skills, because policy 1G refuses reading the
+  user's past chats. No other text here may tell Claude to read past sessions. The
+  directory refused v0.18.17, which had the last two, without naming a file.
 - **Frontmatter keeps only keys the portal is known to take:** `name`, `description`,
   `model`, `effort`, `tools` and `disallowedTools` on agents; `name`, `description`, `argument-hint`,
   `disable-model-invocation` and `user-invocable` on skills. The portal doesn't

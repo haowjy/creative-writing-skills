@@ -118,7 +118,11 @@ class BuildError(Exception):
 
 
 def copy_source(dest: Path, leave_out: list[str]) -> None:
-    shutil.copytree(SOURCE / "agents", dest / "agents")
+    shutil.copytree(
+        SOURCE / "agents",
+        dest / "agents",
+        ignore=shutil.ignore_patterns(*(f"{name}.md" for name in leave_out)),
+    )
     for path in sorted((SOURCE / "skills").rglob("*")):
         rel = path.relative_to(SOURCE)
         if not path.is_file() or path.suffix not in COPIED_SUFFIXES or rel.parts[1] in leave_out:
