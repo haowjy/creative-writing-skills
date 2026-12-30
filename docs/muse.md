@@ -31,7 +31,7 @@ You steer direction in the main chat and approve major stages (outline → draft
    - **`reader-sim` (blind):** [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) strips inline comments and internal links into a clean copy; `reader-sim` reads it cold and reports where it got hooked, confused, or bored.
    - **`critic`:** reads the full draft with inline comments intact to audit intent vs. execution, continuity, pacing, and prose.
    - **`character-sim`:** checks voice, agency, and POV knowledge boundaries so characters don't act on secrets they haven't learned.
-6. **Accepting and updating canon.** You can hand-edit the draft in `work/drafts/` or ask for revisions. When you're happy with it, tell `muse` to accept it (on local projects it moves the draft into your manuscript; in Meridian Flow you click **Apply**). `kb-lead` then updates `kb/` (characters, timeline, `who-knows-what.md`, canon) so the next session starts from current truth.
+6. **Accepting and updating canon.** You can hand-edit the draft in `work/drafts/` or ask for revisions. When you're happy with it, tell `muse` to accept it (on local projects it moves the draft into your manuscript; in Meridian Flow you click **Apply**). `sweeper` then updates `kb/` (characters, timeline, `who-knows-what.md`, canon) so the next session starts from current truth.
 
 ## First prompts to try
 
