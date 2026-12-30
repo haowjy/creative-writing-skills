@@ -80,7 +80,7 @@ At a stop she takes out the crown. She finally gets a nail under the bit of onio
 
 *Protect:* she hasn't forgiven him in a speech. Let him help with exactly what she asks. One quiet ending. Carry the unanswered question over the jump.
 
-## Secrets, never in a comment
+## Secrets
 
 - Her father would have been killed whatever he said. He was the defeated king. They didn't kill him for hiding Kat. [The hill](../../kb/world/the-hill-kingdom.md) was the point of the war.
 - The king told Brandt [why he wanted that hill](../../kb/characters/brandt.md#why-he-hasnt-told-her). The green sky is coming back in [chapter 5](05-outline.md#green). Don't touch either answer at the river.

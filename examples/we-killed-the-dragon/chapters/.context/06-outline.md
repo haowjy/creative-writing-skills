@@ -68,7 +68,7 @@ She wants a real measurement this time. Instead of working it out from [his scar
 
 *Protect:* they don't know what's up there. She hasn't promised she can do it or committed to the whole journey. Keep the house within reach for [the next morning](../../plans/next-chapters.md#7-a-ring-nobody-will-buy). The wall is [disguise](../../kb/world/magic.md), not a solid thing she can build. We get to find out how much bigger the job is while she's finding out.
 
-## Secrets, never in a comment
+## Secrets
 
 - [Hal's father](../../kb/characters/hal.md) is dead. Hal doesn't know. Kat doesn't know who Hal is until she tries to sell the ring. Preserve the fire she lights to melt it and can't use. Sten has a face and a pair to look for; he hasn't identified the hill king's daughter.
 - **The author decided we learn which side Brandt's on here.** Keep [why he wants the dragon alive](../../kb/characters/brandt.md#why-he-hasnt-told-her) from Kat. He doesn't know about [the egg](../../kb/world/the-dragon-and-the-sea.md#the-egg). Neither should we.

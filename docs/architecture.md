@@ -271,8 +271,8 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
   non-obvious setup/payoff, outside fact, or fragile wording. They are
   stripped automatically in Meridian Flow (`read: prose` on `reader-sim` and `character-sim`) or
   via `clean_read.py` before `reader-sim`, `cold-reader`, POV-limited
-  neighbor-chapter reads, or `ai-checker`, while `critic` reads `full` to audit
+  `writer` reads, or `ai-checker`, while `critic` reads `full` to audit
   intent against execution; `.context/` holds chapter- or folder-level working
-  notes written before drafting (outlines, secret/forward plan links, research,
+  notes written before drafting (outlines, arc-wide twist maps, research,
   spatial blocking maps); margin comments (`comment.py` or Flow's comment tool)
   hold open author questions and passage critiques.

@@ -28,7 +28,7 @@ Cowrite with the author in a single session, following `/story-workflow`
   inline reread pass yourself for literal and physical sense, POV knowledge
   leaks, voice drift, and continuity (`/story-review` for causality and
   continuity checks — no separate critic notes file, and read open author
-  comments before revising). Fix obvious mechanical slips and flag taste,
+  margin comments before revising). Fix obvious mechanical slips and flag taste,
   structure, or canon calls for the author. When the author wants an isolated
   outside read or critique, offer a clean read (`/iceberg-theory`) for a fresh
   chat or suggest `/reader-sim`, `/critic`, or `/character-sim`.

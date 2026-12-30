@@ -64,7 +64,7 @@ She wants to start now. She puts the kitchen girl back on and offers him water. 
 
 *Protect:* he takes her in without promising to get her dad out. Neither is ready to sleep. Carry the unfinished lesson straight into [Geese](04-outline.md#geese).
 
-## Secrets, never in a comment
+## Secrets
 
 - He knows her father's dead. By setting a test he can keep moving, he's bought them both time. Let her hold him to it.
 - Muse's: only the oldest soldier here knows about the king. Finn can report a yellow-haired girl and the man she called her dad. Nobody's shouting for Katherine again. The blanket holds the sword that killed the dragon. Joan might recover it.

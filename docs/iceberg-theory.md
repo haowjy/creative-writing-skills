@@ -13,7 +13,7 @@ When you write with AI, everything you know about a scene — why a beat is shap
    - **Chapter header:** what the chapter is for and any chapter-wide restraint, linked to its `.context/` outline, style guide, and sources.
    - **Beat comment:** why the beat is shaped this way (tempo, texture, planting, turn), anything it deliberately leaves out, unexplained, or ambiguous and why, and its outline, KB, or source-note links — if you can't name a job for a beat, cut or merge it.
    - **Paragraph comment (only when load-bearing):** guards an omission or ambiguity the beat comment doesn't cover, fragile wording, non-obvious setups/payoffs, or canon facts a later edit might break.
-3. **`.context/` notes** beside the chapter hold pre-drafting outlines, beat plans, and separate **secret notes** for future twists (when explaining an omission would spoil a future twist or something the POV character can't know, put it in a `.context/` secret note only — never in chapter comments or POV-limited outlines where a drafting `writer` subagent would see it).
+3. **`.context/` notes** beside the chapter hold its outline, plus one working note only when it needs diagrams, setup/payoff lists, blocking maps, or dropped takes (folder-wide notes hold arc-wide twist maps or background too big for an inline comment). Inline comments, outlines, and margin comments state the real reason — future twists and out-of-POV secrets included — while POV-limited writers and blind readers get `prose` clean reads and scoped briefs.
 
 ### Example from [`examples/we-killed-the-dragon/`](../examples/we-killed-the-dragon/chapters/01-the-crown.md)
 
@@ -31,7 +31,7 @@ First one to laugh loses. You can do anything you want with your face as long as
 
 ## Clean reads (`clean_read.py`)
 
-Before a blind [`reader-sim`](../skills/reader-sim/SKILL.md) pass, a POV-scoped [`character-sim`](../skills/character-sim/SKILL.md) pass, [`/ai-checker`](../plugin/claude/skills/ai-checker/SKILL.md), or publishing, [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) produces a clean copy without touching your working file:
+Before a blind [`reader-sim`](../skills/reader-sim/SKILL.md) pass, a POV-scoped [`character-sim`](../skills/character-sim/SKILL.md) pass, a POV-limited `writer` read, [`/ai-checker`](../plugin/claude/skills/ai-checker/SKILL.md), or publishing, [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) produces a clean copy without touching your working file:
 
 ```bash
 # Default (prose): strips HTML comments and unwraps internal kb/ links, keeping external URLs
