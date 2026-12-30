@@ -224,7 +224,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 
 | Skill | Responsibility |
 |---|---|
-| `muse` | Full multi-agent fiction studio method (delegates drafting to `writer`, proactive checks, parallel fiction `/swarm` patterns in `resources/swarm-strategies.md`, cascades `story-workflow`, `draft-separately`, `iceberg-theory`, and specialist subagents) |
+| `muse` | Full multi-agent fiction studio method (delegates drafting to `writer`, proactive checks, parallel fiction `/swarm` patterns in `resources/swarm-strategies.md`, cascades `story-workflow`, `iceberg-theory`, and specialist subagents) |
 | `spark` | Lightweight single-chat fiction method: plans, drafts, revises, and checks inline in one session without spawning subagents |
 | `story-workflow` | *(Internal)* Shared fiction lifecycle and stuck-loop moves (`resources/review-and-stuck.md`) |
 | `writing-loop` | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, nonfiction): states its plan and runs immediately, stopping at taste or round cap |
@@ -236,7 +236,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 | `worldbuilding` | Three world-fact states (established, withheld, open), explication & values contracts, concrete cultural/socioeconomic beliefs over bare labels, `common-knowledge.md` boundaries, consequence tests, offstage faction moves, ways to choose names and titles (`names-and-titles.md`), and linked working placeholder names |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
 | `rethink` | Ultra-lean, domain-agnostic premise-attacking mode-shift: write down the underlying premise every failed fix assumed, test what the failures share with fresh eyes (`critic` / `reviewer` + blind reader), and replace the premise instead of patching |
-| `draft-separately` | Which changes go in a separate draft and which go straight in, and how to start, share, and accept a draft in Meridian Flow, in files, and in chat; loaded by `muse`, `spark`, and `press` |
+| `draft-separately` | On-demand skill (`available` on `muse`, `spark`, `press`, `writing-loop`, `arc-loop`) loaded for risky, uncertain, or competing changes to keep them apart from settled pages across Meridian Flow, local files, and chat |
 | `iceberg-theory` | Inline comments recording what sits beneath each outline beat, draft beat, and load-bearing/fragile paragraph, progressive-disclosure links across text and notes (stripped on clean reads for blind `reader-sim` and publishing; read `full` by `critic`), [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
 | `story-memory` | Durable KB layout, fact extraction, and POV/narrator & anti-anchoring brief rules (`resources/story-context.md`) |
 | `press` | Nonfiction partner method and craft across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, mode failure checks, structure-first revision, and fresh-eyes checks |
@@ -252,11 +252,13 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 
 ## Durable Memory & Chapter Note Flow
 
-- **Drafting separately:** work full of the agent's own choices happens in a named
-  draft that sits over the author's pages, and one yes takes the chapter, its
-  notes, and its story pages together (`/draft-separately`). In
-  Meridian Flow that is a Flow draft and Apply; on disk it is a folder laid out
-  like the project.
+- **Drafting separately (on demand):** risky, uncertain, or competing changes
+  (such as unapproved rewrites of settled prose, competing takes, speculative
+  bulk plans/lore, or autonomous loops) load `/draft-separately` to stay apart
+  from settled pages (a Flow draft in Meridian Flow; a separate folder or branch
+  on disk). Research notes, working notes, outlines, inline comments, decided
+  canon, and specific requested changes go straight in, and settled `kb/` canon
+  updates wait until chapter acceptance.
 - **Working space vs. durable KB:** Brainstorms, state notes, and critique
   reports stay in the work directory; chapter outlines
   live in `.context/` beside their chapters (or the project's outline folder);

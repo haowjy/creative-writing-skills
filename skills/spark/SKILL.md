@@ -6,7 +6,7 @@ description: >
   `/muse` for fast, lower-cost solo writing or skills-only hosts.
 model-invocable: false
 skills:
-  load: [story-workflow, draft-separately, iceberg-theory]
+  load: [story-workflow, iceberg-theory]
 metadata:
   type: mode-shift
 ---
