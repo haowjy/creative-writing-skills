@@ -30,6 +30,10 @@ Once installed, launch `press` in your repo or writing folder (no upfront setup 
    - **On apps that support subagents (Claude Code, Meridian CLI, Grok Build, OpenCode, Antigravity, unified Claude Desktop):** `press` spawns [`cold-reader`](../plugin/claude/skills/cold-reader/SKILL.md) on docs, READMEs, tutorials, and explainers (flagging where a stranger stalls), or blind [`reader-sim`](../skills/reader-sim/SKILL.md) on essays, articles, speeches, and reviews (reporting where a target reader loses interest or trust), plus [`/ai-checker`](../plugin/claude/skills/ai-checker/SKILL.md) where a shell is available.
    - **On Claude.ai web, Codex native plugin, or `npx skills` (no subagents):** ask `press` for a clean draft (with any inline working comments stripped), open a **fresh chat** with `/cold-reader` or `/reader-sim`, and paste only the clean draft and target reader.
 
+## Example
+
+Read **[Engineering Creative Writing](https://www.meridian-flow.com/blog/engineering-creative-writing)** for a published technical essay written with `press`.
+
 ## First prompts to try
 
 - **Technical essay or blog post:** *"I want to write a 1,500-word essay on why most agent benchmarks miss real-world failure modes. Here are my raw notes. Help me settle the reader, angle, and outline before drafting."*

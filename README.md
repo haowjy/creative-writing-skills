@@ -177,7 +177,7 @@ Trimmed from [`examples/we-killed-the-dragon/kb/styles/voice.md`](examples/we-ki
 > - **Watch for:** ending every paragraph on a neat little line, and bringing every object back later. Test readers liked both, and they were also what made people wonder if a machine wrote it.
 > - **Worth keeping from the drafts:** when something hurts, she changes the subject or gets very exact about a number, and nobody explains it.
 
-Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser for an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future turns)*. For a nonfiction walkthrough, see **[Using `press`](docs/press.md)**.
+Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser for an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future turns)*. For a nonfiction example written with `press`, read **[Engineering Creative Writing](https://www.meridian-flow.com/blog/engineering-creative-writing)** (and see **[Using `press`](docs/press.md)**).
 
 ---
 
