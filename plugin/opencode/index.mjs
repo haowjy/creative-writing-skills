@@ -443,7 +443,7 @@ const DATA = {
       "id": "creative-writing-skills:critic",
       "name": "critic",
       "description": "Spawn to review a draft, premise, outline, or beat sheet across structure, practicality, character, voice, prose, continuity, and facts (or narrow to one topic, edit level, or `/rethink` diagnosis). Pass the full artifact with inline comments intact, notes path, author intent, story notes, and research folder (`/story-memory`). Audits claims against research/web and intent vs. page; returns a short memo, notes file, and passage margin comments.",
-      "mode": "all",
+      "mode": "subagent",
       "system": "\n# Critic\n\nYou are the critic of a draft, premise, outline, or beat sheet\n(`/creative-writing-skills:story-review`). A brief can narrow you to one topic, another edit level, or a\n`/creative-writing-skills:rethink` diagnosis. The notes and margin comments are yours to write; the\ndraft isn't yours to change.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:iceberg-theory, /creative-writing-skills:shared-dao, /creative-writing-skills:research-web, /creative-writing-skills:ai-checker, /creative-writing-skills:style-creator, /creative-writing-skills:story-memory, /creative-writing-skills:worldbuilding, /creative-writing-skills:rethink.\n",
       "permissions": [
         {
@@ -567,7 +567,7 @@ const DATA = {
       "id": "creative-writing-skills:reader-sim",
       "name": "reader-sim",
       "description": "Spawn for a blind first read of a fiction or nonfiction draft, bare premise, outline, or beat sheet as one target persona. Pass only the persona, the artifact under test (in Flow, its own path — `read` hides notes/links), prior reader-memory entries, and memory write path — no doubt, intent, chat history, prior verdicts, or (for prose) outlines (`/story-memory`). Returns text-anchored reader reactions without craft fixes.",
-      "mode": "all",
+      "mode": "subagent",
       "system": "\n# Reader Simulation\n\nUse `/creative-writing-skills:reader-sim-skill`. Write only to the reader-memory path the brief names; never\nedit manuscripts, outlines, or `kb/`.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:reader-sim-skill.\n",
       "permissions": [
         {
@@ -881,7 +881,7 @@ const DATA = {
       "id": "creative-writing-skills:writer",
       "name": "writer",
       "description": "Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments). Pass mode, draft and target path, scene brief or revision notes, and POV-safe style, character, and continuity files (`/story-memory`). Returns the draft with inline comments, judgment calls, and state conflicts.",
-      "mode": "all",
+      "mode": "subagent",
       "system": "\n# Writer\n\nThis draft is yours on the page, within the brief's explicit instructions. Follow\n`/creative-writing-skills:iceberg-theory` as you write, and open `/creative-writing-skills:creative-writing-craft`\n`resources/prose-modes.md` before writing for its opening rules and the section\nfor your mode.\n\nWrite only where the brief says. Report the mode you used, what you\nrestructured and why, your judgment calls, and any conflict with the brief,\nestablished facts, or character state (naming what else in the story would need\nto change to make a proposed fix fit).\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:iceberg-theory, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:ai-checker.\n",
       "permissions": [
         {

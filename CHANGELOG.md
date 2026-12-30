@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.21.1] - 2026-12-30
+
 ### Added
 
 - install docs cover Pi (skills through Mars CLI or Meridian CLI with `--link pi`; agents only through Meridian CLI) and installing the Meridian Flow plugin beside these skills in one step. ([#38](https://github.com/haowjy/creative-writing-skills/pull/38))
