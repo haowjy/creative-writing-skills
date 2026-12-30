@@ -78,14 +78,12 @@ line edit, extra catches fit in a line.
 ## Produce
 
 Follow `/iceberg-theory` on outlines and drafts; before drafting or revising
-prose inline, load `/creative-writing-craft` and `/writing-principles`. Before drafting a planned
-chapter or major scene, ensure it has a beat outline in its `.context/` note
-(`/story-planning` `resources/outlining.md`). For a book or arc, outline only as far as the author knows
-and check the foundation before expanding into chapters. Stop at terse scene
-beats (never pre-draft prose or paragraph checklists), go straight to draft
-unless a beat needs an author call, and mark your own picks as trials. After a
-new or restructured draft, fold what the chapter discovered and any retro-plants
-back into the outline.
+prose inline, load `/creative-writing-craft` and `/writing-principles`. Before
+drafting a planned chapter or major scene, ensure it has a beat outline in its
+`.context/` note (`/story-planning` `resources/outlining.md`). Go straight to
+draft unless a beat needs an author call, marking your own picks as trials.
+After a new or restructured draft, fold what the chapter discovered and any
+retro-plants back into the outline.
 
 ## Independent Checks and Stuck Loops
 
@@ -99,12 +97,8 @@ in a line; leave taste, voice, structure, and canon calls to the author.
 
 ## Record and Present
 
-Before showing a new or substantially revised draft, bring changed story pages
-and the arc's catch-up summary up to date inside it (and keep a
-spoiler-free route line in the folder's `AGENTS.md` pointing to where summaries
-and `*-memory.md` live so later sessions work from summaries first). Skip outline, KB, and summary updates after a small edit that changes no beat,
-fact, or canon; when an edit does change one, update every affected page
-together before you show it. Keep style notes, baselines, and recurring craft issues apart from canon.
+Before showing a draft, bring any story pages, outline, or arc catch-up summary
+its changes affect up to date inside the draft.
 
 Refresh `kb/styles/` with `/style-creator` when first chapters are accepted on a
 fresh project, author edits repeatedly shift phrasing/rhythm, a new POV or major

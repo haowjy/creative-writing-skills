@@ -66,22 +66,14 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   Do not loosen them back to "comment only when non-obvious" at the beat level:
   pacing drags get caught before prose is written, and both the author and later
   models always see the chapter and beat intent, deliberate omissions, setups/payoffs, relied-on canon,
-  and fragile-wording guards across sessions and revisions. Keep the boundary
-  where it sits: terse surface outlines in `.context/` (`For [Chapter N]` below
-  `# Title`, stopping at scene beats), top-of-chapter plus per-beat comments
-  from the first draft on, paragraph comments only on load-bearing paragraphs
-  (non-obvious setups/payoffs, deliberate omissions, outside facts, or fragile wording that must
-  survive revision — not every routine paragraph), first-mention entity links in
-  prose with note/structural links inside inline comments, real reasons (secrets
-  and future twists included) in inline comments, outlines, and margin comments
-  while protecting POV-limited writers via `prose` clean reads and scoped briefs,
-  one `.context/` outline per chapter (plus one working note only when needed
-  for diagrams, setup/payoff lists, blocking maps, or dropped takes — no
-  per-chapter secret or summary sprawl), grounded inline comments that explain
-  the page as it stands (never unattributed author intent or earlier-draft
-  narration), and explicit "inline comments" vs. "margin comments" wording.
-  Prescribe where inline comments go and what they're for, never their wording
-  or layout: agents copy a set format line by line and produce unreadable notes.
+  and fragile-wording guards across sessions and revisions. Keep the settled
+  invariants: beat-level inline comments and `.context/` outlines before
+  drafting, real reasons (spoilers included) in inline comments, outlines, and
+  margin comments with POV-limited writers and blind readers protected via
+  `prose` clean reads and scoped briefs, and explicit *"inline comments"* vs.
+  *"margin comments"* naming. Prescribe where inline comments go and what
+  they're for, never their wording or layout: agents copy a set format line by
+  line and produce unreadable notes.
 
 ## Commands
 
