@@ -11,7 +11,6 @@
 | Skills | Yes | Yes | Yes | Yes | Yes | Marketplace or upload |
 | Specialist agents | Yes | Yes | Yes | Yes | No *(use Mars CLI or Meridian CLI)* | Unified Desktop only *(ignored in web chat)* |
 | Replaces coding system prompt for the session | Yes | Yes | No | No | No | N/A |
-| Enforced blind-read isolation *(hides project instructions and work goals from blind passes)* | Yes | Yes | No | No | No | No |
 | Mix agentic coding tools & models across passes | Yes | Yes | No | No | No | No |
 | Strip inline notes on blind reads | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Built-in | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Manual | Manual |
 
@@ -19,7 +18,7 @@ After installing in any non-Meridian app, **run `project-setup` once before writ
 
 On apps that write files in your project folder and support agents, `muse` runs the bundled [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) script automatically to produce a clean copy before a blind `reader-sim` or `character-sim` pass. On Claude.ai web chat and Codex's native plugin, delete inline comments and internal links from a copy before a blind read.
 
-**Shared limitation on native plugins (Claude Code, Grok Build, OpenCode, Antigravity):** agents can bypass your app's blocks on risky shell commands such as `git reset --hard`, and blind-read isolation is prompt-only (the app still loads project instructions unless you use Meridian CLI or Meridian Flow).
+**Shared limitation on native plugins (Claude Code, Grok Build, OpenCode, Antigravity):** agents can bypass your app's blocks on risky shell commands such as `git reset --hard`.
 
 **Shared limitation on OpenCode and Antigravity:** OpenCode and Antigravity can start `project-setup`, `writing-loop`, or `arc-loop` without you asking.
 
