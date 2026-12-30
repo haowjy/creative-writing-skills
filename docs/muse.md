@@ -33,7 +33,7 @@ You steer direction in the main chat; `/muse` runs the specialist passes automat
 
 - **Start a new story:** *"I want to start a fantasy serial about a kid who steals a crown from a dead king. Help me sort out what's undecided, brainstorm 3 angles for the opening, and don't draft prose yet."*
 - **Continue an existing draft:** *"Here are chapters 1–3 and a few prose samples. Run `/style-creator` to capture my voice, and flag any continuity gaps before we outline chapter 4."*
-- **Unstick a flat chapter:** *"Chapter 5 feels tidy and predictable. Run a blind `/reader-sim` and a `/critic` pass, then propose two different ways to rebuild it."*
+- **Unstick a flat chapter:** *"Chapter 5 feels tidy and predictable. Spawn a blind `/reader-sim` and a `/critic` pass, then propose two different ways to rebuild it."*
 
 ## Commands to call directly in `/muse`
 

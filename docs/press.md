@@ -29,7 +29,7 @@ The `press` agent is for articles, essays, profiles, speeches, docs, READMEs, ex
 ## First prompts to try
 
 - **Technical essay or blog post:** *"I want to write a 1,500-word essay on why most agent benchmarks miss real-world failure modes. Here are my raw notes. Help me settle the reader, angle, and outline before drafting."*
-- **README or docs overhaul:** *"Rework `README.md` so a first-time reader understands what this project does and can run a working example in 30 seconds. Verify every command against the repo and run `/cold-reader` before showing me the draft."*
+- **README or docs overhaul:** *"Rework `README.md` so a first-time reader understands what this project does and can run a working example in 30 seconds. Verify every command against the repo and spawn `/cold-reader` before showing me the draft."*
 - **Edit your own draft without losing your voice:** *"Tighten this postmortem for clarity and cut repetition, but keep my first-person voice and conclusions intact. Flag any claims that aren't backed by the incident log."*
 
 ## Commands to call directly in `/press`
