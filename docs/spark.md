@@ -4,6 +4,8 @@
 
 The `spark` agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments (`iceberg-theory`), and writes new chapters and rewrites into a separate draft until you accept them.
 
+**Tradeoff:** because everything happens in one session, `spark` already knows your outline, twists, and spoilers. It does **not** get the blind-read or POV isolation that `muse`'s separate subagents get — when you want a truly blind reader, POV check, or unanchored critique, spin up a second session manually (see below).
+
 ## When to pick `spark` over `muse`
 
 - You want faster, lower-cost back-and-forth drafting without spawning extra sessions on every turn.
@@ -27,12 +29,19 @@ Run `/project-setup` once first if your project folder (or Claude Project) doesn
 3. **Inline reread.** After a substantial draft or story-turning outline, `/spark` rereads for physical sense, POV knowledge leaks, voice drift, and continuity, fixing mechanical slips and flagging taste or canon calls for you.
 4. **Accept and update `kb/`.** Tell `/spark` to accept the draft to move it into your manuscript (or copy it yourself). It then updates `kb/` directly — or prints the Markdown updates in chat on Claude.ai web so you can paste them into your Project.
 
-## Getting a truly blind read in `/spark`
+## Getting a truly blind read or critique in `spark`
 
-Because `/spark` stays in one chat, it already knows your outline and spoilers. When you want an outside reaction or a POV-isolated check:
+Because `spark` stays in one chat, it cannot unread your outline or twists. To run an isolated pass manually:
 
-- **On apps that support subagents (Claude Code, Meridian CLI, Grok Build, OpenCode, Antigravity, unified Claude Desktop):** invoke `/reader-sim`, `/character-sim`, or `/critic`, or switch to [`/muse`](muse.md) for a chapter pass.
-- **On Claude.ai web or Codex native plugin:** ask `/spark` for a clean copy with inline comments stripped, open a **fresh chat** with `/reader-sim` (or `/character-sim`), and paste only the clean chapter (or that character's POV-safe notes).
+1. **Prep a clean copy** — ask `spark` to strip inline comments and internal links (using `clean_read.py`, or by hand on Claude.ai web), or gather only the POV-safe notes for one character.
+2. **Spin up a separate session** — open a fresh chat, terminal tab, or Claude.ai conversation that has none of your drafting history.
+3. **Run the isolated pass there:**
+   - **Blind reader:** invoke `/reader-sim` and pass only the clean chapter and target reader persona.
+   - **POV character check:** invoke `/character-sim` and pass only that character's sheet and what they know so far.
+   - **Fresh critique or cold redraft:** invoke `/critic` with the full chapter (comments intact), or pass only the scene brief and voice guide to draft a fresh take without seeing the old prose.
+4. **Bring the notes back** to your main `spark` chat to decide what to revise.
+
+*(On apps that support subagents — Claude Code, Meridian CLI, Grok Build, OpenCode, Antigravity, unified Claude Desktop — you can also run `/reader-sim`, `/character-sim`, or `/critic` directly to spawn an isolated session, or switch to [`muse`](muse.md) to run those passes automatically.)*
 
 ## First prompts to try
 

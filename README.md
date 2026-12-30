@@ -29,7 +29,7 @@ Start a session with one of the three lead agents. Each sets up the right workfl
 | Agent | Best for | How it works | Guide |
 |---|---|---|---|
 | **`muse`** | Novels, serials, and multi-chapter fiction | Multi-agent fiction studio: delegates drafting to `writer`, runs blind `reader-sim`, `critic`, and `character-sim` passes, and updates `kb/` canon as chapters finish. | [Using `muse`](docs/muse.md) |
-| **`spark`** | Fast single-chat fiction or lower-cost sessions | Lightweight inline partner: plans, grounds, drafts, revises, and checks prose in one chat with no subagents. | [Using `spark`](docs/spark.md) |
+| **`spark`** | Fast single-chat fiction or lower-cost sessions | Lightweight inline partner: plans, grounds, drafts, revises, and checks prose in one chat with no subagents. Doesn't get true blind-read or POV isolation automatically; open a separate session for blind passes. | [Using `spark`](docs/spark.md) |
 | **`press`** | Articles, essays, docs, READMEs, tutorials, postmortems, reviews, and research pieces | Matches the reader's job and form, vets primary sources with saved notes, revises structure before prose, and runs fresh-eyes `cold-reader` / `reader-sim` checks. | [Using `press`](docs/press.md) |
 
 *Don't have agents installed (Claude.ai web chat, Codex native plugin, or `npx skills`), or already in a chat? Run **`/muse`**, **`/spark`**, or **`/press`** as a skill instead.*
