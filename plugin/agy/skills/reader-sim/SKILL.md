@@ -17,7 +17,7 @@ reach the reader.
    domain/genre familiarity, taste, and what they already know).
 2. **Keep the brief blind (`/story-memory` `resources/story-context.md`):**
    - Pass only the persona, the artifact under test (in Meridian Flow, its own
-     path in its draft — default `read` strips comments and internal links;
+     path in its draft — default `read` strips inline comments and internal links;
      elsewhere, a neutral `prose` clean read via `/iceberg-theory`), prior
      `*-memory.md` entries if continuing a series, and the memory write path
      once drafted.

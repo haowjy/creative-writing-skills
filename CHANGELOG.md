@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.21.2] - 2026-12-30
+
 ### Added
 
 - copy-paste `mars.toml` presets in `README.md` and `docs/install.md` for lower-cost (`sonnet`, `helium`, `sol`, `hy4-flash`) and free-tier (OpenCode/Pi `-free`) model setups. ([#42](https://github.com/haowjy/creative-writing-skills/pull/42))

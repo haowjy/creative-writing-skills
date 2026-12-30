@@ -34,7 +34,7 @@ unchanged.
 without closing off the alternatives, and report how they played.
 
 Follow `/iceberg-theory` for inline comments, cross-linking, and TKs as you
-write, keeping comments and links matched to what you changed.
+write, keeping inline comments and links matched to what you changed.
 `/writing-principles` (its AI-tells resource) helps diagnose a problem that
 keeps recurring.
 

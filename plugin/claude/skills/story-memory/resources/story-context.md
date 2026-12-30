@@ -31,11 +31,19 @@ Enough to stay in voice and on canon:
 - **Effect and undecided choices:** what the prose should do to a reader, what
   to leave ambiguous, and which parts of the plan are still trials.
 - **Inline comments and links:** follow `/creative-writing-skills:iceberg-theory` (including its
-  POV-limited linking and concealed-identity rules). For a revision,
-  give the chapter with its comments, so the writer sees the reasons in
-  them. When passing excerpts instead of full project files, list exact relative link targets for entities, notes, or safe outline beats,
-  and tell a POV-limited writer (on drafts and revisions alike) not to open
-  unpassed linked pages.
+  POV-limited linking and concealed-identity rules). When passing excerpts
+  instead of full project files, list exact relative link targets for entities,
+  notes, or safe outline beats, and tell a POV-limited writer (on drafts and
+  revisions alike) not to open unpassed linked pages.
+  - **Revision, nothing hidden from the POV:** pass the chapter `full`, so the
+    writer sees the inline comments and updates them.
+  - **Revision, inline or margin comments hold secrets:** pass a `prose` clean
+    read (in Meridian Flow, tell it `format: "prose"`, which keeps hidden inline
+    comments and unchanged links; elsewhere, pass a `clean_read.py` copy and
+    fold the prose back). State fragile-line constraints and margin-comment
+    requests in POV-safe terms in the brief, tell the writer not to read margin
+    comments or add inline comments, and update affected inline comments
+    yourself afterward.
 - **Style:** the narrator's voice guide (`kb/styles/<voice>.md`), **2 rotating
   verbatim sample slices** from `kb/samples/` or the guide's excerpt bank (with
   an anti-copy note: match cadence and transitions without reusing names,
@@ -51,7 +59,8 @@ Enough to stay in voice and on canon:
   the whole page to a POV-limited writer: its exception links can point to who
   is hiding what.
 - **Continuity anchors:** the chapter or scene just before, plus closed-arc or
-  prior-chapter catch-up summaries (when POV-safe) for older history instead of
+  prior-chapter catch-up summaries (for a POV-limited writer, copy out only the
+  entries its POV character could know) for older history instead of
   attaching long stretches of earlier chapters. When a beat from an older
   chapter needs exact wording, point to its `#heading` section or `#:~:text=...`
   quote anchor so the writer reads only that passage. For a POV-limited writer,
@@ -92,7 +101,7 @@ don't need isolation can simply be told where to look for background.
 
 The full draft, premise, outline, or beat sheet **with its inline comments
 intact** (in a draft, its path in that draft — no clean copy needed, so `critic`
-sees outline metadata, fragile-line guards, and what the comments claim the page
+sees outline metadata, fragile-line guards, and what the inline comments claim the page
 does), plus what this critic judges it against (all of it, unless the brief
 narrows the review to one topic) and a fresh path for its notes:
 

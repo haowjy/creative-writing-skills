@@ -95,7 +95,7 @@ in a line; leave taste, voice, structure, and canon calls to the author.
 ## Record and Present
 
 Before showing a new or substantially revised draft, bring changed story pages
-and the chapter/arc catch-up summary up to date inside it (and keep a
+and the arc's catch-up summary up to date inside it (and keep a
 spoiler-free route line in the folder's `AGENTS.md` pointing to where summaries
 and `*-memory.md` live so later sessions work from summaries first). Skip outline, KB, and summary updates after a small edit that changes no beat,
 fact, or canon; when an edit does change one, update every affected page

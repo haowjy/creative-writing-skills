@@ -7,7 +7,7 @@ starting suggestion for a story KB that has none.
 
 ## Layers
 
-**Canon & Catch-Up Summaries**: established facts the story has committed to, plus chapter and closed-arc catch-up summaries written for future `muse`, `spark`, and `writer` sessions so later chapters don't require re-reading whole earlier stretches (`canon/<arc>.md` with `## Chapter N` headings, or `.context/` chapter/arc summaries beside the chapters — whichever fits the project). Once a chapter is accepted, the facts it establishes are canon. Contradicting canon breaks reader trust.
+**Canon & Catch-Up Summaries**: established facts the story has committed to, plus chapter and closed-arc catch-up summaries written for future `muse`, `spark`, and `writer` sessions so later chapters don't require re-reading whole earlier stretches (`canon/<arc>.md` with `## Chapter N` headings, or one arc summary file in `.context/` beside the chapters — whichever fits the project). Once a chapter is accepted, the facts it establishes are canon. Contradicting canon breaks reader trust.
 
 **Wiki**: synthesized reference pages. How the magic system works, character
 relationships, faction politics. Living documents that evolve as the story
@@ -73,7 +73,7 @@ kb/
   timeline/
     <arc-or-period>.md     # chronological entries
   canon/
-    <chapter-or-arc>.md    # hard facts per chapter/arc
+    <arc>.md               # hard facts & catch-up summaries per arc
   styles/
     <voice-name>.md        # narrator/POV voice guides (/style-creator)
     style-sheet.md         # book conventions, baselines & deliberate voice exceptions
