@@ -75,11 +75,9 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   prose with note/structural links inside inline comments, real reasons (secrets
   and future twists included) in inline comments, outlines, and margin comments
   while protecting POV-limited writers via `prose` clean reads and scoped briefs,
-  one `.context/` outline per chapter (plus one working note only when needed
-  for diagrams, setup/payoff lists, blocking maps, or dropped takes — no
-  per-chapter secret or summary sprawl), grounded inline comments that explain
-  the page as it stands (never unattributed author intent or earlier-draft
-  narration), and explicit "inline comments" vs. "margin comments" wording.
+  `.context/` notes only for what doesn't fit inline (outlines and larger
+  reference material), and explicit "inline comments" vs. "margin comments"
+  wording.
   Prescribe where inline comments go and what they're for, never their wording
   or layout: agents copy a set format line by line and produce unreadable notes.
 

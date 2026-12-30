@@ -13,7 +13,7 @@ When you write with AI, everything you know about a scene — why a beat is shap
    - **Chapter header:** what the chapter is for and any chapter-wide restraint, linked to its `.context/` outline, style guide, and sources.
    - **Beat comment:** why the beat is shaped this way (tempo, texture, planting, turn), anything it deliberately leaves out, unexplained, or ambiguous and why, and its outline, KB, or source-note links — if you can't name a job for a beat, cut or merge it.
    - **Paragraph comment (only when load-bearing):** guards an omission or ambiguity the beat comment doesn't cover, fragile wording, non-obvious setups/payoffs, or canon facts a later edit might break.
-3. **`.context/` notes** beside the chapter hold its outline, plus one working note only when it needs diagrams, setup/payoff lists, blocking maps, or dropped takes (folder-wide notes hold arc-wide twist maps or background too big for an inline comment). Inline comments, outlines, and margin comments state the real reason — future twists and out-of-POV secrets included — while POV-limited writers and blind readers get `prose` clean reads and scoped briefs.
+3. **`.context/` notes** beside the chapter hold what doesn't fit inline beside the prose (the chapter outline, plus reference material such as diagrams, arc twist maps, or dropped takes). Inline comments, outlines, and margin comments state the real reason — future twists and out-of-POV secrets included — while POV-limited writers and blind readers get `prose` clean reads and scoped briefs.
 
 ### Example from [`examples/we-killed-the-dragon/`](../examples/we-killed-the-dragon/chapters/01-the-crown.md)
 

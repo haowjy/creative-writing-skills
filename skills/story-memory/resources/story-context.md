@@ -31,19 +31,15 @@ Enough to stay in voice and on canon:
 - **Effect and undecided choices:** what the prose should do to a reader, what
   to leave ambiguous, and which parts of the plan are still trials.
 - **Inline comments and links:** follow `/iceberg-theory` (including its
-  POV-limited linking and concealed-identity rules). When passing excerpts
+  POV-limited linking and concealed-identity rules). For a revision, pass the
+  chapter `full` so the writer sees what the inline comments protect. When its
+  inline or margin comments hold secrets a POV-limited writer mustn't see, pass
+  a `prose` clean read instead (`format: "prose"` in Meridian Flow), put what
+  those comments protect or ask for in the brief without the secret, and tell
+  the writer to leave both kinds of comment to you. When passing excerpts
   instead of full project files, list exact relative link targets for entities,
-  notes, or safe outline beats, and tell a POV-limited writer (on drafts and
-  revisions alike) not to open unpassed linked pages.
-  - **Revision, nothing hidden from the POV:** pass the chapter `full`, so the
-    writer sees the inline comments and updates them.
-  - **Revision, inline or margin comments hold secrets:** pass a `prose` clean
-    read (in Meridian Flow, tell it `format: "prose"`, which keeps hidden inline
-    comments and unchanged links; elsewhere, pass a `clean_read.py` copy and
-    fold the prose back). State fragile-line constraints and margin-comment
-    requests in POV-safe terms in the brief, tell the writer not to read margin
-    comments or add inline comments, and update affected inline comments
-    yourself afterward.
+  notes, or safe outline beats, and tell a POV-limited writer not to open
+  unpassed linked pages.
 - **Style:** the narrator's voice guide (`kb/styles/<voice>.md`), **2 rotating
   verbatim sample slices** from `kb/samples/` or the guide's excerpt bank (with
   an anti-copy note: match cadence and transitions without reusing names,
