@@ -8,7 +8,8 @@ metadata:
 
 # Reader Simulation
 
-Run a strictly blind first read so author intent, doubts, and chat history never
+Run a strictly blind first read so knowing what the author meant never fills in
+what the page didn't earn: author intent, doubts, and chat history must never
 reach the reader.
 
 1. **Pick the target artifact and persona:** name the draft, bare pitch,
@@ -29,5 +30,5 @@ reach the reader.
    - **Without subagents (skills-only hosts):** if this is already a clean fresh
      chat containing only the clean artifact, persona, and prior reader memory,
      load `/creative-writing-skills:reader-sim-skill` and run the read directly. If this chat already
-     holds drafting history or author intent, hand the user the clean bundle to
+     holds drafting history or author intent, hand the author the clean bundle to
      paste into a fresh chat with `/creative-writing-skills:reader-sim`.

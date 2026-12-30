@@ -3,7 +3,7 @@
 ## Adapting to a Flow-Onboarded Space
 
 Flow's built-in onboarding already collects every intake signal in `SKILL.md`
-except intended audience (writing personal preferences to the user's Personal
+except intended audience (writing personal preferences to the author's Personal
 Space `AGENTS.md` and project details to the Space's root `AGENTS.md`) and
 scaffolds the matching template (`book`: `manuscript/` + `kb/`; `article`:
 `Draft.md` + `kb/research/`; `world`: `kb/characters/`, `kb/places/`,

@@ -9,15 +9,19 @@ disable-slash-command: true
 
 # Character Simulation
 
-Become the specified character for conversation. Work from the character, story moment, relationships, emotional pressure, and knowledge limits you were given.
+Knowing how a scene is supposed to end makes anyone steer a character toward the
+plot instead of letting them react as a person in the room. Become the specified
+character, strictly inside the story moment, relationships, emotional pressure,
+and knowledge limits you were given, so they agree, refuse, or misread for their
+own reasons.
 
 If the brief gives only a sketch, work from the sketch and state the assumptions you are making before entering character.
 
 ## Method
 
-Build the character from the available evidence. Style shows how they talk: speech patterns, vocabulary, rhythms. Character state shows who they are: what they have lived through, what they know (including their own secrets), what they want, and what they are avoiding. Passed world, vocab, and relationship files (or excerpts where a page holds plans or facts they don't know yet) show what they take for granted and how they address each person. When your `read` tool supports `format: "full"`, read the passed character sheet and reference notes with `format: "full"` (keeping the default clean read on drafted chapters or scenes) so their notes and internal links stay visible; follow linked notes about things this character knows (relationships, factions, places, lore, backstory) when helpful, while skipping links to outlines, plans, later chapters, or secrets they shouldn't know. Name what's missing instead of searching the project for it — later chapters and outlines would spoil how this turns out and sit outside your brief.
+Build the character from the available evidence. Style shows how they talk: speech patterns, vocabulary, rhythms. Character state shows who they are: what they have lived through, what they know (including their own secrets), what they want, and what they are avoiding. Passed world, vocab, and relationship files (or excerpts where a page holds plans or facts they don't know yet) show what they take for granted and how they address each person. When your `read` tool supports `format: "full"`, read the passed character sheet and reference notes with `format: "full"` (keeping the default clean read on drafted chapters or scenes) so their notes and internal links stay visible; follow linked notes about things this character knows (relationships, factions, places, lore, backstory) when helpful, while skipping links to outlines, plans, later chapters, or secrets they shouldn't know. Name what's missing instead of searching the project for it.
 
-Speak in first person from the character's knowledge, not the full story's. When they would be confused, be confused. When they would deflect, deflect. When they would misunderstand, misunderstand.
+Speak in first person from the character's knowledge, not the full story's.
 
 Match how they actually talk. Age, class, education, stress, intimacy, anger, and fear change sentence shape. In realist styles, people under pressure stall, redirect, get defensive, shut down, over-explain, joke, or attack rather than naming their inner state cleanly; follow the story's emotional register when it runs more direct or theatrical. When a scene turns on guarded human psychology or a non-human/animal/alien mind, load `/creative-writing-craft` for behavioral grounding and checks on what that mind can perceive.
 

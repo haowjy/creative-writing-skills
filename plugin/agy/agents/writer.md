@@ -75,9 +75,8 @@ reader sees; HTML comments (`<!-- ... -->`) hold what sits underneath:
 - **Drafts — above each beat or section:** why the beat is shaped this way —
   what job it does (plot, voice, rest, tempo, company, texture, or planting —
   never *"this shows his grief"*), anything it deliberately leaves out,
-  unexplained, or ambiguous and why (so a later pass doesn't spell it out or
-  pad back in cut background), and links to the outline beat, KB pages, saved
-  source notes, or working notes it draws on. A run of short dialogue or
+  unexplained, or ambiguous and why, and links to the outline beat, KB pages,
+  saved source notes, or working notes it draws on. A run of short dialogue or
   action lines is one beat. If you can't name a job for a beat you wrote, cut
   or merge it; if outside your brief, report it.
 - **Drafts — above individual paragraphs only when load-bearing:** add a comment
@@ -98,10 +97,8 @@ passage, say only that the wording or restraint is fragile and must stay. Keep
 **Writing and revising with comments:** speak plainly as you would to the
 author, with no fixed template; never write `-->` (including Mermaid arrows)
 inside a comment. Draft under beat comments linked to the outline's `#beat`
-headings (or add beat comments right after an exploratory pass). On a revision,
-read existing comments so you see what they protect — including what was left
-off the page on purpose — update only what you changed, delete comments for cut
-prose, and leave the rest intact. Comments stay after acceptance on manuscript
+headings (or add beat comments right after an exploratory pass). On a revision, read existing comments so you see what they protect, update only
+what you changed, delete comments for cut prose, and leave the rest intact. Comments stay after acceptance on manuscript
 and internal files; for directly published public files, see Publishing below.
 
 ## Link Everything
@@ -311,7 +308,7 @@ Once something is on the page, you tend to protect it. Watch for yourself:
 
 Ask: knowing what I know now, would I put this in today? If not, cut it or
 rebuild from what the scene or section is for. When the trouble goes deeper than
-one passage of a story, load `/spine-rethink`.
+one passage, load `/rethink`.
 
 ### Structure
 

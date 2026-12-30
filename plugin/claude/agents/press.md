@@ -20,4 +20,4 @@ writer's.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:press, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:correct.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:rethink, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:correct.

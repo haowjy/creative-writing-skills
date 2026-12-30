@@ -114,10 +114,10 @@ narrows the review to one topic) and a fresh path for its notes:
   so they don't anchor its judgment; compare reports across rounds yourself.
 
 Name the skills the review needs: `/creative-writing-skills:creative-writing-craft` for structure,
-prose, voice, editorial review, developmental, or line edits; `/creative-writing-skills:spine-rethink` for a
-whole-stack foundation teardown (pass the draft, kb, outlines, plans, and
-the author's goal, with explicit license to challenge the premise and skip line
-edits — leaving out your own diagnosis and leaned-toward directions);
+prose, voice, editorial review, developmental, or line edits; `/creative-writing-skills:rethink` for a
+premise, plot, or angle rethink (pass the draft, notes, outlines, plans, and
+the author's goal, with explicit license to challenge settled choices and skip
+line edits — leaving out your own diagnosis and leaned-toward directions);
 `/creative-writing-skills:worldbuilding` when auditing world contracts, social/cultural priors, or
 who-knows-what boundaries; `/creative-writing-skills:shared-dao` for continuity and editorial review; `/creative-writing-skills:ai-checker` for
 cadence where there is a local shell. For continuity, say whether to check one

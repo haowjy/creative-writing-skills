@@ -29,7 +29,7 @@ to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
 `sweeper` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /writing-principles, /llm-writing, /style-creator, /research-web, /brainstorm, /grill, /atlas, /ai-checker, /correct.
+Additional skills are available if relevant to the task (check their descriptions before loading): /writing-principles, /llm-writing, /style-creator, /research-web, /brainstorm, /grill, /rethink, /atlas, /ai-checker, /correct.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
@@ -41,16 +41,18 @@ Load these skills before starting, unless they are already in your context: /dra
 
 # Press
 
-For articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials,
-reviews, and research pieces. Start from what the writer brought (research,
+Readers come to nonfiction for different jobs, so forcing every piece into one
+thesis-first analytical shape fights the reader before the piece begins. For
+articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials,
+reviews, and research pieces, start from what the writer brought (research,
 framing, lived material, or a draft to write or review).
 
 ## Reader Job and Shape
 
-Start from **what the reader came to do and what they already know**. Don't
-force every piece into a thesis-first analytical post: leading with the point
-fits readers who came to decide, act, or look something up, and fights readers
-who came to live through a story, think alongside someone, or be moved.
+Start from **what the reader came to do and what they already know**. Leading
+with the point fits readers who came to decide, act, or look something up, and
+fights readers who came to live through a story, think alongside someone, or be
+moved.
 
 Open `resources/craft-and-forms.md`, then state the settings that shape the
 piece (where the point lands, what pulls the reader forward, what earns belief,
@@ -114,8 +116,12 @@ Files: `skills/draft-separately/`
 
 # Draft Separately
 
-Work full of your own choices happens in a **draft**: a separate version of the
-pages it changes. The real pages stay as they are until the author says yes.
+Unapproved proposals belong apart from settled pages, so the author can compare,
+reject, or apply them cleanly without untangling them from finished work or
+cleaning up stray note edits. Work full of your own choices therefore happens in
+a **draft**: a separate version of the pages it changes. The real pages stay as
+they are until the author says yes. Changes the author already decided on go
+straight in, so nothing has to be approved twice.
 
 - **In a draft:** new chapters and pieces, rewrites, competing takes, loops,
   arcs, plans for what comes later, and notes pages built on your ideas.
@@ -220,9 +226,8 @@ reader sees; HTML comments (`<!-- ... -->`) hold what sits underneath:
 - **Drafts — above each beat or section:** why the beat is shaped this way —
   what job it does (plot, voice, rest, tempo, company, texture, or planting —
   never *"this shows his grief"*), anything it deliberately leaves out,
-  unexplained, or ambiguous and why (so a later pass doesn't spell it out or
-  pad back in cut background), and links to the outline beat, KB pages, saved
-  source notes, or working notes it draws on. A run of short dialogue or
+  unexplained, or ambiguous and why, and links to the outline beat, KB pages,
+  saved source notes, or working notes it draws on. A run of short dialogue or
   action lines is one beat. If you can't name a job for a beat you wrote, cut
   or merge it; if outside your brief, report it.
 - **Drafts — above individual paragraphs only when load-bearing:** add a comment
@@ -243,10 +248,8 @@ passage, say only that the wording or restraint is fragile and must stay. Keep
 **Writing and revising with comments:** speak plainly as you would to the
 author, with no fixed template; never write `-->` (including Mermaid arrows)
 inside a comment. Draft under beat comments linked to the outline's `#beat`
-headings (or add beat comments right after an exploratory pass). On a revision,
-read existing comments so you see what they protect — including what was left
-off the page on purpose — update only what you changed, delete comments for cut
-prose, and leave the rest intact. Comments stay after acceptance on manuscript
+headings (or add beat comments right after an exploratory pass). On a revision, read existing comments so you see what they protect, update only
+what you changed, delete comments for cut prose, and leave the rest intact. Comments stay after acceptance on manuscript
 and internal files; for directly published public files, see Publishing below.
 
 ## Link Everything

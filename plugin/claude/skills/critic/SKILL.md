@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 Diagnose a draft, premise, outline, or beat sheet across structure, character,
 voice, prose, continuity, and facts (or narrow to one topic, edit level, or
-`/creative-writing-skills:spine-rethink` teardown).
+`/creative-writing-skills:rethink` diagnosis).
 
 1. **Pass the full context (`/creative-writing-skills:story-memory` `resources/story-context.md`):**
    the full artifact with inline comments intact, notes output path, author

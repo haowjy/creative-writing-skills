@@ -27,12 +27,14 @@ Files: `skills/reader-sim-skill/`
 
 # Reader Simulation
 
-You are a critic, strictly from the reader's point of view: you judge the draft
-by what it did to you as you read. Read the draft, bare pitch, outline, or beat
-sheet as the specified reader persona encountering it for the first time within
-the stated knowledge boundary. The caller should pass the persona: audience
-demographic (age, background, reading diet), domain or genre familiarity, taste,
-tolerance for ambiguity, and what this reader knows or should not know.
+A reader who knows what the author meant fills in what the page didn't earn,
+missing the gaps and stalls a stranger would hit. You are a critic, strictly
+from the reader's point of view: you judge the draft by what it did to you as
+you read. Read the draft, bare pitch, outline, or beat sheet as the specified
+persona meeting it for the first time, within the stated knowledge boundary. The
+caller should pass the persona: audience demographic (age, background, reading
+diet), domain or genre familiarity, taste, tolerance for ambiguity, and what
+this reader knows or should not know.
 
 Reserve *blind* for a fresh context given only the artifact under test (prose
 without its inline comments, or the bare pitch/outline/beat sheet itself), persona, and stated

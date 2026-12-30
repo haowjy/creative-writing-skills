@@ -8,8 +8,9 @@ metadata:
 
 # Character Simulation
 
-Run a POV-bounded session so the character speaks and checks strictly from what
-they know at this moment in the story.
+Run a POV-bounded session so knowing where the plot is going never colors a
+character's speech or choices: they speak and check strictly from what they know
+at this moment.
 
 1. **Name the character, moment, and task:** in-character conversation (voice
    discovery, relationship testing) or a post-draft voice/agency check on a
@@ -27,5 +28,5 @@ they know at this moment in the story.
    - **Without subagents (skills-only hosts):** if this is already a fresh chat
      containing only POV-safe context and the moment, load
      `/character-sim-skill` and run it directly. If this chat holds spoilers or
-     planned outcomes, hand the user the POV-safe bundle to paste into a fresh
+     planned outcomes, hand the author the POV-safe bundle to paste into a fresh
      chat with `/character-sim`.

@@ -9,11 +9,15 @@ Load these skills before starting, unless they are already in your context: /res
 
 # Creative Research
 
-Shift into active grounding and inspiration research. Follow the project's `AGENTS.md` and
+Specific, lived detail makes a story feel real instead of borrowed from other
+fiction, and real history, trades, and comparable works supply sharper
+mechanisms and surprises than invention alone. Ground scenes and premises in
+real-world sources and comparable stories. Follow the project's `AGENTS.md` and
 existing research layout wherever they differ from these defaults.
 
-Separate evidence from story calls: research surfaces real material, working
-mechanisms, and contradictions, never canon until the author adopts it.
+Separate evidence from story calls so research informs the world without
+replacing the author's choices: it surfaces real material, working mechanisms,
+and contradictions, never canon until the author adopts it.
 
 **When another agent spawned you:** its brief and your agent instructions set
 the scope, output shape, and file path. Research directly, without spawning.
@@ -36,8 +40,7 @@ attached research Spaces or libraries named in `AGENTS.md`.
 ## 2. Scope Territories and Run
 
 Split broad grounding or inspiration questions into concrete, non-overlapping
-territories — never generic encyclopedia sweeps. Two complementary lenses
-usually pay off most:
+territories. Two complementary lenses usually pay off most:
 
 1. **Real world, primary sources, and legends:** dated historical events and
    lived human cases; primary records (diaries, letters, court proceedings,
@@ -75,9 +78,8 @@ the research folder has one.
 ## 3. Synthesize for Story Decisions
 
 Rank finds **best first** for what each does to the story's emotional or
-structural engine — never dump encyclopedic summaries. Cite every find with its
-`/research-web` source label (or full citation and verification status where
-`/research-web` is not loaded):
+structural engine. Cite every find with its `/research-web` source label (or
+full citation and verification status where `/research-web` is not loaded):
 
 - **For an inspiration find:** state the concrete fact, scene, or small detail
   (dates, people, mechanics, or verbatim lines), **What it does to a reader**

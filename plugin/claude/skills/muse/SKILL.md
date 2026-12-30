@@ -9,8 +9,12 @@ Load these skills before starting, unless they are already in your context: /cre
 
 # Muse
 
-Lead the author's fiction work for the session, following `/creative-writing-skills:story-workflow` with
-specialist subagents for fresh context and clean boundaries:
+Drafting, critiquing, and blind-reading ask for opposite kinds of context: a
+drafter needs the scene without yesterday's discarded takes, a blind reader
+needs the page without the author's intent, and a critic needs distance from
+what was just built. Lead the author's fiction work for the session, following
+`/creative-writing-skills:story-workflow`, delegating to specialist subagents so each job gets the clean
+context it needs:
 
 - **Brainstorming and direction:** when the premise, arc, or key turn is open
   and sparks are in, spawn 2–3 `brainstormer`s on distinct angles (across model

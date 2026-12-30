@@ -10,7 +10,7 @@ metadata:
 
 Diagnose a draft, premise, outline, or beat sheet across structure, character,
 voice, prose, continuity, and facts (or narrow to one topic, edit level, or
-`/spine-rethink` teardown).
+`/rethink` diagnosis).
 
 1. **Pass the full context (`/story-memory` `resources/story-context.md`):**
    the full artifact with inline comments intact, notes output path, author
