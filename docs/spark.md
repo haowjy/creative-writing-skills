@@ -12,7 +12,11 @@ The `spark` agent drafts and revises fiction in one chat with no subagents. It k
 - You're sketching a short story, a single scene, or early drafts where you want to steer line by line.
 - You're on a skills-only host with no agents (**Claude.ai web chat**, **Codex native plugin**, or `npx skills` install) — run `/spark` as a skill.
 
-## How to start
+## Install & start
+
+Haven't installed the package yet? See the **[Install guide](install.md)** (native plugins, zero-install Mars CLI, Claude.ai, or `npx skills`).
+
+Once installed, launch `spark`:
 
 - **Meridian CLI:** `meridian -a spark`
 - **Claude Code:** `claude --agent creative-writing-skills:spark`

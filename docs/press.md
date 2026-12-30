@@ -4,7 +4,11 @@
 
 The `press` agent is for articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces.
 
-## How to start
+## Install & start
+
+Haven't installed the package yet? See the **[Install guide](install.md)** (native plugins, zero-install Mars CLI, Claude.ai, or `npx skills`).
+
+Once installed, launch `press`:
 
 - **Meridian CLI:** `meridian -a press`
 - **Claude Code:** `claude --agent creative-writing-skills:press`

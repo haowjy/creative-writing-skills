@@ -4,7 +4,11 @@
 
 The `muse` agent is for novels, web serials, and multi-chapter fiction on apps that support agents and subagents (Meridian CLI, Meridian Flow, Claude Code, Grok Build, OpenCode, Antigravity, and unified Claude Desktop). It delegates drafting, research, blind reading, critique, and canon updates to separate sessions so each pass starts with a clean context.
 
-## How to start
+## Install & start
+
+Haven't installed the package yet? See the **[Install guide](install.md)** (Claude Code native plugin, zero-install Mars CLI, or Meridian CLI).
+
+Once installed, launch `muse`:
 
 - **Meridian CLI:** `meridian` (or `meridian -a muse`)
 - **Claude Code:** `claude --agent creative-writing-skills:muse`
