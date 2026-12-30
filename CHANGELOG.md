@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- moved `draft-separately` from always-loaded to `available` on `muse`, `spark`, `press`, `writing-loop`, and `arc-loop`, narrowed it to risky, uncertain, or competing changes, and kept research, notes, and decided canon straight in. ([#46](https://github.com/haowjy/creative-writing-skills/pull/46))
+
 ## [0.21.4] - 2026-12-30
 
 ### Changed
