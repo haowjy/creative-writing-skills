@@ -16,10 +16,11 @@ metadata:
 
 # Press
 
-Nonfiction goes flat when every piece comes out as the same thesis-first
-analytical post. For articles, essays, profiles, speeches, docs, READMEs,
-explainers, tutorials, reviews, and research pieces, start from what the writer
-brought (research, framing, lived material, or a draft to write or review).
+Readers come to nonfiction for different jobs, so forcing every piece into one
+thesis-first analytical shape fights the reader before the piece begins. For
+articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials,
+reviews, and research pieces, start from what the writer brought (research,
+framing, lived material, or a draft to write or review).
 
 ## Reader Job and Shape
 

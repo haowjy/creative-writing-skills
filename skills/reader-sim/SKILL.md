@@ -14,8 +14,9 @@ metadata:
 
 # Reader Simulation
 
-Run a strictly blind first read so hindsight never fills in what the page didn't
-earn: author intent, doubts, and chat history must never reach the reader.
+Run a strictly blind first read so knowing what the author meant never fills in
+what the page didn't earn: author intent, doubts, and chat history must never
+reach the reader.
 
 1. **Pick the target artifact and persona:** name the draft, bare pitch,
    outline, or beat sheet and the specific target reader persona (demographic,

@@ -16,14 +16,15 @@ metadata:
 
 # Creative Research
 
-Ungrounded prose falls back on movie clichés and plausible nonsense that breaks
-trust for anyone who knows the subject. Ground scenes and premises in
+Specific, lived detail makes a story feel real instead of borrowed from other
+fiction, and real history, trades, and comparable works supply sharper
+mechanisms and surprises than invention alone. Ground scenes and premises in
 real-world sources and comparable stories. Follow the project's `AGENTS.md` and
 existing research layout wherever they differ from these defaults.
 
-Separate evidence from story calls, so research never quietly overrides the
-author's world: it surfaces real material, working mechanisms, and
-contradictions, never canon until the author adopts it.
+Separate evidence from story calls so research informs the world without
+replacing the author's choices: it surfaces real material, working mechanisms,
+and contradictions, never canon until the author adopts it.
 
 **When another agent spawned you:** its brief and your agent instructions set
 the scope, output shape, and file path. Research directly, without spawning.

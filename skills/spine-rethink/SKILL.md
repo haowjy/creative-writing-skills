@@ -15,8 +15,10 @@ metadata:
 
 # Spine Rethink
 
-When the choice underneath is wrong, another polish pass piles coincidences and
-explanations on top of it: busier prose that stays flat.
+When the foundation underneath a line, scene, chapter, or premise is weak,
+polishing the surface only buries the crack under extra explanations and
+coincidences. Stepping back to ask what belongs there at all solves in one
+structural move what ten rounds of edits can't.
 
 **Match the size of the problem.** For a line, a beat, or a scene, ask: knowing
 what I know now, would I put this in today? If not, cut it or rebuild it from
