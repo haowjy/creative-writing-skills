@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `/iceberg-theory` now leads with why HTML comments carry backstage notes (staying beside the beat while stripping cleanly for blind reads and publishing) and records deliberate omissions so later passes neither spell out subtext nor cut quiet setup as filler. ([#35](https://github.com/haowjy/creative-writing-skills/pull/35))
+
+### Removed
+
+- the `claude-no-scripts` edition (`editions/claude-no-scripts/`, `scripts/build_claude_no_scripts.py`, and its CI/release steps); Claude.ai and Claude Code continue shipping via the full plugin, marketplace, and release `.skill` zips. ([#36](https://github.com/haowjy/creative-writing-skills/pull/36))
+
 ## [0.20.0] - 2026-12-30
 
 ### Added
