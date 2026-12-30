@@ -50,7 +50,7 @@ Kat grabs for it under the hat. He asks where she got it. She tells him it's her
 
 *Protect:* the first person to believe her in two years. Give it time. Keep the spoon for [midwinter six years later](05-outline.md#green). Don't explain how he knows yet.
 
-## Secrets, never in a comment
+## Secrets
 
 - Brandt killed the northern king a few days ago and escaped by boat. Muse's: the king was staying at [her old home](../../kb/world/the-hill-kingdom.md); it's two days by water and nineteen around the mountains on foot. Brandt heard about the girl who claims she's a princess and came to see. He hoped it wasn't true. Let him say so in [the barn](03-outline.md#the-barn).
 - The falling price was her father's doing. Save the answer for [the river](04-outline.md#yes-kat). The rising water belongs to [the dragon](../../kb/world/the-dragon-and-the-sea.md); no one here knows that.

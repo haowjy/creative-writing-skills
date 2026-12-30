@@ -55,18 +55,16 @@ and the story style you judged by, ranks what matters most, and links to the
 notes. On a chapter, a finding about a passage also goes on that passage as a
 margin comment — quote a few link-free words from within one paragraph (in
 Meridian Flow, use the comment tools; elsewhere, load `/iceberg-theory` §
-Margin Comments for `comment.py`). A later writer limited to the POV character's knowledge reads open margin
-comments, so keep any secret or later-twist reasoning in your notes only; if you
-leave a margin comment on the passage, say what to change without saying why.
+Margin Comments for `comment.py`). Margin comments may state the real reason, secrets and future twists included.
 
 Read the full document, inline comments included (`/iceberg-theory`), so you see
 what each outline beat, chapter beat, and paragraph intends, what it
 deliberately leaves off the page, what setups or fragile lines it protects, and
 what links it relies on. Judge each passage on its visible words alone: the
-reader never gets the comment. **An inline comment states intent, never an
-excuse:** if the page does not deliver what the comment claims, keep the finding
+reader never gets the inline comment. **An inline comment states intent, never an
+excuse:** if the page does not deliver what the inline comment claims, keep the finding
 and name the gap instead of softening or dropping it.
-List stale comments and missing KB links together in your notes, never as margin
+List stale inline comments and missing KB links together in your notes, never as margin
 comments. Leave earlier margin comments, earlier critics' notes, prior scores,
 and prior verdicts unread, so they don't anchor your judgment.
 

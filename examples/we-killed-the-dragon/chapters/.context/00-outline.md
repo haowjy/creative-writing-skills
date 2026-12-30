@@ -45,7 +45,7 @@ She sits back on her heels and says she told them it was left. The bearded man s
 *Job:* Turn the light into immediate movement and leave them mid-departure, before everybody has finished packing.
 *Guard:* Realistic two-handed lift on the heavy door. The fire's still burning when she kicks it apart. No aftermath, no legend, no jump ahead to [Chapter 1](../01-the-crown.md).
 
-## Secrets, never in a comment
+## Secrets
 
 - The door's plain wood, and the seller's story is [a mangled one](../../kb/world/the-dragon-and-the-sea.md#the-tree) (the author's idea, trying it). [Magnus](../../kb/characters/magnus.md#the-door) is what's special. The scene never settles it.
 - Who's who in the painting: red scarf is [Brandt](../../kb/characters/brandt.md), yellow beard is [Leif](../../kb/characters/leif.md), the hood is [Ragna](../../kb/characters/ragna.md), fur coat and door is [Magnus](../../kb/characters/magnus.md). Never match names to outfits or hint which one matters later in any inline comment—[Chapter 3](../03-heavy-hat.md) reveals that Kat's teacher is Brandt.

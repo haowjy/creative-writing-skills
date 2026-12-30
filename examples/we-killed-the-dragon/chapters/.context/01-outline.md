@@ -91,7 +91,7 @@ They can't even find her when they're standing right next to her. Her father wil
 *Job:* she knows what the fur means now. How long will she keep waiting for him?
 *Guard:* the riders miss her. Nobody sees a child and spares her.
 
-## Secrets, never in a comment
+## Secrets
 
 - It's her father howling. He saw her leave. He wants them to believe she burned under the roof with his crown. Keep the break to breathe and the second howl for the carter's imitation in [chapter 4](../04-geese.md). Four men, the bucket, the game, the prices and the onion skin all matter there.
 - They'll keep offering money for her, less and less. [At twelve](../02-the-worst-thief-in-town.md) she thinks they got bored. [At thirteen](04-outline.md#yes-kat) she works out what he did. He's killed because he's the defeated king, not for lying. The cook knows Kat got away and doesn't tell.

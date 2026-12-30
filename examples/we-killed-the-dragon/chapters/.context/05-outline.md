@@ -64,7 +64,7 @@ Brandt's put down his spoon with soup left. He didn't even do that [when he caug
 
 *Protect:* all one interruption. Don't give her a name for the look on Brandt's face. No second flash or chase yet. End with Sten moving.
 
-## Secrets, never in a comment
+## Secrets
 
 - [Hal](../../kb/characters/hal.md) is the prince. His father had hers killed. Brandt killed his. Hal thinks his father is sick, won't see him. Nobody here addresses him by title. Let the sixty be an amount he has to ask for, not money he expects to be carrying. Sten keeps the money; the little ship is recognizable to a jeweler. No magic in the ring.
 - The letter is my example of [the orders still going out under the king's name](../../kb/characters/anders.md). Ordinary people and Hal [believe he's sick](../../kb/world/who-knows-what.md). Don't identify the writer.
