@@ -2,9 +2,13 @@
 
 # Agents, Skills, and Project Layout
 
+Creative Writing Skills ships 14 specialist agents and 56 writing and workflow skills for long-form fiction and nonfiction. **Haven't installed yet? See the [Install guide](install.md)** (native plugins, zero-install [Mars CLI](https://github.com/haowjy/mars-agents), Claude.ai, or [Meridian CLI](https://github.com/haowjy/meridian-cli)).
+
+*(**Agents vs. skills:** an **agent** sets the session's persona, tool permissions, and subagents when you launch it directly; a **skill** is a `/command` you invoke inside any chat. Apps that can't load agents — Claude.ai web chat, Codex's native plugin, or `npx skills` installs — run skills only.)*
+
 ## Agents
 
-Available on Meridian CLI, Claude Code, Grok Build (formerly Cursor), OpenCode, Antigravity, and unified Claude Desktop (see [docs/install.md](install.md) for the full compatibility table; Claude.ai web chat and Codex's native plugin run skills only — install via Mars CLI or Meridian CLI to get agents in Codex).
+Available on Meridian CLI, Claude Code, Grok Build (formerly Cursor), OpenCode, Antigravity, and unified Claude Desktop (see [docs/install.md](install.md) for the full compatibility table; Claude.ai web chat and Codex's native plugin run skills only — install via [Mars CLI](install.md#mars-cli-zero-install) or [Meridian CLI](install.md#meridian-cli) to get agents in Codex).
 
 | Agent | Role |
 |---|---|
@@ -82,6 +86,7 @@ In addition to the craft skills above, the package bundles general-purpose skill
 - [**`swarm`**](../plugin/claude/skills/swarm/SKILL.md) — fan out parallel passes across angles, models, or files and return one report *(available to `muse`, not `spark`)*.
 - [**`atlas`**](../plugin/claude/skills/atlas/SKILL.md) — builds a clickable HTML map or visual walkthrough of your cast, factions, timelines, concepts, or research sources that opens in a browser.
 - [**`ai-checker`**](../plugin/claude/skills/ai-checker/SKILL.md) *(needs a shell)* — runs a local static AI-cadence detector ([MELD](https://huggingface.co/odeveloper/meld), an open-source AI-text scorer) and flags paragraphs and phrases to reread.
+- [**`kb-lead`**](../plugin/claude/skills/kb-lead/SKILL.md) — spawns `kb-lead` to record finished chapters, canon, or research into `kb/`, or sweep stale notes.
 - [**`correct`**](../plugin/claude/skills/correct/SKILL.md) — diagnose why an agent misbehaved or kept making a mistake across instructions and skills.
 - [**`handoff`**](../plugin/claude/skills/handoff/SKILL.md) — write a clean opening brief to hand work to a fresh session.
 
@@ -94,7 +99,7 @@ In addition to the craft skills above, the package bundles general-purpose skill
 
 ## Experimental Skills
 
-New and lightly tested; may change. None of them start automatically — invoke them with `/<name>` on CLI hosts, or enable them in **Customize** → **Skills** on Claude.ai (via the full plugin).
+New and lightly tested; may change. None of them start automatically — invoke them with `/<name>` on CLI hosts, or enable them in **Customize** → **Skills** on Claude.ai (via the [full plugin](install.md#claudeai)).
 
 - [**`arc-loop`**](../skills/arc-loop/SKILL.md) — plan and rough-draft a whole multi-chapter arc or book quickly. Researches and questions the plan with you first, stops for your approval of a Chapter 1 voice sample, then drafts forward without stopping to polish, logging later continuity fixes and running checkpoints every 3–5 chapters plus a whole-arc audit.
 - [**`screen-and-sound-craft`**](../skills/screen-and-sound-craft/SKILL.md) — move a story between media: turn a scene into storyboard beats, key images, and a sound plan; write prose from video, images, or music; or review a cut or mix.

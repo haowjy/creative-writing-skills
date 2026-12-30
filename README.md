@@ -5,7 +5,7 @@
 
 Writing skills and specialist agents for long-form **fiction** and **nonfiction** (essays, docs, READMEs, tutorials, reviews, and research pieces). Drafting, critique, and blind-reading passes can run in separate fresh sessions with only the notes each pass should see, while voice rules, story canon, and vetted sources live in plain Markdown files (`kb/`) in your project folder. Works in Claude Code, Codex, Grok Build, OpenCode, Antigravity, Claude.ai, and Meridian CLI.
 
-[Why it works](#why-single-chat-ai-writing-breaks) · [Three lead agents](#three-lead-agents) · [Commands](#commands-you-invoke) · [Quick install](#quick-install) · [Examples](#examples) · [Under the hood](docs/how-it-works.md) · [Research](docs/research.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com)
+[Why single-chat breaks](#why-single-chat-ai-writing-breaks) · [Three lead agents](#three-lead-agents) · [Core workflows](#core-workflows) · [Commands](#commands-you-invoke) · [Quick install](#quick-install) · [Examples](#examples) · [Under the hood](docs/how-it-works.md) · [Research](docs/research.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com)
 
 ---
 
@@ -36,21 +36,31 @@ Start a session with one of the three lead agents. Each sets up the right workfl
 
 ---
 
+## Core workflows
+
+Two signature skills sit at the heart of the workflow — both work across fiction and nonfiction:
+
+| Workflow | What it does | Try saying | Guide |
+|---|---|---|---|
+| [**`/writing-loop`**](skills/writing-loop/SKILL.md) | Runs autonomous draft → blind read → critique → repair cycles in a separate draft, stopping when only taste, voice, or direction calls remain | *"Run `/writing-loop` on chapter 5"* | [Writing loop guide](docs/writing-loop.md) |
+| [**`/iceberg-theory`**](skills/iceberg-theory/SKILL.md) | Stores beat intent and canon links in inline HTML comments and `.context/` notes, strips clean reads (`clean_read.py`), and manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* | [Iceberg theory guide](docs/iceberg-theory.md) |
+
+---
+
 ## Commands you invoke
 
 The three lead agents work on their own. Call any of these writer commands directly whenever you want a specific pass *(with the Claude Code native plugin, pick them from the `/` menu where they carry the `/creative-writing-skills:` prefix)*:
 
 | Command | What it does | Try saying |
 |---|---|---|
-| [**`/project-setup`**](skills/project-setup/SKILL.md) | One-time guided setup: interviews you, reads samples, and creates `AGENTS.md`, `kb/`, and starter style files | *"Run `/project-setup` for this folder"* |
+| [**`/project-setup`**](skills/project-setup/SKILL.md) | One-time guided setup: interviews you, adapts to your existing folder without overwriting files, and creates `AGENTS.md`, `kb/`, and starter style files | *"Run `/project-setup` for this folder"* |
 | [**`/style-creator`**](skills/style-creator/SKILL.md) | Extracts narrator voice guides, character voice sheets, and an editorial style sheet from your prose samples | *"Run `/style-creator` on chapters 1–2 and my edits"* |
-| [**`/iceberg-theory`**](skills/iceberg-theory/SKILL.md) | Adds beat-level inline comments and `.context/` notes, strips clean reads (`clean_read.py`), or manages margin comments ([Guide](docs/iceberg-theory.md)) | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* |
 | [**`/llm-writing`**](plugin/claude/skills/llm-writing/SKILL.md) | Tightens docs, notes, READMEs, PR bodies, or prompts for a named reader and strips default LLM phrasing | *"Run `/llm-writing` on this design doc"* |
 | [**`/reader-sim`**](skills/reader-sim/SKILL.md) | Strips notes into a clean copy and spawns a blind first-time reader reaction, moment by moment, without craft advice | *"Spawn `/reader-sim` on chapter 4 as a serial reader"* |
 | [**`/character-sim`**](skills/character-sim/SKILL.md) | Spawns a POV-scoped in-character simulation, or checks a draft for out-of-character moves and leaked secrets | *"Spawn `/character-sim` to simulate how [character] would react in [situation]"* |
 | [**`/critic`**](skills/critic/SKILL.md) | Spawns an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Spawn `/critic` on chapter 4"* |
 | [**`/cold-reader`**](plugin/claude/skills/cold-reader/SKILL.md) | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
-| [**`/writing-loop`**](skills/writing-loop/SKILL.md) | Runs draft → blind read → critique → repair in a separate draft, stopping when only taste or direction calls remain ([Guide](docs/writing-loop.md)) | *"Run `/writing-loop` on chapter 5"* |
+| [**`/kb-lead`**](plugin/claude/skills/kb-lead/SKILL.md) | Spawns `kb-lead` to record finished chapters, canon, or research into `kb/`, or sweep stale notes | *"Spawn `/kb-lead` to update `kb/` from chapter 4"* |
 | [**`/spine-rethink`**](skills/spine-rethink/SKILL.md) | Tears down a flat or heavily patched premise, arc, or chapter and proposes 2–3 different foundations | *"Run `/spine-rethink` on chapter 5 — it still feels flat"* |
 | [**`/creative-research`**](skills/creative-research/SKILL.md) | Researches real-world history, trades, mechanics, and comparable works, saving grounded notes separate from canon | *"Run `/creative-research` on how medieval river tolls worked"* |
 | [**`/ai-checker`**](plugin/claude/skills/ai-checker/SKILL.md) | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |
@@ -83,7 +93,7 @@ Pick the path that matches your tool:
 
 ### Mars CLI (zero-install for Claude Code, Codex, Grok Build, OpenCode, Antigravity)
 
-[Mars](https://github.com/haowjy/mars-agents) installs both all 56 skills and all 14 native agents straight into your project folder (swap `--link claude` for `claude,codex`, `grok`, `opencode`, or `agy`):
+[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents straight into your project folder (swap `--link claude` for `claude,codex`, `grok`, `opencode`, or `agy`):
 
 ```bash
 # Node (npx)
@@ -119,8 +129,8 @@ codex plugin add creative-writing-skills@creative-writing-skills
 </details>
 
 **First run:**
-1. Run **`/project-setup`** once in your project folder (Claude Code native plugin: `/creative-writing-skills:project-setup`; Claude Code via Mars: `/project-setup`; Claude.ai web: enable `project-setup` in **Customize** → **Skills**).
-2. Launch **`muse`**, **`spark`**, or **`press`**: `claude --agent creative-writing-skills:muse` (native plugin), `claude --agent muse` (Mars), `meridian`, `agy --agent muse`, or pick the agent in Grok Build / OpenCode (or invoke `/muse`, `/spark`, `/press` on skills-only hosts).
+1. Run **`/project-setup`** once in your project folder — it adapts to existing files without overwriting them (Claude Code native plugin: `/creative-writing-skills:project-setup`; Claude Code via Mars: `/project-setup`; Claude.ai web: enable `project-setup` in **Customize** → **Skills**, type `/project-setup`, and paste the output into your Claude Project — see [Claude.ai setup](docs/install.md#claudeai)).
+2. Launch **`muse`**, **`spark`**, or **`press`**: `claude --agent creative-writing-skills:muse` (native plugin), `claude --agent muse` (Mars), `meridian`, `agy --agent muse`, or pick the agent in Codex / Grok Build / OpenCode (or invoke `/muse`, `/spark`, `/press` on skills-only hosts).
 
 See **[docs/install.md](docs/install.md)** for the full compatibility matrix, tool limitations, and launch commands.
 

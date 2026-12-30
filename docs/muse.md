@@ -17,11 +17,11 @@ Once installed, launch `muse`:
 
 *(Already in a chat, or don't have agents installed? Invoke `/muse` as a skill instead. On skills-only hosts without subagents — Claude.ai web chat or Codex's native plugin — `/muse` runs without isolated passes, so [`spark`](spark.md) / `/spark` is usually the better fit.)*
 
-Run `/project-setup` once in a new project so `AGENTS.md`, `kb/`, and your starter voice files are in place.
+Run [`/project-setup`](../skills/project-setup/SKILL.md) once in a new or existing story folder — it interviews you, adapts to your existing files without overwriting chapters, and creates project instructions (`AGENTS.md` / `CLAUDE.md`), a `kb/` knowledge-base folder, and starter voice files.
 
 ## How a chapter moves through `muse`
 
-You steer direction in the main chat; `muse` runs the specialist passes automatically when a step calls for them:
+You steer direction in the main chat and approve major stages (outline → draft → accept); `muse` runs specialist passes when a step calls for them:
 
 1. **Direction and brainstorming.** Share a premise, chapter goal, or rough notes. When a turn or arc is open, `muse` runs 2–3 parallel `brainstormer` passes on distinct angles and brings back the options.
 2. **Grounding research.** Before outlining unfamiliar details (trades, history, combat, customs), `muse` sends `web-researcher` to save notes in a research folder outside your story canon.
@@ -31,12 +31,12 @@ You steer direction in the main chat; `muse` runs the specialist passes automati
    - **`reader-sim` (blind):** [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) strips inline comments and internal links into a clean copy; `reader-sim` reads it cold and reports where it got hooked, confused, or bored.
    - **`critic`:** reads the full draft with inline comments intact to audit intent vs. execution, continuity, pacing, and prose.
    - **`character-sim`:** checks voice, agency, and POV knowledge boundaries so characters don't act on secrets they haven't learned.
-6. **Accepting and updating canon.** When you're happy with the draft, tell `muse` to accept it (on local projects it moves the draft into your manuscript; in Meridian Flow you click **Apply**). `kb-lead` then updates `kb/` (characters, timeline, `who-knows-what.md`, canon) so the next session starts from current truth.
+6. **Accepting and updating canon.** You can hand-edit the draft in `work/drafts/` or ask for revisions. When you're happy with it, tell `muse` to accept it (on local projects it moves the draft into your manuscript; in Meridian Flow you click **Apply**). `kb-lead` then updates `kb/` (characters, timeline, `who-knows-what.md`, canon) so the next session starts from current truth.
 
 ## First prompts to try
 
 - **Start a new story:** *"I want to start a fantasy serial about a kid who steals a crown from a dead king. Help me sort out what's undecided, brainstorm 3 angles for the opening, and don't draft prose yet."*
-- **Continue an existing draft:** *"Here are chapters 1–3 and a few prose samples. Run `/style-creator` to capture my voice, and flag any continuity gaps before we outline chapter 4."*
+- **Continue an existing draft:** *"Here are chapters 1–3 and a few prose samples. Run [`/style-creator`](../skills/style-creator/SKILL.md) to capture my voice, and flag any continuity gaps before we outline chapter 4."*
 - **Unstick a flat chapter:** *"Chapter 5 feels tidy and predictable. Spawn a blind `/reader-sim` and a `/critic` pass, then propose two different ways to rebuild it."*
 
 ## Commands to call directly in `muse`

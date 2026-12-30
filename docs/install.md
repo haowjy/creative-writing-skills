@@ -2,6 +2,12 @@
 
 # Installing Creative Writing Skills
 
+Creative Writing Skills is a set of 56 writing skills and 14 specialist agents for long-form fiction and nonfiction, led by three primary agents: [**`muse`**](muse.md) (multi-agent fiction studio), [**`spark`**](spark.md) (single-chat fiction), and [**`press`**](press.md) (nonfiction).
+
+- **Pick Mars CLI (zero-install)** if you want skills and native agents straight inside your existing coding tools (Claude Code, Codex, Grok Build, OpenCode, Antigravity) with no global install.
+- **Pick a native plugin** if you only use one app (e.g., Claude Code or Claude.ai).
+- **Pick Meridian CLI** if you want the coding system prompt replaced for writing sessions and multi-model passes across tools.
+
 ## Compatibility
 
 *(Here **Meridian CLI** is the open-source terminal wrapper that runs your existing AI coding tools with writing-specific prompts, and **Meridian Flow** is the hosted web workspace built on this package. **Harness** means the app running the agent — Claude Code, Codex, Grok Build, OpenCode, or Antigravity.)*
@@ -26,7 +32,7 @@ On apps that write files in your project folder and support agents, `muse` runs 
 
 ## Mars CLI (zero-install)
 
-[Mars](https://github.com/haowjy/mars-agents) installs both all 56 skills and all 14 native agents into your project's harness directories (`.claude`, `.codex`, `.grok`, `.opencode`, `.agy`) without requiring Meridian CLI or a global install. This is also the fastest way to get native `.codex/agents/` in Codex.
+[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents into your project's harness directories (`.claude`, `.codex`, `.grok`, `.opencode`, `.agy`) without requiring Meridian CLI or a global install. This is also the fastest way to get native `.codex/agents/` in Codex.
 
 Run from your project folder (replace `claude` with `claude,codex`, `grok`, `opencode`, or `agy`):
 
@@ -46,7 +52,7 @@ uvx --from mars-agents mars add haowjy/creative-writing-skills
 npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugin/claude
 ```
 
-**First run:** open your linked tool in that folder, run `/project-setup` once (unprefixed), then launch `muse`, `spark`, or `press` directly (for Claude Code installed via Mars, use `claude --agent muse`, without the `creative-writing-skills:` prefix) — or invoke `/muse`, `/spark`, `/press` inside an existing chat.
+**First run:** open your linked tool in that folder, run `/project-setup` once (unprefixed), then launch [`muse`](muse.md), [`spark`](spark.md), or [`press`](press.md) directly — in Claude Code via Mars use `claude --agent muse` (no `creative-writing-skills:` prefix), in Codex select the agent from the `codex` agent picker (`.codex/agents/`), or invoke `/muse`, `/spark`, `/press` inside an existing chat.
 
 ---
 
@@ -97,7 +103,7 @@ Add the skills to Claude.ai using one of these methods:
 
 Claude Code loads both the skills and the specialist agents, and writes project files directly.
 
-Add the marketplace and install:
+Add the marketplace and install (run these slash commands inside Claude Code, not your shell):
 
 ```bash
 /plugin marketplace add haowjy/creative-writing-skills

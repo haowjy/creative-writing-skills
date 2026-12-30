@@ -2,18 +2,18 @@
 
 # Using `press` (Nonfiction)
 
-The [`press`](../agents/press.md) agent is for articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces.
+The [`press`](../agents/press.md) agent is an AI nonfiction writing partner you run inside Claude Code, Claude.ai, Meridian CLI, and similar tools for articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces.
 
 ## Install & start
 
 Haven't installed the package yet? See the **[Install guide](install.md)** (native plugins, zero-install Mars CLI, Claude.ai, or `npx skills`).
 
-Once installed, launch `press`:
+Once installed, launch `press` in your repo or writing folder (no upfront setup required; run [`/project-setup`](../skills/project-setup/SKILL.md) only if you want a dedicated `kb/` and voice folder):
 
 - **Meridian CLI:** `meridian -a press`
 - **Claude Code:** `claude --agent creative-writing-skills:press` (native plugin) or `claude --agent press` (installed via Mars CLI)
 - **Antigravity:** `agy --agent press`
-- **Grok Build / OpenCode:** select the `press` agent
+- **Grok Build / OpenCode / unified Claude Desktop:** select the `press` agent
 - **Skills-only hosts (Claude.ai web, Codex native plugin, or `npx skills` — or inside an existing chat):** invoke `/press` as a skill
 
 ## How a piece moves through `press`
@@ -23,12 +23,12 @@ Once installed, launch `press`:
    - **What pulls the reader forward:** a task to finish, an open question, anecdote paired with reflection, or contrast.
    - **What earns belief:** numbers, primary code or docs, direct quotes, or lived scenes (never invented anecdotes).
    - **Distance and proportion:** walking through one worked example in full vs. summarizing several briefly, while keeping one reader job in charge.
-   - **Stance and voice:** guide, peer thinking aloud, witness, or critic, matched to your samples via `/style-creator`.
-2. **Read primary sources firsthand.** When writing about code, docs, or another work, `press` reads the primary files and runs documented commands rather than trusting summaries. Factual claims, figures, and quotes (including ones you bring in chat) are checked against primary sources and stored in source notes separate from the prose.
+   - **Stance and voice:** guide, peer thinking aloud, witness, or critic, optionally matched to your past writing via [`/style-creator`](../skills/style-creator/SKILL.md).
+2. **Read primary sources firsthand.** When writing about code, docs, or another work, `press` reads the primary files and runs documented commands rather than trusting summaries. Factual claims, figures, and quotes (including ones you bring in chat) are checked against primary sources and stored in separate source notes (inside a scratch/draft folder rather than scattered untracked in a code repo's root); new drafts and rewrites stay in a separate draft until you accept them.
 3. **Revise structure before polishing sentences.** `press` checks whether the piece does its reader job and whether the evidence holds before touching line craft. After edits, it compares before and after so first-person pronouns and sharp conclusions don't silently drift toward fence-sitting.
 4. **Fresh-eyes check before you ship.**
-   - **On apps that support subagents (Claude Code, Meridian CLI, Grok Build, OpenCode, Antigravity, unified Claude Desktop):** `press` spawns `cold-reader` on docs, READMEs, tutorials, and explainers (flagging where a stranger stalls), or blind `reader-sim` on essays, articles, speeches, and reviews (reporting where a target reader loses interest or trust), plus `/ai-checker` where a shell is available.
-   - **On Claude.ai web or Codex native plugin (no subagents):** ask `press` for a clean draft, open a **fresh chat** with `/cold-reader` or `/reader-sim`, and paste only the clean draft and target reader.
+   - **On apps that support subagents (Claude Code, Meridian CLI, Grok Build, OpenCode, Antigravity, unified Claude Desktop):** `press` spawns [`cold-reader`](../plugin/claude/skills/cold-reader/SKILL.md) on docs, READMEs, tutorials, and explainers (flagging where a stranger stalls), or blind [`reader-sim`](../skills/reader-sim/SKILL.md) on essays, articles, speeches, and reviews (reporting where a target reader loses interest or trust), plus [`/ai-checker`](../plugin/claude/skills/ai-checker/SKILL.md) where a shell is available.
+   - **On Claude.ai web, Codex native plugin, or `npx skills` (no subagents):** ask `press` for a clean draft (with any inline working comments stripped), open a **fresh chat** with `/cold-reader` or `/reader-sim`, and paste only the clean draft and target reader.
 
 ## First prompts to try
 
@@ -38,4 +38,4 @@ Once installed, launch `press`:
 
 ## Commands to call directly in `press`
 
-Call `/cold-reader`, `/reader-sim`, `/llm-writing`, `/style-creator`, [`/iceberg-theory`](iceberg-theory.md), `/ai-checker`, or [`/writing-loop`](writing-loop.md) whenever you want a focused pass (see the [commands table](../README.md#commands-you-invoke) or [docs/skills.md](skills.md)).
+Call [`/cold-reader`](../plugin/claude/skills/cold-reader/SKILL.md), [`/reader-sim`](../skills/reader-sim/SKILL.md), [`/llm-writing`](../plugin/claude/skills/llm-writing/SKILL.md) (focused doc/README tightening), [`/style-creator`](../skills/style-creator/SKILL.md), [`/iceberg-theory`](iceberg-theory.md) (inline working notes & clean reads), [`/ai-checker`](../plugin/claude/skills/ai-checker/SKILL.md), or [`/writing-loop`](writing-loop.md) (autonomous review/repair loop) whenever you want a focused pass (see the [commands table](../README.md#commands-you-invoke) or [docs/skills.md](skills.md)).
