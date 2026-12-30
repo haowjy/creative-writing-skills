@@ -4,7 +4,7 @@
 
 Creative Writing Skills is a set of 56 writing skills and 14 specialist agents for long-form fiction and nonfiction, led by three primary agents: [**`muse`**](muse.md) (multi-agent fiction studio), [**`spark`**](spark.md) (single-chat fiction), and [**`press`**](press.md) (nonfiction).
 
-- **Pick Mars CLI (zero-install)** if you want skills and native agents straight inside your existing coding tools (Claude Code, Codex, Grok Build, OpenCode, Antigravity) with no global install.
+- **Pick Mars CLI (zero-install)** if you want skills and native agents straight inside your existing coding tools (Claude Code, Codex, Grok Build, OpenCode, Antigravity, Pi) with no global install.
 - **Pick a native plugin** if you only use one app (e.g., Claude Code or Claude.ai).
 - **Pick Meridian CLI** if you want the coding system prompt replaced for writing sessions and multi-model passes across tools.
 
@@ -32,9 +32,9 @@ On apps that write files in your project folder and support agents, `muse` runs 
 
 ## Mars CLI (zero-install)
 
-[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents into your project's harness directories (`.claude`, `.codex`, `.grok`, `.opencode`, `.agy`) without requiring Meridian CLI or a global install. This is also the fastest way to get native `.codex/agents/` in Codex.
+[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents into your project's harness directories (`.claude`, `.codex`, `.grok`, `.opencode`, `.agy`, `.pi`) without requiring Meridian CLI or a global install. This is also the fastest way to get native `.codex/agents/` in Codex.
 
-Run from your project folder (replace `claude` with `claude,codex`, `grok`, `opencode`, or `agy`):
+Run from your project folder (replace `claude` with `claude,codex`, `grok`, `opencode`, `agy`, or `pi`):
 
 ```bash
 # Node (npx)
@@ -168,3 +168,24 @@ agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/p
 **First run:** run `/project-setup` once, then start a session with `agy --agent muse`, `agy --agent spark`, or `agy --agent press`.
 
 **Model limitation:** Antigravity agent files do not support arbitrary cross-provider models or a separate reasoning `effort` field ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496)).
+
+---
+
+## Pi
+
+Pi gets the skills and agents through Mars CLI or Meridian CLI above: link `pi` (`--link pi`, or `mars link pi` in a folder you already set up). Installing this repository with Pi's own `pi install git:...` is not supported yet: Pi would load the 26 source skills instead of the 56 built ones.
+
+**First run:** run `pi` in the project folder and trust it when asked (Pi reads a project's files only in trusted folders), then run `/skill:project-setup` once and start with `/skill:muse`, `/skill:spark`, or `/skill:press` (Pi's skill commands carry the `skill:` prefix). With Meridian CLI, `meridian` starts `muse` as usual.
+
+---
+
+## Meridian Flow
+
+To write in [Meridian Flow](https://www.meridian-flow.com/) Spaces from your coding tool, add the [Meridian Flow plugin](https://github.com/haowjy/meridian-flow-plugin) beside these skills. With Mars CLI or Meridian CLI, install both in one step:
+
+```bash
+mars add haowjy/creative-writing-skills haowjy/meridian-flow-plugin
+# or: meridian init --add haowjy/creative-writing-skills --add haowjy/meridian-flow-plugin --link claude,codex,agy,opencode,pi
+```
+
+Then sign in to Meridian Flow once in each tool. For each tool's own plugin install and its sign-in step, see the plugin's [install guide](https://github.com/haowjy/meridian-flow-plugin/blob/main/INSTALL.md).

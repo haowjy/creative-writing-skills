@@ -81,6 +81,8 @@ Pick the path that matches your tool:
 - **Claude Code:** use the native plugin below (or Mars CLI if you want project-pinned files).
 - **Codex:** use **Mars CLI** below (or Meridian CLI) to get both skills and native `.codex/agents/`. Codex's native plugin loads skills only.
 - **Grok Build, OpenCode, Antigravity:** use either Mars CLI or the native plugin commands below.
+- **Pi:** use Mars CLI or Meridian CLI with `--link pi` ([details](docs/install.md#pi)).
+- **Meridian Flow:** add the [Meridian Flow plugin](https://github.com/haowjy/meridian-flow-plugin) to write in your Flow Spaces from these tools ([details](docs/install.md#meridian-flow)).
 - **Claude.ai (no terminal):** **Customize** → **Plugins** → **Add** → **Add marketplace** → **Add from a repository** → `haowjy/creative-writing-skills` → **Sync**, then install (or upload `creative-writing-skills-plugin.zip` from [Releases](https://github.com/haowjy/creative-writing-skills/releases/latest)).
 - **Meridian CLI:** `uv tool install meridian-cli`, then `meridian init --add haowjy/creative-writing-skills --link claude,codex,agy,opencode,pi && meridian` (keep only the tools you have installed; see [docs/install.md](docs/install.md#meridian-cli) for multi-model passes and `meridian bootstrap`).
 
@@ -91,9 +93,9 @@ Pick the path that matches your tool:
 /plugin install creative-writing-skills@creative-writing-skills
 ```
 
-### Mars CLI (zero-install for Claude Code, Codex, Grok Build, OpenCode, Antigravity)
+### Mars CLI (zero-install for Claude Code, Codex, Grok Build, OpenCode, Antigravity, Pi)
 
-[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents straight into your project folder (swap `--link claude` for `claude,codex`, `grok`, `opencode`, or `agy`):
+[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents straight into your project folder (swap `--link claude` for `claude,codex`, `grok`, `opencode`, `agy`, or `pi`):
 
 ```bash
 # Node (npx)
