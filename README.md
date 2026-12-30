@@ -43,7 +43,7 @@ Two signature skills sit at the heart of the workflow — both work across ficti
 | Workflow | What it does | Try saying | Guide |
 |---|---|---|---|
 | [**`/writing-loop`**](skills/writing-loop/SKILL.md) | Runs autonomous draft → blind read → critique → repair cycles in a separate draft, stopping when only taste, voice, or direction calls remain | *"Run `/writing-loop` on chapter 5"* | [Writing loop guide](docs/writing-loop.md) |
-| [**`/iceberg-theory`**](skills/iceberg-theory/SKILL.md) | Stores beat intent and canon links in inline HTML comments and `.context/` notes, strips clean reads (`clean_read.py`), and manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* | [Iceberg theory guide](docs/iceberg-theory.md) |
+| [**`/iceberg-theory`**](skills/iceberg-theory/SKILL.md) | Stores beat intent, deliberate omissions, and canon links in inline HTML comments and `.context/` notes, strips clean reads (`clean_read.py`), and manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* | [Iceberg theory guide](docs/iceberg-theory.md) |
 
 ---
 
@@ -156,7 +156,7 @@ He told one of the riders to go with me. I started to squeeze onto the bench nex
 First one to laugh loses. You can do anything you want with your face as long as you don't use your hands. My father could get to two if he bit the inside of his cheek. That's when I'd suck my top lip up against my nose. He never made it to three.
 ```
 
-Inline comments keep beat intent and canon links next to the prose. Before a blind `reader-sim` or `character-sim` pass, [`clean_read.py`](skills/iceberg-theory/resources/clean_read.py) strips them into a clean copy automatically.
+Inline HTML comments keep beat intent, deliberate omissions (what stays off the page and why), and canon links right beside the prose — invisible in rendered Markdown, and stripped cleanly into a copy by [`clean_read.py`](skills/iceberg-theory/resources/clean_read.py) before a blind `reader-sim` or `character-sim` pass or publication.
 
 ### 2. Tracking who knows what (preventing secret leaks)
 

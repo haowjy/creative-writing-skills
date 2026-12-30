@@ -72,12 +72,12 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   `skills/writing-loop/SKILL.md`, `skills/story-planning/resources/outlining.md`).
   Do not loosen them back to "comment only when non-obvious" at the beat level:
   pacing drags get caught before prose is written, and both the author and later
-  models always see the chapter and beat intent, setups/payoffs, relied-on canon,
+  models always see the chapter and beat intent, deliberate omissions, setups/payoffs, relied-on canon,
   and fragile-wording guards across sessions and revisions. Keep the boundary
   where it sits: terse surface outlines in `.context/` (`For [Chapter N]` below
   `# Title`, stopping at scene beats), top-of-chapter plus per-beat comments
   from the first draft on, paragraph comments only on load-bearing paragraphs
-  (non-obvious setups/payoffs, outside facts, or fragile wording that must
+  (non-obvious setups/payoffs, deliberate omissions, outside facts, or fragile wording that must
   survive revision — not every routine paragraph), first-mention entity links in
   prose with note/structural links inside comments, and secrets/future twists
   (stated or linked) in `.context/` secret notes only. Prescribe where comments
