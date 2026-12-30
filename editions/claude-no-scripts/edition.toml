@@ -46,9 +46,9 @@ new = '''
 file = "skills/iceberg-theory/SKILL.md"
 why = "clean_read.py doesn't ship"
 old = '''
-    by hand rather than running `clean_read.py`.'''
+    TOC), strip author comments by hand rather than running `clean_read.py`.'''
 new = '''
-    by hand, around the markers.'''
+    TOC), strip author comments by hand, around the markers.'''
 
 [[replace]]
 file = "skills/iceberg-theory/SKILL.md"

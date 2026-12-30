@@ -2,9 +2,9 @@
 name: iceberg-theory
 description: >
   Load before outlining, drafting, revising, or preparing clean reads for blind
-  reviewers (fiction, essays, docs, or READMEs): inline comments on beats and
-  load-bearing paragraphs, links, `.context/` notes, `clean_read.py`, and
-  margin comments.
+  reviewers (fiction, essays, docs, or READMEs): inline HTML comments on beats
+  and load-bearing paragraphs (intent and deliberate omissions), links,
+  `.context/` notes, `clean_read.py`, and margin comments.
 model-invocable: false
 metadata:
   type: reference
@@ -12,58 +12,72 @@ metadata:
 
 # Iceberg Theory
 
-What the writer knows but leaves off the page gives the page its weight; with
-AI, that knowledge vanishes with the chat unless it lives in the document via
-inline comments, links, and `.context/` notes. Recording what sits beneath does
-not mean minimalist prose (lush, comic, system-heavy, and omniscient pages keep
-their density); in nonfiction, keep reader-needed claims, citations, and caveats
-on the page.
+What the writer knows and deliberately leaves off the page gives the page its
+weight. That knowledge vanishes when the chat ends: the next session sees only
+the surface text, so it spells out subtext, resolves intentional ambiguity,
+cuts quiet setup as filler, or pads back in background or side-cases you cut to
+stay on point.
+
+Keep that layer in the document as **HTML comments (`<!-- ... -->`)**, backed
+by relative links and `.context/` notes. A comment stays beside its beat
+through every edit, where a separate file drifts out of sync. It is invisible
+in rendered Markdown and strips cleanly for blind reads and publishing.
+(`%% ... %%` works too where a vault uses it.)
+
+Recording what sits beneath does not mean minimalist prose: lush, comic,
+system-heavy, and omniscient pages keep their density. In nonfiction, keep
+reader-needed claims, citations, and caveats on the page.
 
 ## Inline Comments
 
 Apply the same split to **outlines, pitches, and drafts** (fiction or
-nonfiction) from the first draft on: surface text holds what happens or what the
-reader reads; inline comments (`<!-- ... -->` or `%% ... %%`) hold what sits
-underneath:
+nonfiction) from the first draft on: visible text holds what happens or what the
+reader sees; HTML comments (`<!-- ... -->`) hold what sits underneath:
 
 - **Outlines and pitches:** in outlines, keep visible text to terse events (or
   nonfiction points) in order, never pre-drafted prose, linking entities and KB
   pages. Name beat headings for what happens (not what they set up), and put
   Mermaid diagrams and setup/payoff lists in a separate `.context/` note so
   clean reads don't show them. In a pitch, visible text is what a reader sees.
-  Put what sits underneath in an inline comment above each act, chapter, beat,
-  or pitch section: purpose, pacing style where it differs, character state in
-  and out, intended reader questions, setup/payoff links, withheld facts, and
-  confirmed vs. trial status.
+  Put what sits underneath in an HTML comment above each act, chapter, beat, or
+  pitch section: purpose, pacing style where it differs, character state in and
+  out, intended reader questions, setup/payoff links, what is deliberately left
+  unexplained or ambiguous and why, and confirmed vs. trial status.
 - **Drafts — chapter/piece header (below the top `#` heading):** what the piece
-  is for and what holds across it, linked to its `.context/` outline, style
-  file, and non-secret notes or sources.
-- **Drafts — above each beat or section:** what the beat does (plot, voice,
-  rest, tempo, company, texture, or planting — never *"this shows his grief"*).
-  A run of short dialogue or action lines is one beat. If you can't name a job
-  for a beat you wrote, cut or merge it; if outside your brief, report it.
+  is for and what holds across it (including chapter-wide restraint or
+  omissions), linked to its `.context/` outline, style file, and non-secret
+  notes or sources.
+- **Drafts — above each beat or section:** why the beat is shaped this way —
+  what job it does (plot, voice, rest, tempo, company, texture, or planting —
+  never *"this shows his grief"*), anything it deliberately leaves out,
+  unexplained, or ambiguous and why (so a later pass doesn't spell it out or
+  pad back in cut background), and links to the outline beat, KB pages, saved
+  source notes, or working notes it draws on. A run of short dialogue or
+  action lines is one beat. If you can't name a job for a beat you wrote, cut
+  or merge it; if outside your brief, report it.
 - **Drafts — above individual paragraphs only when load-bearing:** add a comment
   above a paragraph only where that paragraph carries a non-obvious
-  setup/payoff, relies on research or canon that a later edit could easily
-  contradict, or holds fragile wording that must survive later revision. Leave
-  routine dialogue, action, and continuation paragraphs under their beat
-  comment. Never retell lines the reader is about to read.
+  setup/payoff, holds an omission or ambiguity its beat comment doesn't cover,
+  relies on research or canon that a later edit could easily contradict, or
+  holds fragile wording that must survive later revision. Leave routine
+  dialogue, action, and continuation paragraphs under their beat comment. Never
+  retell lines the reader is about to read.
 
-**Secrets and fragile lines:** keep secrets and future twists (stated or linked)
-in a `.context/` secret note — never in a chapter's inline comments or any
-outline a POV-limited writer opens (later POV-limited writers read comments). In
-the comment on that passage, say only that the wording is fragile and must stay.
-Keep `TK` markers and cut prose in comments at the spot they belong to.
+**Secrets:** when saying what is left out, or why, would give away a later
+twist or something the POV character can't know, put it (stated or linked) in a
+`.context/` secret note only — never in an inline comment or an outline a
+POV-limited writer opens (later POV-limited writers read comments). At the
+passage, say only that the wording or restraint is fragile and must stay. Keep
+`TK` markers and cut prose in comments at the spot they belong to.
 
 **Writing and revising with comments:** speak plainly as you would to the
 author, with no fixed template; never write `-->` (including Mermaid arrows)
 inside a comment. Draft under beat comments linked to the outline's `#beat`
 headings (or add beat comments right after an exploratory pass). On a revision,
-read existing comments so you see what they protect, update only what you
-changed, delete comments for cut prose, and leave the rest intact. Comments stay
-after acceptance on manuscript and internal files; on directly published public
-files (such as a public README or docs page), move lasting rationale into the
-`.context/` note beside it before stripping comments to ship.
+read existing comments so you see what they protect — including what was left
+off the page on purpose — update only what you changed, delete comments for cut
+prose, and leave the rest intact. Comments stay after acceptance on manuscript
+and internal files; for directly published public files, see Publishing below.
 
 ## Link Everything
 
@@ -120,15 +134,13 @@ the form's norms in `/press`):
 - **Publishing:**
   - **Manuscripts and standalone pieces** (fiction, essays, articles whose
     internal links point to backstage `kb/` or story notes): publish from a
-    `prose` clean read (comments stripped, internal links unwrapped, external
-    URLs kept).
-  - **Public repo docs, READMEs, and wikis** (where relative links to other docs
-    are reader-facing navigation, and the edited file ships directly): ship from
-    a `focus` clean read (comments stripped, reader-facing relative links kept,
-    no `.context/` links) and move any lasting rationale into the `.context/`
-    note beside it so it survives when the draft is deleted. If a file relies on
-    tool-managed HTML markers (such as a generated TOC), strip author comments
-    by hand rather than running `clean_read.py`.
+    `prose` clean read.
+  - **Public repo docs, READMEs, and wikis** (where relative links are
+    reader-facing navigation and the edited file ships directly): ship from a
+    `focus` clean read (no `.context/` links) and move any lasting rationale
+    into the `.context/` note beside it so it survives when the draft is
+    deleted. If a file relies on tool-managed HTML markers (such as a generated
+    TOC), strip author comments by hand rather than running `clean_read.py`.
   - When publishing an annotated or raw-Markdown view with inline comments
     visible, audit and strip internal author-to-agent notes (voice briefs,
     private remarks, `.context/` links) before shipping.
