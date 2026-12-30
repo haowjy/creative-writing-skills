@@ -1,18 +1,25 @@
 name: Release
 
-# Every push to main reads the version in mars.toml. When that version has no GitHub
-# Release yet, CI runs the checks and, only if they pass, tags this commit (if not
-# already tagged) and publishes the release. Documented command: `mars version --no-tag`,
-# so a commit that fails a check never gets tagged; forgetting `--no-tag` still
-# publishes the release as long as the tag points at this commit.
+# Every push to main checks for releasable merged PRs (or an unpublished pre-bumped
+# version in mars.toml), compiles CHANGELOG.md, bumps mars.toml and rebuilds plugin/
+# via the shared prompt-package-release workflow (--no-tag), then runs ci.yml
+# (release: true) and scripts/check_release.sh before tagging and creating the
+# GitHub Release with Claude.ai skill and plugin zips.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump (auto uses release:minor / release:major labels, defaulting to patch)
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
 
 permissions:
   contents: write
+  pull-requests: read
 
 # Queue rather than cancel: a second push waits for the first to finish releasing, then
 # sees its release and exits.
@@ -21,48 +28,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
-    outputs:
-      version: ${{ steps.read.outputs.version }}
-      needed: ${{ steps.read.outputs.needed }}
-    steps:
-      - uses: actions/checkout@v7
-
-      - id: read
-        run: |
-          v=$(sed -n 's/^version *= *"\(.*\)"/\1/p' mars.toml | head -1)
-          echo "version=$v" >> "$GITHUB_OUTPUT"
-          if gh release view "v$v" >/dev/null 2>&1; then
-            echo "v$v release already exists: nothing to release"
-            echo "needed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          tag_sha=$(git ls-remote origin "refs/tags/v$v" "refs/tags/v$v^{}" | tail -n 1 | awk '{print $1}')
-          if [ -n "$tag_sha" ] && [ "$tag_sha" != "$GITHUB_SHA" ]; then
-            echo "::warning::v$v tag points to $tag_sha, not $GITHUB_SHA; skipping release"
-            echo "needed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "needed=true" >> "$GITHUB_OUTPUT"
+  prepare:
+    uses: haowjy/meridian-base/.github/workflows/prompt-package-release.yml@main
+    with:
+      bump: ${{ inputs.bump || 'auto' }}
+      tag-with-mars: false
+      create-release: false
 
   checks:
-    needs: plan
-    if: needs.plan.outputs.needed == 'true'
+    needs: prepare
+    if: needs.prepare.outputs.needed == 'true'
     uses: ./.github/workflows/ci.yml
     with:
       release: true
+      ref: ${{ needs.prepare.outputs.sha }}
 
   release:
-    needs: [plan, checks]
+    needs: [prepare, checks]
     runs-on: ubuntu-latest
     env:
-      VERSION: ${{ needs.plan.outputs.version }}
+      VERSION: ${{ needs.prepare.outputs.version }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
 
       - name: Check the version everywhere and the changelog section
         run: scripts/check_release.sh "$VERSION" "$RUNNER_TEMP/notes.md"
