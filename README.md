@@ -72,7 +72,7 @@ Pick the path that matches your tool:
 - **Codex:** use **Mars CLI** below (or Meridian CLI) to get both skills and native `.codex/agents/`. Codex's native plugin loads skills only.
 - **Grok Build, OpenCode, Antigravity:** use either the native plugin commands below or Mars CLI.
 - **Claude.ai (no terminal):** **Customize** → **Plugins** → **Add** → **Add marketplace** → **Add from a repository** → `haowjy/creative-writing-skills` → **Sync**, then install (or upload `creative-writing-skills-plugin.zip` from [Releases](https://github.com/haowjy/creative-writing-skills/releases/latest)).
-- **Meridian CLI:** `meridian init --add haowjy/creative-writing-skills --link claude && meridian` (replaces the coding system prompt for the session, hides project notes from blind passes automatically, and lets you mix models across roles; use `meridian bootstrap` instead of `init` to run guided project setup in one step).
+- **Meridian CLI:** `uv tool install meridian-cli`, then `meridian init --add haowjy/creative-writing-skills --link claude && meridian` (replaces the coding system prompt for the session, hides project notes from blind passes automatically, and lets you mix models across roles; use `meridian bootstrap` instead of `init` to run guided project setup in one step).
 
 ### Claude Code (native plugin)
 

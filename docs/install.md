@@ -54,9 +54,11 @@ npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugi
 
 [Meridian CLI](https://github.com/haowjy/meridian-cli) wraps the agentic coding tools you already have installed (Claude Code, Codex, OpenCode, Grok Build, Antigravity, and Pi), replaces their coding system prompt for the writing session without changing your normal coding setup, and lets specialist passes run across different tools and models.
 
-First install [Meridian CLI](https://github.com/haowjy/meridian-cli) 0.45 or later and have at least one agentic coding tool installed, then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and add this package:
+Install [Meridian CLI](https://github.com/haowjy/meridian-cli) (0.45 or later; requires at least one coding tool installed — Claude Code, Codex, OpenCode, Antigravity, or Pi), then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and launch:
 
 ```bash
+uv tool install meridian-cli   # or: pipx install meridian-cli / pip install meridian-cli
+
 meridian init --add haowjy/creative-writing-skills --link claude
 # Link several tools if you want specialist passes to run across models:
 # meridian init --add haowjy/creative-writing-skills --link claude,codex
