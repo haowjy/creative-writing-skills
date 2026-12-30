@@ -1,0 +1,40 @@
+← [Creative Writing Skills](../README.md)
+
+# Using `/muse` (Multi-Agent Fiction Studio)
+
+`/muse` is for novels, web serials, and multi-chapter fiction on apps that can spawn specialist subagents (Meridian CLI, Meridian Flow, Claude Code, Grok Build, OpenCode, Antigravity, and unified Claude Desktop). It delegates drafting, research, blind reading, critique, and canon updates to separate sessions so each pass starts with a clean context.
+
+## How to start
+
+- **Meridian CLI:** `meridian` (or `meridian -a muse`)
+- **Claude Code:** `claude --agent creative-writing-skills:muse` (or `/muse` in a chat)
+- **Antigravity:** `agy --agent muse`
+- **Grok Build / OpenCode:** select the `muse` agent (or invoke `/muse`)
+
+Run `/project-setup` once in a new project so `AGENTS.md`, `kb/`, and your starter voice files are in place.
+
+## How a chapter moves through `/muse`
+
+You steer direction in the main chat; `/muse` runs the specialist passes automatically when a step calls for them:
+
+1. **Direction and brainstorming.** Share a premise, chapter goal, or rough notes. When a turn or arc is open, `muse` runs 2–3 parallel `brainstormer` passes on distinct angles and brings back the options.
+2. **Grounding research.** Before outlining unfamiliar details (trades, history, combat, customs), `muse` sends `web-researcher` to save notes in a research folder outside your story canon.
+3. **Outlining.** `muse` writes terse beat outlines in `.context/` and keeps unrevealed twists out of POV-limited briefs.
+4. **Drafting in a separate draft.** `muse` briefs a fresh `writer` session with only the scene brief, voice guide, and POV-safe notes. New chapters and rewrites land in a separate draft (`work/drafts/` on local projects, or a Flow draft), leaving your manuscript untouched.
+5. **Independent checks before you read.**
+   - **`reader-sim` (blind):** [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) strips inline comments and internal links into a clean copy; `reader-sim` reads it cold and reports where it got hooked, confused, or bored.
+   - **`critic`:** reads the full draft with inline comments intact to audit intent vs. execution, continuity, pacing, and prose.
+   - **`character-sim`:** checks voice, agency, and POV knowledge boundaries so characters don't act on secrets they haven't learned.
+6. **Accepting and updating canon.** When you're happy with the draft, tell `muse` to accept it (on local projects it moves the draft into your manuscript; in Meridian Flow you click **Apply**). `kb-lead` then updates `kb/` (characters, timeline, `who-knows-what.md`, canon) so the next session starts from current truth.
+
+## First prompts to try
+
+- **Start a new story:** *"I want to start a fantasy serial about a kid who steals a crown from a dead king. Help me sort out what's undecided, brainstorm 3 angles for the opening, and don't draft prose yet."*
+- **Continue an existing draft:** *"Here are chapters 1–3 and a few prose samples. Run `/style-creator` to capture my voice, and flag any continuity gaps before we outline chapter 4."*
+- **Unstick a flat chapter:** *"Chapter 5 feels tidy and predictable. Run a blind `/reader-sim` and a `/critic` pass, then propose two different ways to rebuild it."*
+
+## Commands to call directly in `/muse`
+
+Most passes run automatically; call `/style-creator`, `/writing-loop`, `/reader-sim`, `/character-sim`, `/critic`, `/iceberg-theory`, or `/atlas` whenever you want one on demand (see the [commands table](../README.md#commands-you-invoke) or [docs/skills.md](skills.md)). For multi-chapter rough drafting after you approve a first chapter for voice, try `/arc-loop` *(experimental)*.
+
+*(On apps without subagents — Claude.ai web chat or Codex's native plugin — use [`/spark`](spark.md) instead.)*

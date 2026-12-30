@@ -43,9 +43,12 @@ Start from the three front-door skills (**`/muse`**, **`/spark`**, **`/press`**)
 | **press** | Nonfiction partner across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks |
 | **project-setup** | One-time guided setup: interviews you, collects writing samples, and creates `AGENTS.md`, the `kb/` layout, and style files |
 | **style-creator** | Builds and calibrates narrator voice guides (`kb/styles/<voice>.md`), per-character voice sheets (`kb/styles/characters/<name>.md`), and a separate editorial style sheet (`kb/styles/style-sheet.md`) from author-approved samples, with an optional local cadence/repetition stats script *(needs a shell)* |
+| **iceberg-theory** | Adds beat-level inline HTML comments, cross-file entity links, and `.context/` working notes; strips clean-read copies (`clean_read.py`); and manages margin comments *(also loaded automatically by `/muse`, `/spark`, and `/press`)* |
+| **llm-writing** | Plain words and reader-first discipline for docs, notes, READMEs, PR bodies, and prompts; strips default LLM phrasing *(also loaded automatically by `/press`)* |
 | **reader-sim** | Runs a blind first-time reader pass: prepares a clean prose copy and spawns `reader-sim` (or runs `/reader-sim-skill` directly in a clean fresh chat on skills-only hosts) |
 | **critic** | Runs an editorial and craft critique across structure, character, voice, prose, continuity, and facts (spawns `critic`, or hands a bundle to a fresh chat on skills-only hosts) |
 | **character-sim** | Runs a POV-scoped character conversation or post-draft voice/agency check (spawns `character-sim`, or runs `/character-sim-skill` directly in a fresh POV-safe chat on skills-only hosts) |
+| **cold-reader** | Runs a cold read on durable text (docs, READMEs, KB pages, PR bodies, prompts) with a fresh reader who wasn't part of the work |
 | **writing-loop** | Runs draft → blind read → critique → repair in a separate draft on any writing artifact, stopping when the remaining decisions are about taste, voice, or direction |
 
 ### Internal craft, workflow & worker skills (loaded automatically)
@@ -56,7 +59,6 @@ These skills set `user-invocable: false` (hidden from the `/` menu on Claude Cod
 |---|---|
 | **story-workflow** | Shared fiction lifecycle: direction, grounding research, outlining, drafting, independent checks, stuck-loop moves, and keeping `kb/` in step |
 | **draft-separately** | Puts agent-written work in a separate draft until you say yes, while changes you explicitly ask for go straight in |
-| **iceberg-theory** | Beat-level inline HTML comments, cross-file entity links (stripped on blind reads), `.context/` working notes, clean-read copies, and margin comments |
 | **story-memory** | Context scoping, fact extraction, reference writing, `kb/` layout, and persistent issue tracking |
 | **writing-principles** | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction |
 | **creative-writing-craft** | Fiction craft shared by writers and critics: reader reward channels, drafting modes, POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
@@ -67,7 +69,6 @@ These skills set `user-invocable: false` (hidden from the `/` menu on Claude Cod
 | **creative-research** | Grounding and inspiration research: checks prior notes first, mines real-world history, primary sources, domain mechanics, and comparable works, synthesizes what to borrow or avoid, and saves research separately from story canon |
 | **reader-sim-skill** | Blind first-time reader worker method (loaded by `reader-sim` and by `/reader-sim` in fresh skills-only chats) |
 | **character-sim-skill** | POV-scoped voice/agency worker method (loaded by `character-sim` and by `/character-sim` in fresh skills-only chats) |
-| **llm-writing** | Plain words and reader-first discipline for notes, briefs, and reports; strips default LLM phrasing |
 | **shared-dao** | Shared vocabulary (one canonical name per concept): canonical story terms, aliases, and ambiguity resolution |
 
 ### Bundled general skills
