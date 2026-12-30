@@ -117,14 +117,15 @@ Don't pre-fill empty sections or copy skill rules into `AGENTS.md`. A prose
 folder (`manuscript/`, `chapters/`) only needs its own `AGENTS.md` when the
 project has rules specific to that folder.
 
-Root `AGENTS.md`:
+Root `AGENTS.md` (include a spoiler-free route line pointing to wherever the
+project keeps catch-up summaries and `*-memory.md` files):
 
 ```markdown
 # <Project Title>
 
 Chapters live in `manuscript/`, grouped by story unit (parts, acts, arcs, volumes, or contained stretches) when the work is long, or flat for shorter pieces. Story notes live in `kb/` (see `kb/AGENTS.md`).
 
-Keep story canon, character/world facts, and plot twists in `kb/`, not here: most agents load this file, including ones that draft or critique. Add one route line here (or in the chapters folder's `AGENTS.md`) pointing to where catch-up summaries (`kb/canon/` or `.context/`) and `.context/*-memory.md` files live — paths only, never plot recaps — so later sessions work from summaries first instead of re-reading earlier chapters.
+Keep story canon, character/world facts, and plot twists in `kb/`, not here: most agents load this file, including ones that draft or critique. Catch-up summaries live in `kb/canon/`; reader and character memory live in `manuscript/.context/`.
 ```
 
 `kb/AGENTS.md`:
@@ -147,16 +148,6 @@ Accepted chapters and the author's decisions are canon. `research/` is reference
 Every page in the notes and what it covers.
 ```
 
-### Readability
-
-Write pages that work in isolation:
-
-- **Self-contained**: enough context that a reader doesn't need three
-  other pages first
-- **Scannable**: headers, bullets, tables. Bold key terms on first use.
-- **Concrete**: specific story quotes, chapter references, scene citations
-- **Current**: update when the story invalidates or extends what's here
-
 ## Vocab Pages
 
 Use vocab pages when terms matter across agents: magic names, faction labels,
@@ -174,19 +165,6 @@ Each entry should include:
 Resolve conflicts early. If two terms seem to name the same thing, pick the
 canonical form with the author or flag it in your reply instead of carrying
 both forward silently.
-
-## When to Create vs Update
-
-**Create** a topic page for its first settled fact. Topics with nothing
-settled yet stay in planning notes.
-
-**Update** an existing page when new chapters establish facts about it,
-when the author makes decisions that change it, or when a page has become
-stale.
-
-**Split** a page when a reader looking for one fact on it has to read
-through another topic to find it; **merge** two pages that answer the same
-question.
 
 ## What Belongs in KB vs Work
 

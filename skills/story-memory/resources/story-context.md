@@ -4,15 +4,9 @@ What to pass when you hand story work to another agent.
 
 ## Ways to Pass Context
 
-- **Files** are the default: chapters, outlines, wiki pages, style, character
-  state. They are stable, inspectable, and survive compaction. Pass the ones
-  that matter to this job.
-- **The conversation** holds what nobody has written down, such as why the
-  author picked this angle and what they rejected. Carry it into the agent
-  where your runtime can, or summarize it in the brief.
-- **Write it down first** when a worker could otherwise contradict it. A story
-  decision that lives only in chat gets paraphrased or dropped on the way. Put
-  it in the project's files and pass the file.
+Pass the relevant project files; summarize unwritten chat context (why this
+angle, what was rejected) in the brief, and write down any story decision a
+worker could contradict before spawning.
 
 ## What Each Agent Needs
 
@@ -21,25 +15,18 @@ What to pass when you hand story work to another agent.
 Enough to stay in voice and on canon:
 
 - **The draft to write in** (`/draft-separately`) and the chapter's path in it.
-- **Scene brief or outline:** the chapter's `.context/` beat/outline note (when
-  POV-safe; if its inline comments carry secrets or future twists, copy
-  only POV-safe beats into the brief instead of passing the file) with what
-  happens, the beats to hit (marking which ones the author confirmed), and what
-  the scene is for, such as pushing the plot or an easy evening with the cast.
-  Give no word count unless the author asked for one: a writer told a length
-  writes to the number, not the scene.
+- **Scene brief or outline:** the chapter's `.context/` beat/outline note with
+  what happens, the beats to hit (marking which ones the author confirmed), and
+  what the scene is for, such as pushing the plot or an easy evening with the
+  cast. Give no word count unless the author asked for one: a writer told a
+  length writes to the number, not the scene.
 - **Effect and undecided choices:** what the prose should do to a reader, what
   to leave ambiguous, and which parts of the plan are still trials.
 - **Inline comments and links:** follow `/iceberg-theory` (including its
-  POV-limited linking and concealed-identity rules). For a revision, pass the
-  chapter `full` so the writer sees what the inline comments protect. When its
-  inline or margin comments hold secrets a POV-limited writer mustn't see, pass
-  a `prose` clean read instead (`format: "prose"` in Meridian Flow), put what
-  those comments protect or ask for in the brief without the secret, and tell
-  the writer to leave both kinds of comment to you. When passing excerpts
-  instead of full project files, list exact relative link targets for entities,
-  notes, or safe outline beats, and tell a POV-limited writer not to open
-  unpassed linked pages.
+  POV-limited linking rules). For a revision, pass the chapter `full` so the
+  writer sees what the inline comments protect. When passing excerpts instead of
+  full project files, list exact relative link targets for entities, notes, or
+  safe outline beats.
 - **Style:** the narrator's voice guide (`kb/styles/<voice>.md`), **2 rotating
   verbatim sample slices** from `kb/samples/` or the guide's excerpt bank (with
   an anti-copy note: match cadence and transitions without reusing names,
@@ -49,49 +36,43 @@ Enough to stay in voice and on canon:
   numeric baselines and defensive copyedit lists stay out of drafting (note any
   drafting-time formatting rule, such as US/UK spelling or thought styling, in
   one line in the narrator voice guide or brief).
-- **Character state** for whoever appears, plus each speaker's knowledge
-  limits **copied from** the project's `common-knowledge.md` (`/worldbuilding`)
-  when the scene spans social tiers, regions, or insider knowledge. Don't pass
-  the whole page to a POV-limited writer: its exception links can point to who
-  is hiding what.
+- **Character state** for whoever appears, plus each speaker's knowledge limits
+  from `common-knowledge.md` (`/worldbuilding`) when the scene spans social
+  tiers, regions, or insider knowledge.
 - **Continuity anchors:** the chapter or scene just before, plus closed-arc or
-  prior-chapter catch-up summaries (for a POV-limited writer, copy out only the
-  entries its POV character could know) for older history instead of
-  attaching long stretches of earlier chapters. When a beat from an older
-  chapter needs exact wording, point to its `#heading` section or `#:~:text=...`
-  quote anchor so the writer reads only that passage. For a POV-limited writer,
-  give neighboring chapters as `prose` clean reads (`/iceberg-theory`) so their
-  inline comments cannot leak secrets.
-- **Vocab:** the entries for invented terms, faction and magic names, titles, and
-  relationship labels the scene uses. Pass them rather than sending the writer
-  to `/shared-dao`, whose lookups can reach terms the POV character hasn't
-  learned.
-- **Research facts:** pass the usable facts from research, not the research note
-  itself, when the note discusses unrevealed plans or future twists.
+  prior-chapter catch-up summaries for older history instead of attaching long
+  stretches of earlier chapters. When a beat from an older chapter needs exact
+  wording, point to its `#heading` section or `#:~:text=...` quote anchor so the
+  writer reads only that passage.
+- **Vocab:** the entries for invented terms, faction and magic names, titles,
+  and relationship labels the scene uses.
 
 **Limit the brief to what the POV character or narrator can know** when hidden
 facts could steer the prose. A writer told a secret and told not to reveal it
 still writes toward it, so in limited POV leave out-of-POV secrets, unrevealed
 plans, and future twists out of the brief and every attached file (pass
-excerpts, not pointers to a full outline or another character's page). In
-omniscient or retrospective narration, include what the narrator knows and may
-foreshadow while still holding back anything the writer shouldn't prematurely
-give away. Keep what the character can observe, even when its cause is secret.
-Supply any missing fact the writer flags.
+excerpts, not pointers to a full outline, summary, research note, or another
+character's page). In omniscient or retrospective narration, include what the
+narrator knows and may foreshadow while still holding back anything the writer
+shouldn't prematurely give away. Keep what the character can observe, even when
+its cause is secret, and supply any missing fact the writer flags. Four easy
+leaks to block when isolating a writer:
 
-A writer limited this way works from the voice evidence you pass. Don't tell it
-to load `/worldbuilding` (whose lookup rules can send it into files you left
-out on purpose) or `/character-sim`.
-
-Check what else the agent will see: inherited history, project instructions
-that load by themselves (`AGENTS.md`), and memory. Most harnesses still inject
-the project's `AGENTS.md` regardless of working directory, so keep plot
-summaries, twists, and hidden facts out of `AGENTS.md` for POV-isolated
-drafting — and for blind `reader-sim` outside Meridian Flow (Meridian Flow
-skips auto-loaded `AGENTS.md` for `reader-sim` and `character-sim`). If
-`AGENTS.md` contains spoilers the agent must not see, run the pass outside the
-project or label the output **not POV-isolated** / **non-blind**. Drafts that
-don't need isolation can simply be told where to look for background.
+- **Chapters with secret comments or links:** pass a `prose` clean read
+  (`format: "prose"` in Meridian Flow) for neighboring chapters and for any
+  revision whose inline comments, margin comments, or links hold secrets the
+  writer mustn't see — on a revision, put what those comments protect or ask for
+  in the brief without the secret, and tell the writer to leave both kinds of
+  comment to you.
+- **`common-knowledge.md`:** copy only the speakers' slices — the whole page's
+  exception links can reveal who is hiding what.
+- **Lookup skills:** don't tell a POV-limited writer to load `/worldbuilding`,
+  `/shared-dao`, or `/character-sim`, whose lookup rules can pull in unpassed
+  files.
+- **Auto-loaded context:** check inherited history and `AGENTS.md` for spoilers;
+  outside Meridian Flow, harnesses auto-load `AGENTS.md` for writers and
+  `reader-sim`, so run outside the project or label the output **not
+  POV-isolated** / **non-blind** if `AGENTS.md` contains spoilers.
 
 ### Critics
 
@@ -139,38 +120,23 @@ demographic(s); when the audience is multiple or broad, vary contrasting persona
 across passes instead of averaging them.
 
 For ongoing chapters, brief what the reader already knows from the project's
-**reader-memory entries** (`resources/kb-layout.md`) — closed-arc rollups plus
-prior chapter entries up through Chapter N-1 (and a `prose` clean read of
-Chapter N-1 when recent voice or detail matters) — instead of summarizing from
-`kb/` or your own memory, which leaks canon and intent. Name every file by its
-path; `.context/` also holds outlines and secrets. Where entries don't exist
-yet, pass `prose` clean reads of those earlier chapters. Pass a target write
-path (inside the chapter's draft when unaccepted so it lands on acceptance and
-vanishes if discarded) to the main-persona `reader-sim` on every chapter-prose
-read; later review rounds replace the entry from scratch without reading the
-prior round's file. On an arc's final chapter, also pass that arc's rollup path
-so the reader writes the closed-arc recap. Omit the write path on parallel
-second opinions, swarms, or standalone pitch/outline tests so readers don't
-overwrite each other. Never let the lead or `sweeper` edit reader-memory entries
-or inject verdicts, intent, or unrevealed canon into them. When a revision to
-Chapter K changes what a reader learns or expects, leave entries from Chapter
-K+1 onward out of briefs while the revision is still a draft; once accepted,
-delete entries from Chapter K onward (and any arc rollup covering it) and
-rebuild them via a blind `reader-sim` pass (one reader can rebuild several
-chapters sequentially).
+**reader-memory entries** (`resources/kb-layout.md`, lifecycle under § Memory
+Entries below) — closed-arc rollups plus prior chapter entries up through
+Chapter N-1 (and a `prose` clean read of Chapter N-1 when recent voice or detail
+matters) — instead of summarizing from `kb/` or your own memory, which leaks
+canon and intent. Name every file by its path; `.context/` also holds outlines
+and secrets. Where entries don't exist yet, pass `prose` clean reads of those
+earlier chapters. Pass a target write path to the main-persona `reader-sim` on
+every chapter-prose read; omit it on parallel second opinions, swarms, or
+standalone pitch/outline tests so readers don't overwrite each other.
 
-When an outline or beat sheet follows `/iceberg-theory` (events on the surface,
-rationale and metadata in inline comments), `prose` strips it automatically; if
-an outline puts scene purpose, intended reader questions, withheld facts, or
-confirmed/trial marks in visible text, pass a stripped copy holding only what
-happens in order. Author intent, writer rationales, chat
-history, margin comments, prior review scores, round numbers, and verdicts stay
-out, and so does the doubt that made you run it — and when testing prose,
-outlines and beat sheets stay out too: a reader told what to look for is no
-longer blind. Check the doubt against its report yourself (load `/story-review`
-for weighing `reader-sim` signal). Outside Meridian Flow, `reader-sim` does not
-skip auto-loaded `AGENTS.md`, so check what else it will see as for writers
-above.
+`prose` strips `/iceberg-theory` outlines automatically; if a legacy outline
+puts rationale or metadata in visible text, strip it to events only. Author
+intent, writer rationales, chat history, margin comments, prior review scores,
+round numbers, and verdicts stay out, and so does the doubt that made you run it
+— and when testing prose, outlines and beat sheets stay out too: a reader told
+what to look for is no longer blind. Check the doubt against its report yourself
+(load `/story-review` for weighing `reader-sim` signal).
 
 ### Character-Sim
 
@@ -194,21 +160,27 @@ the **POV-safe story-note context they actually live in** (remember
   (don't pass the whole page if its exception links reveal who is hiding what),
   plus any limits the author set on content or language.
 
-Pass a target write path for that character's entry (inside the draft when
-unaccepted) only once the scene or chapter is drafted — along with a `prose`
-clean read of the parts this character was present for (in Meridian Flow, the
-chapter's own path: default `read: prose` hides inline comments and internal
-links, so make no copy) — so the sim records how drafted events shifted their
-beliefs,
-suspicions, or wants and flags any line or move that broke their voice, agency,
-or knowledge/memory; on an arc's final chapter, also pass that arc's rollup path
-(`<arc>.<character>-memory.md`). Omit the write path on pre-draft voice
-discovery or exploratory riffs so improvised conversation never lands as lived
-history. When a revision to Chapter K changes what that character witnessed or
-learned, leave entries from Chapter K+1 onward out of briefs while it is a
-draft, and delete and rebuild from Chapter K onward (plus any arc rollup
-covering it) once accepted. Leave out the planned outcome and your doubt about
-it: a sim told the character forgives him will forgive him.
+Pass a target write path for that character's entry (§ Memory Entries below)
+only once the scene or chapter is drafted — along with a `prose` clean read of
+the parts this character was present for (in Meridian Flow, the chapter's own
+path) — so the sim records how drafted events shifted their beliefs, suspicions,
+or wants and flags any line or move that broke their voice, agency, or
+knowledge/memory. Omit the write path on pre-draft voice discovery or
+exploratory riffs so improvised conversation never lands as lived history. Leave
+out the planned outcome and your doubt about it: a sim told the character
+forgives him will forgive him.
+
+### Memory Entries
+
+Target write paths for `reader-sim` and `character-sim` go inside the chapter's
+draft when unaccepted (so they land on acceptance and vanish if discarded);
+later review rounds replace the entry from scratch without reading the prior
+round's file. On an arc's final chapter, also pass that arc's rollup path. Never
+let the lead or `sweeper` edit `*-memory.md` entries or inject verdicts, intent,
+or unrevealed canon into them. When a revision to Chapter K changes what the
+reader or character learns, leave entries from Chapter K+1 onward out of briefs
+while it is a draft; once accepted, delete entries from Chapter K onward (plus
+any arc rollup covering it) and rebuild them via a fresh sim pass.
 
 ### Brainstorming Passes
 
@@ -278,13 +250,8 @@ When one does, run the pass on another model.
 
 ## Between Passes
 
-Carry forward what the last pass learned: the files it made, and the reasoning
-behind them. A writer making targeted revisions needs what the prior draft
-discovered. For a cold redraft, give the normal writer brief (§ Writers), plus
-what the prior draft failed to land and any lines worth saving. Leave out the
-rejected draft and the chat history.
-
-Settle names, or pick the working name (`/worldbuilding` § Names and Working
-Placeholders), before handing off. When the author chooses or corrects a term,
-record the canonical name, its meaning, aliases still in use, and what it
-doesn't cover; a worker with two names in front of it will use both.
+For a cold redraft, give the normal writer brief (§ Writers), plus what the
+prior draft failed to land and any lines worth saving — leave out the rejected
+draft and the chat history. Settle names (or working names, `/worldbuilding` §
+Names and Working Placeholders) and update `kb/vocab.md` before handing off so a
+worker doesn't see two names for one thing.

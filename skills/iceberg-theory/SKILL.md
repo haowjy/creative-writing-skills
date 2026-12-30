@@ -62,12 +62,11 @@ reader sees; HTML comments (`<!-- ... -->`) hold what sits underneath:
   dialogue, action, and continuation paragraphs under their beat comment. Never
   retell lines the reader is about to read.
 
-**Real reasons, spoilers included:** state the real reason in inline comments
-and outlines — future twists and out-of-POV secrets included — and link freely
-to planning or twist notes. Never hollow an inline comment out to *"keep this
-wording"* when you know why. Protect agents that mustn't know by scoping what
-they read (`prose` clean reads strip inline comments). Keep `TK` markers and cut
-prose in inline comments at the spot they belong to.
+**Real reasons, spoilers included:** state the real reason in inline comments,
+outlines, and margin comments — future twists and out-of-POV secrets included —
+and link freely to planning or twist notes. Protect agents that mustn't know by
+scoping what they read (`prose` clean reads strip inline comments). Keep `TK`
+markers and cut prose in inline comments at the spot they belong to.
 
 **Writing and revising with inline comments:** speak plainly as you would to
 the author, with no fixed template; never write `-->` (including Mermaid arrows)
@@ -89,10 +88,9 @@ and manuscript publishing; external citations in nonfiction prose still follow
 the form's norms in `/press`):
 
 - **In prose:** link each entity or topic with a project page on its first
-  mention using relative Markdown links. Where a page would spoil an unrevealed
-  identity, link a role-based placeholder or leave it unlinked (unchosen names:
-  `/worldbuilding`). Keep external URL citations in prose (clean reads keep
-  them). Never put a `.context/` link in prose outside a comment.
+  mention using relative Markdown links. Keep external URL citations in prose
+  (clean reads keep them). Never put a `.context/` link in prose outside a
+  comment.
 - **In inline comments, outlines, and notes:** link the outline beats, entities,
   setups/payoffs, sources, rules, style notes, and plans the passage
   draws on, using relative paths from the document's real path (in drafts too,
@@ -124,38 +122,28 @@ the form's norms in `/press`):
   to audit intent vs. execution.
   - **In Meridian Flow:** pass the document's own path in its draft and make no
     copy — `read` applies `prose` to `reader-sim` and `character-sim`
-    automatically (`character-sim` may still pass `format: "full"` on its
-    passed character/reference sheets); tell `cold-reader` (`focus`) or that
-    `writer` (`prose`, which preserves hidden inline comments and unchanged
-    links on edits) which format to use, never the shell or `full`.
+    automatically; tell `cold-reader` (`focus`) or that `writer` (`prose`, which
+    preserves hidden inline comments and unchanged links on edits) which format
+    to use, never the shell or `full`.
   - **Everywhere else:** write a throwaway clean copy with
     `resources/clean_read.py` (fixes still go in the noted file):
     ```bash
     python3 <skill-folder>/resources/clean_read.py ch01.md -o <review-dir>/ch01.md          # prose (default)
     python3 <skill-folder>/resources/clean_read.py --mode focus ch01.md -o <review-dir>/ch01.md
     ```
-- **Publishing:**
-  - **Manuscripts and standalone pieces** (fiction, essays, articles whose
-    internal links point to backstage `kb/` or story notes): publish from a
-    `prose` clean read.
-  - **Public repo docs, READMEs, and wikis** (where relative links are
-    reader-facing navigation and the edited file ships directly): ship from a
-    `focus` clean read (no `.context/` links) and move any lasting rationale
-    into the `.context/` note beside it so it survives when the draft is
-    deleted. If a file relies on tool-managed HTML markers (such as a generated
-    TOC), strip author comments by hand rather than running `clean_read.py`.
-  - When publishing an annotated or raw-Markdown view with inline comments
-    visible, audit and strip internal author-to-agent notes (voice briefs,
-    private remarks, spoilers, `.context/` links) before shipping.
+- **Publishing:** publish manuscripts and standalone pieces from a `prose` clean
+  read; publish public repo docs, READMEs, and wikis from a `focus` clean read
+  (no `.context/` links; move lasting rationale into the sibling `.context/`
+  note). If a file has tool-managed HTML markers (such as a generated TOC),
+  strip author comments by hand instead of running `clean_read.py`.
 
 ## Margin Comments
 
 Margin comments hold open threads waiting on a change or author decision. Anchor
 passage-level critique findings (`critic`) and open calls (`muse`, `spark`,
-`press`) by quoting a few words from one paragraph with no link. Margin comments
-may state the real reason, spoilers included. Read open margin comments before
-revising; whoever fixes a thread replies and resolves it, leaving author calls
-open.
+`press`) by quoting a few words from one paragraph with no link. Read open
+margin comments before revising; whoever fixes a thread replies and resolves it,
+leaving author calls open.
 
 - **In Meridian Flow:** use the comment tools (never edit `.comments/` raw).
 - **Everywhere else:** use `resources/comment.py` (`-h` for list/reply/resolve):
