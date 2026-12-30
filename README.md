@@ -47,7 +47,7 @@ The three lead agents work on their own. Call any of these writer commands direc
 | **`/iceberg-theory`** | Adds beat-level inline comments and `.context/` notes, strips clean reads (`clean_read.py`), or manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* |
 | **`/llm-writing`** | Tightens docs, notes, READMEs, PR bodies, or prompts for a named reader and strips default LLM phrasing | *"Run `/llm-writing` on this design doc"* |
 | **`/reader-sim`** | Strips notes into a clean copy and spawns a blind first-time reader reaction, moment by moment, without craft advice | *"Spawn `/reader-sim` on chapter 4 as a serial reader"* |
-| **`/character-sim`** | Spawns a POV-scoped in-character chat, or checks a draft for out-of-character moves and leaked secrets | *"Spawn `/character-sim` — let me talk to Kat right after the barn scene"* |
+| **`/character-sim`** | Spawns a POV-scoped in-character simulation, or checks a draft for out-of-character moves and leaked secrets | *"Spawn `/character-sim` to simulate how [character] would react in [situation]"* |
 | **`/critic`** | Spawns an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Spawn `/critic` on chapter 4"* |
 | **`/cold-reader`** | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
 | **`/writing-loop`** | Runs draft → blind read → critique → repair in a separate draft, stopping when only taste or direction calls remain | *"Run `/writing-loop` on chapter 5"* |
