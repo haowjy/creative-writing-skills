@@ -3,31 +3,136 @@
 [![CI](https://github.com/haowjy/creative-writing-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/haowjy/creative-writing-skills/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Write long-form fiction and nonfiction with AI that keeps your voice, tracks continuity and sources in Markdown files, and tests drafts with fresh eyes. Works in Claude.ai, Claude Code, Codex, Grok Build (formerly Cursor), OpenCode, Antigravity, and Meridian CLI.
+Writing skills and specialist agents for long-form **fiction** and **nonfiction** (essays, docs, READMEs, tutorials, reviews, and research pieces). Drafting, critique, and blind-reading passes can run in separate fresh sessions with only the notes each pass should see, while voice rules, story canon, and vetted sources live in plain Markdown files (`kb/`) in your project folder. Works in Claude Code, Codex, Grok Build, OpenCode, Antigravity, Claude.ai, and Meridian CLI.
 
-[Why these skills](#why-these-skills) · [How to use them](#how-to-use-them) · [Examples](#examples) · [Getting started](#getting-started) · [Under the hood](docs/how-it-works.md) · [All agents & skills](docs/skills.md) · [Install guide](docs/install.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com)
-
----
-
-## Why these skills
-
-Writing a long story or researched essay in a single chat breaks down in predictable ways: the model already knows your twist when you ask if it lands, leaks secrets characters shouldn't know yet, flattens your voice into neat little paragraph endings, and loses canon across chapters.
-
-Creative Writing Skills fixes that by giving each job its own clean context and storing settled story facts, voice rules, and vetted sources in plain Markdown files.
+[Why single-chat breaks](#why-single-chat-ai-writing-breaks) · [Three lead agents](#three-lead-agents) · [Core workflows](#core-workflows) · [Commands](#commands-you-invoke) · [Quick install](#quick-install) · [Examples](#examples) · [Under the hood](docs/how-it-works.md) · [Research](docs/research.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com)
 
 ---
 
-## How to use them
+## Why single-chat AI writing breaks
 
-This package ships **both specialist agents and craft skills**:
+Prompting a model to "sound human" or "stay consistent" breaks down across a long project. Creative Writing Skills replaces one-chat writing with isolated passes, plain-Markdown memory (`kb/`), separate drafts, and research-backed craft rules:
 
-1. **Start with a skill** — **`/muse`** for a full multi-agent fiction studio (delegates drafting and checks to specialist agents), **`/spark`** for lightweight single-chat fiction (no subagent spawning), or **`/press`** for nonfiction. *(Where your host supports dedicated agents — Meridian CLI, Meridian Flow, Claude Code, Antigravity, Grok Build, OpenCode — you can also start the matching `muse`, `spark`, or `press` agent directly.)*
-2. **Work normally** — brainstorm, outline, draft, and revise in conversation. `/muse`, `/spark`, and `/press` pull in the right craft skills automatically, keep revisions in a separate draft until you say yes, and update your `kb/` notes as chapters finish.
-3. **Call writer tools as needed** — `/project-setup` (one-time onboarding), `/style-creator` (voice guides from your samples), `/reader-sim` (blind first-time reader), `/critic` (editorial/craft review), `/character-sim` (POV character conversation/check), or `/writing-loop` (autonomous review-and-repair loop).
+| Failure mode | What studies measured ([`docs/research.md`](docs/research.md)) | What Creative Writing Skills does instead |
+|---|---|---|
+| **Structural AI tells survive surface editing** | Narrative-structure features alone separate AI from human stories at **93.2% F1**; after automated style rewrites modeled on professional edits, detection dropped only from **95.5% to 93.9%** ([StoryScope](https://arxiv.org/abs/2604.03136); [LAMP](https://arxiv.org/html/2409.14509)). | Separates planning, drafting, and structure-first review (`critic`, `creative-writing-craft`, `writing-principles`) and stores narrator rules in `kb/styles/`. |
+| **Models miss their own errors and drift over long chats** | **94%** of failed self-refinements come from bad feedback ([Self-Refine](https://arxiv.org/abs/2303.17651)); showing the same text as external input raises error catching **+23 to +93 percentage points** ([Chen et al.](https://arxiv.org/abs/2606.05976)); multi-turn chats drop accuracy **−39%** on analytical tasks ([Laban et al.](https://arxiv.org/abs/2505.06120)). | Splits drafting (`writer`), editorial review (`critic`), and blind reading (`reader-sim`, `cold-reader`) into fresh sessions, holding revisions in a separate draft until you accept them. |
+| **Models leak secrets characters shouldn't know** | A guesser matched withheld secret words to the right story up to **79%** of the time vs. 50% chance ([Holtzman & West](https://arxiv.org/pdf/2605.10794)); open models used hidden speech **67–72 points above baseline** until hidden events were replaced with what the character observed ([Curse of Knowledge](https://arxiv.org/abs/2610.17327)). | Strips inline notes and internal links with [`clean_read.py`](skills/iceberg-theory/resources/clean_read.py) before blind reads and scopes POV briefs to what that character knows (`character-sim`, `who-knows-what.md`). |
+| **LLM editing flattens nonfiction voice and stance** | LLM edits cut pronouns **40–60%** (**31–56%** even under minimal-edit prompts), and heavy LLM essay use raised neutral stances **+68.9%** ([Abdulhai et al.](https://arxiv.org/abs/2603.18161)); post-training packs participial clauses **up to 5.3×** and nominalizations **up to 2.1×** across model sizes ([Reinhart et al., *PNAS* 2025](https://arxiv.org/abs/2410.16107)). | `press` sets the reader job and five craft levers before drafting, vets claims against primary sources, checks voice and claims after edits, and runs `cold-reader`, `reader-sim`, and `/ai-checker`. |
 
-*(On skill-only hosts, open a fresh chat with `/reader-sim` or `/character-sim` and paste only the clean chapter or POV notes so the reviewer sees only what you paste.)*
+---
 
-**Under the hood:** each agent is a wall around what it may read — see **[What the agents and skills do under the hood](docs/how-it-works.md)** for isolation mechanics, review loops, and the agent diagram.
+## Three lead agents
+
+Start a session with one of the three lead agents. Each sets up the right workflow and loads its craft and memory skills automatically; `muse` delegates fiction passes to [`writer`, `critic`, `reader-sim`, `character-sim`, `brainstormer`, `web-researcher`, and `kb-lead`](docs/skills.md#agents), while `press` drafts inline and delegates fresh-eyes and research passes to `cold-reader`, `reader-sim`, `web-researcher`, `explorer`, `session-miner`, and `kb-lead`:
+
+| Agent | Best for | How it works | Guide |
+|---|---|---|---|
+| [**`muse`**](agents/muse.md) | Novels, serials, and multi-chapter fiction | Multi-agent fiction studio: delegates drafting to `writer`, runs blind `reader-sim`, `critic`, and `character-sim` passes, and updates `kb/` canon as chapters finish. | [Using `muse`](docs/muse.md) |
+| [**`spark`**](agents/spark.md) | Fast single-chat fiction or lower-cost sessions | Lightweight inline partner: plans, grounds, drafts, revises, and checks prose in one chat with no subagents. Doesn't get true blind-read or POV isolation automatically; open a separate session for blind passes. | [Using `spark`](docs/spark.md) |
+| [**`press`**](agents/press.md) | Articles, essays, docs, READMEs, tutorials, postmortems, reviews, and research pieces | Matches the reader's job and form, vets primary sources with saved notes, revises structure before prose, and runs fresh-eyes `cold-reader` / `reader-sim` checks. | [Using `press`](docs/press.md) |
+
+*Don't have agents installed (Claude.ai web chat, Codex native plugin, or `npx skills`), or already in a chat? Run [**`/muse`**](skills/muse/SKILL.md), [**`/spark`**](skills/spark/SKILL.md), or [**`/press`**](skills/press/SKILL.md) as a skill instead (`/muse` runs without isolated subagents on skills-only hosts; `/spark` is usually the better fit there).*
+
+---
+
+## Core workflows
+
+Two signature skills sit at the heart of the workflow — both work across fiction and nonfiction:
+
+| Workflow | What it does | Try saying | Guide |
+|---|---|---|---|
+| [**`/writing-loop`**](skills/writing-loop/SKILL.md) | Runs autonomous draft → blind read → critique → repair cycles in a separate draft, stopping when only taste, voice, or direction calls remain | *"Run `/writing-loop` on chapter 5"* | [Writing loop guide](docs/writing-loop.md) |
+| [**`/iceberg-theory`**](skills/iceberg-theory/SKILL.md) | Stores beat intent and canon links in inline HTML comments and `.context/` notes, strips clean reads (`clean_read.py`), and manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* | [Iceberg theory guide](docs/iceberg-theory.md) |
+
+---
+
+## Commands you invoke
+
+The three lead agents work on their own. Call any of these writer commands directly whenever you want a specific pass *(with the Claude Code native plugin, pick them from the `/` menu where they carry the `/creative-writing-skills:` prefix)*:
+
+| Command | What it does | Try saying |
+|---|---|---|
+| [**`/project-setup`**](skills/project-setup/SKILL.md) | One-time guided setup: interviews you, adapts to your existing folder without overwriting files, and creates `AGENTS.md`, `kb/`, and starter style files | *"Run `/project-setup` for this folder"* |
+| [**`/style-creator`**](skills/style-creator/SKILL.md) | Extracts narrator voice guides, character voice sheets, and an editorial style sheet from your prose samples | *"Run `/style-creator` on chapters 1–2 and my edits"* |
+| [**`/llm-writing`**](plugin/claude/skills/llm-writing/SKILL.md) | Tightens docs, notes, READMEs, PR bodies, or prompts for a named reader and strips default LLM phrasing | *"Run `/llm-writing` on this design doc"* |
+| [**`/reader-sim`**](skills/reader-sim/SKILL.md) | Strips notes into a clean copy and spawns a blind first-time reader reaction, moment by moment, without craft advice | *"Spawn `/reader-sim` on chapter 4 as a serial reader"* |
+| [**`/character-sim`**](skills/character-sim/SKILL.md) | Spawns a POV-scoped in-character simulation, or checks a draft for out-of-character moves and leaked secrets | *"Spawn `/character-sim` to simulate how [character] would react in [situation]"* |
+| [**`/critic`**](skills/critic/SKILL.md) | Spawns an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Spawn `/critic` on chapter 4"* |
+| [**`/cold-reader`**](plugin/claude/skills/cold-reader/SKILL.md) | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
+| [**`/kb-lead`**](plugin/claude/skills/kb-lead/SKILL.md) | Spawns `kb-lead` to record finished chapters, canon, or research into `kb/`, or sweep stale notes | *"Spawn `/kb-lead` to update `kb/` from chapter 4"* |
+| [**`/spine-rethink`**](skills/spine-rethink/SKILL.md) | Tears down a flat or heavily patched premise, arc, or chapter and proposes 2–3 different foundations | *"Run `/spine-rethink` on chapter 5 — it still feels flat"* |
+| [**`/creative-research`**](skills/creative-research/SKILL.md) | Researches real-world history, trades, mechanics, and comparable works, saving grounded notes separate from canon | *"Run `/creative-research` on how medieval river tolls worked"* |
+| [**`/ai-checker`**](plugin/claude/skills/ai-checker/SKILL.md) | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |
+| [**`/atlas`**](plugin/claude/skills/atlas/SKILL.md) | Generates a browsable HTML map or walkthrough of your cast, factions, timelines, concepts, or research sources | *"Build an atlas of chapters 1–6 (or of this research topic)"* |
+| [**`/brainstorm`**](plugin/claude/skills/brainstorm/SKILL.md) | Opens an unclear premise, angle, or stuck problem and diverges into grounded options before committing | *"Run `/brainstorm` on three angles for this opening"* |
+| [**`/grill`**](plugin/claude/skills/grill/SKILL.md) | Stress-tests a premise, outline, or argument one decision at a time with concrete recommendations | *"Run `/grill` on my essay outline before I draft"* |
+| [**`/first-principles`**](plugin/claude/skills/first-principles/SKILL.md) | Questions inherited framing, separates verified facts from assumptions, and resets a stalled piece | *"Run `/first-principles` on why this draft feels stuck"* |
+| [**`/swarm`**](plugin/claude/skills/swarm/SKILL.md) | Fans out parallel passes across angles, models, or files and returns one synthesized report | *"Run `/swarm` to test three different openings in parallel"* |
+
+See **[docs/skills.md](docs/skills.md)** for experimental skills ([`/arc-loop`](skills/arc-loop/SKILL.md), [`/scene-blocking`](skills/scene-blocking/SKILL.md), [`/screen-and-sound-craft`](skills/screen-and-sound-craft/SKILL.md), [`/media-production`](skills/media-production/SKILL.md)) and the full agent and skill reference.
+
+---
+
+## Quick install
+
+Pick the path that matches your tool:
+
+- **Claude Code:** use the native plugin below (or Mars CLI if you want project-pinned files).
+- **Codex:** use **Mars CLI** below (or Meridian CLI) to get both skills and native `.codex/agents/`. Codex's native plugin loads skills only.
+- **Grok Build, OpenCode, Antigravity:** use either Mars CLI or the native plugin commands below.
+- **Claude.ai (no terminal):** **Customize** → **Plugins** → **Add** → **Add marketplace** → **Add from a repository** → `haowjy/creative-writing-skills` → **Sync**, then install (or upload `creative-writing-skills-plugin.zip` from [Releases](https://github.com/haowjy/creative-writing-skills/releases/latest)).
+- **Meridian CLI:** `uv tool install meridian-cli`, then `meridian init --add haowjy/creative-writing-skills --link claude,codex,agy,opencode,pi && meridian` (keep only the tools you have installed; see [docs/install.md](docs/install.md#meridian-cli) for multi-model passes and `meridian bootstrap`).
+
+### Claude Code (native plugin)
+
+```text
+/plugin marketplace add haowjy/creative-writing-skills
+/plugin install creative-writing-skills@creative-writing-skills
+```
+
+### Mars CLI (zero-install for Claude Code, Codex, Grok Build, OpenCode, Antigravity)
+
+[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents straight into your project folder (swap `--link claude` for `claude,codex`, `grok`, `opencode`, or `agy`):
+
+```bash
+# Node (npx)
+npx -y @meridian-flow/mars-agents init --link claude
+npx -y @meridian-flow/mars-agents add haowjy/creative-writing-skills
+
+# Python (uv)
+uvx --from mars-agents mars init --link claude
+uvx --from mars-agents mars add haowjy/creative-writing-skills
+```
+
+*(Using another Agent Skills-compatible tool? Install all 56 skills — skills only, no specialist agents; best with `/spark` or `/press` — via `npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugin/claude`.)*
+
+<details>
+<summary>Native plugin commands for Grok Build, OpenCode, Antigravity, and Codex (skills only)</summary>
+
+```bash
+# Grok Build (formerly Cursor)
+grok plugin marketplace add haowjy/creative-writing-skills
+grok plugin install creative-writing-skills --trust
+
+# OpenCode
+opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
+
+# Antigravity
+agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy
+
+# Codex (skills only; use Mars CLI above or Meridian CLI for agents)
+codex plugin marketplace add haowjy/creative-writing-skills
+codex plugin add creative-writing-skills@creative-writing-skills
+```
+
+</details>
+
+**First run:**
+1. Run **`/project-setup`** once in your project folder — it adapts to existing files without overwriting them (Claude Code native plugin: `/creative-writing-skills:project-setup`; Claude Code via Mars: `/project-setup`; Claude.ai web: enable `project-setup` in **Customize** → **Skills**, type `/project-setup`, and paste the output into your Claude Project — see [Claude.ai setup](docs/install.md#claudeai)).
+2. Launch **`muse`**, **`spark`**, or **`press`**: `claude --agent creative-writing-skills:muse` (native plugin), `claude --agent muse` (Mars), `meridian`, `agy --agent muse`, or pick the agent in Codex / Grok Build / OpenCode (or invoke `/muse`, `/spark`, `/press` on skills-only hosts).
+
+See **[docs/install.md](docs/install.md)** for the full compatibility matrix, tool limitations, and launch commands.
 
 ---
 
@@ -35,7 +140,7 @@ This package ships **both specialist agents and craft skills**:
 
 Excerpts from [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/), a fantasy serial written with these skills.
 
-### 1. Working notes and links inside the chapter (`iceberg-theory`)
+### 1. Working notes and links inside the chapter ([`iceberg-theory`](docs/iceberg-theory.md))
 
 From [`examples/we-killed-the-dragon/chapters/01-the-crown.md`](examples/we-killed-the-dragon/chapters/01-the-crown.md):
 
@@ -51,11 +156,11 @@ He told one of the riders to go with me. I started to squeeze onto the bench nex
 First one to laugh loses. You can do anything you want with your face as long as you don't use your hands. My father could get to two if he bit the inside of his cheek. That's when I'd suck my top lip up against my nose. He never made it to three.
 ```
 
-Inline comments keep beat notes and links right next to the prose. Before a blind `reader-sim` or `character-sim` pass on agent-capable hosts, `muse` strips them into a clean copy automatically using a bundled script ([`clean_read.py`](skills/iceberg-theory/resources/clean_read.py)); on Claude.ai web chat, remove them by hand.
+Inline comments keep beat intent and canon links next to the prose. Before a blind `reader-sim` or `character-sim` pass, [`clean_read.py`](skills/iceberg-theory/resources/clean_read.py) strips them into a clean copy automatically.
 
-### 2. Tracking who knows what (so characters don't leak secrets early)
+### 2. Tracking who knows what (preventing secret leaks)
 
-From [`examples/we-killed-the-dragon/kb/world/who-knows-what.md`](examples/we-killed-the-dragon/kb/world/who-knows-what.md) (updated by `muse` as chapters finish):
+In the example serial, Kat, Brandt, and Hal each hold different pieces of the dragon secret. Trimmed from [`examples/we-killed-the-dragon/kb/world/who-knows-what.md`](examples/we-killed-the-dragon/kb/world/who-knows-what.md):
 
 | Secret | Kat | Brandt | Hal | Ordinary people |
 |---|---|---|---|---|
@@ -64,130 +169,27 @@ From [`examples/we-killed-the-dragon/kb/world/who-knows-what.md`](examples/we-ki
 | The northern king's dead | Yes, since the barn | Yes, he did it | **No.** He thinks his father's ill | No. They've heard he's ill |
 | Kat's got Hal's ring | Yes | **No.** She hasn't told him | Yes | No |
 
-### 3. Narrator voice rules, refined from real drafts and test-reader feedback
+### 3. Narrator voice rules, refined from drafts and test readers
 
-From [`examples/we-killed-the-dragon/kb/styles/voice.md`](examples/we-killed-the-dragon/kb/styles/voice.md):
+Trimmed from [`examples/we-killed-the-dragon/kb/styles/voice.md`](examples/we-killed-the-dragon/kb/styles/voice.md):
 
 > - **Start with the thing that happens.** Kat doesn't open a paragraph with "So", "Then" or "That's why". `"Something hit the gate"`, and not `"Then something hit the gate"`.
 > - **Watch for:** ending every paragraph on a neat little line, and bringing every object back later. Test readers liked both, and they were also what made people wonder if a machine wrote it.
 > - **Worth keeping from the drafts:** when something hurts, she changes the subject or gets very exact about a number, and nobody explains it.
 
-**More examples:** browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser to see an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future plot turns)*.
-
----
-
-## Getting started
-
-### 1. Pick your setup
-
-| If you use... | What you get | Go to |
-|---|---|---|
-| **Claude.ai** *(no terminal, no coding)* | Craft skills, voice guides, and continuity checklists *(unified Claude Desktop runs specialist agents and writes to granted folders; web chat is skills-only — use `/spark` or `/press`, and open a fresh chat with `/reader-sim` or `/character-sim` for blind passes)* | [Claude.ai](#claudeai) |
-| **Claude Code, Grok Build (formerly Cursor), OpenCode, Antigravity** | Native plugin inside the app you already use: specialist agents + project files on disk | [Native plugins](#native-plugins) |
-| **Codex** | Native plugin loads skills + files on disk *(Codex plugins don't load agents — use Meridian CLI below to run specialist agents in Codex)* | [Native plugins](#native-plugins) |
-| **Meridian CLI** *(wraps your agentic coding tools)* | Everything above (including specialist agents in Codex), plus: **replaces the coding system prompt for that session** (leaving your coding setup untouched), **enforces blind-read context isolation** at the harness level (`standing-context: false` keeps project instructions and goals out of blind reads), and lets you **mix models across roles** (e.g., draft with Claude Code, critique with Codex, route helpers to cheaper models) | [Meridian CLI](#meridian-cli) |
-
-#### Claude.ai
-
-In the sidebar: **Customize** → **Plugins** (or **Plugins**) → **Add** → **Add marketplace** → **Add from a repository**, enter `haowjy/creative-writing-skills`, click **Sync**, then install the **creative-writing-skills** plugin. It needs no folder path, and you get the full plugin. *(Or **Add** → **Upload plugin** with a zip from [Releases](https://github.com/haowjy/creative-writing-skills/releases/latest): pick `creative-writing-skills-plugin.zip`, not GitHub's "Source code" zip or **Download ZIP**, which hold the whole repository and aren't packaged as a plugin to upload.)*
-
-#### Native plugins
-
-- **Claude Code:**
-  ```text
-  /plugin marketplace add haowjy/creative-writing-skills
-  /plugin install creative-writing-skills@creative-writing-skills
-  ```
-
-<details>
-<summary>Install commands for Codex, Grok Build (formerly Cursor), OpenCode, and Antigravity</summary>
-
-```bash
-# Codex (skills only via native plugin; use Meridian CLI for agents)
-codex plugin marketplace add haowjy/creative-writing-skills
-codex plugin add creative-writing-skills@creative-writing-skills
-
-# Grok Build (formerly Cursor)
-grok plugin marketplace add haowjy/creative-writing-skills
-grok plugin install creative-writing-skills --trust
-
-# OpenCode
-opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
-
-# Antigravity
-agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy
-```
-
-</details>
-
-#### Meridian CLI
-
-First install [Meridian CLI](https://github.com/haowjy/meridian-cli) 0.45 or later and make sure at least one agentic coding tool (Claude Code, Codex, OpenCode, Antigravity, or Pi) is installed. Then initialize your project folder, link your tool (`claude`, `codex`, `opencode`, `agy`, or `pi`), and launch:
-
-```bash
-meridian init --add haowjy/creative-writing-skills --link claude
-# Optional: link several tools so specialist passes can run across models
-# meridian init --add haowjy/creative-writing-skills --link claude,codex
-meridian
-```
-
-*(Or run `meridian bootstrap --add haowjy/creative-writing-skills --link claude` to initialize, install, and launch guided project setup in one step.)*
-
-`meridian` starts `muse`, unless you set another default agent. Use `meridian -a spark` for solo fiction or `meridian -a press` for nonfiction. See **[docs/install.md](docs/install.md)** for the full compatibility matrix and host limitations.
-
-### 2. Run project setup once
-
-If you aren't using `meridian bootstrap` (which runs setup automatically), run **`project-setup`** once in your story folder before writing (`muse` will also suggest it if the folder isn't set up yet):
-
-- **Claude.ai:** enable `project-setup` in **Customize** → **Skills** and type `project-setup`. In web chat it returns `AGENTS.md`, a `kb/` outline, and style guidance to paste into your Claude Project's instructions/files (in unified Claude Desktop with a granted folder, it writes files directly).
-- **Claude Code:** `/creative-writing-skills:project-setup`
-- **Meridian CLI (if initialized with `meridian init`), Codex, Grok Build, OpenCode, Antigravity:** ask your session to run the `project-setup` skill.
-
-It interviews you, collects writing samples, adapts to whatever folder layout you already have, and sets up your project conventions, knowledge base, and first style files.
-
-### 3. Start `muse` and send your first prompt
-
-Start with **`muse`** for fiction (`spark` to draft inline in the same chat, `press` for nonfiction).
-
-**How to start:**
-- **Meridian CLI:** `meridian` (or `meridian -a muse` if your default is another agent), `meridian -a spark`, or `meridian -a press`
-- **Claude Code:** `claude --agent creative-writing-skills:muse` (replace `muse` with `spark` or `press`)
-- **Antigravity:** `agy --agent muse` (or `spark` / `press`)
-- **Grok Build, OpenCode:** start a session and select the `muse` (or `spark` / `press`) agent
-- **Claude.ai web chat, Codex (native plugin):** enable **`/spark`** (lightweight single-chat fiction), **`/muse`** (fiction), or **`/press`** (nonfiction)
-
-Try one of these as your first message:
-
-- **Start a new story:** *"I want to start a fantasy serial about a kid who steals a crown from a dead king. Help me sort out what's undecided, brainstorm 3 angles for the opening, and don't draft prose yet."*
-- **Continue an existing draft:** *"Here are chapters 1–3 and a few prose samples. Run `/style-creator` to capture my voice, and flag any continuity gaps before we outline chapter 4."*
-- **Write nonfiction:** *(with `press`)* *"I want to write a 1,500-word essay on why most AI writing tools flatten voice. Help me settle who it's for and the angle before we outline."*
-
----
-
-## Skills worth asking for by name
-
-`muse` (and `spark` / `press`) loads most craft skills automatically. These are the ones you'll most often ask for directly:
-
-| Skill | What it does | Try saying |
-|---|---|---|
-| **`style-creator`** | Builds narrator voice guides, character voice sheets, and a separate editorial style sheet from your prose samples | *"Run `/style-creator` on chapters 1–2 and my edits"* |
-| **`reader-sim`** | Prepares a clean copy and spawns a blind first-time reader reaction, moment by moment, without craft advice | *"Run `/reader-sim` on chapter 4 as a serial reader"* |
-| **`character-sim`** | Prepares POV-safe context and spawns an in-character chat, or checks a draft for out-of-character moments and leaked secrets | *"Run `/character-sim` — let me talk to [character] right after [scene]"* |
-| **`critic`** | Runs an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Run `/critic` on chapter 4"* |
-| **`writing-loop`** | Runs draft → blind read → critique → repair in a separate draft, stopping when the remaining decisions are about taste, voice, or direction | *"Run `/writing-loop` on chapter 5"* |
-| **`atlas`** | Generates a clickable HTML map of your cast, factions, timelines, or arcs | *"Build a story atlas of chapters 1–6"* |
-
-See **[docs/skills.md](docs/skills.md)** for all agents, craft and general skills, experimental skills, and the suggested project layout.
+Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser for an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future turns)*. For a nonfiction example written with `press`, read **[Engineering Creative Writing](https://www.meridian-flow.com/blog/engineering-creative-writing)** (and see **[Using `press`](docs/press.md)**).
 
 ---
 
 ## Prefer a web app?
 
-**[Meridian Flow](https://www.meridian-flow.com)** is a dedicated writing workspace built on this same open-source package — full specialist agents, live co-editing, margin comments, chapter history, and automatic clean reads on the web, with no terminal or local files. Currently waitlist-only: [join the waitlist at meridian-flow.com](https://www.meridian-flow.com).
+**[Meridian Flow](https://www.meridian-flow.com)** is a dedicated writing workspace built on this same open-source package: full specialist agents, live co-editing, margin comments, chapter history, and automatic clean reads on the web, with no terminal or local files. Currently waitlist-only: [join the waitlist at meridian-flow.com](https://www.meridian-flow.com).
 
 ---
 
 ## Documentation
 
-- **Guides & reference:** [What the agents and skills do under the hood](docs/how-it-works.md) · [Per-host install & compatibility](docs/install.md) · [All agents & skills](docs/skills.md)
-- **Architecture, upgrading & development:** [Architecture](docs/architecture.md) · [Research](docs/research.md) · [Migration](docs/migration.md) · [Changelog](CHANGELOG.md) · [Development (AGENTS.md)](AGENTS.md) · [License (Apache 2.0)](LICENSE)
+- **Agent guides:** [Using `muse` (multi-agent fiction)](docs/muse.md) · [Using `spark` (single-chat fiction)](docs/spark.md) · [Using `press` (nonfiction)](docs/press.md)
+- **Workflow guides:** [Iceberg theory (inline notes & clean reads)](docs/iceberg-theory.md) · [Writing loop (autonomous review & repair)](docs/writing-loop.md) · [What happens under the hood](docs/how-it-works.md)
+- **Setup & reference:** [Per-host install & compatibility](docs/install.md) · [All agents & skills](docs/skills.md)
+- **Research & development:** [Research & craft sources](docs/research.md) · [Architecture](docs/architecture.md) · [Migration](docs/migration.md) · [Changelog](CHANGELOG.md) · [Development (AGENTS.md)](AGENTS.md) · [License (Apache 2.0)](LICENSE)
