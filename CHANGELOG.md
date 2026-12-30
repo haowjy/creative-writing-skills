@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin bundles [meridian-base 0.36.1](https://github.com/haowjy/meridian-base/blob/v0.36.1/CHANGELOG.md), up from 0.36.0.
+
 ## [0.21.2] - 2026-12-30
 
 ### Added
