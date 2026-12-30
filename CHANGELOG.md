@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- install docs cover Pi (skills through Mars CLI or Meridian CLI with `--link pi`; agents only through Meridian CLI) and installing the Meridian Flow plugin beside these skills in one step. ([#38](https://github.com/haowjy/creative-writing-skills/pull/38))
+
+### Changed
+
+- installing with Mars CLI is now one command, `add haowjy/creative-writing-skills --link <tool>`, with no separate `init`. Run it again with another tool to add that one. ([#39](https://github.com/haowjy/creative-writing-skills/pull/39))
+- `critic`, `reader-sim` and `writer` are `mode: subagent`, so Meridian Flow's Agent picker no longer offers them for a new chat. The lead agents still spawn them. ([#40](https://github.com/haowjy/creative-writing-skills/pull/40))
+
 ## [0.21.0] - 2026-12-30
 
 ### Changed
