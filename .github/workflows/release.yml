@@ -9,6 +9,9 @@ name: Release
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily check for newer bundled plugin dependencies (direct and transitive).
+    - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
       bump:
