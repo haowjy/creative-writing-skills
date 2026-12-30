@@ -11,7 +11,7 @@ Creative Writing Skills splits long-form writing across separate specialist sess
 - **Iceberg notes (`iceberg-theory`):** what each beat is for, its setups, and links to story facts live in HTML comments inside the chapter and `.context/` notes beside it, stripped by [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) before blind reads.
 - **Separate drafts (`draft-separately`):** agent-written revisions land in a separate draft (`work/drafts/` on local projects); your manuscript changes only when you say yes.
 - **Autonomous review loops (`writing-loop`):** by default, `muse` stops after each draft and waits for your instruction. When you invoke `/writing-loop` on a chapter, outline, or essay, it runs `writer` → blind `reader-sim` → `critic` → `writer` repair in a separate draft, fixing objective defects (continuity breaks, leaked secrets, contradictions) and stopping as soon as only taste, voice, or direction calls remain.
-- **Files as memory:** when you finish a chapter or settle a decision, `muse` (or `kb-lead`) updates the `kb/` Markdown files (voice rules, character states, timeline, sources) so new sessions read current canon from disk.
+- **Files as memory:** when you finish a chapter or settle a decision, `muse` (or `sweeper`) updates the `kb/` Markdown files (voice rules, character states, timeline, sources) so new sessions read current canon from disk.
 
 ```mermaid
 flowchart TB
@@ -36,7 +36,7 @@ flowchart TB
 
     subgraph Maintain ["Knowledge (kb/)"]
         direction LR
-        KL[kb-lead]
+        KL[sweeper]
         SA["/style-creator"]
     end
 

@@ -16,13 +16,13 @@ agent = "muse"
 [package.agents.web-researcher.skills]
 available = ["...", "creative-research"]
 
-[package.agents.kb-lead]
+[package.agents.sweeper]
 append-instructions = [
     "...",
     "Never edit prose chapters or manuscripts; only update story notes and KB pages.",
 ]
 
-[package.agents.kb-lead.skills]
+[package.agents.sweeper.skills]
 available = ["...", "story-memory"]
 
 [plugin]
@@ -30,7 +30,7 @@ marketplace-repository = "haowjy/creative-writing-skills"
 
 [dependencies.meridian-base]
 url = "https://github.com/haowjy/meridian-base"
-version = ">=0.35.30, <0.36.0"
+version = ">=0.36.0, <0.37.0"
 # Everything in meridian-base except its hooks (which act on a user's whole harness, not on
 # their writing) and `zoom-out` (which nothing here uses). A hook meridian-base adds later
 # must be added here: `scripts/check_refs.py` fails when the built plugin ships one.

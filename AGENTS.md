@@ -27,7 +27,7 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
 - **Write how to brief an agent into its `description`,** which a lead reads
   when it spawns, in about three sentences: when to spawn it, what to pass, what
   comes back. The detail of what to pass, and what each agent may know, has one home, `skills/story-memory/resources/story-context.md`;
-  descriptions point there. `kb-lead` and `web-researcher` come from
+  descriptions point there. `sweeper` and `web-researcher` come from
   `meridian-base`; their fiction skills and prose-chapter boundary are wired via
   `[package.agents.*]` in `mars.toml` rather than repeating per-spawn
   boilerplate in `/story-workflow`.

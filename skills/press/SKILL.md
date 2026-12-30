@@ -9,7 +9,7 @@ model-invocable: false
 skills:
   load: [draft-separately, iceberg-theory]
   available: [writing-principles, llm-writing, style-creator, research-web, brainstorm, grill, atlas, ai-checker, correct]
-subagents: [explorer, session-miner, kb-lead, cold-reader, reader-sim, web-researcher]
+subagents: [explorer, session-miner, sweeper, cold-reader, reader-sim, web-researcher]
 metadata:
   type: mode-shift
 ---

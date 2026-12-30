@@ -8,7 +8,7 @@ model-invocable: false
 skills:
   load: [draft-separately, iceberg-theory]
   available: [story-workflow, press, story-memory, creative-writing-craft, worldbuilding]
-subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, kb-lead]
+subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, sweeper]
 metadata:
   type: mode-shift
 ---

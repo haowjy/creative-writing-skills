@@ -196,7 +196,7 @@ flowchart TB
     Critic --> Lead
     Reader --> Lead
 
-    Lead --> KB["kb-lead + /story-memory (story pages)"]
+    Lead --> KB["sweeper + /story-memory (story pages)"]
 ```
 
 ### Active Agents
@@ -212,7 +212,7 @@ flowchart TB
 | `character-sim` | POV-scoped in-character conversation for voice discovery and relationship testing, plus post-draft voice and agency checks |
 | `brainstormer` | Optional parallel divergent-angle explorer (fresh context, `/brainstorm` + `/story-planning` + `/worldbuilding`, web search enabled) |
 | `web-researcher` | Primary-source web research (shared base agent; loads `/creative-research` for fiction grounding) |
-| `kb-lead` | Durable KB capture and sweeps (shared base agent; loads `/story-memory` for fiction) |
+| `sweeper` | Durable KB capture and sweeps (shared base agent; loads `/story-memory` for fiction) |
 
 General helpers come from the shared `meridian-base` dependency: `explorer`,
 `session-miner`, `cold-reader`, and `subagent`. The four older specialist stubs

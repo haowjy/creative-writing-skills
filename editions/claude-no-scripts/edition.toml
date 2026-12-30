@@ -555,12 +555,12 @@ loading them into main-chat history.'''
 file = "skills/kb-capture/SKILL.md"
 why = "session-miner doesn't ship: directory policy 1G"
 old = '''
-directory records. Mine sessions with `session-miner` for what those
-leave out, such as a decision's reason or where an agent was corrected or
-redid work.'''
+or saved primary `sources/` its work directory holds. Mine sessions with
+`session-miner` for what those leave out, such as a decision's reason or where
+an agent was corrected or redid work.'''
 new = '''
-directory records. Ask your caller for what those leave out, such as a
-decision's reason.'''
+or saved primary `sources/` its work directory holds. Ask your caller for what
+those leave out, such as a decision's reason.'''
 
 [[replace]]
 file = "skills/story-memory/resources/story-context.md"
@@ -573,7 +573,15 @@ new = '''
 '''
 
 [[replace]]
-file = "agents/kb-lead.md"
+file = "agents/sweeper.md"
+why = "this edition doesn't read past sessions: directory policy 1G"
+old = '''
+mining work and session history'''
+new = '''
+mining work history'''
+
+[[replace]]
+file = "agents/sweeper.md"
 why = "this edition doesn't read past sessions: directory policy 1G"
 old = '''
 Pass the work and session refs, what changed'''
@@ -581,7 +589,7 @@ new = '''
 Pass the work refs, what changed'''
 
 [[replace]]
-file = "skills/kb-lead/SKILL.md"
+file = "skills/sweeper/SKILL.md"
 why = "this edition doesn't read past sessions: directory policy 1G"
 old = '''
 the work and session refs, what changed'''
