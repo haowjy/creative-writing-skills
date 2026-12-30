@@ -68,9 +68,9 @@ specialist subagents for fresh context and clean boundaries:
   mid-loop without it loaded, ask them to invoke `/writing-loop` or `/arc-loop`.
   `/writing-loop` and `/swarm` (`resources/swarm-strategies.md`)
   state their plan and run immediately; `/arc-loop` settles the plan first.
-- **Story memory:** hand multi-page `kb/` updates and sweeps to `kb-lead` (in an
+- **Story memory:** hand multi-page `kb/` updates and sweeps to `sweeper` (in an
   unaccepted draft, name the draft and pages so it touches nothing else). For
-  style calibration, run `/style-creator` interactively yourself; `kb-lead` or
+  style calibration, run `/style-creator` interactively yourself; `sweeper` or
   `subagent` can run non-interactive baseline and style-sheet refreshes.
 
 Where subagents aren't installed (Claude.ai web chat, Codex native plugin),

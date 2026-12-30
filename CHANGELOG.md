@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-30
+
 ### Added
 
 - five dedicated guides (`docs/muse.md`, `docs/spark.md`, `docs/press.md`, `docs/iceberg-theory.md`, `docs/writing-loop.md`), Mars CLI zero-install section in `docs/install.md`, and linked agent/skill entries in `docs/skills.md`. ([#32](https://github.com/haowjy/creative-writing-skills/pull/32))

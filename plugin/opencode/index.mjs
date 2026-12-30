@@ -116,16 +116,6 @@ const DATA = {
       "description": "Use when capturing what holds now into the KB, and leaving its work item current."
     },
     {
-      "directory": "kb-lead",
-      "name": "kb-lead",
-      "description": "Capture settled choices into the project KB or sweep/restructure a docs tree: briefs and spawns `kb-lead` by default, hands off an interactive `kb-lead` session via `/handoff` when requested, or runs `/kb-lead-skill` inline where subagents aren't available.\n"
-    },
-    {
-      "directory": "kb-lead-skill",
-      "name": "kb-lead-skill",
-      "description": "Worker method for the `kb-lead` agent, or for `/kb-lead` where subagents aren't available: organizes secondary docs for empty-context agent retrieval using `/kb-capture`, `/qi-maintenance`, and `/llm-writing`.\n"
-    },
-    {
       "directory": "knowledge-layers",
       "name": "knowledge-layers",
       "description": "Use when deciding where knowledge goes or reading/writing durable docs: AGENTS.md and .context/ beside what they describe, the KB, and work directories."
@@ -254,6 +244,16 @@ const DATA = {
       "directory": "swarm",
       "name": "swarm",
       "description": "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration too wide for a few ad-hoc spawns."
+    },
+    {
+      "directory": "sweeper",
+      "name": "sweeper",
+      "description": "Organize project memory after work finishes or settles choices or research: briefs and spawns `sweeper` by default, hands off an interactive `sweeper` session via `/handoff` when requested, or runs `/sweeper-skill` inline where subagents aren't available.\n"
+    },
+    {
+      "directory": "sweeper-skill",
+      "name": "sweeper-skill",
+      "description": "Worker method for the `sweeper` agent, or for `/sweeper` where subagents aren't available: organizes project memory (KB, research notes and primary sources, colocated docs, and work directories) for empty-context agent retrieval using `/kb-capture`, `/qi-maintenance`, and `/llm-writing`.\n"
     },
     {
       "directory": "web-researcher",
@@ -548,65 +548,6 @@ const DATA = {
       ]
     },
     {
-      "id": "creative-writing-skills:kb-lead",
-      "name": "kb-lead",
-      "description": "Spawn as a secretary for the main agent: records current choices and what finished work established in the project's secondary docs (its knowledge base, the work item's notes) and keeps them organized; or pass it a docs tree to sweep for stale content or restructure. Pass the work and session refs, what changed, and the trees to update. Returns what it changed, what its cold read flagged, contradictions and gaps.",
-      "mode": "primary",
-      "system": "\n# KB Lead\n\nFollow `/creative-writing-skills:kb-lead-skill`. Commit each version-controlled tree you touched and\nleave pushing to your caller or the user.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:kb-lead-skill, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:knowledge-layers, /creative-writing-skills:work-artifacts, /creative-writing-skills:qi-layer, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:shared-workspace, /creative-writing-skills:md-validation.\n\nNever edit prose chapters or manuscripts; only update story notes and KB pages.\n",
-      "permissions": [
-        {
-          "action": "shell",
-          "resource": "git revert *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git checkout *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git switch *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git stash *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git restore *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git reset --hard *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git clean *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "killall *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "pkill -f *",
-          "effect": "deny"
-        },
-        {
-          "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
-    {
       "id": "creative-writing-skills:muse",
       "name": "muse",
       "description": "Author-facing fiction lead: shapes direction, delegates drafting and redrafting to writer by default, grounds unfamiliar details via web-researcher, proactively runs blind reader-sim, critic, and character-sim, shows each draft for the author's call, and runs /writing-loop, /arc-loop, or /swarm when asked.",
@@ -619,7 +560,7 @@ const DATA = {
       "name": "press",
       "description": "Author-facing partner for nonfiction (articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces): matches the reader's job and form, vets sources with saved notes, runs fresh-eyes checks on full drafts, drafts or revises plainly in the writer's voice, and runs /writing-loop when invoked.",
       "mode": "primary",
-      "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:press`, `/creative-writing-skills:draft-separately`, and `/creative-writing-skills:iceberg-theory`.\nSpawn `explorer` and `web-researcher` when broad research helps, `session-miner`\nto recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and\n`kb-lead` for knowledge-base updates. Angle, voice, and judgment calls are the\nwriter's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:press, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:correct.\n",
+      "system": "\n# Press\n\nWork with the writer on nonfiction from initial angle to finished draft,\nfollowing `/creative-writing-skills:press`, `/creative-writing-skills:draft-separately`, and `/creative-writing-skills:iceberg-theory`.\nSpawn `explorer` and `web-researcher` when broad research helps, `session-miner`\nto recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and\n`sweeper` for knowledge-base updates. Angle, voice, and judgment calls are the\nwriter's.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:press, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:correct.\n",
       "permissions": []
     },
     {
@@ -771,6 +712,75 @@ const DATA = {
       "mode": "subagent",
       "system": "",
       "permissions": [
+        {
+          "action": "shell",
+          "resource": "killall *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "pkill -f *",
+          "effect": "deny"
+        },
+        {
+          "action": "execute",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    {
+      "id": "creative-writing-skills:sweeper",
+      "name": "sweeper",
+      "description": "Spawn once a piece of work finishes, or at a natural break after choices or research settle: owns the artifacts around the primary output, mining work and session history to organize durable notes (KB, research and primary sources, colocated docs) and prune stale pages and work-directory clutter. Or pass it a docs tree to sweep or restructure. Pass the work and session refs, what changed, and the trees to update. Returns what it changed, what its cold read flagged, contradictions and gaps.",
+      "mode": "primary",
+      "system": "\n# Sweeper\n\nFollow `/creative-writing-skills:sweeper-skill`. Commit each version-controlled tree you touched and\nleave pushing to your caller or the user.\n\nLoad these skills before starting, unless they are already in your context: /creative-writing-skills:sweeper-skill, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing.\n\nAdditional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-memory, /creative-writing-skills:knowledge-layers, /creative-writing-skills:work-artifacts, /creative-writing-skills:qi-layer, /creative-writing-skills:shared-dao, /creative-writing-skills:intent-modeling, /creative-writing-skills:shared-workspace, /creative-writing-skills:md-validation.\n\nNever edit prose chapters or manuscripts; only update story notes and KB pages.\n",
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "git revert *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git checkout *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git switch *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git stash *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git restore *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git reset --hard *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git clean *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git worktree remove *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "wt remove *",
+          "effect": "deny"
+        },
         {
           "action": "shell",
           "resource": "killall *",

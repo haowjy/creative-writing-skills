@@ -24,7 +24,7 @@ logs stay in the work directory.
 
 First ask the author, in one message, for what is already fixed, the two
 `/creative-writing-skills:worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
-you propose (including background `kb-lead` passes at natural breaks).
+you propose (including background `sweeper` passes at natural breaks).
 
 Once confirmed, **load `/creative-writing-skills:swarm`** (following `/creative-writing-skills:muse` `resources/swarm-strategies.md`, except that the `/creative-writing-skills:grill` below is its final check) and fan out
 parallel workers on distinct open angles:
@@ -40,10 +40,10 @@ parallel workers on distinct open angles:
 
 Synthesize the load-bearing forks and run a thorough `/creative-writing-skills:grill` with the author.
 Keep each decision and its reason in a work-directory list as they decide;
-at natural breaks, hand that list to a background `kb-lead` (loading
+at natural breaks, hand that list to a background `sweeper` (loading
 `/creative-writing-skills:story-memory` and following the project's `AGENTS.md`) to record or
 refactor current decisions in `kb/` (withheld truths on spoiler pages). Wait for
-any running `kb-lead` to finish before dispatching writers that read `kb/`.
+any running `sweeper` to finish before dispatching writers that read `kb/`.
 
 Save the **Arc Blueprint** in the work directory: reader promise, pacing style,
 POV contract, tonal register, ending and its real cost, current invariants and
@@ -95,7 +95,7 @@ Rules while drafting forward:
   patch Ch 2 in revision"*), brief later chapters on the new truth (naming any
   line in the attached chapters it overrides), and keep moving. **Pause and
   propose refactoring** only if a discovery breaks a core invariant, the agreed
-  ending, or settled canon (and if the author changes a decision, have `kb-lead`
+  ending, or settled canon (and if the author changes a decision, have `sweeper`
   refactor `kb/` before resuming).
 - **Checkpoints (every 3 to 5 chapters):** run one lightweight developmental and
   continuity `critic` across the chapters drafted so far, passing the retcon
@@ -120,7 +120,7 @@ Once the final chapter is drafted, run:
   logged retcon already explains when building the decision map.
 
 Refresh the work-directory `/creative-writing-skills:atlas` where installed. Do not silently polish the
-arc into committee prose. Have `kb-lead` write the story pages the arc changes
+arc into committee prose. Have `sweeper` write the story pages the arc changes
 into the same draft, then hand it back with an **author decision map**:
 where the arc landed, the retcon list, open defects, working defaults and
 placeholder names invented along the way, the highest-leverage structural or

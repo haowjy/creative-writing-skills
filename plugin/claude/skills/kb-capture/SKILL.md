@@ -15,18 +15,19 @@ skill where the two differ.
 
 ## What Reaches the KB
 
-The KB records what holds now: the current choice, its reason, and what
-finished work established. A page the project has moved past gets updated or
+The KB records what holds now: the current choice, its reason, what finished
+work established, and research findings worth reusing, even when the choice
+they inform is still open. A page the project has moved past gets updated or
 deleted. What is still being tried (options under discussion, drafts, trials)
 stays in the work directory until someone chooses it.
 
 ## Gather and Find What Went Stale
 
 Start from what you were given: the brief's work and session refs, what the
-work changed, the docs it already updated, and any decisions its work
-directory records. Mine sessions with `session-miner` for what those
-leave out, such as a decision's reason or where an agent was corrected or
-redid work.
+work changed, the docs it already updated, and any decisions, research notes,
+or saved primary `sources/` its work directory holds. Mine sessions with
+`session-miner` for what those leave out, such as a decision's reason or where
+an agent was corrected or redid work.
 
 Check the docs kept beside what the work changed (`/creative-writing-skills:qi-maintenance`'s gap
 test). Fix a gap when you're sure what's right; when you aren't, report it to
@@ -48,8 +49,14 @@ the links to what you deleted. Then rewrite what stays in plain words per
 `/creative-writing-skills:llm-writing`: the work's labels, IDs and shorthand go, and each page says
 what it means to a reader who wasn't there.
 
-Add what the human chose or the finished work established, each with
-its reason (`/creative-writing-skills:knowledge-layers`). If the work's own docs already say it, add
+Add what the human chose, what finished work established, and reusable research
+findings, each with its reason or evidence (`/creative-writing-skills:knowledge-layers`). Move research
+notes from the work directory into the project's or shared research tree, with
+their saved `sources/`, following that tree's rules. Don't copy them. Where the
+tree links to sources instead of storing them, link to the original URL. Keep
+every source URL and read-depth label (`snippet`, `abstract`, `full`,
+`blocked`). Clear settled open questions and stale `[!FLAG]` banners once the
+code or later choices answered them. If the work's own docs already say it, add
 nothing. When a claim in the brief contradicts existing docs or looks unclear,
 verify it against its source instead of guessing or trusting the brief. Leave
 out counts that ordinary work changes, such as how many pages, scenes or tests
@@ -90,7 +97,13 @@ file directly.
 
 When capturing for a work item, tidy its work directory per `/creative-writing-skills:work-artifacts`
 so it says where the work stands and why for a cold reader, and leave the item
-open or closed as you found it.
+open or closed as you found it. After filing its research and `sources/`,
+delete superseded scratch, probe dumps, raw traces, and media already uploaded
+or replaced. First record any finding only that file holds. Keep files that a
+running agent, an open PR, or a remaining note still uses, and any you can't
+place; list those in your report. Delete nothing outside the work directory
+except stale docs. Never delete source code, build directories, dev stacks,
+clones, or worktrees, wherever they are; report orphaned ones.
 
 When the work or sessions show agents redoing work, being corrected, or
 repeating a mistake seen in earlier work, note each occurrence in

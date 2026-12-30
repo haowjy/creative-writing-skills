@@ -71,8 +71,8 @@ own format. Keep a rejected option only
 with the fact that sank it ("the shared spreadsheet lost edits when two people
 saved at once"). Without its reason it reads as a ban nobody can re-examine.
 
-Two things reach the KB: what the human chose, and what finished work
-established. An option they floated, a question they asked, or a list they
+Three things reach the KB: what the human chose, what finished work
+established, and sourced research findings worth reusing. An option they floated, a question they asked, or a list they
 gave without picking stays in the work directory until they choose:
 "maybe X?" is not a choice.
 
@@ -120,7 +120,7 @@ them in the same change as what they describe. In a code project,
 Read the KB's own conventions before writing; for that KB they win over this
 skill. `resources/bootstrap.md` is a starting layout for a new KB.
 
-- **Ingest:** to capture current choices or a finished change, spawn `kb-lead` (or load `/kb-capture` where no `kb-lead` agent is available).
+- **Ingest:** to capture current choices, research, or a finished change, spawn `sweeper` (or load `/kb-capture` where no `sweeper` agent is available).
 - **Recurring mistakes:** to record a mistake agents keep repeating, see
   `resources/recurring-mistakes.md`.
 - **Maintain:** when moving or renaming a page, fix every reference to it.

@@ -24,4 +24,4 @@ Load `/creative-writing-skills:qi-layer` when creating, moving, restructuring, o
 rewriting colocated knowledge.
 
 Deferred work follows the project's own conventions (see `/creative-writing-skills:knowledge-layers` `resources/deferred-work.md`).
-Cross-cutting KB synthesis belongs to `kb-lead`.
+Cross-cutting KB and research synthesis belongs to `sweeper`.

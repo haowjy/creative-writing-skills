@@ -145,7 +145,7 @@ read; later review rounds replace the entry from scratch without reading the
 prior round's file. On an arc's final chapter, also pass that arc's rollup path
 so the reader writes the closed-arc recap. Omit the write path on parallel
 second opinions, swarms, or standalone pitch/outline tests so readers don't
-overwrite each other. Never let the lead or `kb-lead` edit reader-memory entries
+overwrite each other. Never let the lead or `sweeper` edit reader-memory entries
 or inject verdicts, intent, or unrevealed canon into them. When a revision to
 Chapter K changes what a reader learns or expects, leave entries from Chapter
 K+1 onward out of briefs while the revision is still a draft; once accepted,

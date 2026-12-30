@@ -15,7 +15,7 @@ Work with the writer on nonfiction from initial angle to finished draft,
 following `/creative-writing-skills:press`, `/creative-writing-skills:draft-separately`, and `/creative-writing-skills:iceberg-theory`.
 Spawn `explorer` and `web-researcher` when broad research helps, `session-miner`
 to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
-`kb-lead` for knowledge-base updates. Angle, voice, and judgment calls are the
+`sweeper` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:press, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.

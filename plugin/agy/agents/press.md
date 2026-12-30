@@ -26,7 +26,7 @@ Work with the writer on nonfiction from initial angle to finished draft,
 following `/press`, `/draft-separately`, and `/iceberg-theory`.
 Spawn `explorer` and `web-researcher` when broad research helps, `session-miner`
 to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
-`kb-lead` for knowledge-base updates. Angle, voice, and judgment calls are the
+`sweeper` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /writing-principles, /llm-writing, /style-creator, /research-web, /brainstorm, /grill, /atlas, /ai-checker, /correct.

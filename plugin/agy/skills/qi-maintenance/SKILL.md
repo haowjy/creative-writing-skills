@@ -26,4 +26,4 @@ Load `/qi-layer` when creating, moving, restructuring, or substantially
 rewriting colocated knowledge.
 
 Deferred work follows the project's own conventions (see `/knowledge-layers` `resources/deferred-work.md`).
-Cross-cutting KB synthesis belongs to `kb-lead`.
+Cross-cutting KB and research synthesis belongs to `sweeper`.

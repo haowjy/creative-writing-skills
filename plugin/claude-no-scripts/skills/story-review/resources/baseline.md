@@ -31,7 +31,7 @@ The baseline captures mechanical patterns, not quality. A draft that matches eve
 ## Updating the Baseline
 
 When new chapters are accepted, include updated baseline numbers in your
-report so the session lead or `kb-lead` can update the project's style sheet
+report so the session lead or `sweeper` can update the project's style sheet
 (`kb/styles/style-sheet.md` by default) or baseline record. Include how they were
 counted, as `/creative-writing-skills:style-creator` § Measuring Prose says, so later drafts are compared
 like-for-like.

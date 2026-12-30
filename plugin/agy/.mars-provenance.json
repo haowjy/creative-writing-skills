@@ -8,13 +8,13 @@
       "commit": "dedb541a55186404e08db0b804c60748106b164a"
     },
     "creative-writing-skills": {
-      "version": "0.19.1",
+      "version": "0.20.0",
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
-      "version": "0.35.31",
+      "version": "0.36.0",
       "repository": "https://github.com/haowjy/meridian-base",
-      "commit": "716192394a97293e95b85693822778ea29eefcd5"
+      "commit": "7dfb4ab9a94fbbdb00e86f2e1d4f0d3ff367b251"
     }
   },
   "items": {
@@ -23,13 +23,13 @@
     "agents/cold-reader": "meridian-base",
     "agents/critic": "creative-writing-skills",
     "agents/explorer": "meridian-base",
-    "agents/kb-lead": "meridian-base",
     "agents/muse": "creative-writing-skills",
     "agents/press": "creative-writing-skills",
     "agents/reader-sim": "creative-writing-skills",
     "agents/session-miner": "meridian-base",
     "agents/spark": "creative-writing-skills",
     "agents/subagent": "meridian-base",
+    "agents/sweeper": "meridian-base",
     "agents/web-researcher": "meridian-base",
     "agents/writer": "creative-writing-skills",
     "skills/ai-checker": "ai-checker",
@@ -53,8 +53,6 @@
     "skills/iceberg-theory": "creative-writing-skills",
     "skills/intent-modeling": "meridian-base",
     "skills/kb-capture": "meridian-base",
-    "skills/kb-lead": "meridian-base",
-    "skills/kb-lead-skill": "meridian-base",
     "skills/knowledge-layers": "meridian-base",
     "skills/llm-writing": "meridian-base",
     "skills/md-validation": "meridian-base",
@@ -81,6 +79,8 @@
     "skills/story-workflow": "creative-writing-skills",
     "skills/style-creator": "creative-writing-skills",
     "skills/swarm": "meridian-base",
+    "skills/sweeper": "meridian-base",
+    "skills/sweeper-skill": "meridian-base",
     "skills/web-researcher": "meridian-base",
     "skills/webfetch": "meridian-base",
     "skills/websearch": "meridian-base",
