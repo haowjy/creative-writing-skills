@@ -2,9 +2,9 @@
 name: spine-rethink
 description: >
   Use when you're about to fix the same spot a second time or explain away an
-  earlier choice, when a story stays flat after revision, or when the author
-  wants to tear down a premise, arc, chapter, or scene: drops the sunk cost and
-  asks what should be there at all.
+  earlier plot choice, when a story stays flat after revision, or when the
+  author wants to rethink a beat, scene, chapter, arc, or the entire premise of
+  the plot.
 model-invocable: false
 skills:
   available: [story-memory, creative-research]
@@ -15,102 +15,99 @@ metadata:
 
 # Spine Rethink
 
-When the foundation underneath a line, scene, chapter, or premise is weak,
-polishing the surface only buries the crack under extra explanations and
-coincidences. Stepping back to ask what belongs there at all solves in one
-structural move what ten rounds of edits can't.
+Sometimes a beat, scene, chapter, arc, or whole plot doesn't need another
+revision — the story choice underneath it is wrong. Polishing a scene that
+shouldn't be there, or patching a plot with extra backstory and coincidences,
+only buries the problem deeper while the story stays flat. Stepping back to
+rethink the premise, plot, or beat itself lets you throw out what isn't working
+and ask what the story actually wants to be.
 
 **Match the size of the problem.** For a line, a beat, or a scene, ask: knowing
-what I know now, would I put this in today? If not, cut it or rebuild it from
-what the scene is for, say so in a line, and carry on. The rest of this skill is
-for a chapter's spine, an arc, or a premise.
+what I know now, would I put this in today? If not, cut it or rethink what that
+beat or scene is really about, say so in a line, and carry on. The rest of this
+skill is for rethinking a whole chapter, an arc, or the premise of the plot.
 
-For those, step out of polishing prose or patching notes and inspect the whole
-story stack — manuscript or draft, outlines, KB, planning notes, and the
+Read the story together — draft or manuscript, outlines, story notes, and the
 author's original sparks and goal — not only the latest revision. Follow the
 project's `AGENTS.md` and the author's confirmed intent; never change accepted
 canon or rewrite prose until the author picks a direction.
 
-## Lenses
+## What to Question
 
-- **Human and emotional engine.** Strip away plot machinery, lore, and twists.
-  What is this actually about for a human being? Who wants what, what does it
-  cost them, and why would a stranger care enough to keep reading tonight?
-- **Patched premises and accumulated excuses.** Trace where backstory patches,
-  coincidences, extra explanations, awkward time gaps, or out-of-character moves
-  have piled up to defend an earlier choice. Look for the single premise flip or
-  deletion that makes several problems vanish at once.
-- **Dead weight and inherited scaffolding.** Question every character, subplot,
-  scene, world rule, or structural frame carried over from earlier drafts or
-  genre habit. Prefer fewer moving parts doing double duty — cut, merge, or
-  invert rather than rescuing a weak spine by bolting on another twist,
-  character, or lore layer.
-- **Reader pull, familiarity, and originality.** Where does the story land a
-  jolt or earn feeling? What recognizable foothold does it give its intended
-  audience(s) (lived human and emotional logic, real social or historical
-  behavior, or intuitive rules they can reason with)? Where does it settle into
-  predictable tropes, or echo an existing work closely enough to name?
+- **What this story is actually about for a person.** Strip away the plot
+  machinery, lore, and twists. Who wants what, what does it cost them, and why
+  would a stranger care enough to keep turning pages tonight?
+- **Patches propping up an earlier plot choice.** Trace where backstory,
+  coincidences, extra explanations, awkward time skips, or out-of-character
+  moves have piled up to protect an earlier idea. Look for the single premise
+  flip or cut that makes several plot problems disappear at once.
+- **Characters, subplots, and rules that no longer earn their keep.** Question
+  every character, subplot, scene, world rule, or genre habit carried over from
+  earlier drafts. Cut, merge, or invert rather than rescuing a tired plot by
+  adding another twist, character, or lore layer.
+- **What pulls a reader in — and what feels secondhand.** Where does the story
+  land a jolt or earn feeling? What lived human or world logic gives its
+  intended audience(s) a real foothold? Where has the plot settled into
+  predictable tropes, or drifted close enough to an existing story to name?
 
-**When spawned to report a rethink diagnosis (as a `critic`, for example):**
-stop here. Read the full stack passed in your brief, skip line edits, and
-challenge the foundation directly. The story's contract, canon, and settled
-premises are open to challenge here; say which ones look like the author's
-deliberate choices, name what is genuinely alive, what is propping up a broken
-assumption, what should be thrown out, and 2–3 ways the foundation could work
-harder. Edit no files.
+**When spawned to diagnose (as a `critic`, for example):** stop here. Read
+everything passed in your brief, skip line edits, and challenge the plot and
+premise directly. Even settled canon and earlier plot choices are open to
+challenge here: say which ones feel like the author's true heart of the story,
+name what is genuinely alive, what is only propping up a broken plot choice,
+what should be cut, and 2–3 genuinely different ways the premise or plot could
+go. Edit no files.
 
-## Challenge Your Anchoring
+## Get Outside Your Own Head
 
 Ask the author for their gut read (what they want someone to feel, what feels
-missing, what is non-negotiable) if those aren't already clear, before you brief
-anyone.
+missing, what they refuse to give up) if those aren't already clear, before
+briefing anyone.
 
-You anchor on what you helped build. When subagents are available, bring in
-fresh eyes before proposing directions (preferring cross-family, high-pushback
-models from their lists):
+It is hard to throw away a plot you helped build. When subagents are available,
+bring in fresh eyes before proposing new directions (preferring cross-family,
+high-pushback models from their lists):
 
-- **High-level `critic` with `/spine-rethink` loaded:** brief per
-  `/story-memory` `resources/story-context.md` with explicit license to say
-  "throw X out" and no line editing, leaving out your own diagnosis and the
-  directions you are leaning toward.
-- **Blind `reader-sim`:** brief per `/story-memory` `resources/story-context.md`
-  § Reader-Sim. Its report exposes the gap between what the notes claim and what
-  a stranger actually feels and for whom.
-- **Ground in reality and prior works:** load `/creative-research` for the
-  real-world events, primary sources, and legends the story rests on, and to
-  test whether the premise sits too close to a known story.
+- **`critic` with `/spine-rethink` loaded:** brief per `/story-memory`
+  `resources/story-context.md` with explicit license to say "throw X out" and
+  no line editing, leaving out your own diagnosis and the directions you favor.
+- **Blind `reader-sim`:** brief per `/story-memory`
+  `resources/story-context.md` § Reader-Sim. Its reaction shows the gap between
+  what the story thinks it is doing and what a stranger actually feels and
+  cares about.
+- **Ground in reality and other stories:** load `/creative-research` for
+  real-world events, primary sources, and legends the plot leans on, and to
+  test whether the premise sits too close to a known work.
 
-Without subagents, state the current foundation's load-bearing premises
-explicitly and attack each one before keeping it.
+Without subagents, name the plot assumptions you are taking for granted and
+challenge each one before keeping it.
 
-## Separate Bedrock From Scaffolding
+## Separate the Heart of the Story from Accidental Plot Choices
 
 Sort what the current story rests on:
 
-- **Bedrock (kept unless the author drops it):** the author's own sparks,
+- **Keep (unless the author drops it):** the author's original sparks,
   emotional target, voice or tone contract, and deliberate choices that still
-  carry weight.
-- **Inherited scaffolding (fair game to cut or invert):** accidental early
-  assumptions, patched-around decisions, and lore or cast added only to solve an
-  earlier snag.
+  feel alive.
+- **Fair game to throw out or flip:** early plot assumptions, patched-around
+  twists, and characters or lore added only to solve an earlier snag.
 
-## Bring Real Foundations, Not Tweaks
+## Offer Real New Directions, Not Tweaks
 
-Present **2–3 genuinely different foundations** — never cosmetic wording or prop
-swaps on the same setup:
+Present **2–3 genuinely different ways the premise, arc, or chapter could work:**
 
-- Include at least one **simplify in place** option (what to cut, merge, or flip
-  inside the existing frame) and at least one **destroy to create** option (a
-  different emotional center, entry point, POV, or premise built from the kept
-  bedrock).
-- For each foundation, name: **what it's about for a human**, **what it throws
-  away**, **what single move fixes the old snags**, **what it costs** (including
-  downstream notes, outlines, or chapters that would change), and **what is
-  still unsolved**.
-- State your recommendation and why. When comparing competing foundations cold
+- Include at least one **re-center inside the current premise** (cutting,
+  merging, or flipping a key plot choice without throwing away the whole setup)
+  and at least one **rethink the premise itself** (a different emotional
+  center, entry point, POV, or core plot built from the parts the author wants
+  to keep).
+- For each direction, say: **what it's about for a human**, **what it throws
+  away**, **what plot snags disappear at once**, **what changes across existing
+  notes, outlines, or chapters**, and **what stays open**.
+- State your recommendation and why. When comparing competing premises cold
   helps, test short blind pitches with `reader-sim` (without revealing your
   pick).
 
 Wait for the author's pick before rewriting or touching canon. Record the
-rethink synthesis and rejected directions in the work directory (or planning
-notes) so discarded assumptions do not creep back.
+chosen direction and rejected premises in the work directory (or planning
+notes) so discarded plot assumptions do not creep back.
