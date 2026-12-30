@@ -129,14 +129,12 @@ line edit, extra catches fit in a line.
 ## Produce
 
 Follow `/iceberg-theory` on outlines and drafts; before drafting or revising
-prose inline, load `/creative-writing-craft` and `/writing-principles`. Before drafting a planned
-chapter or major scene, ensure it has a beat outline in its `.context/` note
-(`/story-planning` `resources/outlining.md`). For a book or arc, outline only as far as the author knows
-and check the foundation before expanding into chapters. Stop at terse scene
-beats (never pre-draft prose or paragraph checklists), go straight to draft
-unless a beat needs an author call, and mark your own picks as trials. After a
-new or restructured draft, fold what the chapter discovered and any retro-plants
-back into the outline.
+prose inline, load `/creative-writing-craft` and `/writing-principles`. Before
+drafting a planned chapter or major scene, ensure it has a beat outline in its
+`.context/` note (`/story-planning` `resources/outlining.md`). Go straight to
+draft unless a beat needs an author call, marking your own picks as trials.
+After a new or restructured draft, fold what the chapter discovered and any
+retro-plants back into the outline.
 
 ## Independent Checks and Stuck Loops
 
@@ -150,12 +148,8 @@ in a line; leave taste, voice, structure, and canon calls to the author.
 
 ## Record and Present
 
-Before showing a new or substantially revised draft, bring changed story pages
-and the arc's catch-up summary up to date inside it (and keep a
-spoiler-free route line in the folder's `AGENTS.md` pointing to where summaries
-and `*-memory.md` live so later sessions work from summaries first). Skip outline, KB, and summary updates after a small edit that changes no beat,
-fact, or canon; when an edit does change one, update every affected page
-together before you show it. Keep style notes, baselines, and recurring craft issues apart from canon.
+Before showing a draft, bring any story pages, outline, or arc catch-up summary
+its changes affect up to date inside the draft.
 
 Refresh `kb/styles/` with `/style-creator` when first chapters are accepted on a
 fresh project, author edits repeatedly shift phrasing/rhythm, a new POV or major
@@ -294,26 +288,20 @@ reader sees; HTML comments (`<!-- ... -->`) hold what sits underneath:
   dialogue, action, and continuation paragraphs under their beat comment. Never
   retell lines the reader is about to read.
 
-**Real reasons, spoilers included:** state the real reason in inline comments
-and outlines — future twists and out-of-POV secrets included — and link freely
-to planning or twist notes. Never hollow an inline comment out to *"keep this
-wording"* when you know why. Protect agents that mustn't know by scoping what
-they read (`prose` clean reads strip inline comments). Keep `TK` markers and cut
-prose in inline comments at the spot they belong to.
+**Real reasons, spoilers included:** state the real reason in inline comments,
+outlines, and margin comments — future twists and out-of-POV secrets included —
+and link freely to planning or twist notes. Protect agents that mustn't know by
+scoping what they read (`prose` clean reads strip inline comments). Keep `TK`
+markers and cut prose in inline comments at the spot they belong to.
 
 **Writing and revising with inline comments:** speak plainly as you would to
 the author, with no fixed template; never write `-->` (including Mermaid arrows)
 inside an inline comment. Always say **inline comments** (`<!-- ... -->`) and
 **margin comments** explicitly when writing to the author — never bare
-*"comments"*. Explain the page as it stands, not what an earlier version said or
-how it changed; verify factual claims against the page, and separate
-author-stated intent from your own reading (write *"the author wants"* only when
-they said so). Draft under beat comments linked to the outline's `#beat`
+*"comments"*. Draft under beat comments linked to the outline's `#beat`
 headings (or add beat comments right after an exploratory pass). On a revision,
 read existing inline comments so you see what they protect, update only what you
-changed, delete inline comments for cut prose, and leave the rest intact. When
-you were given a clean read to revise, the inline comments are hidden: add none,
-and list in your report which beats changed so the lead can update them. Inline
+changed, delete inline comments for cut prose, and leave the rest intact. Inline
 comments stay after acceptance on manuscript and internal files; for directly
 published public files, see Publishing below.
 
@@ -326,10 +314,9 @@ and manuscript publishing; external citations in nonfiction prose still follow
 the form's norms in `/press`):
 
 - **In prose:** link each entity or topic with a project page on its first
-  mention using relative Markdown links. Where a page would spoil an unrevealed
-  identity, link a role-based placeholder or leave it unlinked (unchosen names:
-  `/worldbuilding`). Keep external URL citations in prose (clean reads keep
-  them). Never put a `.context/` link in prose outside a comment.
+  mention using relative Markdown links. Keep external URL citations in prose
+  (clean reads keep them). Never put a `.context/` link in prose outside a
+  comment.
 - **In inline comments, outlines, and notes:** link the outline beats, entities,
   setups/payoffs, sources, rules, style notes, and plans the passage
   draws on, using relative paths from the document's real path (in drafts too,
@@ -343,61 +330,46 @@ the form's norms in `/press`):
 ## Working Notes and Clean Reads
 
 - **Working notes (`.context/<name>.md` beside the document or root):** hold
-  document-scoped pre-drafting thinking — keep a chapter to its outline, plus
-  one working note only when it needs diagrams, setup/payoff lists, blocking
-  maps, or dropped takes (don't add per-chapter secret or summary files). Use a
-  folder-wide note only for arc-wide twist maps or background too big for an
-  inline comment; durable project-wide facts and vetted research go in `kb/` or
-  `research/`. Set these up before drafting; skip for quick snippets or minor
-  edits. For document-scoped notes, start the **first body paragraph** (below
-  any leading `#` heading) with `For [Chapter N](../<doc>.md)` and give beats
-  linkable `##` headings; folder-wide notes omit `For`. Update notes in place
-  when beats or plans change. Never touch `*-memory.md` files — only `reader-sim`
-  and `character-sim` write them (`/story-memory`).
+  what belongs beside the prose but doesn't fit inline — the chapter outline, or
+  reference material too big or structured for an inline comment (such as
+  diagrams, arc twist maps, or dropped takes). Durable project-wide facts and
+  vetted research go in `kb/` or `research/`. Set these up before drafting; skip
+  for quick snippets or minor edits. For document-scoped notes, start the
+  **first body paragraph** (below any leading `#` heading) with
+  `For [Chapter N](../<doc>.md)` and give beats linkable `##` headings;
+  folder-wide notes omit `For`. Update notes in place when beats or plans
+  change. Never touch `*-memory.md` files — only `reader-sim` and
+  `character-sim` write them (`/story-memory`).
 - **Clean reads:** `prose` strips inline comments and unwraps internal links
   while keeping external URLs (`reader-sim`, `character-sim` on drafted
-  chapters/scenes, `ai-checker`, POV-limited `writer` reading neighbors or
-  revising a chapter whose inline comments hold secrets the POV shouldn't know,
-  and publishing); `focus` strips inline comments and keeps links (`cold-reader`).
-  `critic` reads `full` to audit intent vs. execution.
+  chapters/scenes, `ai-checker`, `writer` reads that must stay POV-safe
+  (`/story-memory` `resources/story-context.md`), and publishing); `focus`
+  strips inline comments and keeps links (`cold-reader`). `critic` reads `full`
+  to audit intent vs. execution.
   - **In Meridian Flow:** pass the document's own path in its draft and make no
     copy — `read` applies `prose` to `reader-sim` and `character-sim`
-    automatically (`character-sim` may still pass `format: "full"` on its
-    passed character/reference sheets); tell `cold-reader` (`focus`) or a
-    POV-limited `writer` (`prose` — edits preserve hidden inline comments and
-    internal links on kept or rewritten blocks) which format to use, never the
-    shell or `full`.
-  - **Everywhere else:** write a throwaway review or revision copy with
-    `resources/clean_read.py` (fixes still go in the noted file; fold a
-    POV-limited writer's revised prose back into the commented file):
+    automatically; tell `cold-reader` (`focus`) or that `writer` (`prose`, which
+    preserves hidden inline comments and unchanged links on edits) which format
+    to use, never the shell or `full`.
+  - **Everywhere else:** write a throwaway clean copy with
+    `resources/clean_read.py` (fixes still go in the noted file):
     ```bash
     python3 <skill-folder>/resources/clean_read.py ch01.md -o <review-dir>/ch01.md          # prose (default)
     python3 <skill-folder>/resources/clean_read.py --mode focus ch01.md -o <review-dir>/ch01.md
     ```
-- **Publishing:**
-  - **Manuscripts and standalone pieces** (fiction, essays, articles whose
-    internal links point to backstage `kb/` or story notes): publish from a
-    `prose` clean read.
-  - **Public repo docs, READMEs, and wikis** (where relative links are
-    reader-facing navigation and the edited file ships directly): ship from a
-    `focus` clean read (no `.context/` links) and move any lasting rationale
-    into the `.context/` note beside it so it survives when the draft is
-    deleted. If a file relies on tool-managed HTML markers (such as a generated
-    TOC), strip author comments by hand rather than running `clean_read.py`.
-  - When publishing an annotated or raw-Markdown view with inline comments
-    visible, audit and strip internal author-to-agent notes (voice briefs,
-    private remarks, spoilers, `.context/` links) before shipping.
+- **Publishing:** publish manuscripts and standalone pieces from a `prose` clean
+  read; publish public repo docs, READMEs, and wikis from a `focus` clean read
+  (no `.context/` links; move lasting rationale into the sibling `.context/`
+  note). If a file has tool-managed HTML markers (such as a generated TOC),
+  strip author comments by hand instead of running `clean_read.py`.
 
 ## Margin Comments
 
 Margin comments hold open threads waiting on a change or author decision. Anchor
 passage-level critique findings (`critic`) and open calls (`muse`, `spark`,
-`press`) by quoting a few words from one paragraph with no link. Margin comments
-may state the real reason, spoilers included; on a POV-limited revision, the
-lead translates spoiler-bearing margin comments into the brief rather than
-having `writer` read them. Read open margin comments before revising (unless
-running under a POV-limited brief); whoever fixes a thread replies and resolves
-it, leaving author calls open.
+`press`) by quoting a few words from one paragraph with no link. Read open
+margin comments before revising; whoever fixes a thread replies and resolves it,
+leaving author calls open.
 
 - **In Meridian Flow:** use the comment tools (never edit `.comments/` raw).
 - **Everywhere else:** use `resources/comment.py` (`-h` for list/reply/resolve):

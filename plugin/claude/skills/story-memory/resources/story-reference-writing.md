@@ -27,30 +27,20 @@ Pick the mode that matches the artifact:
 
 Explain a story concept so future workers can use it: a location, faction,
 magic rule, relationship, object, timeline, or recurring motif. Prioritize
-mechanism and boundaries over pretty summary.
-
-Read before writing:
-- Source passages or decisions
-- Existing related kb pages
-- Vocab and naming conventions
-
-A good reference page answers: what is it, how does it work, where is it shown,
-what does it constrain, and what remains unknown?
+mechanism and boundaries over pretty summary. A good reference page answers:
+what is it, how does it work, where is it shown, what does it constrain, and
+what remains unknown?
 
 ## Catch-Up Summaries
 
 Write chapter and closed-arc summaries **for your future self** (`muse`, `spark`,
 and `writer`) to catch up quickly on earlier parts of a long story without
-filling context with full prior chapters. Put them where the project keeps summaries — one file per arc in
-`kb/canon/<arc>.md` (with an arc recap at the top and `## Chapter N` sections
-below), or one arc summary file in `.context/` beside the chapters rather than
-one summary file per chapter — and add a spoiler-free route line in the folder's
-`AGENTS.md` so later sessions find them immediately.
+filling context with full prior chapters. Put them where the project keeps
+summaries (`resources/kb-layout.md`).
 
 Keep each chapter entry tight and concrete: what actually happened on the page,
 live setups/promises/open threads, and where characters and tension sit at the
-end — leaving behind-the-scenes reasons and future twists in inline comments or
-arc notes so the summary stays compact. When a beat's exact wording may matter later, link its `#heading-slug` when
+end. When a beat's exact wording may matter later, link its `#heading-slug` when
 headings exist, or use a quote-anchored passage link in angle brackets
 (`<path#:~:text=exact phrase>` with 3–6 distinctive verbatim words, such as
 `[the bridge vow](<../manuscript/Chapter 4.md#:~:text=never cross the bridge>)`)

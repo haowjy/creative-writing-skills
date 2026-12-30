@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.21.4] - 2026-12-30
+
 ### Changed
 
 - `critic` defaults back to `opus` (`opus` → `astra` → `neon`), and speculative per-model `when:` notes and `Habits to Brief Around` quirks are removed until real runs establish model rankings. ([#44](https://github.com/haowjy/creative-writing-skills/pull/44))

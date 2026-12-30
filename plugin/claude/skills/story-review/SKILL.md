@@ -49,13 +49,11 @@ and the story style you judged by, ranks what matters most, and links to the
 notes. On a chapter, a finding about a passage also goes on that passage as a
 margin comment — quote a few link-free words from within one paragraph (in
 Meridian Flow, use the comment tools; elsewhere, load `/creative-writing-skills:iceberg-theory` §
-Margin Comments for `comment.py`). Margin comments may state the real reason, secrets and future twists included.
+Margin Comments for `comment.py`).
 
 Read the full document, inline comments included (`/creative-writing-skills:iceberg-theory`), so you see
-what each outline beat, chapter beat, and paragraph intends, what it
-deliberately leaves off the page, what setups or fragile lines it protects, and
-what links it relies on. Judge each passage on its visible words alone: the
-reader never gets the inline comment. **An inline comment states intent, never an
+what the passage intends and protects, then judge each passage on its visible
+words alone: the reader never gets the inline comment. **An inline comment states intent, never an
 excuse:** if the page does not deliver what the inline comment claims, keep the finding
 and name the gap instead of softening or dropping it.
 List stale inline comments and missing KB links together in your notes, never as margin
