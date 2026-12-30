@@ -14,13 +14,13 @@
 | Mix agentic coding tools & models across passes | Yes | Yes | No | No | No | No |
 | Strip inline notes on blind reads | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Built-in | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Manual | Manual |
 
-After installing in any non-Meridian app, **run `project-setup` once before writing** (see each app below). On Claude.ai web chat it returns `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project; on apps that write files in your project folder (including unified Claude Desktop with a granted folder) it creates those files directly. On Claude Code, Codex, and Grok Build, agents never start `project-setup` on their own.
+After installing in any non-Meridian app, **run `/project-setup` once before writing** (see each app below). On Claude.ai web chat it returns `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project; on apps that write files in your project folder (including unified Claude Desktop with a granted folder) it creates those files directly. On Claude Code, Codex, and Grok Build, agents never start `/project-setup` on their own.
 
 On apps that write files in your project folder and support agents, `muse` runs the bundled [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) script automatically to produce a clean copy before a blind `reader-sim` or `character-sim` pass. On Claude.ai web chat and Codex's native plugin, delete inline comments and internal links from a copy before a blind read.
 
 **Shared limitation on native plugins (Claude Code, Grok Build, OpenCode, Antigravity):** agents can bypass your app's blocks on risky shell commands such as `git reset --hard`.
 
-**Shared limitation on OpenCode and Antigravity:** OpenCode and Antigravity can start `project-setup`, `writing-loop`, or `arc-loop` without you asking.
+**Shared limitation on OpenCode and Antigravity:** OpenCode and Antigravity can start `/project-setup`, `/writing-loop`, or `/arc-loop` without you asking.
 
 ---
 
@@ -84,7 +84,7 @@ Add the skills to Claude.ai using one of these methods:
 - **Upload one plugin zip:** from the [latest release](https://github.com/haowjy/creative-writing-skills/releases/latest), pick `creative-writing-skills-plugin.zip`, not GitHub's "Source code" zip or **Download ZIP**, which hold the whole repository and aren't packaged as a plugin to upload. Then **Customize** → **Plugins** → **Add** → **Upload plugin**.
 - **Upload individual skills:** download the `.skill` files from the same release (see the recommended starter list under **Start writing** below), then **Customize** → **Skills** → **Add** → **Upload skill** for each one.
 
-**First run:** enable **`project-setup`** in **Customize** → **Skills**, type `project-setup`, and describe your project. In web chat it gives you `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project (in unified Claude Desktop with a granted local folder, it can write files directly).
+**First run:** enable **`project-setup`** in **Customize** → **Skills**, type `/project-setup`, and describe your project. In web chat it gives you `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project (in unified Claude Desktop with a granted local folder, it can write files directly).
 
 **Start writing:** enable **`spark`** (lightweight single-chat fiction), **`muse`** (full fiction workflow), or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `spark` (or `muse`) and `story-workflow`, then add `writing-principles`, `draft-separately`, `iceberg-theory`, `creative-writing-craft`, `story-planning`, `worldbuilding`, `story-review`, `style-creator`, and `story-memory`; for blind or POV-isolated passes, also upload `reader-sim` with `reader-sim-skill`, and `character-sim` with `character-sim-skill`.
 
@@ -136,7 +136,7 @@ grok plugin install creative-writing-skills --trust
 opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
 ```
 
-**First run:** ask your session to run the `project-setup` skill once before writing.
+**First run:** run `/project-setup` once before writing.
 
 **Start writing:**
 - **Grok Build, OpenCode:** select the `muse` (or `spark` / `press`) agent in your project folder.
@@ -152,6 +152,6 @@ Antigravity loads both the skills and the agents:
 agy plugin install https://github.com/haowjy/creative-writing-skills/tree/main/plugin/agy
 ```
 
-**First run:** run the `project-setup` skill once, then start a session with `agy --agent muse`, `agy --agent spark`, or `agy --agent press`.
+**First run:** run `/project-setup` once, then start a session with `agy --agent muse`, `agy --agent spark`, or `agy --agent press`.
 
 **Model limitation:** Antigravity agent files do not support arbitrary cross-provider models or a separate reasoning `effort` field ([google-antigravity/antigravity-cli#1496](https://github.com/google-antigravity/antigravity-cli/issues/1496)).
