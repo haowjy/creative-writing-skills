@@ -35,5 +35,5 @@ at this moment.
    - **Without subagents (skills-only hosts):** if this is already a fresh chat
      containing only POV-safe context and the moment, load
      `/character-sim-skill` and run it directly. If this chat holds spoilers or
-     planned outcomes, hand the user the POV-safe bundle to paste into a fresh
+     planned outcomes, hand the author the POV-safe bundle to paste into a fresh
      chat with `/character-sim`.

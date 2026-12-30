@@ -36,5 +36,5 @@ reach the reader.
    - **Without subagents (skills-only hosts):** if this is already a clean fresh
      chat containing only the clean artifact, persona, and prior reader memory,
      load `/reader-sim-skill` and run the read directly. If this chat already
-     holds drafting history or author intent, hand the user the clean bundle to
+     holds drafting history or author intent, hand the author the clean bundle to
      paste into a fresh chat with `/reader-sim`.

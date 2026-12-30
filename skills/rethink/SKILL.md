@@ -2,7 +2,7 @@
 name: rethink
 description: >
   Use when two or more fixes fail the same way, explanations or workarounds
-  keep piling up, or the user wants to rethink a choice or the whole premise.
+  keep piling up, or the author wants to rethink a choice or the whole premise.
 model-invocable: false
 metadata:
   type: mode-shift
@@ -15,7 +15,7 @@ piling up — suspect the underlying premise, not the fixes. Read the whole work
 and its notes together, not only the latest revision:
 
 - **Write the premise down:** the one sentence every failed fix assumed, apart
-  from what the user refuses to give up.
+  from what the author refuses to give up.
 - **Test it before the next fix:** look for what the failures share that the
   premise did not predict. When subagents are available and you aren't the
   spawned reviewer, test with fresh eyes without passing your diagnosis (a
@@ -27,4 +27,4 @@ and its notes together, not only the latest revision:
   directions, what each drops, and your pick.
 
 Do not rewrite or change settled work until the premise is written down,
-tested, and the user picks the new direction.
+tested, and the author picks the new direction.
