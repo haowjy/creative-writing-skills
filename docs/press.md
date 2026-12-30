@@ -32,7 +32,7 @@ Once installed, launch `press` in your repo or writing folder (no upfront setup 
 
 ## Example
 
-Read **[Engineering Creative Writing](https://www.meridian-flow.com/blog/engineering-creative-writing)** for a published technical essay written with `press`.
+Read **[Engineering Creative Writing](https://www.meridian-flow.com/blog/engineering-creative-writing)** for a published technical essay written with `press` (this repository's [`README.md`](../README.md) was reworked with `press` too).
 
 ## First prompts to try
 
