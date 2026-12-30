@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- renamed `/spine-rethink` to domain-agnostic `/rethink` (29 lines, wired to `press` as well as `muse`/`spark`/`critic`), cut its prescriptive lenses and sizing boilerplate, and added universal WHY openings across 10 other skills. ([#37](https://github.com/haowjy/creative-writing-skills/pull/37))
+
 ## [0.20.1] - 2026-12-30
 
 ### Changed
