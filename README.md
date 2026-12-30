@@ -24,7 +24,7 @@ Prompting a model to "sound human" or "stay consistent" breaks down across a lon
 
 ## Three lead agents
 
-Start a session with one of the three lead agents. Each sets up the right workflow and loads its craft and memory skills automatically; `muse` delegates fiction passes to [`writer`, `critic`, `reader-sim`, `character-sim`, `brainstormer`, `web-researcher`, and `kb-lead`](docs/skills.md#agents), while `press` drafts inline and delegates fresh-eyes and research passes to `cold-reader`, `reader-sim`, `web-researcher`, `explorer`, `session-miner`, and `kb-lead`:
+Start a session with one of the three lead agents. Each sets up the right workflow and loads its craft and memory skills automatically; `muse` delegates fiction passes to [`writer`, `critic`, `reader-sim`, `character-sim`, `brainstormer`, `web-researcher`, and `sweeper`](docs/skills.md#agents), while `press` drafts inline and delegates fresh-eyes and research passes to `cold-reader`, `reader-sim`, `web-researcher`, `explorer`, `session-miner`, and `sweeper`:
 
 | Agent | Best for | How it works | Guide |
 |---|---|---|---|
@@ -60,7 +60,7 @@ The three lead agents work on their own. Call any of these writer commands direc
 | [**`/character-sim`**](skills/character-sim/SKILL.md) | Spawns a POV-scoped in-character simulation, or checks a draft for out-of-character moves and leaked secrets | *"Spawn `/character-sim` to simulate how [character] would react in [situation]"* |
 | [**`/critic`**](skills/critic/SKILL.md) | Spawns an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Spawn `/critic` on chapter 4"* |
 | [**`/cold-reader`**](plugin/claude/skills/cold-reader/SKILL.md) | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
-| [**`/kb-lead`**](plugin/claude/skills/kb-lead/SKILL.md) | Spawns `kb-lead` to record finished chapters, canon, or research into `kb/`, or sweep stale notes | *"Spawn `/kb-lead` to update `kb/` from chapter 4"* |
+| [**`/sweeper`**](plugin/claude/skills/sweeper/SKILL.md) | Spawns `sweeper` to record finished chapters, canon, or research into `kb/`, or sweep stale notes | *"Spawn `/sweeper` to update `kb/` from chapter 4"* |
 | [**`/spine-rethink`**](skills/spine-rethink/SKILL.md) | Tears down a flat or heavily patched premise, arc, or chapter and proposes 2–3 different foundations | *"Run `/spine-rethink` on chapter 5 — it still feels flat"* |
 | [**`/creative-research`**](skills/creative-research/SKILL.md) | Researches real-world history, trades, mechanics, and comparable works, saving grounded notes separate from canon | *"Run `/creative-research` on how medieval river tolls worked"* |
 | [**`/ai-checker`**](plugin/claude/skills/ai-checker/SKILL.md) | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |

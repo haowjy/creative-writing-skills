@@ -21,7 +21,7 @@ Available on Meridian CLI, Claude Code, Grok Build (formerly Cursor), OpenCode, 
 | [**character-sim**](../agents/character-sim.md) | POV-scoped in-character conversation (voice discovery, relationship testing) and post-draft voice, agency, and knowledge checks |
 | [**brainstormer**](../agents/brainstormer.md) | Explores several distinct story angles in a fresh context with web search enabled (`/brainstorm` + `/story-planning`) |
 | [**web-researcher**](../plugin/claude/agents/web-researcher.md) | Web research for primary sources, domain accuracy, and cultural detail (loads `/creative-research` for fiction grounding) |
-| [**kb-lead**](../plugin/claude/agents/kb-lead.md) | Records finished prose, research findings, and author choices in `kb/` (loads `/story-memory` for fiction) |
+| [**sweeper**](../plugin/claude/agents/sweeper.md) | Records finished prose, research findings, and author choices in `kb/` (loads `/story-memory` for fiction) |
 
 ### General helper agents
 
@@ -42,7 +42,7 @@ Start from the three lead agents (**`muse`**, **`spark`**, **`press`**) or their
 
 | Skill | Purpose |
 |---|---|
-| [**muse**](../skills/muse/SKILL.md) | Full multi-agent fiction studio: delegates drafting to `writer`, spawns proactive `reader-sim`, `critic`, `character-sim`, `web-researcher`, and `kb-lead` passes, and loads `/story-workflow`, `/draft-separately`, and `/iceberg-theory` ([Guide](muse.md)) |
+| [**muse**](../skills/muse/SKILL.md) | Full multi-agent fiction studio: delegates drafting to `writer`, spawns proactive `reader-sim`, `critic`, `character-sim`, `web-researcher`, and `sweeper` passes, and loads `/story-workflow`, `/draft-separately`, and `/iceberg-theory` ([Guide](muse.md)) |
 | [**spark**](../skills/spark/SKILL.md) | Lightweight single-chat fiction partner: plans, drafts, revises, and checks inline in one session without spawning subagents ([Guide](spark.md)) |
 | [**press**](../skills/press/SKILL.md) | Nonfiction partner across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks ([Guide](press.md)) |
 | [**project-setup**](../skills/project-setup/SKILL.md) | One-time guided setup: interviews you, collects writing samples, and creates `AGENTS.md`, the `kb/` layout, and style files |
@@ -86,7 +86,7 @@ In addition to the craft skills above, the package bundles general-purpose skill
 - [**`swarm`**](../plugin/claude/skills/swarm/SKILL.md) — fan out parallel passes across angles, models, or files and return one report *(available to `muse`, not `spark`)*.
 - [**`atlas`**](../plugin/claude/skills/atlas/SKILL.md) — builds a clickable HTML map or visual walkthrough of your cast, factions, timelines, concepts, or research sources that opens in a browser.
 - [**`ai-checker`**](../plugin/claude/skills/ai-checker/SKILL.md) *(needs a shell)* — runs a local static AI-cadence detector ([MELD](https://huggingface.co/odeveloper/meld), an open-source AI-text scorer) and flags paragraphs and phrases to reread.
-- [**`kb-lead`**](../plugin/claude/skills/kb-lead/SKILL.md) — spawns `kb-lead` to record finished chapters, canon, or research into `kb/`, or sweep stale notes.
+- [**`sweeper`**](../plugin/claude/skills/sweeper/SKILL.md) — spawns `sweeper` to record finished chapters, canon, or research into `kb/`, or sweep stale notes.
 - [**`correct`**](../plugin/claude/skills/correct/SKILL.md) — diagnose why an agent misbehaved or kept making a mistake across instructions and skills.
 - [**`handoff`**](../plugin/claude/skills/handoff/SKILL.md) — write a clean opening brief to hand work to a fresh session.
 
