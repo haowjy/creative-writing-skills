@@ -47,7 +47,7 @@ uvx --from mars-agents mars add haowjy/creative-writing-skills
 npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugin/claude
 ```
 
-**First run:** open your linked tool in that folder, run `/project-setup` once (in Claude Code: `/creative-writing-skills:project-setup`), then start `/muse`, `/spark`, or `/press` (or launch the matching agent directly).
+**First run:** open your linked tool in that folder, run `/project-setup` once (in Claude Code: `/creative-writing-skills:project-setup`), then launch the `muse`, `spark`, or `press` agent directly (or invoke `/muse`, `/spark`, `/press` inside an existing chat).
 
 ---
 

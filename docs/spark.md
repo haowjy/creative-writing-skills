@@ -1,21 +1,22 @@
 ← [Creative Writing Skills](../README.md)
 
-# Using `/spark` (Single-Chat Fiction)
+# Using `spark` (Single-Chat Fiction)
 
-`/spark` drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments (`iceberg-theory`), and writes new chapters and rewrites into a separate draft until you accept them.
+The `spark` agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments (`iceberg-theory`), and writes new chapters and rewrites into a separate draft until you accept them.
 
-## When to pick `/spark` over `/muse`
+## When to pick `spark` over `muse`
 
-- You're on a host with no subagents (**Claude.ai web chat** or **Codex native plugin**).
 - You want faster, lower-cost back-and-forth drafting without spawning extra sessions on every turn.
 - You're sketching a short story, a single scene, or early drafts where you want to steer line by line.
+- You're on a skills-only host with no agents (**Claude.ai web chat**, **Codex native plugin**, or `npx skills` install) — run `/spark` as a skill.
 
 ## How to start
 
 - **Meridian CLI:** `meridian -a spark`
-- **Claude Code:** `claude --agent creative-writing-skills:spark` (or `/spark` in a chat)
+- **Claude Code:** `claude --agent creative-writing-skills:spark`
 - **Antigravity:** `agy --agent spark`
-- **Claude.ai / Codex / Grok Build / OpenCode:** enable or invoke `/spark` (or select the `spark` agent)
+- **Grok Build / OpenCode:** select the `spark` agent
+- **Skills-only hosts (or inside an existing chat):** invoke `/spark`
 
 Run `/project-setup` once first if your project folder (or Claude Project) doesn't have `AGENTS.md`, `kb/`, and starter voice files yet.
 

@@ -5,7 +5,7 @@
 
 Writing skills and specialist agents for long-form **fiction** and **nonfiction** (essays, docs, READMEs, tutorials, reviews, and research pieces). Each drafting, critique, and blind-reading pass runs in its own fresh session with only the notes it should see, while voice rules, story canon, and vetted sources live in plain Markdown files (`kb/`) in your project folder. Works in Claude Code, Codex, Grok Build, OpenCode, Antigravity, Claude.ai, and Meridian CLI.
 
-[Why it works](#why-single-chat-ai-writing-breaks) · [Three front doors](#three-front-doors) · [Commands](#commands-you-invoke) · [Quick install](#quick-install) · [Examples](#examples) · [Under the hood](docs/how-it-works.md) · [Research](docs/research.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com)
+[Why it works](#why-single-chat-ai-writing-breaks) · [Three lead agents](#three-lead-agents) · [Commands](#commands-you-invoke) · [Quick install](#quick-install) · [Examples](#examples) · [Under the hood](docs/how-it-works.md) · [Research](docs/research.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com)
 
 ---
 
@@ -22,21 +22,23 @@ Prompting a model to "sound human" or "stay consistent" breaks down across a lon
 
 ---
 
-## Three front doors
+## Three lead agents
 
-Start with one skill (or its matching agent on tools that support agents). Each loads its craft, workflow, and memory skills automatically:
+Start a session with one of the three lead agents. Each sets up the right workflow, loads its craft and memory skills automatically, and (for `muse` and `press`) delegates specialist passes to `writer`, `critic`, `reader-sim`, `character-sim`, `cold-reader`, `web-researcher`, and `kb-lead`:
 
-| Start with | Best for | How it works | Guide |
+| Agent | Best for | How it works | Guide |
 |---|---|---|---|
-| **`/muse`** | Novels, serials, and multi-chapter fiction | Multi-agent fiction studio: delegates drafting to `writer`, runs blind `reader-sim`, `critic`, and `character-sim` passes, and updates `kb/` canon as chapters finish. | [Using `/muse`](docs/muse.md) |
-| **`/spark`** | Fast single-chat fiction, Claude.ai web, or lower-cost sessions | Lightweight inline partner: plans, grounds, drafts, revises, and checks prose in one chat with no subagents. | [Using `/spark`](docs/spark.md) |
-| **`/press`** | Articles, essays, docs, READMEs, tutorials, postmortems, reviews, and research pieces | Matches the reader's job and form, vets primary sources with saved notes, revises structure before prose, and runs fresh-eyes `cold-reader` / `reader-sim` checks. | [Using `/press`](docs/press.md) |
+| **`muse`** | Novels, serials, and multi-chapter fiction | Multi-agent fiction studio: delegates drafting to `writer`, runs blind `reader-sim`, `critic`, and `character-sim` passes, and updates `kb/` canon as chapters finish. | [Using `muse`](docs/muse.md) |
+| **`spark`** | Fast single-chat fiction or lower-cost sessions | Lightweight inline partner: plans, grounds, drafts, revises, and checks prose in one chat with no subagents. | [Using `spark`](docs/spark.md) |
+| **`press`** | Articles, essays, docs, READMEs, tutorials, postmortems, reviews, and research pieces | Matches the reader's job and form, vets primary sources with saved notes, revises structure before prose, and runs fresh-eyes `cold-reader` / `reader-sim` checks. | [Using `press`](docs/press.md) |
+
+*Don't have agents installed (Claude.ai web chat, Codex native plugin, or `npx skills`), or already in a chat? Run **`/muse`**, **`/spark`**, or **`/press`** as a skill instead.*
 
 ---
 
 ## Commands you invoke
 
-These three modes work on their own. Call any of these writer commands directly whenever you want a specific pass:
+The three lead agents work on their own. Call any of these writer commands directly whenever you want a specific pass:
 
 | Command | What it does | Try saying |
 |---|---|---|
@@ -110,7 +112,7 @@ codex plugin add creative-writing-skills@creative-writing-skills
 
 </details>
 
-After installing, run **`/project-setup`** once in your project folder (in Claude Code: `/creative-writing-skills:project-setup`; on Claude.ai web: enable `project-setup` in **Customize** → **Skills**), then start **`/muse`**, **`/spark`**, or **`/press`**. See **[docs/install.md](docs/install.md)** for the full compatibility matrix, tool limitations, and launch commands.
+After installing, run **`/project-setup`** once in your project folder (in Claude Code: `/creative-writing-skills:project-setup`; on Claude.ai web: enable `project-setup` in **Customize** → **Skills**), then launch the **`muse`**, **`spark`**, or **`press`** agent (`claude --agent creative-writing-skills:muse`, `meridian`, `agy --agent muse`, or pick the agent in Grok Build / OpenCode — or invoke `/muse`, `/spark`, `/press` on skills-only hosts). See **[docs/install.md](docs/install.md)** for the full compatibility matrix, tool limitations, and launch commands.
 
 ---
 
@@ -155,7 +157,7 @@ From [`examples/we-killed-the-dragon/kb/styles/voice.md`](examples/we-killed-the
 > - **Watch for:** ending every paragraph on a neat little line, and bringing every object back later. Test readers liked both, and they were also what made people wonder if a machine wrote it.
 > - **Worth keeping from the drafts:** when something hurts, she changes the subject or gets very exact about a number, and nobody explains it.
 
-Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser for an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future turns)*. For a nonfiction walkthrough, see **[Using `/press`](docs/press.md)**.
+Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser for an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future turns)*. For a nonfiction walkthrough, see **[Using `press`](docs/press.md)**.
 
 ---
 
@@ -167,6 +169,6 @@ Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open 
 
 ## Documentation
 
-- **Mode guides:** [Using `/muse` (multi-agent fiction)](docs/muse.md) · [Using `/spark` (single-chat fiction)](docs/spark.md) · [Using `/press` (nonfiction)](docs/press.md)
+- **Agent guides:** [Using `muse` (multi-agent fiction)](docs/muse.md) · [Using `spark` (single-chat fiction)](docs/spark.md) · [Using `press` (nonfiction)](docs/press.md)
 - **Setup & reference:** [Per-host install & compatibility](docs/install.md) · [What happens under the hood](docs/how-it-works.md) · [All agents & skills](docs/skills.md)
 - **Research & development:** [Research & craft sources](docs/research.md) · [Architecture](docs/architecture.md) · [Migration](docs/migration.md) · [Changelog](CHANGELOG.md) · [Development (AGENTS.md)](AGENTS.md) · [License (Apache 2.0)](LICENSE)

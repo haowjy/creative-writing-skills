@@ -1,15 +1,16 @@
 ← [Creative Writing Skills](../README.md)
 
-# Using `/press` (Nonfiction)
+# Using `press` (Nonfiction)
 
-`/press` is for articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces.
+The `press` agent is for articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, and research pieces.
 
 ## How to start
 
 - **Meridian CLI:** `meridian -a press`
-- **Claude Code:** `claude --agent creative-writing-skills:press` (or `/press` in a chat)
+- **Claude Code:** `claude --agent creative-writing-skills:press`
 - **Antigravity:** `agy --agent press`
-- **Claude.ai / Codex / Grok Build / OpenCode:** enable or invoke `/press` (or select the `press` agent)
+- **Grok Build / OpenCode:** select the `press` agent
+- **Skills-only hosts (Claude.ai web, Codex native plugin, or `npx skills` — or inside an existing chat):** invoke `/press` as a skill
 
 ## How a piece moves through `/press`
 

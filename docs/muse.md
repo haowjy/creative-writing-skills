@@ -1,15 +1,17 @@
 ← [Creative Writing Skills](../README.md)
 
-# Using `/muse` (Multi-Agent Fiction Studio)
+# Using `muse` (Multi-Agent Fiction Studio)
 
-`/muse` is for novels, web serials, and multi-chapter fiction on apps that can spawn specialist subagents (Meridian CLI, Meridian Flow, Claude Code, Grok Build, OpenCode, Antigravity, and unified Claude Desktop). It delegates drafting, research, blind reading, critique, and canon updates to separate sessions so each pass starts with a clean context.
+The `muse` agent is for novels, web serials, and multi-chapter fiction on apps that support agents and subagents (Meridian CLI, Meridian Flow, Claude Code, Grok Build, OpenCode, Antigravity, and unified Claude Desktop). It delegates drafting, research, blind reading, critique, and canon updates to separate sessions so each pass starts with a clean context.
 
 ## How to start
 
 - **Meridian CLI:** `meridian` (or `meridian -a muse`)
-- **Claude Code:** `claude --agent creative-writing-skills:muse` (or `/muse` in a chat)
+- **Claude Code:** `claude --agent creative-writing-skills:muse`
 - **Antigravity:** `agy --agent muse`
-- **Grok Build / OpenCode:** select the `muse` agent (or invoke `/muse`)
+- **Grok Build / OpenCode:** select the `muse` agent
+
+*(Already in a chat, or don't have agents installed? Invoke `/muse` as a skill instead. On skills-only hosts without subagents — Claude.ai web chat or Codex's native plugin — use [`spark`](spark.md) / `/spark`.)*
 
 Run `/project-setup` once in a new project so `AGENTS.md`, `kb/`, and your starter voice files are in place.
 
