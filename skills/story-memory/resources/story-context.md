@@ -219,35 +219,6 @@ For `web-researcher` loading `/creative-research` (and `/research-web`):
 - **Mining past sessions:** the prior run where your runtime can carry it, or
   the saved notes and transcripts, plus the kb paths where findings belong
 
-## Habits to Brief Around
-
-Where you choose the agent's model, put the lines for that model in the brief:
-
-- **Writers**
-  - `neon`: give it the voice guide and two finished chapters to read first.
-  - `astra`: forbid runs of one-line paragraphs, stock character names, and softened dark stakes.
-  - `carbon`: steer closely; it turns a beat list into a shopping list.
-  - `glm`: guard against purple prose, weak dialogue tags, and a drift toward the positive.
-  - `kimi`: watch for drifting from instructions and closing on epigrams.
-  - `grok`: watch for sparse dialogue and purple prose.
-  - `fable`: watch for repeated "not X; it was Y" sentences.
-  - `glm-flash`: runs long and may sidestep explicit scenes.
-- **Critics:** check outside facts from `carbon` and `glm` yourself. `grok` gives up valid
-  notes when argued with.
-- **Reader-sim:** `fable` can drift from reading into critique.
-- **Character-sim**
-  - `kimi`: forbid scripting the other speaker's moves.
-  - `sol`: may treat fictional grief as a real crisis.
-  - `deepseek`: long scenes can drift into report-like wording.
-  - `glm-flash`: runs long, and breaks character under out-of-character pressure.
-- **Brainstormers**
-  - `astra`: may soften a dark premise into a family rescue or a cozy setting.
-  - `fable`: pulls toward a folk-tale tone.
-  - `glm`: watch for endings built on an inherited object.
-
-`opus` and `fable` may refuse dark or explicit material, and `neon` can near content limits.
-When one does, run the pass on another model.
-
 ## Between Passes
 
 For a cold redraft, give the normal writer brief (§ Writers), plus what the
