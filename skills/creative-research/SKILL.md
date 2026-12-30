@@ -6,7 +6,6 @@ description: >
   history, legends, trades, and behavior behind it, and how other stories
   handled it and readers took it.
 model-invocable: false
-user-invocable: false
 skills:
   load: [research-web]
   available: [story-memory, md-validation]
