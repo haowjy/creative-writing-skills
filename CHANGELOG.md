@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `critic` defaults back to `opus` (`opus` → `astra` → `neon`), and speculative per-model `when:` notes and `Habits to Brief Around` quirks are removed until real runs establish model rankings. ([#44](https://github.com/haowjy/creative-writing-skills/pull/44))
+- trimmed over-prescribed post-deletion guardrails, duplicated POV-isolation rules, and repeated layout/outlining instructions across `iceberg-theory`, `story-memory`, `story-workflow`, `story-planning`, and `story-review`. ([#44](https://github.com/haowjy/creative-writing-skills/pull/44))
+
 ## [0.21.3] - 2026-12-30
 
 ### Changed
