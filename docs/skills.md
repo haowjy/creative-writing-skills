@@ -50,6 +50,8 @@ Start from the three front-door skills (**`/muse`**, **`/spark`**, **`/press`**)
 | **character-sim** | Runs a POV-scoped character conversation or post-draft voice/agency check (spawns `character-sim`, or runs `/character-sim-skill` directly in a fresh POV-safe chat on skills-only hosts) |
 | **cold-reader** | Runs a cold read on durable text (docs, READMEs, KB pages, PR bodies, prompts) with a fresh reader who wasn't part of the work |
 | **writing-loop** | Runs draft → blind read → critique → repair in a separate draft on any writing artifact, stopping when the remaining decisions are about taste, voice, or direction |
+| **spine-rethink** | Rebuilds a flat or heavily patched premise, arc, or chapter from the ground up: audits the whole draft with a fresh `critic` and blind `reader-sim`, separates what the author wants to keep from inherited fixes, and proposes 2–3 different foundations |
+| **creative-research** | Grounding and inspiration research: checks prior notes first, mines real-world history, primary sources, domain mechanics, and comparable works, synthesizes what to borrow or avoid, and saves research separately from story canon |
 
 ### Internal craft, workflow & worker skills (loaded automatically)
 
@@ -65,8 +67,6 @@ These skills set `user-invocable: false` (hidden from the `/` menu on Claude Cod
 | **story-planning** | Direction, brainstorming, outlining, and story architecture before drafting |
 | **worldbuilding** | World design, cultural/socioeconomic defaults, how much lore to explain on the page, who-knows-what boundaries, consequence tests, and offstage faction moves |
 | **story-review** | Review method: editorial review, developmental/line/copy/proof edit levels, focused craft critique, continuity, baseline metrics, and reader-signal synthesis |
-| **spine-rethink** | Rebuilds a flat or heavily patched premise, arc, or chapter from the ground up: audits the whole draft with a fresh `critic` and blind `reader-sim`, separates what the author wants to keep from inherited fixes, and proposes 2–3 different foundations |
-| **creative-research** | Grounding and inspiration research: checks prior notes first, mines real-world history, primary sources, domain mechanics, and comparable works, synthesizes what to borrow or avoid, and saves research separately from story canon |
 | **reader-sim-skill** | Blind first-time reader worker method (loaded by `reader-sim` and by `/reader-sim` in fresh skills-only chats) |
 | **character-sim-skill** | POV-scoped voice/agency worker method (loaded by `character-sim` and by `/character-sim` in fresh skills-only chats) |
 | **shared-dao** | Shared vocabulary (one canonical name per concept): canonical story terms, aliases, and ambiguity resolution |

@@ -51,6 +51,8 @@ The three lead agents work on their own. Call any of these writer commands direc
 | **`/critic`** | Spawns an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Spawn `/critic` on chapter 4"* |
 | **`/cold-reader`** | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
 | **`/writing-loop`** | Runs draft → blind read → critique → repair in a separate draft, stopping when only taste or direction calls remain | *"Run `/writing-loop` on chapter 5"* |
+| **`/spine-rethink`** | Tears down a flat or heavily patched premise, arc, or chapter and proposes 2–3 different foundations | *"Run `/spine-rethink` on chapter 5 — it still feels flat"* |
+| **`/creative-research`** | Researches real-world history, trades, mechanics, and comparable works, saving grounded notes separate from canon | *"Run `/creative-research` on how medieval river tolls worked"* |
 | **`/ai-checker`** | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |
 | **`/atlas`** | Generates a browsable HTML map or walkthrough of your cast, factions, timelines, concepts, or research sources | *"Build an atlas of chapters 1–6 (or of this research topic)"* |
 | **`/brainstorm`** | Opens an unclear premise, angle, or stuck problem and diverges into grounded options before committing | *"Run `/brainstorm` on three angles for this opening"* |
