@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Added
+
+- copy-paste `mars.toml` presets in `README.md` and `docs/install.md` for lower-cost (`sonnet`, `helium`, `sol`, `hy4-flash`) and free-tier (OpenCode/Pi `-free`) model setups. ([#42](https://github.com/haowjy/creative-writing-skills/pull/42))
+
+### Changed
+
+- inline comments, outlines, and margin comments now state the real reason — future twists and out-of-POV secrets included — instead of leaving `"keep this wording"` stubs and separate per-chapter secret notes. ([#41](https://github.com/haowjy/creative-writing-skills/pull/41))
+- POV-limited `writer` revisions on chapters with spoiler-bearing comments now use `prose` clean reads and POV-safe briefs (adding no duplicate inline comments), with the lead updating affected inline comments afterward. ([#41](https://github.com/haowjy/creative-writing-skills/pull/41))
+- chapters now stay to their outline (plus one working note only when diagrams, setup/payoff lists, blocking maps, or dropped takes need one) and arc-level catch-up summaries instead of spawning four `.context/` files per chapter. ([#41](https://github.com/haowjy/creative-writing-skills/pull/41))
+- `critic` now defaults to `astra` (with `opus` and `neon` as backups) and `muse` adds `astra` as its third backup, rotating `muse` (`opus`), `writer` (`neon`), and `critic` (`astra`) across three model families. ([#42](https://github.com/haowjy/creative-writing-skills/pull/42))
+
+### Fixed
+
+- inline comments now check claims against the page as it stands, separate author-stated intent from inferred readings, and name **inline comments** vs. **margin comments** explicitly. ([#41](https://github.com/haowjy/creative-writing-skills/pull/41))
+
 ## [0.21.1] - 2026-12-30
 
 ### Added
