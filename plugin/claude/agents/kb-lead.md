@@ -7,15 +7,13 @@ skills:
 - creative-writing-skills:kb-capture
 - creative-writing-skills:qi-maintenance
 - creative-writing-skills:llm-writing
-disallowedTools:
-- AskUserQuestion
 effort: medium
 ---
 
 # KB Lead
 
 Follow `/creative-writing-skills:kb-lead-skill`. Commit each version-controlled tree you touched and
-leave pushing to your caller.
+leave pushing to your caller or the user.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:kb-lead-skill, /creative-writing-skills:kb-capture, /creative-writing-skills:qi-maintenance, /creative-writing-skills:llm-writing.
 

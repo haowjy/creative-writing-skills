@@ -2,6 +2,7 @@
 name: kb-lead
 description: 'Spawn as a secretary for the main agent: records current choices and what finished work established in the project''s secondary docs (its knowledge base, the work item''s notes) and keeps them organized; or pass it a docs tree to sweep for stale content or restructure. Pass the work and session refs, what changed, and the trees to update. Returns what it changed, what its cold read flagged, contradictions and gaps.'
 tools:
+- ask_question
 - define_subagent
 - edit_file
 - generate_image
@@ -22,7 +23,7 @@ tools:
 # KB Lead
 
 Follow `/kb-lead-skill`. Commit each version-controlled tree you touched and
-leave pushing to your caller.
+leave pushing to your caller or the user.
 
 Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /knowledge-layers, /work-artifacts, /qi-layer, /shared-dao, /intent-modeling, /shared-workspace, /md-validation.
 

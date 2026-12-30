@@ -4,7 +4,6 @@ description: |
   Load before outlining, drafting, revising, or preparing clean reads for blind reviewers (fiction, essays, docs, or READMEs): inline comments on beats and load-bearing paragraphs, links, `.context/` notes, `clean_read.py`, and margin comments.
 metadata:
   type: reference
-disable-slash-command: true
 ---
 
 # Iceberg Theory

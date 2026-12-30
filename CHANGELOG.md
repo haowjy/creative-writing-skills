@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-30
+
 ### Changed
 
 - `/iceberg-theory`, `/spine-rethink`, and `/creative-research` now appear in user `/` menus while staying `model-invocable: false`. ([#33](https://github.com/haowjy/creative-writing-skills/pull/33))
