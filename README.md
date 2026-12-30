@@ -42,23 +42,23 @@ The three lead agents work on their own. Call any of these writer commands direc
 
 | Command | What it does | Try saying |
 |---|---|---|
-| **`/project-setup`** | One-time guided setup: interviews you, reads samples, and creates `AGENTS.md`, `kb/`, and starter style files | *"Run `/project-setup` for this folder"* |
-| **`/style-creator`** | Extracts narrator voice guides, character voice sheets, and an editorial style sheet from your prose samples | *"Run `/style-creator` on chapters 1–2 and my edits"* |
-| **`/iceberg-theory`** | Adds beat-level inline comments and `.context/` notes, strips clean reads (`clean_read.py`), or manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* |
-| **`/llm-writing`** | Tightens docs, notes, READMEs, PR bodies, or prompts for a named reader and strips default LLM phrasing | *"Run `/llm-writing` on this design doc"* |
-| **`/reader-sim`** | Strips notes into a clean copy and spawns a blind first-time reader reaction, moment by moment, without craft advice | *"Spawn `/reader-sim` on chapter 4 as a serial reader"* |
-| **`/character-sim`** | Spawns a POV-scoped in-character simulation, or checks a draft for out-of-character moves and leaked secrets | *"Spawn `/character-sim` to simulate how [character] would react in [situation]"* |
-| **`/critic`** | Spawns an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Spawn `/critic` on chapter 4"* |
-| **`/cold-reader`** | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
-| **`/writing-loop`** | Runs draft → blind read → critique → repair in a separate draft, stopping when only taste or direction calls remain | *"Run `/writing-loop` on chapter 5"* |
-| **`/spine-rethink`** | Tears down a flat or heavily patched premise, arc, or chapter and proposes 2–3 different foundations | *"Run `/spine-rethink` on chapter 5 — it still feels flat"* |
-| **`/creative-research`** | Researches real-world history, trades, mechanics, and comparable works, saving grounded notes separate from canon | *"Run `/creative-research` on how medieval river tolls worked"* |
-| **`/ai-checker`** | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |
-| **`/atlas`** | Generates a browsable HTML map or walkthrough of your cast, factions, timelines, concepts, or research sources | *"Build an atlas of chapters 1–6 (or of this research topic)"* |
-| **`/brainstorm`** | Opens an unclear premise, angle, or stuck problem and diverges into grounded options before committing | *"Run `/brainstorm` on three angles for this opening"* |
-| **`/grill`** | Stress-tests a premise, outline, or argument one decision at a time with concrete recommendations | *"Run `/grill` on my essay outline before I draft"* |
-| **`/first-principles`** | Questions inherited framing, separates verified facts from assumptions, and resets a stalled piece | *"Run `/first-principles` on why this draft feels stuck"* |
-| **`/swarm`** | Fans out parallel passes across angles, models, or files and returns one synthesized report | *"Run `/swarm` to test three different openings in parallel"* |
+| [**`/project-setup`**](skills/project-setup/SKILL.md) | One-time guided setup: interviews you, reads samples, and creates `AGENTS.md`, `kb/`, and starter style files | *"Run `/project-setup` for this folder"* |
+| [**`/style-creator`**](skills/style-creator/SKILL.md) | Extracts narrator voice guides, character voice sheets, and an editorial style sheet from your prose samples | *"Run `/style-creator` on chapters 1–2 and my edits"* |
+| [**`/iceberg-theory`**](skills/iceberg-theory/SKILL.md) | Adds beat-level inline comments and `.context/` notes, strips clean reads (`clean_read.py`), or manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* |
+| [**`/llm-writing`**](plugin/claude/skills/llm-writing/SKILL.md) | Tightens docs, notes, READMEs, PR bodies, or prompts for a named reader and strips default LLM phrasing | *"Run `/llm-writing` on this design doc"* |
+| [**`/reader-sim`**](skills/reader-sim/SKILL.md) | Strips notes into a clean copy and spawns a blind first-time reader reaction, moment by moment, without craft advice | *"Spawn `/reader-sim` on chapter 4 as a serial reader"* |
+| [**`/character-sim`**](skills/character-sim/SKILL.md) | Spawns a POV-scoped in-character simulation, or checks a draft for out-of-character moves and leaked secrets | *"Spawn `/character-sim` to simulate how [character] would react in [situation]"* |
+| [**`/critic`**](skills/critic/SKILL.md) | Spawns an editorial and craft review across structure, character, voice, prose, continuity, and facts | *"Spawn `/critic` on chapter 4"* |
+| [**`/cold-reader`**](plugin/claude/skills/cold-reader/SKILL.md) | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
+| [**`/writing-loop`**](skills/writing-loop/SKILL.md) | Runs draft → blind read → critique → repair in a separate draft, stopping when only taste or direction calls remain | *"Run `/writing-loop` on chapter 5"* |
+| [**`/spine-rethink`**](skills/spine-rethink/SKILL.md) | Tears down a flat or heavily patched premise, arc, or chapter and proposes 2–3 different foundations | *"Run `/spine-rethink` on chapter 5 — it still feels flat"* |
+| [**`/creative-research`**](skills/creative-research/SKILL.md) | Researches real-world history, trades, mechanics, and comparable works, saving grounded notes separate from canon | *"Run `/creative-research` on how medieval river tolls worked"* |
+| [**`/ai-checker`**](plugin/claude/skills/ai-checker/SKILL.md) | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |
+| [**`/atlas`**](plugin/claude/skills/atlas/SKILL.md) | Generates a browsable HTML map or walkthrough of your cast, factions, timelines, concepts, or research sources | *"Build an atlas of chapters 1–6 (or of this research topic)"* |
+| [**`/brainstorm`**](plugin/claude/skills/brainstorm/SKILL.md) | Opens an unclear premise, angle, or stuck problem and diverges into grounded options before committing | *"Run `/brainstorm` on three angles for this opening"* |
+| [**`/grill`**](plugin/claude/skills/grill/SKILL.md) | Stress-tests a premise, outline, or argument one decision at a time with concrete recommendations | *"Run `/grill` on my essay outline before I draft"* |
+| [**`/first-principles`**](plugin/claude/skills/first-principles/SKILL.md) | Questions inherited framing, separates verified facts from assumptions, and resets a stalled piece | *"Run `/first-principles` on why this draft feels stuck"* |
+| [**`/swarm`**](plugin/claude/skills/swarm/SKILL.md) | Fans out parallel passes across angles, models, or files and returns one synthesized report | *"Run `/swarm` to test three different openings in parallel"* |
 
 See **[docs/skills.md](docs/skills.md)** for experimental skills (`/arc-loop`, `/scene-blocking`, `/screen-and-sound-craft`, `/media-production`) and the full agent and skill reference.
 
