@@ -3,9 +3,9 @@ name: critic
 description: "Spawn to review a draft, premise, outline, or beat sheet across structure, practicality, character, voice, prose, continuity, and facts (or narrow to one topic, edit level, or `/rethink` diagnosis). Pass the full artifact with inline comments intact, notes path, author intent, story notes, and research folder (`/story-memory`). Audits claims against research/web and intent vs. page; returns a short memo, notes file, and passage margin comments."
 mode: subagent
 models:
-  - opus
-  - {model: neon, when: "Continuity and literal sense, and dark scenes opus may refuse."}
-  - {model: astra, when: "Plot holes, timelines, mysteries and magic rules; high cost."}
+  - astra
+  - {model: opus, when: "Voice, prose craft, and cheaper editorial passes. May refuse dark scenes."}
+  - {model: neon, when: "Continuity, literal sense, and dark scenes."}
   - {model: carbon, no-fallback: true, when: "Reading a whole book at once."}
   - glm
   - deepseek
