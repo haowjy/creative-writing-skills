@@ -79,7 +79,7 @@ In addition to the craft skills above, the package bundles general-purpose skill
 - **`brainstorm`** — open an unclear creative space before committing.
 - **`grill`** — stress-test a chosen premise, outline, or direction one decision at a time.
 - **`swarm`** — fan out parallel passes across angles or files and return one report.
-- **`atlas`** — builds a clickable HTML map or visual walkthrough of your cast, faction relationships, timelines, or story arcs that opens in a browser.
+- **`atlas`** — builds a clickable HTML map or visual walkthrough of your cast, factions, timelines, concepts, or research sources that opens in a browser.
 - **`research-web`** — web research with saved source notes.
 - **`md-validation`** — checks Markdown links and Mermaid diagrams.
 

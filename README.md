@@ -52,7 +52,7 @@ The three lead agents work on their own. Call any of these writer commands direc
 | **`/cold-reader`** | Spawns a stranger who wasn't in the chat to check docs, READMEs, KB pages, PR bodies, or prompts | *"Spawn `/cold-reader` on README.md as a first-time developer"* |
 | **`/writing-loop`** | Runs draft → blind read → critique → repair in a separate draft, stopping when only taste or direction calls remain | *"Run `/writing-loop` on chapter 5"* |
 | **`/ai-checker`** | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |
-| **`/atlas`** | Generates a browsable HTML map of your cast, factions, timelines, or arcs | *"Build a story atlas of chapters 1–6"* |
+| **`/atlas`** | Generates a browsable HTML map or walkthrough of your cast, factions, timelines, concepts, or research sources | *"Build an atlas of chapters 1–6 (or of this research topic)"* |
 
 See **[docs/skills.md](docs/skills.md)** for bundled thinking helpers (`/brainstorm`, `/grill`, `/first-principles`, `/swarm`) and experimental skills (`/arc-loop`, `/scene-blocking`, `/screen-and-sound-craft`, `/media-production`).
 
