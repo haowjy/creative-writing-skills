@@ -59,13 +59,12 @@ Install [Meridian CLI](https://github.com/haowjy/meridian-cli) (0.45 or later; r
 ```bash
 uv tool install meridian-cli   # or: pipx install meridian-cli / pip install meridian-cli
 
-meridian init --add haowjy/creative-writing-skills --link claude
-# Link several tools if you want specialist passes to run across models:
-# meridian init --add haowjy/creative-writing-skills --link claude,codex
+# Link whichever tools you have installed (claude, codex, agy, opencode, pi):
+meridian init --add haowjy/creative-writing-skills --link claude,codex,agy,opencode,pi
 meridian
 ```
 
-*(Or use `meridian bootstrap --add haowjy/creative-writing-skills --link claude` to initialize, install, and start guided project setup in one command.)*
+*(Or use `meridian bootstrap --add haowjy/creative-writing-skills --link claude,codex,agy,opencode,pi` to initialize, install, and start guided project setup in one command.)*
 
 `meridian` starts `muse`, this package's default agent. Run `meridian -a spark` or `meridian -a press` to start those, or set a default with `meridian config set primary.agent muse`.
 
