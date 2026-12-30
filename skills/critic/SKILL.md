@@ -7,7 +7,7 @@ description: >
   pass on skills-only hosts.
 model-invocable: false
 skills:
-  available: [story-review, writing-principles, story-memory, reframe]
+  available: [story-review, writing-principles, story-memory, rethink]
 subagents: [critic]
 metadata:
   type: mode-shift
@@ -17,7 +17,7 @@ metadata:
 
 Diagnose a draft, premise, outline, or beat sheet across structure, character,
 voice, prose, continuity, and facts (or narrow to one topic, edit level, or
-`/reframe` diagnosis).
+`/rethink` diagnosis).
 
 1. **Pass the full context (`/story-memory` `resources/story-context.md`):**
    the full artifact with inline comments intact, notes output path, author

@@ -41,4 +41,4 @@ You steer direction in the main chat and approve major stages (outline → draft
 
 ## Commands to call directly in `muse`
 
-Most passes run automatically; call `/style-creator`, [`/writing-loop`](writing-loop.md), `/reader-sim`, `/character-sim`, `/critic`, [`/iceberg-theory`](iceberg-theory.md), `/reframe`, `/creative-research`, or `/atlas` whenever you want one on demand (see the [commands table](../README.md#commands-you-invoke) or [docs/skills.md](skills.md)). For multi-chapter rough drafting after you approve a first chapter for voice, try [`/arc-loop`](../skills/arc-loop/SKILL.md) *(experimental)*.
+Most passes run automatically; call `/style-creator`, [`/writing-loop`](writing-loop.md), `/reader-sim`, `/character-sim`, `/critic`, [`/iceberg-theory`](iceberg-theory.md), `/rethink`, `/creative-research`, or `/atlas` whenever you want one on demand (see the [commands table](../README.md#commands-you-invoke) or [docs/skills.md](skills.md)). For multi-chapter rough drafting after you approve a first chapter for voice, try [`/arc-loop`](../skills/arc-loop/SKILL.md) *(experimental)*.
