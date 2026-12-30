@@ -54,7 +54,7 @@ Start from the three lead agents (**`muse`**, **`spark`**, **`press`**) or their
 | [**character-sim**](../skills/character-sim/SKILL.md) | Runs a POV-scoped character conversation or post-draft voice/agency check (spawns `character-sim`, or runs `/character-sim-skill` directly in a fresh POV-safe chat on skills-only hosts) |
 | [**cold-reader**](../plugin/claude/skills/cold-reader/SKILL.md) | Runs a cold read on durable text (docs, READMEs, KB pages, PR bodies, prompts) with a fresh reader who wasn't part of the work |
 | [**writing-loop**](../skills/writing-loop/SKILL.md) | Runs draft → blind read → critique → repair in a separate draft on any writing artifact, stopping when the remaining decisions are about taste, voice, or direction ([Guide](writing-loop.md)) |
-| [**spine-rethink**](../skills/spine-rethink/SKILL.md) | Rethinks a flat or heavily patched beat, chapter, arc, or whole plot premise: reads the story with a fresh `critic` and blind `reader-sim`, separates the heart of the story from accidental plot choices, and offers 2–3 genuinely different directions |
+| [**reframe**](../skills/reframe/SKILL.md) | Rethinks a flat or heavily patched beat, section, chapter, arc, or whole premise/angle (fiction or nonfiction): reads the piece with fresh eyes (`critic` + blind reader), keeps what matters most, and offers 2–3 genuinely different directions |
 | [**creative-research**](../skills/creative-research/SKILL.md) | Grounding and inspiration research: checks prior notes first, mines real-world history, primary sources, domain mechanics, and comparable works, synthesizes what to borrow or avoid, and saves research separately from story canon |
 
 ### Internal craft, workflow & worker skills (loaded automatically)

@@ -50,7 +50,7 @@ Tell the author what you think is actually wrong and propose one of these:
 
 - **Scrap, don't patch:** when an objection breaks one premise, propose dropping
   that assumption and re-deriving from the real constraint (`/brainstorm`). When
-  patches and excuses have piled up across the foundation, load `/spine-rethink`
+  patches and excuses have piled up underneath a chapter or plot, load `/reframe`
   instead.
 - **Step up one level:** revisit the scene's premise, whose POV it's in, where
   it starts or ends, or whether to cut or merge it before editing another line.

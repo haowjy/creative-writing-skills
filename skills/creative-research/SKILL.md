@@ -47,8 +47,7 @@ attached research Spaces or libraries named in `AGENTS.md`.
 ## 2. Scope Territories and Run
 
 Split broad grounding or inspiration questions into concrete, non-overlapping
-territories — never generic encyclopedia sweeps. Two complementary lenses
-usually pay off most:
+territories. Two complementary lenses usually pay off most:
 
 1. **Real world, primary sources, and legends:** dated historical events and
    lived human cases; primary records (diaries, letters, court proceedings,
@@ -86,9 +85,8 @@ the research folder has one.
 ## 3. Synthesize for Story Decisions
 
 Rank finds **best first** for what each does to the story's emotional or
-structural engine — never dump encyclopedic summaries. Cite every find with its
-`/research-web` source label (or full citation and verification status where
-`/research-web` is not loaded):
+structural engine. Cite every find with its `/research-web` source label (or
+full citation and verification status where `/research-web` is not loaded):
 
 - **For an inspiration find:** state the concrete fact, scene, or small detail
   (dates, people, mechanics, or verbatim lines), **What it does to a reader**

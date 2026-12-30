@@ -13,12 +13,12 @@ metadata:
 
 # Draft Separately
 
-Unapproved proposals belong apart from settled pages so the author can compare,
-reject, or apply them cleanly without untangling them from finished work (or
-cleaning up stray note edits). Changes the author already decided on go
-straight in so nothing has to be approved twice. So work full of your own
-choices happens in a **draft**: a separate version of the pages it changes. The
-real pages stay as they are until the author says yes.
+Unapproved proposals belong apart from settled pages, so the author can compare,
+reject, or apply them cleanly without untangling them from finished work or
+cleaning up stray note edits. Work full of your own choices therefore happens in
+a **draft**: a separate version of the pages it changes. The real pages stay as
+they are until the author says yes. Changes the author already decided on go
+straight in, so nothing has to be approved twice.
 
 - **In a draft:** new chapters and pieces, rewrites, competing takes, loops,
   arcs, plans for what comes later, and notes pages built on your ideas.

@@ -9,7 +9,7 @@ model-invocable: false
 user-invocable: false
 skills:
   load: [writing-principles]
-  available: [creative-writing-craft, iceberg-theory, shared-dao, research-web, ai-checker, style-creator, story-memory, worldbuilding, spine-rethink]
+  available: [creative-writing-craft, iceberg-theory, shared-dao, research-web, ai-checker, style-creator, story-memory, worldbuilding, reframe]
 metadata:
   type: mode-shift
 ---
