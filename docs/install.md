@@ -101,7 +101,7 @@ models = ["sol", "sonnet", "helium", "deepseek", "..."]
 models = ["sol", "sonnet", "helium", "hy4-flash", "..."]
 
 [agents.character-sim]
-models = ["sonnet", "helium", "deepseek", "sol", "..."]
+models = ["sonnet", "helium", "deepseek", "terra", "..."]
 ```
 
 To run on free-tier models (for example through OpenCode or Pi), run `mars models list --all` (or `meridian mars models list --all`) to check the current `-free` model IDs your harness offers — free lineups rotate — and put those IDs first:
