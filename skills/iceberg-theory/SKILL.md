@@ -14,8 +14,9 @@ metadata:
 
 What the writer knows and deliberately leaves off the page gives the page its
 weight. That knowledge vanishes when the chat ends: the next session sees only
-the surface text, so it spells out subtext, resolves intentional ambiguity, or
-cuts quiet setup as filler.
+the surface text, so it spells out subtext, resolves intentional ambiguity,
+cuts quiet setup as filler, or pads back in background or side-cases you cut to
+stay on point.
 
 Keep that layer in the document as **HTML comments (`<!-- ... -->`)**, backed
 by relative links and `.context/` notes. A comment stays beside its beat
@@ -48,9 +49,10 @@ reader sees; HTML comments (`<!-- ... -->`) hold what sits underneath:
   notes or sources.
 - **Drafts — above each beat or section:** why the beat is shaped this way —
   what job it does (plot, voice, rest, tempo, company, texture, or planting —
-  never *"this shows his grief"*), anything it deliberately leaves unexplained
-  or ambiguous and why, so a later pass doesn't spell it out, and links to the
-  outline beat, KB pages, or notes it draws on. A run of short dialogue or
+  never *"this shows his grief"*), anything it deliberately leaves out,
+  unexplained, or ambiguous and why (so a later pass doesn't spell it out or
+  pad back in cut background), and links to the outline beat, KB pages, saved
+  source notes, or working notes it draws on. A run of short dialogue or
   action lines is one beat. If you can't name a job for a beat you wrote, cut
   or merge it; if outside your brief, report it.
 - **Drafts — above individual paragraphs only when load-bearing:** add a comment

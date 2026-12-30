@@ -2,7 +2,7 @@
 
 # Iceberg Theory (Inline Notes, `.context/`, and Clean Reads)
 
-When you write with AI, everything you know about a scene — why a beat is shaped this way, what you deliberately left off the page and why, and which canon pages it leans on — disappears as soon as the chat ends. Without that invisible layer, the next session spells out unspoken subtext, resolves intentional ambiguity, or cuts quiet setup as filler. [`/iceberg-theory`](../skills/iceberg-theory/SKILL.md) stores that backstage layer inside the document as standard **HTML comments (`<!-- ... -->`)**, so it travels beside each beat across sessions and edits without sidecar drift, stays invisible in rendered Markdown, and strips cleanly for blind reads and publishing.
+When you write with AI, everything you know about a scene — why a beat is shaped this way, what you deliberately left off the page and why, and which canon pages it leans on — disappears as soon as the chat ends. Without that invisible layer, the next session spells out unspoken subtext, resolves intentional ambiguity, cuts quiet setup as filler, or pads back in background or side-cases you cut to stay on point. [`/iceberg-theory`](../skills/iceberg-theory/SKILL.md) stores that backstage layer inside the document as standard **HTML comments (`<!-- ... -->`)**, so it travels beside each beat across sessions and edits without sidecar drift, stays invisible in rendered Markdown, and strips cleanly for blind reads and publishing.
 
 *(Loaded automatically by [`muse`](muse.md) (multi-agent fiction), [`spark`](spark.md) (single-chat fiction), and [`press`](press.md) (nonfiction), or invoke `/iceberg-theory` directly whenever you want to annotate a draft, prep a clean read, or manage margin comments. Haven't installed the package yet? See the [Install guide](install.md).)*
 
@@ -11,7 +11,7 @@ When you write with AI, everything you know about a scene — why a beat is shap
 1. **Surface prose** holds only what the reader sees (plus optional first-mention relative links to your `kb/` knowledge-base pages for characters, places, or concepts; `kb/` is created by [`/project-setup`](../skills/project-setup/SKILL.md)).
 2. **Inline HTML comments (`<!-- ... -->`)** sit directly above the chapter, each beat, and any load-bearing paragraph:
    - **Chapter header:** what the chapter is for and any chapter-wide restraint, linked to its `.context/` outline, style guide, and sources.
-   - **Beat comment:** why the beat is shaped this way (tempo, texture, planting, turn), anything it deliberately leaves unexplained or ambiguous and why, and its outline/KB links — if you can't name a job for a beat, cut or merge it.
+   - **Beat comment:** why the beat is shaped this way (tempo, texture, planting, turn), anything it deliberately leaves out, unexplained, or ambiguous and why, and its outline, KB, or source-note links — if you can't name a job for a beat, cut or merge it.
    - **Paragraph comment (only when load-bearing):** guards an omission or ambiguity the beat comment doesn't cover, fragile wording, non-obvious setups/payoffs, or canon facts a later edit might break.
 3. **`.context/` notes** beside the chapter hold pre-drafting outlines, beat plans, and separate **secret notes** for future twists (when explaining an omission would spoil a future twist or something the POV character can't know, put it in a `.context/` secret note only — never in chapter comments or POV-limited outlines where a drafting `writer` subagent would see it).
 
