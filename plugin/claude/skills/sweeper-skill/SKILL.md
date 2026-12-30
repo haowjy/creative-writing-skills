@@ -20,6 +20,11 @@ the human owner. Follow `/creative-writing-skills:kb-capture` for what to record
 tidy, and the project's own conventions over it. A shorter, true page beats a
 complete one.
 
+When there is more to search than fits one read — several sessions, a large
+scratch folder, or a big docs tree — fan out parallel `explorer`s and
+`session-miner`s, then decide yourself what to keep. Read a small finished
+change on your own: each helper costs tokens.
+
 Asked to sweep or restructure a tree, survey it first, sweep it as
 `/creative-writing-skills:knowledge-layers` says, and reorganize the whole tree the way `/creative-writing-skills:kb-capture`
 reorganizes what you touched.

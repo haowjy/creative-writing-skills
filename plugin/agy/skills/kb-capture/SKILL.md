@@ -25,9 +25,9 @@ stays in the work directory until someone chooses it.
 
 Start from what you were given: the brief's work and session refs, what the
 work changed, the docs it already updated, and any decisions, research notes,
-or saved primary `sources/` its work directory holds. Mine sessions with
-`session-miner` for what those leave out, such as a decision's reason or where
-an agent was corrected or redid work.
+or saved primary `sources/` its work directory holds. Mine the sessions (with
+`session-miner` when there are several or long ones) for what those leave out,
+such as a decision's reason or where an agent was corrected or redid work.
 
 Check the docs kept beside what the work changed (`/qi-maintenance`'s gap
 test). Fix a gap when you're sure what's right; when you aren't, report it to
@@ -98,10 +98,13 @@ file directly.
 When capturing for a work item, tidy its work directory per `/work-artifacts`
 so it says where the work stands and why for a cold reader, and leave the item
 open or closed as you found it. After filing its research and `sources/`,
-delete superseded scratch, probe dumps, raw traces, and media already uploaded
+delete superseded notes, probe dumps, raw traces, and media already uploaded
 or replaced. First record any finding only that file holds. Keep files that a
 running agent, an open PR, or a remaining note still uses, and any you can't
-place; list those in your report. Delete nothing outside the work directory
+place; list those in your report. When the work is finished or its PR is ready, check the scratch folders its
+agents used too (named in the brief or their reports) and save anything worth
+keeping where `/work-artifacts` says it belongs; report which you checked, or
+that you couldn't find any. Delete nothing outside the work directory
 except stale docs. Never delete source code, build directories, dev stacks,
 clones, or worktrees, wherever they are; report orphaned ones.
 

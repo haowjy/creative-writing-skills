@@ -8,13 +8,13 @@
       "commit": "dedb541a55186404e08db0b804c60748106b164a"
     },
     "creative-writing-skills": {
-      "version": "0.21.2",
+      "version": "0.21.3",
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
-      "version": "0.36.0",
+      "version": "0.36.1",
       "repository": "https://github.com/haowjy/meridian-base",
-      "commit": "7dfb4ab9a94fbbdb00e86f2e1d4f0d3ff367b251"
+      "commit": "2526327de385c10031a025329496d07a01ba0753"
     }
   },
   "items": {

@@ -23,7 +23,7 @@ Knowledge lives next to what it describes. Load `/qi-layer` before writing
 |---|---|---|
 | Beside what it describes (`AGENTS.md`, `.context/`) | Knowledge about this directory and what's in it (code, chapters, docs), and its deferred work where the project keeps it | An agent about to work in the directory |
 | KB | Why the project is the way it is, where no one directory owns the reason; domain concepts; facts about the outside world | A future agent or the owner, without this work's context |
-| Work directory | This work item's state: what's in progress, its decisions and their reasons, open questions, scratch | Agents on this work item |
+| Work directory | This work item's state: what's in progress, its decisions and their reasons, open questions | Agents on this work item |
 
 "KB" here means the project's lasting, topic-organized record of why it is the
 way it is, whatever the project calls it: a wiki, a notes vault, a story

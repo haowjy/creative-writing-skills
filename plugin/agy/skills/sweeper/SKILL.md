@@ -11,8 +11,9 @@ metadata:
 Delegate project-memory capture, research filing, work-directory tidying, or a
 docs-tree sweep to `sweeper`.
 
-1. **Pass what it needs:** the work and session refs, what changed or was
-   settled, and the exact KB, research, or docs trees to update or sweep.
+1. **Pass what it needs:** the work and session refs, any scratch folders the
+   work used, what changed or was settled, and the exact KB, research, or docs
+   trees to update or sweep.
 2. **Spawn `sweeper` (default):** on a host with subagents, spawn `sweeper`
    with that brief, then review its report (changes, cold-read findings,
    contradictions, and gaps) and handle any push it leaves to you. If the user

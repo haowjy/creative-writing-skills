@@ -24,8 +24,16 @@ things stand, not how they got there. Commit where it is version-controlled. Edi
 in the task directory, not the work directory.
 
 This work item's artifacts go in the work directory; project-wide reference
-goes in the knowledge base. Keep raw files (traces, HARs, dumps, build output)
-out of the work directory: record the excerpt that carries the finding.
+goes in the knowledge base. Throwaway files (probe runtimes, temporary clones,
+logs, dumps, builds) never go in the work directory: put them in the scratch
+folder your runtime names, or a temp folder where it names none.
+
+Temp gets cleared, so give anything worth keeping a proper home as soon as it
+exists: a finding, with the excerpt that carries it, in the work directory's
+notes; a reusable script beside the code or docs it serves, or in the work
+directory until it has a home; research in the project's research tree or KB;
+large data that is costly to make again in durable storage outside git, with
+its path in the notes.
 
 The agent that started a work item owns its state; leave it alone unless
 your role or brief is to capture or tidy it.
@@ -52,7 +60,7 @@ its reason, so reviewers check the work against the plan as it stands.
 Follow the project's own conventions for how work items are organized. Leave
 the work directory saying where the work stands and why: update what changed,
 delete what is stale or the work moved past, and move what a finished item
-should keep (reasons and references worth rereading, not scratch or status) to
+should keep (reasons and references worth rereading, not status) to
 the archive if the project keeps one. Write each artifact for a reader who was
 in none of the sessions: no terms coined there, no IDs or labels minted during
 the work, no "as discussed". List every change you make to someone else's
