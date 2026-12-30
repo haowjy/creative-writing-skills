@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- five dedicated guides (`docs/muse.md`, `docs/spark.md`, `docs/press.md`, `docs/iceberg-theory.md`, `docs/writing-loop.md`), Mars CLI zero-install section in `docs/install.md`, and linked agent/skill entries in `docs/skills.md`. ([#32](https://github.com/haowjy/creative-writing-skills/pull/32))
+
+### Changed
+
+- sharpen `README.md` around primary-source structural failure modes, the three lead agents (`muse`, `spark`, `press`), upfront linked commands, and verified zero-install Mars CLI (`npx -y @meridian-flow/mars-agents` / `uvx --from mars-agents mars`). ([#32](https://github.com/haowjy/creative-writing-skills/pull/32))
+- updated `kb-lead` references, package agent overrides, and `claude-no-scripts` edition rules to `sweeper` (bumping `meridian-base` to `>=0.36.0, <0.37.0`). ([#34](https://github.com/haowjy/creative-writing-skills/pull/34))
+- The plugin bundles [meridian-base 0.36.0](https://github.com/haowjy/meridian-base/blob/v0.36.0/CHANGELOG.md), up from 0.35.31.
+
 ## [0.19.1] - 2026-12-30
 
 ### Changed
