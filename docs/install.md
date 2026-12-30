@@ -40,13 +40,13 @@ Run from your project folder (replace `claude` with `claude,codex`, `grok`, `ope
 
 ```bash
 # Node (npx)
-npx -y @meridian-flow/mars-agents init --link claude
-npx -y @meridian-flow/mars-agents add haowjy/creative-writing-skills
+npx -y @meridian-flow/mars-agents@latest add haowjy/creative-writing-skills --link claude
 
 # Python (uv)
-uvx --from mars-agents mars init --link claude
-uvx --from mars-agents mars add haowjy/creative-writing-skills
+uvx --from mars-agents@latest mars add haowjy/creative-writing-skills --link claude
 ```
+
+To use another tool in the same project later, run the command again with its name, such as `--link codex`. The tools you already linked stay, and the package updates to its newest version.
 
 **Other Agent Skills-compatible tools (skills only):** if your tool isn't listed above, install all 56 compiled skills (no specialist agents; best paired with `/spark` or `/press`) via the [Skills CLI](https://skills.sh):
 
@@ -179,14 +179,13 @@ Install through Mars CLI or Meridian CLI above with `pi` among the linked tools:
 
 ```bash
 # Mars CLI (npx shown; uvx works as in the Mars CLI section)
-npx -y @meridian-flow/mars-agents init --link pi
-npx -y @meridian-flow/mars-agents add haowjy/creative-writing-skills
+npx -y @meridian-flow/mars-agents@latest add haowjy/creative-writing-skills --link pi
 
 # Meridian CLI
 meridian init --add haowjy/creative-writing-skills --link pi
 ```
 
-Installing this repository with Pi's own `pi install git:...` is not supported yet: Pi would load the 26 source skills instead of the 56 built ones.
+Don't install this repository with Pi's own `pi install git:...`: Pi would load the 26 source skills instead of the 56 built ones.
 
 **Plain Pi runs the skills only.** Pi has no specialist agents of its own, so `muse` runs without isolated subagents there: `/skill:spark` (single-chat fiction) or `/skill:press` fits best. Use Meridian CLI to run `muse` with its specialist agents on Pi.
 
@@ -200,8 +199,7 @@ To write in your [Meridian Flow](https://www.meridian-flow.com/) Spaces from Cla
 
 ```bash
 # Mars CLI (npx shown; uvx works as in the Mars CLI section)
-npx -y @meridian-flow/mars-agents init --link claude,codex
-npx -y @meridian-flow/mars-agents add haowjy/creative-writing-skills haowjy/meridian-flow-plugin
+npx -y @meridian-flow/mars-agents@latest add haowjy/creative-writing-skills haowjy/meridian-flow-plugin --link claude,codex
 
 # Meridian CLI
 meridian init --add haowjy/creative-writing-skills --add haowjy/meridian-flow-plugin --link claude,codex

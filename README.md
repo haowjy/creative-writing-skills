@@ -99,12 +99,10 @@ Pick the path that matches your tool:
 
 ```bash
 # Node (npx)
-npx -y @meridian-flow/mars-agents init --link claude
-npx -y @meridian-flow/mars-agents add haowjy/creative-writing-skills
+npx -y @meridian-flow/mars-agents@latest add haowjy/creative-writing-skills --link claude
 
 # Python (uv)
-uvx --from mars-agents mars init --link claude
-uvx --from mars-agents mars add haowjy/creative-writing-skills
+uvx --from mars-agents@latest mars add haowjy/creative-writing-skills --link claude
 ```
 
 *(Using another Agent Skills-compatible tool? Install all 56 skills — skills only, no specialist agents; best with `/spark` or `/press` — via `npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugin/claude`.)*
