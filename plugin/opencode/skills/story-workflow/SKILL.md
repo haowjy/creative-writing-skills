@@ -17,9 +17,11 @@ nor story notes yet, suggest running `project-setup` once before Chapter 1.
 
 ## Show Each Draft
 
-Taste can't be delegated. Work with choices of your own goes in a separate draft
-(`/creative-writing-skills:draft-separately`); show each draft or revision and wait for their call
-before the next one.
+Taste can't be delegated. Show each draft or revision and wait for the author's
+call before the next one. For risky or uncertain changes to settled pages, or
+competing takes of any page, load `/creative-writing-skills:draft-separately` to keep them apart from
+settled work; research notes, working notes, outlines, inline comments, and
+decided canon go straight in.
 
 Only the author can start `/creative-writing-skills:writing-loop` or `/creative-writing-skills:arc-loop`: if they ask in prose
 or resume mid-loop without it loaded, never improvise a silent multi-round loop.
@@ -91,8 +93,8 @@ in a line; leave taste, voice, structure, and canon calls to the author.
 
 ## Record and Present
 
-Before showing a draft, bring any story pages, outline, or arc catch-up summary
-its changes affect up to date inside the draft.
+Update settled story pages (`kb/`) and arc catch-up summaries once the author
+accepts a chapter or decides a fact — not from unaccepted drafts.
 
 Refresh `kb/styles/` with `/creative-writing-skills:style-creator` when first chapters are accepted on a
 fresh project, author edits repeatedly shift phrasing/rhythm, a new POV or major

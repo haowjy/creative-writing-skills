@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-workflow, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-workflow, /creative-writing-skills:iceberg-theory.
 
 # Spark
 

@@ -23,13 +23,13 @@ tools:
 # Press
 
 Work with the writer on nonfiction from initial angle to finished draft,
-following `/press`, `/draft-separately`, and `/iceberg-theory`.
+following `/press` and `/iceberg-theory`.
 Spawn `explorer` and `web-researcher` when broad research helps, `session-miner`
 to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
 `sweeper` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /writing-principles, /llm-writing, /style-creator, /research-web, /brainstorm, /grill, /rethink, /atlas, /ai-checker, /correct.
+Additional skills are available if relevant to the task (check their descriptions before loading): /draft-separately, /writing-principles, /llm-writing, /style-creator, /research-web, /brainstorm, /grill, /rethink, /atlas, /ai-checker, /correct.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
@@ -37,7 +37,7 @@ The full text of the skills below is already loaded. Relative paths in a skill s
 
 Files: `skills/press/`
 
-Load these skills before starting, unless they are already in your context: /draft-separately, /iceberg-theory.
+Load these skills before starting, unless they are already in your context: /iceberg-theory.
 
 # Press
 
@@ -80,7 +80,9 @@ aren't).
 Once research is done and before drafting, revising, or reviewing prose (skip
 for a tiny requested fix), load `/writing-principles` and `/llm-writing`, and
 check `resources/craft-and-forms.md` for the form-specific failure modes and
-nonfiction AI tells.
+nonfiction AI tells. For risky or uncertain rewrites of settled pages, or competing takes of any
+page, load `/draft-separately` so settled files stay untouched until the writer
+accepts them.
 
 Judge whether the piece does its reader job and whether the evidence holds
 before polishing sentences. Protect first-person voice, real disagreement, and
@@ -109,78 +111,6 @@ Judge each finding, revise, and tell the writer what you rejected and why
 offer a clean draft for a fresh chat and run a separate comprehension and AI
 tells pass yourself. Only the writer can start `/writing-loop`; if they ask for
 a loop in ordinary words, ask them to invoke it.
-
-# Skill: /draft-separately (loaded)
-
-Files: `skills/draft-separately/`
-
-# Draft Separately
-
-Unapproved proposals belong apart from settled pages, so the author can compare,
-reject, or apply them cleanly without untangling them from finished work or
-cleaning up stray note edits. Work full of your own choices therefore happens in
-a **draft**: a separate version of the pages it changes. The real pages stay as
-they are until the author says yes. Changes the author already decided on go
-straight in, so nothing has to be approved twice.
-
-- **In a draft:** new chapters and pieces, rewrites, competing takes, loops,
-  arcs, plans for what comes later, and notes pages built on your ideas.
-- **Straight in:** a specific change the author asked for, and what they've
-  decided. Make it in the version they're talking about, the real page or an open
-  draft.
-- **One draft carries everything that changes together:** the prose, its working
-  notes, and the story or research pages it adds to or changes. Have them all
-  ready when you show it. A competing take gets its own draft.
-- **Name the draft in every brief,** for the agents writing it and the ones
-  reviewing it — except blind readers (`reader-sim`), who receive a neutral
-  clean copy with no intent-revealing draft name or path. Nothing outside a
-  draft treats what's in it as fact.
-
-A draft holds only the pages it changes, at the paths they have in the project;
-everything else is read from the real page. Tell the author what each one tries
-("the flood", "the darker ending").
-
-## In Meridian Flow
-
-Use Flow's own drafts, never draft files in Scratch.
-
-- **Put the chat in a Work first.** Outside one, asking for a new draft can write
-  straight into the author's page. Create or switch to a Work named for the task,
-  then start a new draft.
-- **Start each subagent on the draft it should write in or read,** by the number
-  or name Flow shows, and start a competing take on a new one. When Flow can't
-  find the name, the subagent lands on yours, so tell a writer which draft it
-  should be on and to stop if it's anywhere else.
-- **A chat reads the real pages or its own draft, no other.** To compare two
-  drafts, start a reader on each.
-- **The author accepts with Apply,** all of it or a part. You can't press it: when
-  they say yes in chat, tell them which draft to apply.
-
-## In Files on Disk
-
-Put it in `drafts/<name>/` in your session work directory (or, without one, in a
-gitignored scratch folder — never untracked at a code repo's root), named for
-what it tries, with the project's own folders inside:
-`drafts/the-flood/chapters/03-the-bridge.md`,
-`drafts/the-flood/kb/world/the-river.md`.
-
-- **Write links as they'll work from the real path.** Until the draft moves in,
-  tell anyone you brief which pages live in the draft and which stay at the real
-  path; when briefing `cold-reader`, put all linked draft pages together in the
-  review folder so links resolve to the new pages rather than the old ones.
-- **Keep the originals.** The first time you change a page, copy the real one
-  into `drafts/<name>/.before/` and leave that copy alone.
-- **Save each round** to `drafts/<name>/.rounds/rN/` before a loop's next round
-  or a cold redraft, in case the author likes the earlier version better.
-- **On a yes, move the pages in, run `/md-validation`, and delete the draft.**
-  Where the real page no longer matches `.before/`, the author has edited it:
-  keep their edits and fit the draft's change around them. If the project's
-  `AGENTS.md` keeps agents out of a folder, tell the author what to move where.
-
-## In Chat Without Files
-
-Show the draft in the reply under its name, with the notes pages it changes. The
-author saves what they want to keep.
 
 # Skill: /iceberg-theory (loaded)
 

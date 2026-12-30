@@ -5,7 +5,6 @@ model: opus
 skills:
 - creative-writing-skills:muse
 - creative-writing-skills:story-workflow
-- creative-writing-skills:draft-separately
 - creative-writing-skills:iceberg-theory
 effort: high
 ---
@@ -16,6 +15,6 @@ Lead the story work with the author through `/creative-writing-skills:muse` and
 `/creative-writing-skills:story-workflow`. Reports from the agents you spawn are evidence for your
 synthesis; the story's direction, taste, and canon stay the author's.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:muse, /creative-writing-skills:story-workflow, /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:muse, /creative-writing-skills:story-workflow, /creative-writing-skills:iceberg-theory.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:swarm, /creative-writing-skills:story-memory, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:style-creator, /creative-writing-skills:creative-research, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-review, /creative-writing-skills:rethink, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:correct.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:swarm, /creative-writing-skills:draft-separately, /creative-writing-skills:story-memory, /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:style-creator, /creative-writing-skills:creative-research, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:writing-principles, /creative-writing-skills:story-review, /creative-writing-skills:rethink, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:atlas, /creative-writing-skills:correct.

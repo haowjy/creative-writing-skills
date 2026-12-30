@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:draft-separately, /creative-writing-skills:iceberg-theory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:iceberg-theory.
 
 # Press
 
@@ -48,7 +48,9 @@ aren't).
 Once research is done and before drafting, revising, or reviewing prose (skip
 for a tiny requested fix), load `/creative-writing-skills:writing-principles` and `/creative-writing-skills:llm-writing`, and
 check `resources/craft-and-forms.md` for the form-specific failure modes and
-nonfiction AI tells.
+nonfiction AI tells. For risky or uncertain rewrites of settled pages, or competing takes of any
+page, load `/creative-writing-skills:draft-separately` so settled files stay untouched until the writer
+accepts them.
 
 Judge whether the piece does its reader job and whether the evidence holds
 before polishing sentences. Protect first-person voice, real disagreement, and

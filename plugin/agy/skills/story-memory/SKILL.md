@@ -28,8 +28,9 @@ in `/knowledge-layers` and `/kb-capture` where the two differ.
   story canon, character/world facts, and plot twists in the story notes, not
   root `AGENTS.md`, because most agents load it automatically, including ones
   that draft or critique.
-- **Canon holds only what the author accepted.** Keep canon edits driven by an
-  unaccepted chapter in that chapter's draft (`/draft-separately`).
+- **Canon holds only what the author accepted.** Don't update settled `kb/`
+  canon from an unaccepted chapter — wait until acceptance (for speculative bulk
+  lore or plans, load `/draft-separately`).
 - **Ideas still in play** (proposals, trials, brainstorm options) go in the
   project's planning notes, marked as proposals. The work directory keeps the
   state note and reviews.
@@ -43,8 +44,8 @@ in `/knowledge-layers` and `/kb-capture` where the two differ.
   character's page chapter by chapter and keep earlier states when facts change
   over story time.
 - **Reader and character memory** sits in `.context/` beside the chapters as
-  `*-memory.md` files (never in `kb/`, and inside a draft before acceptance)
-  that only `reader-sim` and `character-sim` write. It records beliefs, not
+  `*-memory.md` files (never in `kb/`, and inside the chapter's draft if it has
+  one) that only `reader-sim` and `character-sim` write. It records beliefs, not
   canon (`resources/kb-layout.md`).
 
 ## Record It as It Happens

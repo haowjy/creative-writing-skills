@@ -14,7 +14,8 @@ worker could contradict before spawning.
 
 Enough to stay in voice and on canon:
 
-- **The draft to write in** (`/draft-separately`) and the chapter's path in it.
+- **Target path** (and which draft to write in, if working in a separate draft
+  per `/draft-separately`).
 - **Scene brief or outline:** the chapter's `.context/` beat/outline note with
   what happens, the beats to hit (marking which ones the author confirmed), and
   what the scene is for, such as pushing the plot or an easy evening with the
@@ -172,8 +173,9 @@ forgives him will forgive him.
 
 ### Memory Entries
 
-Target write paths for `reader-sim` and `character-sim` go inside the chapter's
-draft when unaccepted (so they land on acceptance and vanish if discarded);
+Target write paths for `reader-sim` and `character-sim` go beside the chapter
+(inside its draft if it has one, so they land on acceptance and vanish if
+discarded);
 later review rounds replace the entry from scratch without reading the prior
 round's file. On an arc's final chapter, also pass that arc's rollup path. Never
 let the lead or `sweeper` edit `*-memory.md` entries or inject verdicts, intent,
@@ -212,8 +214,8 @@ For `web-researcher` loading `/creative-research` (and `/research-web`):
 
 ### Knowledge Maintenance
 
-- **Fact extraction:** the accepted chapters (or, inside a draft, that draft's),
-  plus the canon, timeline, and vocab files to check for duplicates
+- **Fact extraction:** the accepted chapters, plus the canon, timeline, and
+  vocab files to check for duplicates
 - **KB restructuring:** the full kb directory, since rebuilding links needs all
   of it
 - **Mining past sessions:** the prior run where your runtime can carry it, or

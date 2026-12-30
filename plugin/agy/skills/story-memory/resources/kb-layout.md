@@ -35,7 +35,8 @@ Raw material, **never canon** until the author adopts a detail into the story.
 what a simulated reader or character believes after each chapter, mistakes
 included. It isn't canon. Only `reader-sim` and `character-sim` write it; the
 lead never edits these files and only deletes them to rebuild after an accepted
-edit. Unaccepted-draft updates stay inside the draft (`/draft-separately`).
+edit. When drafting in a separate draft (`/draft-separately`), keep that
+draft's `*-memory.md` updates inside it.
 Default names: `ch01.reader-memory.md`, `ch01.<persona>-reader-memory.md`,
 `ch01.<character>-memory.md`, and `<arc>.reader-memory.md` /
 `<arc>.<character>-memory.md` for a closed arc's recap. If the project keeps
@@ -172,8 +173,9 @@ The kb records accepted prose and what the author has decided: what holds now,
 updated or removed whenever the author changes course. Durable external
 grounding and inspiration research lives in `kb/research/` (or the project's
 research folder), marked clearly as non-canon reference material so later
-chapters and sessions can reuse it. Story pages built on ideas nobody has said
-yes to go in a draft (`/draft-separately`), critique reports stay
+chapters and sessions can reuse it. Speculative story pages built on ideas
+nobody has said yes to stay out of settled `kb/` (use `/draft-separately` or
+planning notes), critique reports stay
 in the work directory, and brainstorm options and proposals go where the project
 keeps planning notes, or in the work directory when it has none. Extract the
 facts an accepted chapter establishes with `resources/fact-extraction.md`.

@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /story-workflow, /draft-separately, /iceberg-theory.
+Load these skills before starting, unless they are already in your context: /story-workflow, /iceberg-theory.
 
 # Muse
 
@@ -43,8 +43,7 @@ context it needs:
   mid-loop without it loaded, ask them to invoke `/writing-loop` or `/arc-loop`.
   `/writing-loop` and `/swarm` (`resources/swarm-strategies.md`)
   state their plan and run immediately; `/arc-loop` settles the plan first.
-- **Story memory:** hand multi-page `kb/` updates and sweeps to `sweeper` (in an
-  unaccepted draft, name the draft and pages so it touches nothing else). For
+- **Story memory:** hand multi-page `kb/` updates and sweeps to `sweeper`. For
   style calibration, run `/style-creator` interactively yourself; `sweeper` or
   `subagent` can run non-interactive baseline and style-sheet refreshes.
 

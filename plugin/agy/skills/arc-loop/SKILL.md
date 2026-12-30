@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /draft-separately, /iceberg-theory.
+Load these skills before starting, unless they are already in your context: /iceberg-theory.
 
 # Arc Loop (Experimental)
 
@@ -15,9 +15,8 @@ polishes one artifact through critique rounds), `/arc-loop` drafts forward fast
 to discover the shape of the whole arc, then audits the full draft once.
 
 Every decision recorded along the way is **current**, not frozen: it holds until
-the author changes it. The whole arc is one separate draft, chapters and story
-pages together (`/draft-separately`); the Blueprint, ledger, and
-logs stay in the work directory.
+the author changes it. Load `/draft-separately` to keep the unapproved arc apart
+from settled pages; the Blueprint, ledger, and logs stay in the work directory.
 
 ## Phase 1: Pre-Production Swarm and Deep Grill
 
@@ -119,8 +118,8 @@ Once the final chapter is drafted, run:
   logged retcon already explains when building the decision map.
 
 Refresh the work-directory `/atlas` where installed. Do not silently polish the
-arc into committee prose. Have `sweeper` write the story pages the arc changes
-into the same draft, then hand it back with an **author decision map**:
+arc into committee prose. Wait until the author accepts chapters before updating
+settled `kb/` canon, and hand the arc back with an **author decision map**:
 where the arc landed, the retcon list, open defects, working defaults and
 placeholder names invented along the way, the highest-leverage structural or
 taste calls, and which chapters merit `/writing-loop` or interactive revision

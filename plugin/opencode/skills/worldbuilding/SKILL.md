@@ -113,11 +113,12 @@ hasn't chosen one:
 - **Planning and outlines:** use role placeholders (`[the ferryman]`,
   `[Southern Sect]`) so nobody mistakes them for settled names.
 - **Prose drafting:** brackets break dialogue and rhythm, so pick a grounded,
-  distinct **working name**. In the same draft
-  (`/creative-writing-skills:draft-separately`), flag it in `vocab.md` or the entity list, and create a stub page
-  named for the role readers already see (never a spoiler filename like
-  `the-traitor.md`) holding only its visible role and `"working name, not chosen
-  by the author"`, linked from its first mention.
+  distinct **working name**, flag it in `vocab.md` or the entity list, and
+  create a stub page named for the role readers already see (never a spoiler
+  filename like `the-traitor.md`) holding only its visible role and `"working
+  name, not chosen by the author"`, linked from its first mention (keeping the
+  stub inside the draft when working in a separate draft per
+  `/creative-writing-skills:draft-separately`).
 - **Renaming later:** the links find every chapter and note that uses the
   entity; when the author picks the real name, replace every mention in those
   files (including unlinked, possessive, and shortened forms), update the

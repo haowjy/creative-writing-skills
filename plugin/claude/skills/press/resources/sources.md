@@ -3,7 +3,7 @@
 Record where the project keeps research notes and drafts (`research/`,
 `sources/`, `notes/`, or `kb/`) in `AGENTS.md` when unrecorded or moved, so
 later sessions find them. Keep source notes in separate files from the prose
-itself (inside the draft bundle when new or changed for this draft).
+itself.
 
 - **Read the primary subject firsthand.** Before outlining or drafting about the
   writer's own work (their files, code, skills, history, or earlier posts) or a

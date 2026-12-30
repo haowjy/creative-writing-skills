@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /story-workflow, /draft-separately, /iceberg-theory.
+Load these skills before starting, unless they are already in your context: /story-workflow, /iceberg-theory.
 
 # Spark
 
