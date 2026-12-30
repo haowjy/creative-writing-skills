@@ -15,7 +15,11 @@ metadata:
 
 # Story Planning
 
-Use this for pre-page decisions: what the story wants, what options exist, and how chosen direction becomes outline structure (`/iceberg-theory` governs outlines and pitches). Do not use this skill for production prose or critique.
+Over-outlining turns drafting into a checklist and kills live discovery;
+drafting before direction is settled spreads the mistake across chapters. Use
+this for pre-page decisions: what the story wants, what options exist, and how
+chosen direction becomes outline structure (`/iceberg-theory` governs outlines
+and pitches). Do not use this skill for production prose or critique.
 
 ## Planning Judgment
 

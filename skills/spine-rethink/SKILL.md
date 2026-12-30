@@ -15,6 +15,9 @@ metadata:
 
 # Spine Rethink
 
+When the choice underneath is wrong, another polish pass piles coincidences and
+explanations on top of it: busier prose that stays flat.
+
 **Match the size of the problem.** For a line, a beat, or a scene, ask: knowing
 what I know now, would I put this in today? If not, cut it or rebuild it from
 what the scene is for, say so in a line, and carry on. The rest of this skill is

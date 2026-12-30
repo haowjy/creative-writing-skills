@@ -15,8 +15,9 @@ metadata:
 
 # Character Simulation
 
-Run a POV-bounded session so the character speaks and checks strictly from what
-they know at this moment in the story.
+Run a POV-bounded session so backstage plot and future twists can't leak into
+speech or bend the character toward what the plot needs: they speak and check
+strictly from what they know at this moment.
 
 1. **Name the character, moment, and task:** in-character conversation (voice
    discovery, relationship testing) or a post-draft voice/agency check on a

@@ -16,8 +16,11 @@ metadata:
 
 # Story Review
 
-Diagnose a draft, premise, outline, or beat sheet; leave rewriting to the
-author and the writer. For a first-time reader's criticism, use `/reader-sim`.
+A critic that applies generic craft rules or rewrites inline flags intentional
+style choices as bugs and overwrites the author's voice, while missing the
+causal or structural breaks that actually lose the reader. Diagnose a draft,
+premise, outline, or beat sheet; leave rewriting to the author and the writer.
+For a first-time reader's criticism, use `/reader-sim`.
 
 ## Core Discipline
 

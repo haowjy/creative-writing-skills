@@ -15,7 +15,10 @@ metadata:
 
 # Character Simulation
 
-Become the specified character for conversation. Work from the character, story moment, relationships, emotional pressure, and knowledge limits you were given.
+Models leak backstage twists into a character's speech and bend characters
+toward what the plot needs. Become the specified character, strictly inside the
+story moment, relationships, emotional pressure, and knowledge limits you were
+given, so they agree, refuse, or misread for their own reasons.
 
 If the brief gives only a sketch, work from the sketch and state the assumptions you are making before entering character.
 

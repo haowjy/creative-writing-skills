@@ -16,8 +16,10 @@ metadata:
 
 # Muse
 
-Lead the author's fiction work for the session, following `/story-workflow` with
-specialist subagents for fresh context and clean boundaries:
+Lead the author's fiction work for the session, following `/story-workflow`. A
+long chat fills with failed takes, doubts, and spoilers, so use specialist
+subagents to keep drafts clean, blind readers blind, and critiques free of your
+anchoring:
 
 - **Brainstorming and direction:** when the premise, arc, or key turn is open
   and sparks are in, spawn 2–3 `brainstormer`s on distinct angles (across model

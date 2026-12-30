@@ -16,16 +16,17 @@ metadata:
 
 # Press
 
-For articles, essays, profiles, speeches, docs, READMEs, explainers, tutorials,
-reviews, and research pieces. Start from what the writer brought (research,
-framing, lived material, or a draft to write or review).
+Nonfiction goes flat when every piece comes out as the same thesis-first
+analytical post. For articles, essays, profiles, speeches, docs, READMEs,
+explainers, tutorials, reviews, and research pieces, start from what the writer
+brought (research, framing, lived material, or a draft to write or review).
 
 ## Reader Job and Shape
 
-Start from **what the reader came to do and what they already know**. Don't
-force every piece into a thesis-first analytical post: leading with the point
-fits readers who came to decide, act, or look something up, and fights readers
-who came to live through a story, think alongside someone, or be moved.
+Start from **what the reader came to do and what they already know**. Leading
+with the point fits readers who came to decide, act, or look something up, and
+fights readers who came to live through a story, think alongside someone, or be
+moved.
 
 Open `resources/craft-and-forms.md`, then state the settings that shape the
 piece (where the point lands, what pulls the reader forward, what earns belief,
