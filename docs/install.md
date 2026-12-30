@@ -76,12 +76,54 @@ meridian
 
 `meridian` starts `muse`, this package's default agent. Run `meridian -a spark` or `meridian -a press` to start those, or set a default with `meridian config set primary.agent muse`.
 
-To override any agent's default model (for example, `writer`), add an override in your project's `mars.toml` (at the project root; see [Meridian CLI docs](https://github.com/haowjy/meridian-cli) for model aliases):
+### Lower-cost and free models (`mars.toml`)
+
+Any project installed with Mars CLI or Meridian CLI can override agent models in its root `mars.toml`, then run `mars sync` (or `meridian mars sync`). To override one agent:
 
 ```toml
 [agents.writer]
 model = "sonnet"
 ```
+
+To shift the whole `muse` studio to lower-cost tiers (`sonnet`, `helium`, `sol`, plus `hy4-flash` and `deepseek` when OpenCode or Pi is linked), splice your picks ahead of `"..."` so the package's remaining backups stay intact and unavailable harnesses are skipped automatically:
+
+```toml
+[agents.muse]
+models = ["sonnet", "helium", "sol", "hy4-flash", "..."]
+
+[agents.writer]
+models = ["helium", "sonnet", "hy4-flash", "sol", "..."]
+
+[agents.critic]
+models = ["sol", "sonnet", "helium", "deepseek", "..."]
+
+[agents.reader-sim]
+models = ["sol", "sonnet", "helium", "hy4-flash", "..."]
+
+[agents.character-sim]
+models = ["sonnet", "helium", "deepseek", "terra", "..."]
+```
+
+To run on free-tier models (for example through OpenCode or Pi), run `mars models list --all` (or `meridian mars models list --all`) to check the current `-free` model IDs your harness offers — free lineups rotate — and put those IDs first:
+
+```toml
+[agents.muse]
+models = ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free", "..."]
+
+[agents.writer]
+models = ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free", "..."]
+
+[agents.critic]
+models = ["opencode/deepseek-v4.1-flash-free", "opencode/hy4-flash-free", "..."]
+
+[agents.reader-sim]
+models = ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free", "..."]
+
+[agents.character-sim]
+models = ["opencode/deepseek-v4.1-flash-free", "opencode/hy4-flash-free", "..."]
+```
+
+For the lowest single-chat token use on any host, run **`spark`** (defaults to `sonnet`, no subagent spawns). See `mars models aliases` (or `meridian mars models aliases`) for every built-in alias.
 
 ---
 

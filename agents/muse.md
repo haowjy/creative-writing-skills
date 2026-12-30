@@ -5,6 +5,7 @@ mode: primary
 models:
   - opus
   - neon
+  - astra
   - glm
   - sol
   - glm-flash
