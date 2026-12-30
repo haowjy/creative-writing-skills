@@ -2,7 +2,7 @@
 
 # Using `spark` (Single-Chat Fiction)
 
-The [`spark`](../agents/spark.md) agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments ([Iceberg theory guide](iceberg-theory.md)), and writes new chapters and rewrites into a separate draft until you accept them.
+The [`spark`](../agents/spark.md) agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments ([Iceberg theory guide](iceberg-theory.md)), and uses a separate draft for risky rewrites or competing takes of settled prose.
 
 **Tradeoff:** because everything happens in one session, `spark` already knows your outline, twists, and spoilers. It does **not** get the blind-read or POV isolation that [`muse`](muse.md)'s separate subagents get — when you want a truly blind reader, POV check, or unanchored critique, spin up a second session manually (see below).
 
@@ -29,9 +29,9 @@ Run [`/project-setup`](../skills/project-setup/SKILL.md) once before your first 
 ## How a session works
 
 1. **Plan and ground inline.** `spark` settles direction with you, reads existing `kb/` notes, and checks unfamiliar details with your session's own web tools before outlining.
-2. **Draft in a separate draft.** Before writing or revising prose, `spark` loads the fiction craft and writing-principles guides and writes changes into a separate draft (`work/drafts/` on local projects), leaving your manuscript untouched.
+2. **Draft.** Before writing or revising prose, `spark` loads the fiction craft and writing-principles guides, writing risky rewrites or competing takes into a separate draft (`work/drafts/` on local projects, or a Flow draft) while keeping notes, research, and direct edits straight in.
 3. **Inline reread.** After a substantial draft or story-turning outline, `spark` rereads for physical sense, POV knowledge leaks, voice drift, and continuity, fixing mechanical slips and flagging taste or canon calls for you.
-4. **Accept and update `kb/`.** Tell `spark` to accept the draft to move it into your manuscript (or copy it yourself). It then updates `kb/` directly — or prints the Markdown updates in chat on Claude.ai web so you can paste them into your Project.
+4. **Accept and update `kb/`.** When you're happy with the chapter (and move it in if it's in a separate draft), `spark` updates `kb/` directly — or prints the Markdown updates in chat on Claude.ai web so you can paste them into your Project.
 
 ## Getting a truly blind read or critique in `spark`
 

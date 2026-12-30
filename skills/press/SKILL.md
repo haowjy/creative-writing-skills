@@ -7,8 +7,8 @@ description: >
   checks.
 model-invocable: false
 skills:
-  load: [draft-separately, iceberg-theory]
-  available: [writing-principles, llm-writing, style-creator, research-web, brainstorm, grill, rethink, atlas, ai-checker, correct]
+  load: [iceberg-theory]
+  available: [draft-separately, writing-principles, llm-writing, style-creator, research-web, brainstorm, grill, rethink, atlas, ai-checker, correct]
 subagents: [explorer, session-miner, sweeper, critic, cold-reader, reader-sim, web-researcher]
 metadata:
   type: mode-shift
@@ -55,7 +55,9 @@ aren't).
 Once research is done and before drafting, revising, or reviewing prose (skip
 for a tiny requested fix), load `/writing-principles` and `/llm-writing`, and
 check `resources/craft-and-forms.md` for the form-specific failure modes and
-nonfiction AI tells.
+nonfiction AI tells. For risky or uncertain rewrites of settled pages, or competing takes of any
+page, load `/draft-separately` so settled files stay untouched until the writer
+accepts them.
 
 Judge whether the piece does its reader job and whether the evidence holds
 before polishing sentences. Protect first-person voice, real disagreement, and

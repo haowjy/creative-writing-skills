@@ -6,8 +6,8 @@ description: >
   nonfiction). A draft or feedback ask is not that ask; states plan and runs.
 model-invocable: false
 skills:
-  load: [draft-separately, iceberg-theory]
-  available: [story-workflow, press, story-memory, creative-writing-craft, worldbuilding]
+  load: [iceberg-theory]
+  available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, worldbuilding]
 subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, sweeper]
 metadata:
   type: mode-shift
@@ -65,9 +65,10 @@ that requires changing confirmed canon or story direction.
 
 ## Run It
 
-Work in one separate draft from the first version to the last, and leave the
-author's own pages alone until they say yes (`/draft-separately`). Before you hand it back, bring the story pages it changes up to date in
-the same draft.
+Before the first edit, load `/draft-separately` and keep every round in one
+separate draft so the author's pages stay untouched until they say yes; wait
+until acceptance to update settled `kb/` canon (list what would change in the
+handback).
 
 Log each spawn and its reason in a state note in the work directory, give every
 reviewer in a round the same version, and don't edit the artifact while reviews

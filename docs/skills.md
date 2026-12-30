@@ -42,7 +42,7 @@ Start from the three lead agents (**`muse`**, **`spark`**, **`press`**) or their
 
 | Skill | Purpose |
 |---|---|
-| [**muse**](../skills/muse/SKILL.md) | Full multi-agent fiction studio: delegates drafting to `writer`, spawns proactive `reader-sim`, `critic`, `character-sim`, `web-researcher`, and `sweeper` passes, and loads `/story-workflow`, `/draft-separately`, and `/iceberg-theory` ([Guide](muse.md)) |
+| [**muse**](../skills/muse/SKILL.md) | Full multi-agent fiction studio: delegates drafting to `writer`, spawns proactive `reader-sim`, `critic`, `character-sim`, `web-researcher`, and `sweeper` passes, and loads `/story-workflow` and `/iceberg-theory` ([Guide](muse.md)) |
 | [**spark**](../skills/spark/SKILL.md) | Lightweight single-chat fiction partner: plans, drafts, revises, and checks inline in one session without spawning subagents ([Guide](spark.md)) |
 | [**press**](../skills/press/SKILL.md) | Nonfiction partner across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks ([Guide](press.md)) |
 | [**project-setup**](../skills/project-setup/SKILL.md) | One-time guided setup: interviews you, collects writing samples, and creates `AGENTS.md`, the `kb/` layout, and style files |
@@ -64,7 +64,7 @@ These skills set `user-invocable: false` (hidden from the `/` menu on Claude Cod
 | Skill | Purpose |
 |---|---|
 | [**story-workflow**](../skills/story-workflow/SKILL.md) | Shared fiction lifecycle: direction, grounding research, outlining, drafting, independent checks, stuck-loop moves, and keeping `kb/` in step |
-| [**draft-separately**](../skills/draft-separately/SKILL.md) | Puts agent-written work in a separate draft until you say yes, while changes you explicitly ask for go straight in |
+| [**draft-separately**](../skills/draft-separately/SKILL.md) | Loaded on demand for risky, uncertain, or competing changes to keep them in a separate draft apart from settled pages |
 | [**story-memory**](../skills/story-memory/SKILL.md) | Context scoping, fact extraction, reference writing, `kb/` layout, and persistent issue tracking |
 | [**writing-principles**](../skills/writing-principles/SKILL.md) | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction |
 | [**creative-writing-craft**](../skills/creative-writing-craft/SKILL.md) | Fiction craft shared by writers and critics: reader reward channels, drafting modes, POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
