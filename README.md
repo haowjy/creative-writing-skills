@@ -53,8 +53,12 @@ The three lead agents work on their own. Call any of these writer commands direc
 | **`/writing-loop`** | Runs draft → blind read → critique → repair in a separate draft, stopping when only taste or direction calls remain | *"Run `/writing-loop` on chapter 5"* |
 | **`/ai-checker`** | Runs a local AI-cadence checker (needs a shell) and flags paragraphs and phrases to reread | *"Run `/ai-checker` on draft.md"* |
 | **`/atlas`** | Generates a browsable HTML map or walkthrough of your cast, factions, timelines, concepts, or research sources | *"Build an atlas of chapters 1–6 (or of this research topic)"* |
+| **`/brainstorm`** | Opens an unclear premise, angle, or stuck problem and diverges into grounded options before committing | *"Run `/brainstorm` on three angles for this opening"* |
+| **`/grill`** | Stress-tests a premise, outline, or argument one decision at a time with concrete recommendations | *"Run `/grill` on my essay outline before I draft"* |
+| **`/first-principles`** | Questions inherited framing, separates verified facts from assumptions, and resets a stalled piece | *"Run `/first-principles` on why this draft feels stuck"* |
+| **`/swarm`** | Fans out parallel passes across angles, models, or files and returns one synthesized report | *"Run `/swarm` to test three different openings in parallel"* |
 
-See **[docs/skills.md](docs/skills.md)** for bundled thinking helpers (`/brainstorm`, `/grill`, `/first-principles`, `/swarm`) and experimental skills (`/arc-loop`, `/scene-blocking`, `/screen-and-sound-craft`, `/media-production`).
+See **[docs/skills.md](docs/skills.md)** for experimental skills (`/arc-loop`, `/scene-blocking`, `/screen-and-sound-craft`, `/media-production`) and the full agent and skill reference.
 
 ---
 
