@@ -4,12 +4,12 @@ description: "Spawn for a blind first read of a fiction or nonfiction draft, bar
 mode: subagent
 models:
   - astra
-  - {model: opus, when: "Scenes that rest on feelings nobody says aloud. May refuse dark ones."}
+  - opus
   - neon
   - glm
   - deepseek
   - glm-flash
-  - {model: fable, no-fallback: true, when: "Deep emotional subtext."}
+  - {model: fable, no-fallback: true, when: "On request."}
 skills:
   load: [reader-sim-skill]
 tools:

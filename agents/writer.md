@@ -4,19 +4,19 @@ description: "Spawn for one continuous prose take (fresh draft, revision, cold r
 mode: subagent
 models:
   - neon
-  - {model: opus, effort: high, when: "Cold redrafts. May refuse dark or explicit scenes."}
-  - {model: astra, when: "Plotting under tight constraints; high cost."}
-  - {model: carbon, no-fallback: true, when: "Long chapters where neon falls short."}
-  - {model: sonnet, when: "Routine passes and bridges."}
+  - {model: opus, effort: high}
+  - astra
+  - {model: carbon, no-fallback: true, when: "Long chapters, on request."}
+  - sonnet
   - sol
-  - {model: glm, when: "Friction between several characters."}
+  - glm
   - hy4-flash
   - glm-flash
-  - {model: kimi, when: "A lyrical, atmospheric alternate take."}
+  - kimi
   - grok
   - haiku
   - luna
-  - {model: fable, effort: high, no-fallback: true, when: "Dark, noir or horror scenes, when the author asks for it."}
+  - {model: fable, effort: high, no-fallback: true, when: "On request."}
 skills:
   load: [iceberg-theory, creative-writing-craft, writing-principles]
   available: [story-memory]

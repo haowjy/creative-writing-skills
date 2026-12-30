@@ -4,14 +4,14 @@ description: "Spawn 2 to 3 in parallel on distinct angles for an open premise, a
 mode: subagent
 models:
   - astra
-  - {model: opus, when: "Sorting ideas and finding blind spots."}
-  - {model: neon, when: "Wild associative riffs, beside another model, not alone."}
-  - {model: glm, when: "Friction between systems and factions."}
+  - opus
+  - neon
+  - glm
   - glm-flash
   - hy4-flash
   - haiku
   - luna
-  - {model: fable, no-fallback: true, when: "Deep structured brainstorming, when the author asks for it."}
+  - {model: fable, no-fallback: true, when: "On request."}
 effort: medium
 skills:
   load: [brainstorm]

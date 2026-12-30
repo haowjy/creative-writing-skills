@@ -4,13 +4,13 @@ description: "Spawn for in-character conversation (voice discovery, relationship
 models:
   - opus
   - deepseek
-  - {model: kimi, when: "Emotional scenes."}
-  - {model: glm, when: "Noir, and dark scenes opus may refuse."}
+  - kimi
+  - glm
   - neon
-  - {model: sol, when: "Several characters at once."}
-  - {model: fable, no-fallback: true, when: "Dark, horror and high-pressure scenes."}
-  - {model: astra, no-fallback: true, when: "Cold, calculating antagonists; high cost."}
-  - {model: glm-flash, no-fallback: true, when: "A cheap check of one strict voice."}
+  - sol
+  - {model: fable, no-fallback: true, when: "On request."}
+  - {model: astra, no-fallback: true, when: "On request."}
+  - {model: glm-flash, no-fallback: true, when: "Cheap check, on request."}
 skills:
   load: [character-sim-skill]
 tools:

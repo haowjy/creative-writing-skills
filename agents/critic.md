@@ -4,15 +4,15 @@ description: "Spawn to review a draft, premise, outline, or beat sheet across st
 mode: subagent
 models:
   - opus
-  - {model: astra, when: "Plot holes, timelines, and magic rules; pushes back hardest."}
-  - {model: neon, when: "Continuity, literal sense, and dark scenes."}
-  - {model: carbon, no-fallback: true, when: "Reading a whole book at once."}
+  - astra
+  - neon
+  - {model: carbon, no-fallback: true, when: "Whole-book pass, on request."}
   - glm
   - deepseek
   - haiku
   - glm-flash
-  - {model: fable, no-fallback: true, when: "A gut check of the whole arc or premise."}
-  - {model: grok, no-fallback: true, when: "The bluntest first read."}
+  - {model: fable, no-fallback: true, when: "On request."}
+  - {model: grok, no-fallback: true, when: "On request."}
 effort: medium
 skills:
   load: [story-review]
