@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `/iceberg-theory`, `/spine-rethink`, and `/creative-research` now appear in user `/` menus while staying `model-invocable: false`. ([#33](https://github.com/haowjy/creative-writing-skills/pull/33))
+- The plugin bundles [meridian-base 0.35.31](https://github.com/haowjy/meridian-base/blob/v0.35.31/CHANGELOG.md), up from 0.35.30.
+
 ## [0.19.0] - 2026-12-29
 
 ### Changed
