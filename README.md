@@ -132,7 +132,52 @@ codex plugin add creative-writing-skills@creative-writing-skills
 1. Run **`/project-setup`** once in your project folder — it adapts to existing files without overwriting them (Claude Code native plugin: `/creative-writing-skills:project-setup`; Claude Code via Mars: `/project-setup`; Claude.ai web: enable `project-setup` in **Customize** → **Skills**, type `/project-setup`, and paste the output into your Claude Project — see [Claude.ai setup](docs/install.md#claudeai)).
 2. Launch **`muse`**, **`spark`**, or **`press`**: `claude --agent creative-writing-skills:muse` (native plugin), `claude --agent muse` (Mars), `meridian`, `agy --agent muse`, or pick the agent in Codex / Grok Build / OpenCode (or invoke `/muse`, `/spark`, `/press` on skills-only hosts).
 
-See **[docs/install.md](docs/install.md)** for the full compatibility matrix, tool limitations, and launch commands.
+<details>
+<summary>Lower-cost or free models (copy-paste into <code>mars.toml</code>)</summary>
+
+By default, `muse` (`opus`), `writer` (`neon`), and `critic` (`astra`) target frontier models. On smaller plans, either start with **`spark`** (single-chat, defaults to `sonnet`, no subagent spawns) or paste one of the presets below into your project's `mars.toml` and run `mars sync` (or `meridian mars sync`). `"..."` keeps the package's remaining backups behind your picks, and Mars skips any model your linked tools don't offer (`hy4-flash` and `deepseek` apply when OpenCode or Pi is linked).
+
+**Lower-cost mix (`sonnet`, `helium`, `sol`, `hy4-flash`):**
+
+```toml
+[agents.muse]
+models = ["sonnet", "helium", "sol", "hy4-flash", "..."]
+
+[agents.writer]
+models = ["helium", "sonnet", "hy4-flash", "sol", "..."]
+
+[agents.critic]
+models = ["sol", "sonnet", "helium", "deepseek", "..."]
+
+[agents.reader-sim]
+models = ["sol", "sonnet", "helium", "hy4-flash", "..."]
+
+[agents.character-sim]
+models = ["sonnet", "helium", "deepseek", "sol", "..."]
+```
+
+**Free models (OpenCode / Pi):** free model IDs rotate, so run `mars models list --all` (or `meridian mars models list --all`) to see what your harness currently lists with `-free`, then put those IDs first:
+
+```toml
+[agents.muse]
+models = ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free", "..."]
+
+[agents.writer]
+models = ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free", "..."]
+
+[agents.critic]
+models = ["opencode/deepseek-v4.1-flash-free", "opencode/hy4-flash-free", "..."]
+
+[agents.reader-sim]
+models = ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free", "..."]
+
+[agents.character-sim]
+models = ["opencode/deepseek-v4.1-flash-free", "opencode/hy4-flash-free", "..."]
+```
+
+</details>
+
+See **[docs/install.md](docs/install.md)** for the full compatibility matrix, tool limitations, model overrides, and launch commands.
 
 ---
 
