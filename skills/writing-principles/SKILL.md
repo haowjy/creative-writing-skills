@@ -71,7 +71,7 @@ Once something is on the page, you tend to protect it. Watch for yourself:
 
 Ask: knowing what I know now, would I put this in today? If not, cut it or
 rebuild from what the scene or section is for. When the trouble goes deeper than
-one passage of a story, load `/spine-rethink`.
+one passage, load `/rethink`.
 
 ### Structure
 

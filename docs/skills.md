@@ -54,7 +54,7 @@ Start from the three lead agents (**`muse`**, **`spark`**, **`press`**) or their
 | [**character-sim**](../skills/character-sim/SKILL.md) | Runs a POV-scoped character conversation or post-draft voice/agency check (spawns `character-sim`, or runs `/character-sim-skill` directly in a fresh POV-safe chat on skills-only hosts) |
 | [**cold-reader**](../plugin/claude/skills/cold-reader/SKILL.md) | Runs a cold read on durable text (docs, READMEs, KB pages, PR bodies, prompts) with a fresh reader who wasn't part of the work |
 | [**writing-loop**](../skills/writing-loop/SKILL.md) | Runs draft → blind read → critique → repair in a separate draft on any writing artifact, stopping when the remaining decisions are about taste, voice, or direction ([Guide](writing-loop.md)) |
-| [**spine-rethink**](../skills/spine-rethink/SKILL.md) | Rebuilds a flat or heavily patched premise, arc, or chapter from the ground up: audits the whole draft with a fresh `critic` and blind `reader-sim`, separates what the author wants to keep from inherited fixes, and proposes 2–3 different foundations |
+| [**rethink**](../skills/rethink/SKILL.md) | Domain-agnostic premise check when fixes keep missing or workarounds pile up: writes down the underlying premise, tests what the failures share with fresh eyes, and offers 2–3 genuinely different directions |
 | [**creative-research**](../skills/creative-research/SKILL.md) | Grounding and inspiration research: checks prior notes first, mines real-world history, primary sources, domain mechanics, and comparable works, synthesizes what to borrow or avoid, and saves research separately from story canon |
 
 ### Internal craft, workflow & worker skills (loaded automatically)

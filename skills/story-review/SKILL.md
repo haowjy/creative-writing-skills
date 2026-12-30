@@ -9,15 +9,17 @@ model-invocable: false
 user-invocable: false
 skills:
   load: [writing-principles]
-  available: [creative-writing-craft, iceberg-theory, shared-dao, research-web, ai-checker, style-creator, story-memory, worldbuilding, spine-rethink]
+  available: [creative-writing-craft, iceberg-theory, shared-dao, research-web, ai-checker, style-creator, story-memory, worldbuilding, rethink]
 metadata:
   type: mode-shift
 ---
 
 # Story Review
 
-Diagnose a draft, premise, outline, or beat sheet; leave rewriting to the
-author and the writer. For a first-time reader's criticism, use `/reader-sim`.
+Every story makes its own contract with its reader, and rewriting a draft before
+diagnosing it fixes the wrong problem in the wrong voice. Diagnose a draft,
+premise, outline, or beat sheet; leave rewriting to the author and the writer.
+For a first-time reader's criticism, use `/reader-sim`.
 
 ## Core Discipline
 

@@ -7,7 +7,7 @@ description: >
 model-invocable: false
 user-invocable: false
 skills:
-  available: [story-memory, story-planning, worldbuilding, style-creator, creative-research, creative-writing-craft, writing-principles, story-review, spine-rethink, brainstorm, grill, atlas, correct]
+  available: [story-memory, story-planning, worldbuilding, style-creator, creative-research, creative-writing-craft, writing-principles, story-review, rethink, brainstorm, grill, atlas, correct]
 metadata:
   type: reference
 ---
