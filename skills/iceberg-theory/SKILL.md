@@ -6,7 +6,6 @@ description: >
   load-bearing paragraphs, links, `.context/` notes, `clean_read.py`, and
   margin comments.
 model-invocable: false
-user-invocable: false
 metadata:
   type: reference
 ---

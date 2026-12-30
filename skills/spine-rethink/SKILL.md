@@ -6,7 +6,6 @@ description: >
   wants to tear down a premise, arc, chapter, or scene: drops the sunk cost and
   asks what should be there at all.
 model-invocable: false
-user-invocable: false
 skills:
   available: [story-memory, creative-research]
 subagents: [critic, reader-sim]
