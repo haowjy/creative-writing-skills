@@ -2,9 +2,9 @@
 
 # Using `spark` (Single-Chat Fiction)
 
-The `spark` agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments (`iceberg-theory`), and writes new chapters and rewrites into a separate draft until you accept them.
+The [`spark`](../agents/spark.md) agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments ([Iceberg theory guide](iceberg-theory.md)), and writes new chapters and rewrites into a separate draft until you accept them.
 
-**Tradeoff:** because everything happens in one session, `spark` already knows your outline, twists, and spoilers. It does **not** get the blind-read or POV isolation that `muse`'s separate subagents get — when you want a truly blind reader, POV check, or unanchored critique, spin up a second session manually (see below).
+**Tradeoff:** because everything happens in one session, `spark` already knows your outline, twists, and spoilers. It does **not** get the blind-read or POV isolation that [`muse`](muse.md)'s separate subagents get — when you want a truly blind reader, POV check, or unanchored critique, spin up a second session manually (see below).
 
 ## When to pick `spark` over `muse`
 
@@ -19,7 +19,7 @@ Haven't installed the package yet? See the **[Install guide](install.md)** (nati
 Once installed, launch `spark`:
 
 - **Meridian CLI:** `meridian -a spark`
-- **Claude Code:** `claude --agent creative-writing-skills:spark`
+- **Claude Code:** `claude --agent creative-writing-skills:spark` (native plugin) or `claude --agent spark` (installed via Mars CLI)
 - **Antigravity:** `agy --agent spark`
 - **Grok Build / OpenCode:** select the `spark` agent
 - **Skills-only hosts (or inside an existing chat):** invoke `/spark`
@@ -28,16 +28,16 @@ Run `/project-setup` once first if your project folder (or Claude Project) doesn
 
 ## How a session works
 
-1. **Plan and ground inline.** `/spark` settles direction with you, reads existing `kb/` notes, and checks unfamiliar details with your session's own web tools before outlining.
-2. **Draft in a separate draft.** Before writing or revising prose, `/spark` loads the fiction craft and writing-principles guides and writes changes into a separate draft (`work/drafts/` on local projects), leaving your manuscript untouched.
-3. **Inline reread.** After a substantial draft or story-turning outline, `/spark` rereads for physical sense, POV knowledge leaks, voice drift, and continuity, fixing mechanical slips and flagging taste or canon calls for you.
-4. **Accept and update `kb/`.** Tell `/spark` to accept the draft to move it into your manuscript (or copy it yourself). It then updates `kb/` directly — or prints the Markdown updates in chat on Claude.ai web so you can paste them into your Project.
+1. **Plan and ground inline.** `spark` settles direction with you, reads existing `kb/` notes, and checks unfamiliar details with your session's own web tools before outlining.
+2. **Draft in a separate draft.** Before writing or revising prose, `spark` loads the fiction craft and writing-principles guides and writes changes into a separate draft (`work/drafts/` on local projects), leaving your manuscript untouched.
+3. **Inline reread.** After a substantial draft or story-turning outline, `spark` rereads for physical sense, POV knowledge leaks, voice drift, and continuity, fixing mechanical slips and flagging taste or canon calls for you.
+4. **Accept and update `kb/`.** Tell `spark` to accept the draft to move it into your manuscript (or copy it yourself). It then updates `kb/` directly — or prints the Markdown updates in chat on Claude.ai web so you can paste them into your Project.
 
 ## Getting a truly blind read or critique in `spark`
 
 Because `spark` stays in one chat, it cannot unread your outline or twists. To run an isolated pass manually:
 
-1. **Prep a clean copy** — ask `spark` to strip inline comments and internal links (using `clean_read.py`, or by hand on Claude.ai web), or gather only the POV-safe notes for one character.
+1. **Prep a clean copy** — ask `spark` to strip inline comments and internal links (using [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py), or by hand on Claude.ai web), or gather only the POV-safe notes for one character.
 2. **Spin up a separate session** — open a fresh chat, terminal tab, or Claude.ai conversation that has none of your drafting history.
 3. **Run the isolated pass there:**
    - **Blind reader:** invoke `/reader-sim` and pass only the clean chapter and target reader persona.
