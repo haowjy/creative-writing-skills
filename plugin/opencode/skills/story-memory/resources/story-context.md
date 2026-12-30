@@ -22,7 +22,7 @@ Enough to stay in voice and on canon:
 
 - **The draft to write in** (`/creative-writing-skills:draft-separately`) and the chapter's path in it.
 - **Scene brief or outline:** the chapter's `.context/` beat/outline note (when
-  POV-safe; if its inline comments carry withheld facts or future twists, copy
+  POV-safe; if its inline comments carry secrets or future twists, copy
   only POV-safe beats into the brief instead of passing the file) with what
   happens, the beats to hit (marking which ones the author confirmed), and what
   the scene is for, such as pushing the plot or an easy evening with the cast.

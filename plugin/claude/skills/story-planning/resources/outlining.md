@@ -54,10 +54,10 @@ Keep planning depth bounded to at most **two levels above prose**:
 
 Follow `/creative-writing-skills:iceberg-theory` § Inline Comments on outlines: terse events in order
 with entity/KB links on the surface; beat jobs, pacing style, character state
-in/out, withheld facts, intended reader questions, setup/payoff links, and
-confirmed vs. trial status in inline comments above each act, chapter, or beat
-(with dependency diagrams and setup/payoff lists in a separate `.context/`
-note).
+in/out, deliberate omissions and why, intended reader questions, setup/payoff
+links, and confirmed vs. trial status in inline comments above each act,
+chapter, or beat (with dependency diagrams and setup/payoff lists in a separate
+`.context/` note).
 
 **Make beats linkable.** Give each beat its own short heading, named for what
 happens (not what it sets up), and keep the wording stable: inline comments in

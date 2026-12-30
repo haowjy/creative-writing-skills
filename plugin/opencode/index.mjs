@@ -103,7 +103,7 @@ const DATA = {
     {
       "directory": "iceberg-theory",
       "name": "iceberg-theory",
-      "description": "Load before outlining, drafting, revising, or preparing clean reads for blind reviewers (fiction, essays, docs, or READMEs): inline comments on beats and load-bearing paragraphs, links, `.context/` notes, `clean_read.py`, and margin comments.\n"
+      "description": "Load before outlining, drafting, revising, or preparing clean reads for blind reviewers (fiction, essays, docs, or READMEs): inline HTML comments on beats and load-bearing paragraphs (intent and deliberate omissions), links, `.context/` notes, `clean_read.py`, and margin comments.\n"
     },
     {
       "directory": "intent-modeling",

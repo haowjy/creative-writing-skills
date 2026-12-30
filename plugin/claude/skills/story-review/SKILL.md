@@ -52,11 +52,12 @@ comments, so keep any secret or later-twist reasoning in your notes only; if you
 leave a margin comment on the passage, say what to change without saying why.
 
 Read the full document, inline comments included (`/creative-writing-skills:iceberg-theory`), so you see
-what each outline beat, chapter beat, and paragraph intends, what setups or
-fragile lines it protects, and what links it relies on. Judge each passage on
-its visible words alone: the reader never gets the comment. **An inline comment
-states intent, never an excuse:** if the page does not deliver what the comment
-claims, keep the finding and name the gap instead of softening or dropping it.
+what each outline beat, chapter beat, and paragraph intends, what it
+deliberately leaves off the page, what setups or fragile lines it protects, and
+what links it relies on. Judge each passage on its visible words alone: the
+reader never gets the comment. **An inline comment states intent, never an
+excuse:** if the page does not deliver what the comment claims, keep the finding
+and name the gap instead of softening or dropping it.
 List stale comments and missing KB links together in your notes, never as margin
 comments. Leave earlier margin comments, earlier critics' notes, prior scores,
 and prior verdicts unread, so they don't anchor your judgment.

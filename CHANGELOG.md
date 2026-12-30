@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-30
+
 ### Changed
 
 - `/iceberg-theory` now leads with why HTML comments carry backstage notes (staying beside the beat while stripping cleanly for blind reads and publishing) and records deliberate omissions so later passes neither spell out subtext nor cut quiet setup as filler. ([#35](https://github.com/haowjy/creative-writing-skills/pull/35))

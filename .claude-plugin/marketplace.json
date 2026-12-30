@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "haowjy/creative-writing-skills",
         "path": "plugin/claude",
-        "ref": "v0.20.0"
+        "ref": "v0.20.1"
       },
       "description": "Composable skills and agents for fiction and nonfiction writing. Start with /muse (full fiction studio), /spark (lightweight single-chat fiction), or /press (nonfiction) in any chat, or run the matching agents.",
       "repository": "https://github.com/haowjy/creative-writing-skills"
