@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin bundles meridian-base-models 0.1.4, up from 0.1.2.
+
 ## [0.21.5] - 2026-12-30
 
 ### Changed
