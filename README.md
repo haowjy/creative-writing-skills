@@ -5,7 +5,7 @@
 
 Writing skills and specialist agents for long-form **fiction** and **nonfiction** (essays, docs, READMEs, tutorials, reviews, and research pieces). Drafting, critique, and blind-reading passes can run in separate fresh sessions with only the notes each pass should see, while voice rules, story canon, and vetted sources live in plain Markdown files (`kb/`) in your project folder. Works in Claude Code, Codex, Grok Build, OpenCode, Antigravity, Pi, Claude.ai, and Meridian CLI.
 
-[Why single-chat breaks](#why-single-chat-ai-writing-breaks) · [Three lead agents](#three-lead-agents) · [Core workflows](#core-workflows) · [Commands](#commands-you-invoke) · [Quick install](#quick-install) · [Examples](#examples) · [Under the hood](docs/how-it-works.md) · [Research](docs/research.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com)
+[Why single-chat breaks](#why-single-chat-ai-writing-breaks) · [Three lead agents](#three-lead-agents) · [Core workflows](#core-workflows) · [Commands](#commands-you-invoke) · [Quick install](#quick-install) · [Examples](#examples) · [Under the hood](docs/how-it-works.md) · [Research](docs/research.md) · [Meridian Flow (waitlist)](https://www.meridian-flow.com/?ref=cws)
 
 ---
 
@@ -222,13 +222,13 @@ Trimmed from [`examples/we-killed-the-dragon/kb/styles/voice.md`](examples/we-ki
 > - **Watch for:** ending every paragraph on a neat little line, and bringing every object back later. Test readers liked both, and they were also what made people wonder if a machine wrote it.
 > - **Worth keeping from the drafts:** when something hurts, she changes the subject or gets very exact about a number, and nobody explains it.
 
-Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser for an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future turns)*. For a nonfiction example written with `press`, read **[Engineering Creative Writing](https://www.meridian-flow.com/blog/engineering-creative-writing)** (and see **[Using `press`](docs/press.md)**).
+Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open `examples/we-killed-the-dragon/kb/atlas/story-atlas.html` locally in a browser for an interactive story map), or see a longer ongoing serial at **[`haowjy/pokemon-amber`](https://github.com/haowjy/pokemon-amber)** *(spoiler warning: plans and notes reveal future turns)*. For a nonfiction example written with `press`, read **[Engineering Creative Writing](https://www.meridian-flow.com/blog/engineering-creative-writing?ref=cws)** (and see **[Using `press`](docs/press.md)**).
 
 ---
 
 ## Prefer a web app?
 
-**[Meridian Flow](https://www.meridian-flow.com)** is a dedicated writing workspace built on this same open-source package: full specialist agents, live co-editing, margin comments, chapter history, and automatic clean reads on the web, with no terminal or local files. Currently waitlist-only: [join the waitlist at meridian-flow.com](https://www.meridian-flow.com).
+**[Meridian Flow](https://www.meridian-flow.com/?ref=cws)** is a dedicated writing workspace built on this same open-source package: full specialist agents, live co-editing, margin comments, chapter history, and automatic clean reads on the web, with no terminal or local files. Currently waitlist-only: [join the waitlist at meridian-flow.com](https://www.meridian-flow.com/?ref=cws).
 
 ---
 
