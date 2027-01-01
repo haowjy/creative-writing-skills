@@ -2,7 +2,8 @@
 
 How perspective, exposition, description, emotional volume, and sentence craft
 work across fiction styles. Follow the project's style files and accepted pages
-first; where they don't specify, default to restrained close third person.
+first; where they don't specify a mode, choose the perspective and register the
+premise and audience call for and hold it consistently.
 
 ## Point of View
 
@@ -10,7 +11,7 @@ Keep the story's POV contract as its pages establish it: who tells, whose minds
 are open, and what the teller knows. Before calling anything a POV error, name
 the contract from the opening, nearby chapters, and style files.
 
-- **Close third and live first person (default when unspecified):** one mind
+- **Close third and live first person:** one mind
   per scene; render other characters through observable behavior and inference,
   never private thoughts reported as fact. You have the whole story in context;
   the character has only what they've lived through. Write from what they know

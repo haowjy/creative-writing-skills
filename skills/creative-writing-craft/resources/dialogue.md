@@ -6,8 +6,8 @@ know, the reactor is on the third floor"*) go flat because neither speaker has
 a stake in saying them.
 
 Follow the project's style files and accepted pages for emotional volume,
-candor, and tags. Where silent, default to restrained realist dialogue below
-without treating other traditions as errors.
+candor, and tags; where silent, match the dialogue register the premise and
+characters call for without treating other traditions as errors.
 
 ## Four Tests That Hold in Every Style
 

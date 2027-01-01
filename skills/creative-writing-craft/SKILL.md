@@ -17,8 +17,8 @@ metadata:
 How fiction works on the page, shared by writers and critics. Take the story's
 contract (POV, exposition, emotional volume, description, comedy, pacing) from
 the author, the project's style files, and the story's own accepted pages
-first. Where they don't specify a mode, these resources default to restrained,
-close third person without treating other traditions as errors.
+first. Where they don't specify a mode, choose the one the premise and audience
+call for and hold it consistently without treating other traditions as errors.
 
 **Dominant and foregrounding:** pick the one layer leading a stretch (voice,
 plot turn, image, tension, company) and leave the others plain background;
@@ -56,7 +56,7 @@ Load only the resource the pass needs:
   shifts.
 - `resources/action-and-blocking.md`: fight and movement craft (ground before
   blow, state-changing exchanges, spatial/limb/sightline staging).
-- Genre addenda (open only the genre shaping the page):
+- Genre addenda (open only the genre shaping the page; skip if none fit):
   `resources/genre/fantasy.md`, `resources/genre/horror.md`,
   `resources/genre/litfic.md`, `resources/genre/mystery.md`,
   `resources/genre/romance.md`, `resources/genre/thriller.md`.
