@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### Added
+
+- `nonfiction-craft` (`type: reference`) holding the five nonfiction craft levers, form-specific failure modes, anti-invention rule, and `resources/sources.md` for shared use across `press`, `writer`, `critic`, and `writing-loop`. ([#49](https://github.com/haowjy/creative-writing-skills/pull/49))
+
+### Changed
+
+- `writer` and `writer-skill` are now medium-neutral (`writing-principles`, `llm-writing-habits`, `iceberg-method` loaded; `creative-writing-craft`, `nonfiction-craft`, `ai-checker` available), and `critic`/`story-review`, `press`, and `writing-loop` wire nonfiction craft and critique end-to-end. ([#49](https://github.com/haowjy/creative-writing-skills/pull/49))
+- Moved nonfiction AI tells from `press/resources/craft-and-forms.md` into `llm-writing-habits/resources/nonfiction-ai-tells.md` and replaced both `press/resources/` files with relative package symlinks. ([#49](https://github.com/haowjy/creative-writing-skills/pull/49))
+
+### Fixed
+
+- Closed multi-agent boundary seams across `writer-skill` (removed `story-memory`), `press` (scoped `/llm-writing` with `intent-modeling`), `story-workflow`/`spark`, `character-sim` (`mode: subagent`), `brainstormer`, and skills-only `/writing-loop`/`/arc-loop`. ([#49](https://github.com/haowjy/creative-writing-skills/pull/49))
+
+### Removed
+
+- `skills/press/resources/craft-and-forms.md` (split between `nonfiction-craft` and `llm-writing-habits/resources/nonfiction-ai-tells.md`). ([#49](https://github.com/haowjy/creative-writing-skills/pull/49))
+
 ## [0.21.7] - 2027-01-01
 
 ### Added
