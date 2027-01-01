@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- `writer-skill` (`type: method`) worker skill loaded by `writer` (and available via `story-workflow` and `writing-loop`), replacing `creative-writing-craft/resources/prose-modes.md` with concise passage ownership, POV/canon boundaries, and 6 production modes. ([#47](https://github.com/haowjy/creative-writing-skills/pull/47))
+- `llm-writing-habits` (`type: method`) holding current-LLM failure habits and `resources/ai-tells.md`, leaving `writing-principles` (`type: principle`) strictly first-principles of reader trust, economy, and style fit. ([#47](https://github.com/haowjy/creative-writing-skills/pull/47))
+- 9 concise formalist craft cues across `creative-writing-craft` (`dominant`/`foregrounding`, `ostranenie`, `skaz`, unreliable framing, `double-voiced` speech) and `story-planning` (`curiosity`, `boundary-crossing`, `retardation`/`ellipsis`/`iterative`, `motivation` vs. `laying bare`). ([#47](https://github.com/haowjy/creative-writing-skills/pull/47))
+
+### Changed
+
+- renamed and slimmed `iceberg-theory` to `iceberg-method` (`type: method`), adding the bounded comment-first recursive loop and clarifying that public docs keep inline comments while drafting and strip them with `clean_read.py` before shipping. ([#47](https://github.com/haowjy/creative-writing-skills/pull/47))
+- tagged active workflows and LLM-adherence scaffolds as `metadata.type: method` so `reference` holds passive craft/tool lookup only, symlinked shared same-package resources for 1-hop access, and trimmed Turn-1 bloat across the core skills. ([#47](https://github.com/haowjy/creative-writing-skills/pull/47))
+
 ## [0.21.6] - 2026-12-31
 
 ### Changed
