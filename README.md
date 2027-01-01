@@ -95,7 +95,7 @@ Pick the path that matches your tool:
 
 ### Mars CLI (zero-install for Claude Code, Codex, Grok Build, OpenCode, Antigravity, Pi)
 
-[Mars](https://github.com/haowjy/mars-agents) installs all 57 skills and 14 native agents straight into your project folder (plain Pi runs the skills only; swap `--link claude` for `claude,codex`, `grok`, `opencode`, `agy`, or `pi`):
+[Mars](https://github.com/haowjy/mars-agents) installs the full skill set and native agents straight into your project folder (plain Pi runs the skills only; swap `--link claude` for `claude,codex`, `grok`, `opencode`, `agy`, or `pi`):
 
 ```bash
 # Node (npx)
@@ -105,7 +105,7 @@ npx -y @meridian-flow/mars-agents@latest add haowjy/creative-writing-skills --li
 uvx --from mars-agents@latest mars add haowjy/creative-writing-skills --link claude
 ```
 
-*(Using another Agent Skills-compatible tool? Install all 57 skills — skills only, no specialist agents; best with `/spark` or `/press` — via `npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugin/claude`.)*
+*(Using another Agent Skills-compatible tool? Install the compiled skills — skills only, no specialist agents; best with `/spark` or `/press` — via `npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugin/claude`.)*
 
 <details>
 <summary>Native plugin commands for Grok Build, OpenCode, Antigravity, and Codex (skills only)</summary>

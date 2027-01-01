@@ -2,7 +2,7 @@
 
 # Agents, Skills, and Project Layout
 
-Creative Writing Skills ships 14 specialist agents and 57 writing and workflow skills for long-form fiction and nonfiction. **Haven't installed yet? See the [Install guide](install.md)** (native plugins, zero-install [Mars CLI](https://github.com/haowjy/mars-agents), Claude.ai, or [Meridian CLI](https://github.com/haowjy/meridian-cli)).
+Creative Writing Skills ships specialist agents alongside writing and workflow skills for long-form fiction and nonfiction. **Haven't installed yet? See the [Install guide](install.md)** (native plugins, zero-install [Mars CLI](https://github.com/haowjy/mars-agents), Claude.ai, or [Meridian CLI](https://github.com/haowjy/meridian-cli)).
 
 *(**Agents vs. skills:** an **agent** sets the session's persona, tool permissions, and subagents when you launch it directly; a **skill** is a `/command` you invoke inside any chat. Apps that can't load agents — Claude.ai web chat, Codex's native plugin, or `npx skills` installs — run skills only.)*
 
