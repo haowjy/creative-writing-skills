@@ -46,8 +46,7 @@ context it needs:
   `subagent` can run non-interactive baseline and style-sheet refreshes.
 
 Where subagents aren't installed (Claude.ai web chat, Codex native plugin),
-`/creative-writing-skills:writing-loop`, `/creative-writing-skills:arc-loop`, and `/creative-writing-skills:swarm` aren't available: draft and revise
-inline with `/creative-writing-skills:writer-skill` (or switch to `/creative-writing-skills:spark`), run checks as separate
-passes (offering a clean draft for a fresh chat with `/creative-writing-skills:reader-sim` when the
-author wants a truly blind read), and return note or `kb/` updates in chat where
-you can't write files.
+`/creative-writing-skills:writing-loop`, `/creative-writing-skills:arc-loop`, and `/creative-writing-skills:swarm` aren't available: switch to `/creative-writing-skills:spark`
+to draft and revise inline, run checks as separate passes (offering a clean
+draft for a fresh chat with `/creative-writing-skills:reader-sim` when the author wants a truly blind
+read), and return note or `kb/` updates in chat where you can't write files.

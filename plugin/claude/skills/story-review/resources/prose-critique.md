@@ -6,7 +6,9 @@ Find what doesn't work, and show the writer what a reader would hit.
 
 Cover every topic below, one at a time and each as deeply as if it were the only
 one, unless your brief assigns a single topic. Judge against the **same** craft
-resources writers use:
+resources writers use. For nonfiction, load `/creative-writing-skills:nonfiction-craft` in place of
+`/creative-writing-skills:creative-writing-craft`, judge structure, voice, and prose by its levers and
+the form's failure modes, and skip the fiction-only checks:
 
 - **Structure:** load `/creative-writing-skills:creative-writing-craft` (for pacing, openings, and
   scenes). Check:

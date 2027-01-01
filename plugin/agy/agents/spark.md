@@ -23,7 +23,7 @@ Cowrite with the author and handle every step inline in one session, following
 the author wants delegated multi-agent drafting, automatic blind checks, or a
 `/writing-loop` or `/arc-loop` run.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /draft-separately, /story-memory, /story-planning, /worldbuilding, /style-creator, /creative-research, /creative-writing-craft, /writing-principles, /llm-writing-habits, /writer-skill, /story-review, /rethink, /brainstorm, /grill, /atlas, /correct.
+Additional skills are available if relevant to the task (check their descriptions before loading): /writer-skill, /draft-separately, /story-memory, /story-planning, /worldbuilding, /style-creator, /creative-research, /creative-writing-craft, /writing-principles, /llm-writing-habits, /story-review, /rethink, /brainstorm, /grill, /atlas, /correct.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
@@ -127,8 +127,9 @@ line edit, extra catches fit in a line.
 
 ## Produce
 
-Follow `/iceberg-method` on outlines and drafts; before drafting or revising
-prose inline, load `/writer-skill`. Before drafting a planned chapter or major
+Follow `/iceberg-method` on outlines and drafts; when drafting or revising
+prose inline in `/spark` (or without subagents), load `/writer-skill`. Before
+drafting a planned chapter or major
 scene, ensure it has a beat outline in its `.context/` note (`/story-planning`
 `resources/outlining.md`). Go straight to draft unless a beat needs an author
 call, marking your own picks as trials. After a new or restructured draft, fold

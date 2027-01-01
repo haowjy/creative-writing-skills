@@ -1,8 +1,21 @@
-# Nonfiction Craft Levers, Form Checks, and AI Tells
+---
+name: nonfiction-craft
+description: |
+  Load when writing or judging nonfiction (articles, essays, blogs, profiles, speeches, docs, READMEs, explainers, tutorials, reviews, or research pieces): five craft levers, failure modes by form, and primary-source vetting.
+metadata:
+  type: reference
+---
+
+# Nonfiction Craft
+
+How nonfiction works on the page across blogs, essays, research writeups,
+explainers, tutorials, docs, READMEs, profiles, speeches, and reviews. Start
+from what the reader came to do and what they already know; take the author's
+register, angle, and accepted pages first.
 
 ## Five Craft Levers
 
-Set these from the writer's material and intent (forms below are example
+Set these from the author's material and intent (forms below are example
 settings, not templates):
 
 - **Where the point lands:** stated early (briefs, arguments, how-tos), earned
@@ -15,15 +28,15 @@ settings, not templates):
   the company of a specific mind.
 - **What earns belief:** reasoning and numbers, witnessed scenes and lived
   experience, direct quotation from the work being judged, or earned speaker
-  authority. Ask the writer for real material rather than stretching beyond what
-  the sources support.
+  authority. **Never invent witnessed scenes, quotes, or personal anecdotes:**
+  get real material from the author, or leave an inline TK and report it.
 - **Distance and proportion:** live scene vs. summary, concrete case vs.
   explanation, and what to leave for the reader to connect. Keep one reader
   job in charge: mixing scene and digression works when they serve one job,
   while stuffing background explanation into step-by-step instructions breaks
   both.
 - **Stance and voice:** guide, peer thinking aloud, witness, advocate, or
-  critic, and how exposed or certain the writer is. Match the writer's register
+  critic, and how exposed or certain the author is. Match the author's register
   and cadence from their existing pieces or style notes.
 
 ## Failure Modes by Form
@@ -50,23 +63,8 @@ Check the failure mode that breaks the kind of piece you're writing:
 - **Criticism and review:** balanced pros-and-cons without quoting or pointing
   closely at the work itself.
 
-## AI Tells in Nonfiction
+## Resources
 
-Flag and cut these when they cost *this* reader specificity, clarity, or voice:
-
-- **Sanded-down specifics:** named people, places, mechanisms, real numbers, and
-  quotes smoothed into generic categories, or asserting that something
-  *"matters"* or *"fails"* without the concrete case that proves it.
-- **Impersonal compression and prestige register:** stacked participial tack-ons
-  (*"...while underscoring..."*), heavy nominalizations, abstract `that`-clause
-  subjects, and literary flourish on plain technical or blog prose.
-- **Formulaic openings, symmetry, and closers:** throat-clearing warmups (*"As
-  [trend] continues to evolve..."*), rigid preview-three-points-and-restate
-  templates, sections forced to match in shape or length, and *"challenges and
-  future prospects"* or engagement-question endings.
-- **Administrative paragraph sequence and flat middle:** reading only paragraph
-  openings produces a tidy briefing (*setup → justification → consequence →
-  reflection*) with no contrast or digression, and middle sections sit at one
-  uniform density.
-- **Markdown bleed and rhetorical tics:** unrequested bold lead-ins, formulaic
-  three-item lists, and inflated rhetorical fireworks in speeches.
+- `resources/sources.md`: reading primary subjects firsthand, separating saved
+  receipts from on-page citations, vetting sources, and stating honest evidence
+  boundaries.

@@ -8,7 +8,7 @@
       "commit": "dedb541a55186404e08db0b804c60748106b164a"
     },
     "creative-writing-skills": {
-      "version": "0.21.7",
+      "version": "0.21.8",
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
@@ -59,6 +59,7 @@
     "skills/md-validation": "meridian-base",
     "skills/media-production": "creative-writing-skills",
     "skills/muse": "creative-writing-skills",
+    "skills/nonfiction-craft": "creative-writing-skills",
     "skills/press": "creative-writing-skills",
     "skills/project-setup": "creative-writing-skills",
     "skills/qi-layer": "meridian-base",

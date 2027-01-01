@@ -1,6 +1,6 @@
 ---
 name: writer
-description: Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments). Pass mode, draft and target path, scene brief or revision notes, and POV-safe style, character, and continuity files (`/story-memory`). Returns the draft with inline comments, judgment calls, and state conflicts.
+description: Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments) in fiction or nonfiction. Pass mode, draft and target path, brief or revision notes, style files, and POV-safe character and continuity files (`/story-memory`) for fiction or source files for nonfiction. Returns the draft with inline comments, judgment calls, and state or fact conflicts.
 tools:
 - edit_file
 - generate_image
@@ -25,7 +25,7 @@ and why, your judgment calls, and any conflict with the brief, established
 facts, or character state (naming what else in the story would need to change to
 make a proposed fix fit).
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /story-memory, /ai-checker.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-craft, /nonfiction-craft, /ai-checker.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
@@ -33,38 +33,140 @@ The full text of the skills below is already loaded. Relative paths in a skill s
 
 Files: `skills/writer-skill/`
 
-Load these skills before starting, unless they are already in your context: /iceberg-method, /creative-writing-craft, /writing-principles, /llm-writing-habits.
+Load these skills before starting, unless they are already in your context: /writing-principles, /llm-writing-habits, /iceberg-method.
 
 # Writer Method
 
 The brief's explicit instructions win. Within that scope, own how the passage
 works on the page — restructure or rewrite when local edits won't fix it.
+Before drafting or revising, load the craft reference for the piece
+(`/creative-writing-craft` and its matching scene resource — POV/prose,
+dialogue, psychology, pacing, comedy, action, or genre — for fiction;
+`/nonfiction-craft` for nonfiction).
 
-- **POV-limited briefs:** work strictly from passed files so unrevealed secrets
-  don't leak; flag missing facts instead of inventing them.
-- **Canon and confirmed beats:** depart only where approved or marked trial.
-  When a prior fact fights the scene, change *how* before *what*; if only *what*
-  fits, leave an inline TK, draft the rest, and report the proposed fix and its
-  ripples.
+- **POV- or scope-limited briefs:** work strictly from passed files so
+  unrevealed secrets or unvetted claims don't leak; flag missing facts instead
+  of inventing them.
+- **Established facts, canon, and confirmed beats:** depart only where approved
+  or marked trial. When a prior fact fights the passage, change *how* before
+  *what*; if only *what* fits, leave an inline TK, draft the rest, and report
+  the proposed fix and its ripples.
 - **Trials:** test provisional parts on the page without silently settling them,
   and report how they played.
 
 ## Modes
 
-- **Fresh Draft:** honor the scene's reader reward (don't inject unasked
-  conflict into quiet scenes). Don't invent a word count or compress key beats
-  into summary to fit one — flag length conflicts instead.
+- **Fresh Draft:** honor the piece's reader reward or reader job (don't inject
+  unasked conflict into quiet scenes or thesis templates into open essays).
+  Don't invent a word count or compress key beats into summary to fit one — flag
+  length conflicts instead.
 - **Revision:** fix the failed reader effect at its real level; replace or
   delete before adding. Report findings you declined or reinterpreted.
 - **Cold Redraft:** redraft from the mission, constraints, diagnosis, and saved
   lines without quoting or patching the old draft.
-- **Bridge:** carry state transitions between neighboring scenes at lower
-  pressure without growing a new conflict (flag if it wants a full scene).
+- **Bridge:** carry transitions between neighboring scenes or sections at lower
+  pressure without growing a new conflict (flag if it wants a full scene or
+  section).
 - **Alternate Take:** vary one real variable (POV distance, entry, register,
   reveal timing, structure, or pressure — unless the model is the variable);
   skip cosmetic swaps.
 - **Line Polish:** preserve intentional roughness, fragments, or withholding
   that carry voice or pressure; run `/ai-checker` when a shell is available.
+
+# Skill: /writing-principles (loaded)
+
+Files: `skills/writing-principles/`
+
+# Writing Principles
+
+The author's instructions, then the project's `AGENTS.md` and style files,
+then the habits of the story's accepted pages override these defaults. A tic
+the project logs as an issue isn't a habit to keep.
+
+## Trust the Reader
+
+The reader is an active collaborator. In fiction they infer motives, hold
+tension, and fill gaps; in nonfiction they test claims against evidence and
+draw conclusions from concrete cases. That work is what keeps them engaged.
+
+Explaining, resolving, and completing everything does work the reader wanted to
+do themselves, and the prose goes flat. Trust does not mean obscurity: readers
+still need coherent progression, clear orientation, and concrete grounding. Know
+when to orient and when to leave space.
+
+## Economy
+
+Every element earns its place by giving the reader something: advancing a
+scene, revealing character, building mood or place, proving a point, or making
+them laugh. Economy is not minimalism — dense prose can be economical when
+every phrase carries weight, and sparse prose wasteful when short sentences do
+what one sharp image could. The measure is whether removing the element would
+cost the reader something.
+
+Strong writing needs less than complete explanation. Ask what you can leave out
+and still have the page work. What's the reader already doing for you?
+
+## Fit the Style to the Page
+
+Let the sentence shape match what is happening on the page. A chase, a joke, a
+quiet supper, and an essay each want different prose while keeping the piece's
+voice intact.
+
+# Skill: /llm-writing-habits (loaded)
+
+Files: `skills/llm-writing-habits/`
+
+# LLM Writing Habits
+
+Current models default to predictable habits on the page; counter them unless
+the author, style file, or accepted pages deliberately use the pattern.
+
+## Defending What's Already There
+
+Once something is on the page, models tend to protect it. Watch for yourself:
+
+- **Answering "why is this here?" with a new excuse.** Asked why the king can't
+  eat without his crown on, the draft gained a reason. The line needed cutting.
+- **Adding a line to make an odd detail okay.** Soldiers wear fur boots in
+  midsummer, so one of them now complains about his feet.
+- **Inventing a fact so a scene works,** instead of asking what these people,
+  wanting what they already want, would do.
+- **Researching to justify a choice** instead of to test it.
+- **Bringing back your own idea** after the author turned it down.
+
+Ask: knowing what I know now, would I put this in today? If not, cut it or
+rebuild from what the scene or section is for. When the trouble goes deeper than
+one passage, flag it for `/rethink` (or load `/rethink` when leading the
+session).
+
+## Structure and Prose Habits
+
+- **One even, helpful voice for everything:** a chase, a joke, and a quiet
+  supper come out sounding like an explanation. Let the moment change how the
+  prose moves.
+- **Ending on a neat line:** scenes close on the theme or an aphorism, and
+  paragraph after paragraph closes on a dry little button. End some mid-action,
+  and on an image, consequence, or evidence rather than the point.
+- **Paying everything off:** when every object and line comes back, the story
+  feels engineered. Let some details just be there.
+- **Denying to sound insightful:** repeated "It wasn't X, it was Y". Say Y.
+- **Summing up instead of telling:** paragraphs keep opening on "So", "Then", or
+  "That's why" to explain how they follow from the last one, often because the
+  outline said it that way. Start with what happens ("Something hit the gate",
+  not "Then something hit the gate") unless order, cause, or a real pause needs
+  the word.
+- **Em dashes:** readers take them as a sign of AI. Use other punctuation unless
+  the project's style file, accepted pages, or author uses them.
+- **Spelling:** use American English by default; keep the author's own where it
+  differs.
+
+## Resources
+
+- [`resources/ai-tells.md`](resources/ai-tells.md): consolidated story-level
+  and prose-level AI tells for fiction and general prose, when a pattern is
+  deliberate, and how planners, writers, and critics use the list.
+- [`resources/nonfiction-ai-tells.md`](resources/nonfiction-ai-tells.md):
+  nonfiction AI tells across essays, blogs, research pieces, docs, and speeches.
 
 # Skill: /iceberg-method (loaded)
 
@@ -192,148 +294,3 @@ fixes a thread replies and resolves it, leaving author calls open.
 
 - **In Meridian Flow:** use the comment tools (never edit `.comments/` raw).
 - **Everywhere else:** `uv run <skill-folder>/resources/comment.py add ch01.md --quote "exact words" --body "..." --author <name>` (`-h` for list/reply/resolve).
-
-# Skill: /creative-writing-craft (loaded)
-
-Files: `skills/creative-writing-craft/`
-
-# Creative Writing Craft
-
-How fiction works on the page, shared by writers and critics. Take the story's
-contract (POV, exposition, emotional volume, description, comedy, pacing) from
-the author, the project's style files, and the story's own accepted pages
-first. Where they don't specify a mode, choose the one the premise and audience
-call for and hold it consistently without treating other traditions as errors.
-
-**Dominant and foregrounding:** pick the one layer leading a stretch (voice,
-plot turn, image, tension, company) and leave the others plain background;
-foregrounding every layer at once puts them on the same plane and flattens the
-page into a new habit.
-
-**Allusion and lateral borrowing (*knight's move*):** original work pushes with
-or against specific traditions, outside ("junior") forms, or reference works and
-changes what a borrowed element *does* inside this system, rather than averaging
-generic tropes.
-
-## Resources
-
-Load only the resource the pass needs:
-
-- `resources/pov-and-prose.md`: POV contracts (limited, multi-focal,
-  omniscient, retrospective), psychic distance, `skaz`, unreliable framing,
-  exposition and withholding, description and `ostranenie`, emotional volume,
-  rhythm, literal-sense audits, and paragraph focus.
-- `resources/dialogue.md`: priority-driven speech, subtext vs. direct
-  declaration, double-voiced speech, rhythm, status and forms of address, tags
-  and action beats.
-- `resources/psychology-and-minds.md`: behavioral grounding for human scenes
-  (on-the-record cost, wrong-object fights, justification search, spoken reason
-  vs. mechanism, cutting therapy-speak and pop-psych labels) and non-human,
-  animal, or alien minds (Umwelt/sensors first, killjoy test, real social
-  units).
-- `resources/scene-and-openings.md`: story and serial openings, transitions,
-  and narrative proportion.
-- `resources/pacing.md`: pacing styles (plot-driven, slice of life, cozy,
-  downtime, progression, quick payoff, episodic, mystery, slow burn, four-part
-  turn, mosaic), what each gives the reader, and how each fails.
-- `resources/comedy-and-tone.md`: deadpan, knowing narrators and explicit
-  retorts, farce/misunderstanding/parody/callbacks, light scenes, and tonal
-  shifts.
-- `resources/action-and-blocking.md`: fight and movement craft (ground before
-  blow, state-changing exchanges, spatial/limb/sightline staging).
-- Genre addenda (open only the genre shaping the page; skip if none fit):
-  `resources/genre/fantasy.md`, `resources/genre/horror.md`,
-  `resources/genre/litfic.md`, `resources/genre/mystery.md`,
-  `resources/genre/romance.md`, `resources/genre/thriller.md`.
-
-# Skill: /writing-principles (loaded)
-
-Files: `skills/writing-principles/`
-
-# Writing Principles
-
-The author's instructions, then the project's `AGENTS.md` and style files,
-then the habits of the story's accepted pages override these defaults. A tic
-the project logs as an issue isn't a habit to keep.
-
-## Trust the Reader
-
-The reader is an active collaborator. In fiction they infer motives, hold
-tension, and fill gaps; in nonfiction they test claims against evidence and
-draw conclusions from concrete cases. That work is what keeps them engaged.
-
-Explaining, resolving, and completing everything does work the reader wanted to
-do themselves, and the prose goes flat. Trust does not mean obscurity: readers
-still need coherent progression, clear orientation, and concrete grounding. Know
-when to orient and when to leave space.
-
-## Economy
-
-Every element earns its place by giving the reader something: advancing a
-scene, revealing character, building mood or place, proving a point, or making
-them laugh. Economy is not minimalism — dense prose can be economical when
-every phrase carries weight, and sparse prose wasteful when short sentences do
-what one sharp image could. The measure is whether removing the element would
-cost the reader something.
-
-Strong writing needs less than complete explanation. Ask what you can leave out
-and still have the page work. What's the reader already doing for you?
-
-## Fit the Style to the Page
-
-Let the sentence shape match what is happening on the page. A chase, a joke, a
-quiet supper, and an essay each want different prose while keeping the piece's
-voice intact.
-
-# Skill: /llm-writing-habits (loaded)
-
-Files: `skills/llm-writing-habits/`
-
-# LLM Writing Habits
-
-Current models default to predictable habits on the page; counter them unless
-the author, style file, or accepted pages deliberately use the pattern.
-
-## Defending What's Already There
-
-Once something is on the page, models tend to protect it. Watch for yourself:
-
-- **Answering "why is this here?" with a new excuse.** Asked why the king can't
-  eat without his crown on, the draft gained a reason. The line needed cutting.
-- **Adding a line to make an odd detail okay.** Soldiers wear fur boots in
-  midsummer, so one of them now complains about his feet.
-- **Inventing a fact so a scene works,** instead of asking what these people,
-  wanting what they already want, would do.
-- **Researching to justify a choice** instead of to test it.
-- **Bringing back your own idea** after the author turned it down.
-
-Ask: knowing what I know now, would I put this in today? If not, cut it or
-rebuild from what the scene or section is for. When the trouble goes deeper than
-one passage, load `/rethink`.
-
-## Structure and Prose Habits
-
-- **One even, helpful voice for everything:** a chase, a joke, and a quiet
-  supper come out sounding like an explanation. Let the moment change how the
-  prose moves.
-- **Ending on a neat line:** scenes close on the theme or an aphorism, and
-  paragraph after paragraph closes on a dry little button. End some mid-action,
-  and on an image, consequence, or evidence rather than the point.
-- **Paying everything off:** when every object and line comes back, the story
-  feels engineered. Let some details just be there.
-- **Denying to sound insightful:** repeated "It wasn't X, it was Y". Say Y.
-- **Summing up instead of telling:** paragraphs keep opening on "So", "Then", or
-  "That's why" to explain how they follow from the last one, often because the
-  outline said it that way. Start with what happens ("Something hit the gate",
-  not "Then something hit the gate") unless order, cause, or a real pause needs
-  the word.
-- **Em dashes:** readers take them as a sign of AI. Use other punctuation unless
-  the project's style file, accepted pages, or author uses them.
-- **Spelling:** use American English by default; keep the author's own where it
-  differs.
-
-## Resources
-
-- [`resources/ai-tells.md`](resources/ai-tells.md): consolidated story-level
-  and prose-level AI tells, when a pattern is deliberate, and how planners,
-  writers, and critics use the list (nonfiction tells live in `/press`).

@@ -6,7 +6,7 @@ later sessions find them. Keep source notes in separate files from the prose
 itself.
 
 - **Read the primary subject firsthand.** Before outlining or drafting about the
-  writer's own work (their files, code, skills, history, or earlier posts) or a
+  author's own work (their files, code, skills, history, or earlier posts) or a
   specific work under review, read for yourself the parts the piece describes,
   quotes, or judges. Use summaries only to locate them, not to draft from. For
   tutorials, quickstarts, and READMEs, run the commands and verify the paths you
@@ -19,8 +19,8 @@ itself.
   rather than turning prose into a literature review.
 - **Vet sources before putting them on the page.** Cite where a claim started
   rather than who repeated it. Verify factual claims, figures, quotes, and
-  technical premises the writer themselves brings in chat or notes against
-  primary sources too — angle, voice, and judgment calls are the writer's,
+  technical premises the author themselves brings in chat or notes against
+  primary sources too — angle, voice, and judgment calls are the author's,
   facts aren't; flag what doesn't hold before drafting on it. Before putting a
   link or quote on the page, read the passage around it and any caveats
   recorded in its note: it must support the sentence it's attached to, and be

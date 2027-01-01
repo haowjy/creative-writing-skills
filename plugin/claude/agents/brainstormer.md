@@ -28,4 +28,4 @@ leave the pick and canon to the author.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:brainstorm.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-research, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing-habits, /creative-writing-skills:llm-writing, /creative-writing-skills:grill, /creative-writing-skills:research-web.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:story-planning, /creative-writing-skills:worldbuilding, /creative-writing-skills:creative-research, /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:grill, /creative-writing-skills:research-web.

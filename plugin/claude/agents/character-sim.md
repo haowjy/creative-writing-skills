@@ -1,6 +1,6 @@
 ---
 name: character-sim
-description: 'Spawn for in-character conversation (voice discovery, relationship testing) or a POV-bounded post-draft voice, agency, and knowledge/memory check. Never searches story notes on its own: pass the character, moment, scenario or drafted scene (in Flow, its own path — default `read` hides notes/links), voice sheet, prior `*-memory.md`, their character sheet with their own secrets, and other POV-safe story-note files (excerpt any page with plans or facts they don''t know yet; it reads passed character/reference sheets with `format: "full"` and may follow linked notes they know), and memory write path once drafted, without planned outcomes or doubt (`/story-memory`). Returns the conversation or any character breaks.'
+description: 'Spawn for in-character conversation (voice discovery, relationship testing) or a POV-bounded post-draft voice, agency, and knowledge/memory check. Never searches story notes on its own: pass the character, scenario or drafted scene, voice sheet, prior `*-memory.md`, character sheet (with own secrets), POV-safe story notes, and memory write path, without planned outcomes or doubt (`/story-memory`). Returns the conversation or any character breaks.'
 model: opus
 skills:
 - creative-writing-skills:character-sim-skill

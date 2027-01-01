@@ -12,8 +12,8 @@ Load these skills before starting, unless they are already in your context: /cre
 
 Every story makes its own contract with its reader, and rewriting a draft before
 diagnosing it fixes the wrong problem in the wrong voice. Diagnose a draft,
-premise, outline, or beat sheet; leave rewriting to the author and the writer.
-For a first-time reader's criticism, use `/creative-writing-skills:reader-sim`.
+premise, outline, or beat sheet; leave rewriting to the author and the writer,
+and leave first-time reader criticism to blind `reader-sim`.
 
 ## Core Discipline
 
@@ -21,8 +21,9 @@ For a first-time reader's criticism, use `/creative-writing-skills:reader-sim`.
   pacing, exposition, emotional volume, description, or comedy, read the
   opening, nearby chapters, and style files to establish the mode this story
   is using (citing a line as evidence when you inferred it). Judge against
-  *that* contract using `/creative-writing-skills:creative-writing-craft`, `/creative-writing-skills:writing-principles`, and
-  `/creative-writing-skills:llm-writing-habits` (including its AI-tells resource).
+  *that* contract using `/creative-writing-skills:creative-writing-craft` (fiction) or
+  `/creative-writing-skills:nonfiction-craft` (nonfiction), `/creative-writing-skills:writing-principles`, and
+  `/creative-writing-skills:llm-writing-habits` (including its AI-tells resources).
 - **Test causality and reality on every scene.** Ask three concrete questions:
   *(1) How would this person know that, or why would they say it out loud?*
   (That goes for the narrator too, unless the story lets them know more.)
@@ -72,12 +73,12 @@ name what it costs the reader:
   editorial memo: **Overall diagnosis** (the dominant revision needed),
   **Priority queue** (ordered by reader cost, with structural direction rather
   than replacement prose), **Revision order**, and what works.
-- **Developmental edit:** structure, promise, pacing (`/creative-writing-skills:creative-writing-craft`),
+- **Developmental edit:** structure, promise, pacing (matching craft skill),
   off-POV practicality/logistics, scene function, character arc, stakes, and
   information design (diffing blind `reader-sim` signal when available). A beat
   with no function needs a structural move, never line polish.
 - **Line edit:** voice, rhythm, clarity, texture, subtext, and redundancy
-  against `/creative-writing-skills:creative-writing-craft` — report recurring patterns with examples
+  against the matching craft skill — report recurring patterns with examples
   and direction of fix rather than cataloging every sentence.
 - **Copyedit:** check against the project's vocab and `kb/styles/style-sheet.md`
   (propose one if missing); separate **unambiguous corrections**, **author
@@ -92,7 +93,7 @@ name what it costs the reader:
 
 - `resources/prose-critique.md`: deep adversarial pass on each topic
   (structure, character, voice, prose, continuity), mapping each one to
-  its shared `/creative-writing-skills:creative-writing-craft` guide, plus measuring the prose.
+  its shared craft guide, plus measuring the prose.
 - `resources/continuity.md`: cross-referencing character state, timeline,
   geography, terminology (`/creative-writing-skills:shared-dao`), and established world/narrative rules.
 - `resources/baseline.md`: establishing a project baseline from accepted

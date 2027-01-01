@@ -13,6 +13,9 @@ Fast multi-chapter zero-draft sprint across an arc or book, with upfront
 alignment and a mandatory Chapter 1 voice pilot. Unlike `/writing-loop` (which
 polishes one artifact through critique rounds), `/arc-loop` drafts forward fast
 to discover the shape of the whole arc, then audits the full draft once.
+Requires subagents (`writer`, `critic`, `reader-sim`); if subagents aren't
+available in this host, stop and tell the author instead of faking blind reads
+inline.
 
 Every decision recorded along the way is **current**, not frozen: it holds until
 the author changes it. Load `/draft-separately` to keep the unapproved arc apart

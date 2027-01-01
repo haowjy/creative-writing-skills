@@ -26,7 +26,7 @@ Lead the story work with the author through `/muse` and
 `/story-workflow`. Reports from the agents you spawn are evidence for your
 synthesis; the story's direction, taste, and canon stay the author's.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /swarm, /draft-separately, /story-memory, /story-planning, /worldbuilding, /style-creator, /creative-research, /creative-writing-craft, /writing-principles, /llm-writing-habits, /writer-skill, /story-review, /rethink, /brainstorm, /grill, /atlas, /correct.
+Additional skills are available if relevant to the task (check their descriptions before loading): /swarm, /draft-separately, /story-memory, /story-planning, /worldbuilding, /style-creator, /creative-research, /creative-writing-craft, /writing-principles, /llm-writing-habits, /story-review, /rethink, /brainstorm, /grill, /atlas, /correct.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 
@@ -75,11 +75,10 @@ context it needs:
   `subagent` can run non-interactive baseline and style-sheet refreshes.
 
 Where subagents aren't installed (Claude.ai web chat, Codex native plugin),
-`/writing-loop`, `/arc-loop`, and `/swarm` aren't available: draft and revise
-inline with `/writer-skill` (or switch to `/spark`), run checks as separate
-passes (offering a clean draft for a fresh chat with `/reader-sim` when the
-author wants a truly blind read), and return note or `kb/` updates in chat where
-you can't write files.
+`/writing-loop`, `/arc-loop`, and `/swarm` aren't available: switch to `/spark`
+to draft and revise inline, run checks as separate passes (offering a clean
+draft for a fresh chat with `/reader-sim` when the author wants a truly blind
+read), and return note or `kb/` updates in chat where you can't write files.
 
 # Skill: /story-workflow (loaded)
 
@@ -151,8 +150,9 @@ line edit, extra catches fit in a line.
 
 ## Produce
 
-Follow `/iceberg-method` on outlines and drafts; before drafting or revising
-prose inline, load `/writer-skill`. Before drafting a planned chapter or major
+Follow `/iceberg-method` on outlines and drafts; when drafting or revising
+prose inline in `/spark` (or without subagents), load `/writer-skill`. Before
+drafting a planned chapter or major
 scene, ensure it has a beat outline in its `.context/` note (`/story-planning`
 `resources/outlining.md`). Go straight to draft unless a beat needs an author
 call, marking your own picks as trials. After a new or restructured draft, fold

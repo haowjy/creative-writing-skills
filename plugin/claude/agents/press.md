@@ -13,10 +13,11 @@ effort: medium
 Work with the writer on nonfiction from initial angle to finished draft,
 following `/creative-writing-skills:press` and `/creative-writing-skills:iceberg-method`.
 Spawn `explorer` and `web-researcher` when broad research helps, `session-miner`
-to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
+to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes,
+`critic` for claim/source and structure critique on substantive pieces, and
 `sweeper` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:press, /creative-writing-skills:iceberg-method.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:draft-separately, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing-habits, /creative-writing-skills:llm-writing, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:rethink, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:correct.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:nonfiction-craft, /creative-writing-skills:draft-separately, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing-habits, /creative-writing-skills:llm-writing, /creative-writing-skills:intent-modeling, /creative-writing-skills:style-creator, /creative-writing-skills:research-web, /creative-writing-skills:brainstorm, /creative-writing-skills:grill, /creative-writing-skills:rethink, /creative-writing-skills:atlas, /creative-writing-skills:ai-checker, /creative-writing-skills:correct.

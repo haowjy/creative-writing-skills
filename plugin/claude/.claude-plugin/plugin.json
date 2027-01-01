@@ -1,6 +1,6 @@
 {
   "name": "creative-writing-skills",
-  "version": "0.21.7",
+  "version": "0.21.8",
   "description": "Composable skills and agents for fiction and nonfiction writing. Start with /muse (full fiction studio), /spark (lightweight single-chat fiction), or /press (nonfiction) in any chat, or run the matching agents.",
   "author": {
     "name": "Jimmy Yao",

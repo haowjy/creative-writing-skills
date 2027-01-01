@@ -72,8 +72,9 @@ line edit, extra catches fit in a line.
 
 ## Produce
 
-Follow `/creative-writing-skills:iceberg-method` on outlines and drafts; before drafting or revising
-prose inline, load `/creative-writing-skills:writer-skill`. Before drafting a planned chapter or major
+Follow `/creative-writing-skills:iceberg-method` on outlines and drafts; when drafting or revising
+prose inline in `/creative-writing-skills:spark` (or without subagents), load `/creative-writing-skills:writer-skill`. Before
+drafting a planned chapter or major
 scene, ensure it has a beat outline in its `.context/` note (`/creative-writing-skills:story-planning`
 `resources/outlining.md`). Go straight to draft unless a beat needs an author
 call, marking your own picks as trials. After a new or restructured draft, fold

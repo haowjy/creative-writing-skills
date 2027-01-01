@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.21.8] - 2027-01-01
+
 ### Added
 
 - `nonfiction-craft` (`type: reference`) holding the five nonfiction craft levers, form-specific failure modes, anti-invention rule, and `resources/sources.md` for shared use across `press`, `writer`, `critic`, and `writing-loop`. ([#49](https://github.com/haowjy/creative-writing-skills/pull/49))

@@ -13,7 +13,9 @@ Run an autonomous produce/revise → independent review → repair loop on whate
 writing artifact the author hands you: a chapter or scene, an outline or beat
 sheet, a premise or pitch, world/character notes, or a nonfiction draft. Load
 and follow `/creative-writing-skills:story-workflow` (or `/creative-writing-skills:press` for nonfiction), without stopping
-between rounds to show intermediate drafts.
+between rounds to show intermediate drafts. Requires subagents (`writer`,
+`critic`, `reader-sim`); if subagents aren't available in this host, stop and
+tell the author instead of faking blind reads inline.
 
 ## State the Plan and Start
 
@@ -78,8 +80,10 @@ are out:
   version with inline comments for `critic`.
 - **World or character doc:** `critic` with `/creative-writing-skills:worldbuilding` and the canon it
   touches; add `character-sim` when voice or motive is in question.
-- **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
-  `reader-sim` for the target reader, per `/creative-writing-skills:press` § Fresh Eyes.
+- **Nonfiction draft:** brief `cold-reader` (docs, explainers, tutorials) or
+  blind `reader-sim` (everything else) per `/creative-writing-skills:press` § Fresh Eyes, plus `critic`
+  (with `/creative-writing-skills:nonfiction-craft` and saved source notes) on substantive arguments,
+  research pieces, or reviews to audit claims, evidence, and structure.
 
 For story work, brief every fresh reviewer per `resources/story-context.md`.
 Label a `reader-sim` report non-blind when its context held spoilers or the plan.
