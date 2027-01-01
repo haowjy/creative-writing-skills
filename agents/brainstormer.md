@@ -15,7 +15,7 @@ models:
 effort: medium
 skills:
   load: [brainstorm]
-  available: [story-planning, worldbuilding, creative-research, websearch, webfetch, writing-principles, llm-writing]
+  available: [story-planning, worldbuilding, creative-research, websearch, webfetch, writing-principles, llm-writing-habits, llm-writing]
 tools:
   bash: allow
   write: allow

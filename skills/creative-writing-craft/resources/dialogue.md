@@ -6,8 +6,8 @@ know, the reactor is on the third floor"*) go flat because neither speaker has
 a stake in saying them.
 
 Follow the project's style files and accepted pages for emotional volume,
-candor, and tags. Where silent, default to restrained realist dialogue below
-without treating other traditions as errors.
+candor, and tags; where silent, match the dialogue register the premise and
+characters call for without treating other traditions as errors.
 
 ## Four Tests That Hold in Every Style
 
@@ -39,6 +39,9 @@ without treating other traditions as errors.
   language leaks into old syntax.
 - **Banter:** quick turns, callbacks, and mirroring work when each turn tops,
   twists, or concedes, not when nobody is trying to get anything.
+- **Double-voiced speech:** let a line (or free indirect thought) carry another
+  person's phrasing, authority, or anticipated objection inside it — echoing,
+  parodying, or bracing against a voice not in the room.
 
 ## Rhythm and Mirroring
 

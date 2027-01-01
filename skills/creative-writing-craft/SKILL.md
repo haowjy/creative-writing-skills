@@ -1,13 +1,13 @@
 ---
 name: creative-writing-craft
 description: >
-  Load when writing or judging fiction: reader rewards, production modes, POV
-  and prose, dialogue, character psychology and non-human minds, openings and
-  scenes, pacing, comedy and tone, action blocking, and genre addenda.
+  Load when writing or judging fiction: POV and prose, dialogue, character
+  psychology and non-human minds, openings and scenes, pacing, comedy and tone,
+  action blocking, and genre addenda.
 model-invocable: false
 user-invocable: false
 skills:
-  available: [writing-principles, ai-checker]
+  available: [writing-principles, llm-writing-habits, ai-checker]
 metadata:
   type: reference
 ---
@@ -17,39 +17,30 @@ metadata:
 How fiction works on the page, shared by writers and critics. Take the story's
 contract (POV, exposition, emotional volume, description, comedy, pacing) from
 the author, the project's style files, and the story's own accepted pages
-first. Where they don't specify a mode, these resources default to restrained,
-close third person without treating other traditions as errors.
+first. Where they don't specify a mode, choose the one the premise and audience
+call for and hold it consistently without treating other traditions as errors.
 
-## Fiction Reader-Reward Channels
+**Dominant and foregrounding:** pick the one layer leading a stretch (voice,
+plot turn, image, tension, company) and leave the others plain background;
+foregrounding every layer at once puts them on the same plane and flattens the
+page into a new habit.
 
-Readers enjoy fiction through overlapping channels; optimizing one at the
-expense of the others breaks the page:
-
-- **Transportation:** entering the story world, protected by coherent
-  progression, a consistent POV contract, and concrete sensory grounding.
-- **Aesthetic:** sentence-level pleasure, protected by rhythm, word choice,
-  sentence shape, and voice.
-- **Social simulation:** modeling characters as minds, protected by behavior,
-  interiority, distinct voices, and legible stakes.
-- **Flow:** smooth comprehension matched to pacing, with sentences and
-  structure that carry the reader without turning trivial or opaque.
-- **Curiosity and prediction:** wanting to know what happens, what a clue
-  means, or how a rule plays out, protected by information gaps, setup/payoff,
-  **and** rules the reader knows well enough to reason with.
+**Allusion and lateral borrowing (*knight's move*):** original work pushes with
+or against specific traditions, outside ("junior") forms, or reference works and
+changes what a borrowed element *does* inside this system, rather than averaging
+generic tropes.
 
 ## Resources
 
 Load only the resource the pass needs:
 
-- `resources/prose-modes.md`: production modes (fresh draft, revision, cold
-  redraft, bridge, alternate take, line polish).
-  Read its opening rules and the section for your mode before writing.
 - `resources/pov-and-prose.md`: POV contracts (limited, multi-focal,
-  omniscient, retrospective), psychic distance, exposition and withholding,
-  description and reader promises, emotional volume, rhythm, literal-sense
-  audits, and paragraph focus.
+  omniscient, retrospective), psychic distance, `skaz`, unreliable framing,
+  exposition and withholding, description and `ostranenie`, emotional volume,
+  rhythm, literal-sense audits, and paragraph focus.
 - `resources/dialogue.md`: priority-driven speech, subtext vs. direct
-  declaration, rhythm, status and forms of address, tags and action beats.
+  declaration, double-voiced speech, rhythm, status and forms of address, tags
+  and action beats.
 - `resources/psychology-and-minds.md`: behavioral grounding for human scenes
   (on-the-record cost, wrong-object fights, justification search, spoken reason
   vs. mechanism, cutting therapy-speak and pop-psych labels) and non-human,
@@ -65,7 +56,7 @@ Load only the resource the pass needs:
   shifts.
 - `resources/action-and-blocking.md`: fight and movement craft (ground before
   blow, state-changing exchanges, spatial/limb/sightline staging).
-- Genre addenda (open only the genre shaping the page):
+- Genre addenda (open only the genre shaping the page; skip if none fit):
   `resources/genre/fantasy.md`, `resources/genre/horror.md`,
   `resources/genre/litfic.md`, `resources/genre/mystery.md`,
   `resources/genre/romance.md`, `resources/genre/thriller.md`.

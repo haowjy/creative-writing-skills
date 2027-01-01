@@ -2,7 +2,7 @@
 
 # Using `spark` (Single-Chat Fiction)
 
-The [`spark`](../agents/spark.md) agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments ([Iceberg theory guide](iceberg-theory.md)), and uses a separate draft for risky rewrites or competing takes of settled prose.
+The [`spark`](../agents/spark.md) agent drafts and revises fiction in one chat with no subagents. It keeps your voice guides and settled facts in `kb/`, adds beat-level inline comments ([Iceberg theory guide](iceberg-method.md)), and uses a separate draft for risky rewrites or competing takes of settled prose.
 
 **Tradeoff:** because everything happens in one session, `spark` already knows your outline, twists, and spoilers. It does **not** get the blind-read or POV isolation that [`muse`](muse.md)'s separate subagents get — when you want a truly blind reader, POV check, or unanchored critique, spin up a second session manually (see below).
 
@@ -29,7 +29,7 @@ Run [`/project-setup`](../skills/project-setup/SKILL.md) once before your first 
 ## How a session works
 
 1. **Plan and ground inline.** `spark` settles direction with you, reads existing `kb/` notes, and checks unfamiliar details with your session's own web tools before outlining.
-2. **Draft.** Before writing or revising prose, `spark` loads the fiction craft and writing-principles guides, writing risky rewrites or competing takes into a separate draft (`work/drafts/` on local projects, or a Flow draft) while keeping notes, research, and direct edits straight in.
+2. **Draft.** Before writing or revising prose, `spark` loads `/writer-skill` (which brings fiction craft, writing principles, and LLM writing habits), writing risky rewrites or competing takes into a separate draft (`work/drafts/` on local projects, or a Flow draft) while keeping notes, research, and direct edits straight in.
 3. **Inline reread.** After a substantial draft or story-turning outline, `spark` rereads for physical sense, POV knowledge leaks, voice drift, and continuity, fixing mechanical slips and flagging taste or canon calls for you.
 4. **Accept and update `kb/`.** When you're happy with the chapter (and move it in if it's in a separate draft), `spark` updates `kb/` directly — or prints the Markdown updates in chat on Claude.ai web so you can paste them into your Project.
 
@@ -37,7 +37,7 @@ Run [`/project-setup`](../skills/project-setup/SKILL.md) once before your first 
 
 Because `spark` stays in one chat, it cannot unread your outline or twists. To run an isolated pass manually:
 
-1. **Prep a clean copy** — ask `spark` to strip inline comments and internal links (using [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) on local projects, or by outputting a clean copy in chat on Claude.ai web), or gather only the POV-safe notes for one character.
+1. **Prep a clean copy** — ask `spark` to strip inline comments and internal links (using [`clean_read.py`](../skills/iceberg-method/resources/clean_read.py) on local projects, or by outputting a clean copy in chat on Claude.ai web), or gather only the POV-safe notes for one character.
 2. **Spin up a separate session** — open a fresh terminal tab or chat that has none of your drafting history. **On Claude.ai web, open that fresh chat *outside* your Claude Project** (a chat inside the Project still loads your `kb/` spoilers).
 3. **Run the isolated pass there:**
    - **Blind reader:** invoke [`/reader-sim`](../skills/reader-sim/SKILL.md) and pass only the clean chapter (plus any earlier chapters the reader needs) and target reader persona.

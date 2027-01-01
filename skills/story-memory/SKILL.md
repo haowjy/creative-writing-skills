@@ -8,10 +8,10 @@ description: >
 model-invocable: false
 user-invocable: false
 skills:
-  available: [kb-capture, knowledge-layers, qi-layer, llm-writing, md-validation, worldbuilding, creative-research, draft-separately, iceberg-theory]
+  available: [kb-capture, knowledge-layers, qi-layer, llm-writing, md-validation, worldbuilding, creative-research, draft-separately, iceberg-method]
 subagents: [explorer, session-miner, cold-reader]
 metadata:
-  type: reference
+  type: method
 ---
 
 # Story Memory
@@ -82,7 +82,7 @@ in `/knowledge-layers` and `/kb-capture` where the two differ.
 ## Chapter Notes, Links, and Clean Reads
 
 Inline comments, cross-linking, `.context/` working notes, clean reads, and
-margin comments live in `/iceberg-theory`. Follow `/worldbuilding` § Names and
+margin comments live in `/iceberg-method`. Follow `/worldbuilding` § Names and
 Working Placeholders for unchosen names.
 
 ## Keep It Linked and Findable

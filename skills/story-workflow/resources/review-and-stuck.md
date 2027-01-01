@@ -26,7 +26,7 @@
 Reports are evidence; weigh them against the author's intent and the page.
 `/ai-checker` hits point to passages worth rereading, not a score to improve:
 chasing them strips out the warmth and wit that make prose read as human
-(`/writing-principles`). Compare a blind reader's report with what you meant the
+(`/llm-writing-habits`). Compare a blind reader's report with what you meant the
 reader to wonder (load `/story-review` for reading `reader-sim` signal). Hand
 calls on taste, proportion, how much stays unsaid, direction, and canon back to
 the author instead of polishing past them.
@@ -55,7 +55,7 @@ Tell the author what you think is actually wrong and propose one of these:
 - **Step up one level:** revisit the scene's premise, whose POV it's in, where
   it starts or ends, or whether to cut or merge it before editing another line.
 - **Cold redraft from a fresh context:** write a cold-redraft brief without the
-  failed prose (`/story-memory` for what to leave out; `/creative-writing-craft`
+  failed prose (`/story-memory` for what to leave out; `/writer-skill`
   for cold-redraft mode) for a fresh `writer` (or a fresh chat when running
   without subagents).
 - **Break same-axis brainstorming:** load `/brainstorm` to ban the shared

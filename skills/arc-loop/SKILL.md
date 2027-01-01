@@ -6,11 +6,11 @@ description: >
   Chapter 1 voice pilot.
 model-invocable: false
 skills:
-  load: [iceberg-theory]
+  load: [iceberg-method]
   available: [draft-separately, story-workflow, swarm, grill, atlas, worldbuilding, story-memory, creative-research]
 subagents: [brainstormer, character-sim, web-researcher, sweeper, writer, critic, reader-sim]
 metadata:
-  type: mode-shift
+  type: method
 ---
 
 # Arc Loop (Experimental)
@@ -30,7 +30,8 @@ First ask the author, in one message, for what is already fixed, the two
 `/worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
 you propose (including background `sweeper` passes at natural breaks).
 
-Once confirmed, **load `/swarm`** (following `/muse` `resources/swarm-strategies.md`, except that the `/grill` below is its final check) and fan out
+Once confirmed, **load `/swarm`** (following `resources/swarm-strategies.md`,
+except that the `/grill` below is its final check) and fan out
 parallel workers on distinct open angles:
 
 - Contrasting arc shapes and endings (`brainstormer`, explicitly banning the
@@ -82,10 +83,10 @@ forward**, working defaults, and placeholder names.
 Rules while drafting forward:
 
 - **Short beat note per chapter:** before each chapter, write a short beat note
-  in `.context/` beside it (`/iceberg-theory`), and
+  in `.context/` beside it (`/iceberg-method`), and
   copy only its POV-safe beats into the writer's brief.
 - **POV-clean writer briefs:** brief each chapter's `writer` per `/story-memory`
-  from settled `kb/`, `prose` clean reads (`/iceberg-theory`) of the chosen Chapter 1 pilot (voice anchor) and
+  from settled `kb/`, `prose` clean reads (`/iceberg-method`) of the chosen Chapter 1 pilot (voice anchor) and
   the prior chapter, and relevant lines **copied from** the ledger (never pass
   the ledger or Blueprint path). Give exact link targets for any entity to link
   and tell `writer` not to open those pages.
@@ -116,8 +117,8 @@ Once the final chapter is drafted, run:
   (payoff debts, emotional trajectory, character consistency, pacing variation),
   passing the retcon list as known and pending.
 - One blind `reader-sim` pass across the arc, passing a memory path inside the
-  arc draft for each chapter and one for the arc rollup (`/story-memory`
-  `resources/story-context.md`). If the arc doesn't fit one context, split into
+  arc draft for each chapter and one for the arc rollup (`resources/story-context.md`).
+  If the arc doesn't fit one context, split into
   consecutive stretches where each stretch reads explicit paths to the prior
   stretch's reader-memory entries and note that no single reader read the whole
   arc. Keep the retcon list out so the read stays blind, and set aside snags a

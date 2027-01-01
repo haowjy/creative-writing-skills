@@ -2,7 +2,7 @@
 
 # Agents, Skills, and Project Layout
 
-Creative Writing Skills ships 14 specialist agents and 56 writing and workflow skills for long-form fiction and nonfiction. **Haven't installed yet? See the [Install guide](install.md)** (native plugins, zero-install [Mars CLI](https://github.com/haowjy/mars-agents), Claude.ai, or [Meridian CLI](https://github.com/haowjy/meridian-cli)).
+Creative Writing Skills ships specialist agents alongside writing and workflow skills for long-form fiction and nonfiction. **Haven't installed yet? See the [Install guide](install.md)** (native plugins, zero-install [Mars CLI](https://github.com/haowjy/mars-agents), Claude.ai, or [Meridian CLI](https://github.com/haowjy/meridian-cli)).
 
 *(**Agents vs. skills:** an **agent** sets the session's persona, tool permissions, and subagents when you launch it directly; a **skill** is a `/command` you invoke inside any chat. Apps that can't load agents — Claude.ai web chat, Codex's native plugin, or `npx skills` installs — run skills only.)*
 
@@ -42,12 +42,12 @@ Start from the three lead agents (**`muse`**, **`spark`**, **`press`**) or their
 
 | Skill | Purpose |
 |---|---|
-| [**muse**](../skills/muse/SKILL.md) | Full multi-agent fiction studio: delegates drafting to `writer`, spawns proactive `reader-sim`, `critic`, `character-sim`, `web-researcher`, and `sweeper` passes, and loads `/story-workflow` and `/iceberg-theory` ([Guide](muse.md)) |
+| [**muse**](../skills/muse/SKILL.md) | Full multi-agent fiction studio: delegates drafting to `writer`, spawns proactive `reader-sim`, `critic`, `character-sim`, `web-researcher`, and `sweeper` passes, and loads `/story-workflow` and `/iceberg-method` ([Guide](muse.md)) |
 | [**spark**](../skills/spark/SKILL.md) | Lightweight single-chat fiction partner: plans, drafts, revises, and checks inline in one session without spawning subagents ([Guide](spark.md)) |
 | [**press**](../skills/press/SKILL.md) | Nonfiction partner across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, structure-first revision, and fresh-eyes checks ([Guide](press.md)) |
 | [**project-setup**](../skills/project-setup/SKILL.md) | One-time guided setup: interviews you, collects writing samples, and creates `AGENTS.md`, the `kb/` layout, and style files |
 | [**style-creator**](../skills/style-creator/SKILL.md) | Builds and calibrates narrator voice guides (`kb/styles/<voice>.md`), per-character voice sheets (`kb/styles/characters/<name>.md`), and a separate editorial style sheet (`kb/styles/style-sheet.md`) from author-approved samples, with an optional local cadence/repetition stats script *(needs a shell)* |
-| [**iceberg-theory**](../skills/iceberg-theory/SKILL.md) | Adds beat-level inline HTML comments, cross-file entity links, and `.context/` working notes; strips clean-read copies (`clean_read.py`); and manages margin comments *(also loaded automatically by `muse`, `spark`, and `press`)* ([Guide](iceberg-theory.md)) |
+| [**iceberg-method**](../skills/iceberg-method/SKILL.md) | Adds beat-level inline HTML comments, cross-file entity links, and `.context/` working notes; strips clean-read copies (`clean_read.py`); and manages margin comments *(also loaded automatically by `muse`, `spark`, and `press`)* ([Guide](iceberg-method.md)) |
 | [**llm-writing**](../plugin/claude/skills/llm-writing/SKILL.md) | Plain words and reader-first discipline for docs, notes, READMEs, PR bodies, and prompts; strips default LLM phrasing *(also loaded automatically by `press`)* |
 | [**reader-sim**](../skills/reader-sim/SKILL.md) | Runs a blind first-time reader pass: prepares a clean prose copy and spawns `reader-sim` (or runs `/reader-sim-skill` directly in a clean fresh chat on skills-only hosts) |
 | [**critic**](../skills/critic/SKILL.md) | Runs an editorial and craft critique across structure, character, voice, prose, continuity, and facts (spawns `critic`, or hands a bundle to a fresh chat on skills-only hosts) |
@@ -66,8 +66,10 @@ These skills set `user-invocable: false` (hidden from the `/` menu on Claude Cod
 | [**story-workflow**](../skills/story-workflow/SKILL.md) | Shared fiction lifecycle: direction, grounding research, outlining, drafting, independent checks, stuck-loop moves, and keeping `kb/` in step |
 | [**draft-separately**](../skills/draft-separately/SKILL.md) | Loaded on demand for risky, uncertain, or competing changes to keep them in a separate draft apart from settled pages |
 | [**story-memory**](../skills/story-memory/SKILL.md) | Context scoping, fact extraction, reference writing, `kb/` layout, and persistent issue tracking |
-| [**writing-principles**](../skills/writing-principles/SKILL.md) | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction |
-| [**creative-writing-craft**](../skills/creative-writing-craft/SKILL.md) | Fiction craft shared by writers and critics: reader reward channels, drafting modes, POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
+| [**writing-principles**](../skills/writing-principles/SKILL.md) | First-principles of reader trust, economy, and fitting style to the page across fiction and nonfiction (`type: principle`) |
+| [**llm-writing-habits**](../skills/llm-writing-habits/SKILL.md) | Current-LLM writing habits and consolidated AI tells to counter when drafting, revising, or critiquing (`type: method`) |
+| [**creative-writing-craft**](../skills/creative-writing-craft/SKILL.md) | Fiction craft shared by writers and critics: dominant and foregrounding, POV and prose (`skaz`, `ostranenie`, unreliable framing), dialogue (`double-voiced`), scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
+| [**writer-skill**](../skills/writer-skill/SKILL.md) | Prose-drafting worker method (loaded by `writer` and available to inline drafting via `/story-workflow`): passage ownership, POV and canon boundaries, and production modes (`type: method`) |
 | [**story-planning**](../skills/story-planning/SKILL.md) | Direction, brainstorming, outlining, and story architecture before drafting |
 | [**worldbuilding**](../skills/worldbuilding/SKILL.md) | World design, cultural/socioeconomic defaults, how much lore to explain on the page, who-knows-what boundaries, consequence tests, and offstage faction moves |
 | [**story-review**](../skills/story-review/SKILL.md) | Review method: editorial review, developmental/line/copy/proof edit levels, focused craft critique, continuity, baseline metrics, and reader-signal synthesis |

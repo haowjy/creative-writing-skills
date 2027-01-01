@@ -5,7 +5,7 @@ description: >
   keep piling up, or the author wants to rethink a choice or the whole premise.
 model-invocable: false
 metadata:
-  type: mode-shift
+  type: method
 ---
 
 # Rethink

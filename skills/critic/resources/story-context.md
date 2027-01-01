@@ -1,0 +1,1 @@
+../../story-memory/resources/story-context.md

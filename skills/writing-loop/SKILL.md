@@ -6,11 +6,11 @@ description: >
   nonfiction). A draft or feedback ask is not that ask; states plan and runs.
 model-invocable: false
 skills:
-  load: [iceberg-theory]
-  available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, worldbuilding]
+  load: [iceberg-method]
+  available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, writer-skill, worldbuilding]
 subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, sweeper]
 metadata:
-  type: mode-shift
+  type: method
 ---
 
 # Writing Loop
@@ -75,12 +75,11 @@ reviewer in a round the same version, and don't edit the artifact while reviews
 are out:
 
 - **Chapter or scene prose:** a `prose` clean read for blind `reader-sim`, and
-  the full chapter with inline comments for `critic` (`/iceberg-theory`). When a review calls a reaction stiff or
+  the full chapter with inline comments for `critic` (`/iceberg-method`). When a review calls a reaction stiff or
   plot-forced, run `character-sim` before repairing it.
 - **Outline or beat sheet:** a `prose` clean read for blind `reader-sim`, the
-  full outline with inline comments for `critic` (`/story-memory`
-  `resources/story-context.md`), and `character-sim` on the same test as
-  pre-flight.
+  full outline with inline comments for `critic` (`resources/story-context.md`),
+  and `character-sim` on the same test as pre-flight.
 - **Premise or pitch:** a `prose` clean read for blind `reader-sim`, the full
   version with inline comments for `critic`.
 - **World or character doc:** `critic` with `/worldbuilding` and the canon it
@@ -88,9 +87,8 @@ are out:
 - **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
   `reader-sim` for the target reader, per `/press` § Fresh Eyes.
 
-For story work, brief every fresh reviewer per `/story-memory`
-`resources/story-context.md`. Label a `reader-sim` report non-blind when its
-context held spoilers or the plan.
+For story work, brief every fresh reviewer per `resources/story-context.md`.
+Label a `reader-sim` report non-blind when its context held spoilers or the plan.
 
 A complaint that also came up in an earlier round or loop is the one to fix at
 its cause.
@@ -100,7 +98,7 @@ misread you already revised to fix, or revisions oscillate between surface swaps
 and bolted-on excuses (or bloat), stop patching lines. If a round remains,
 repair the underlying beat, structure, or premise—or run a fresh-context cold
 redraft (for prose, briefed per `/story-memory`, drafted with
-`/creative-writing-craft`). If the round cap is spent, hand the artifact back
+`/writer-skill`). If the round cap is spent, hand the artifact back
 with the defect named. Changes to confirmed story direction, emphasis, or canon
 go to the author.
 

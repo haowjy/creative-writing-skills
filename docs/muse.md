@@ -25,10 +25,10 @@ You steer direction in the main chat and approve major stages (outline → draft
 
 1. **Direction and brainstorming.** Share a premise, chapter goal, or rough notes. When a turn or arc is open, `muse` runs 2–3 parallel `brainstormer` passes on distinct angles and brings back the options.
 2. **Grounding research.** Before outlining unfamiliar details (trades, history, combat, customs), `muse` sends `web-researcher` to save notes in a research folder outside your story canon.
-3. **Outlining.** `muse` writes terse beat outlines in `.context/` ([Iceberg theory guide](iceberg-theory.md)) and keeps unrevealed twists out of POV-limited briefs.
+3. **Outlining.** `muse` writes terse beat outlines in `.context/` ([Iceberg theory guide](iceberg-method.md)) and keeps unrevealed twists out of POV-limited briefs.
 4. **Drafting.** `muse` briefs a fresh `writer` session with only the scene brief, voice guide, and POV-safe notes. Risky rewrites of settled chapters, competing takes, and loops land in a separate draft (`work/drafts/` on local projects, or a Flow draft), while research, notes, and direct edits go straight in.
 5. **Independent checks before you read.**
-   - **`reader-sim` (blind):** [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) strips inline comments and internal links into a clean copy; `reader-sim` reads it cold and reports where it got hooked, confused, or bored.
+   - **`reader-sim` (blind):** [`clean_read.py`](../skills/iceberg-method/resources/clean_read.py) strips inline comments and internal links into a clean copy; `reader-sim` reads it cold and reports where it got hooked, confused, or bored.
    - **`critic`:** reads the full draft with inline comments intact to audit intent vs. execution, continuity, pacing, and prose.
    - **`character-sim`:** checks voice, agency, and POV knowledge boundaries so characters don't act on secrets they haven't learned.
 6. **Accepting and updating canon.** You can hand-edit the chapter or ask for revisions. When you're happy with it, accept it (if it's in a separate draft, tell `muse` to move it into your manuscript on local projects, or click **Apply** in Meridian Flow). `sweeper` then updates `kb/` (characters, timeline, `who-knows-what.md`, canon) so the next session starts from current truth.
@@ -41,4 +41,4 @@ You steer direction in the main chat and approve major stages (outline → draft
 
 ## Commands to call directly in `muse`
 
-Most passes run automatically; call `/style-creator`, [`/writing-loop`](writing-loop.md), `/reader-sim`, `/character-sim`, `/critic`, [`/iceberg-theory`](iceberg-theory.md), `/rethink`, `/creative-research`, or `/atlas` whenever you want one on demand (see the [commands table](../README.md#commands-you-invoke) or [docs/skills.md](skills.md)). For multi-chapter rough drafting after you approve a first chapter for voice, try [`/arc-loop`](../skills/arc-loop/SKILL.md) *(experimental)*.
+Most passes run automatically; call `/style-creator`, [`/writing-loop`](writing-loop.md), `/reader-sim`, `/character-sim`, `/critic`, [`/iceberg-method`](iceberg-method.md), `/rethink`, `/creative-research`, or `/atlas` whenever you want one on demand (see the [commands table](../README.md#commands-you-invoke) or [docs/skills.md](skills.md)). For multi-chapter rough drafting after you approve a first chapter for voice, try [`/arc-loop`](../skills/arc-loop/SKILL.md) *(experimental)*.

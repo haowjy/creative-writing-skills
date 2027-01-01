@@ -8,7 +8,7 @@ description: >
 model-invocable: false
 skills:
   load: [research-web]
-  available: [story-memory, md-validation]
+  available: [md-validation]
 subagents: [web-researcher, explorer, session-miner]
 metadata:
   type: mode-shift
@@ -71,7 +71,7 @@ the research folder has one.
 **How to execute:**
 
 - **Broad question, subagents available:** give each independent territory its
-  own `web-researcher`, briefed per `/story-memory` `resources/story-context.md`.
+  own `web-researcher`, briefed per `resources/story-context.md`.
 - **Narrow question, or no subagents:** research directly with your web tools,
   pulling whatever primary or concrete material you can get your hands on. Start
   from a specific year, place, work, or practitioner question ("how a
@@ -114,7 +114,7 @@ When you lead the research, file synthesized reports by topic (not session date)
 in the project's durable research folder: use the folder `AGENTS.md` or the
 project already keeps (such as root `research/`), or default to `research/`
 inside the folder that holds the story notes (`kb/research/<topic>.md` in the
-default layout, `/story-memory` `resources/kb-layout.md`). Where your
+default layout, `resources/kb-layout.md`). Where your
 environment can write files, save fetched source snapshots or excerpts under
 `sources/` beside the report and link them so claims stay checkable without
 re-fetching.

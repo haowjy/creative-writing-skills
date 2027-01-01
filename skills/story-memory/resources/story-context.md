@@ -23,7 +23,7 @@ Enough to stay in voice and on canon:
   length writes to the number, not the scene.
 - **Effect and undecided choices:** what the prose should do to a reader, what
   to leave ambiguous, and which parts of the plan are still trials.
-- **Inline comments and links:** follow `/iceberg-theory` (including its
+- **Inline comments and links:** follow `/iceberg-method` (including its
   POV-limited linking rules). For a revision, pass the chapter `full` so the
   writer sees what the inline comments protect. When passing excerpts instead of
   full project files, list exact relative link targets for entities, notes, or
@@ -115,7 +115,7 @@ authorship labels when asking a critic to compare takes.
 
 Pass three things: the artifact under test as a `prose` clean read (draft,
 premise, outline, or beat sheet without its inline comments or internal links,
-as `/iceberg-theory` says for your app), the reader persona, and what this
+as `/iceberg-method` says for your app), the reader persona, and what this
 reader already knows. Match the persona to the project's intended audience(s) or
 demographic(s); when the audience is multiple or broad, vary contrasting personas
 across passes instead of averaging them.
@@ -131,7 +131,7 @@ earlier chapters. Pass a target write path to the main-persona `reader-sim` on
 every chapter-prose read; omit it on parallel second opinions, swarms, or
 standalone pitch/outline tests so readers don't overwrite each other.
 
-`prose` strips `/iceberg-theory` outlines automatically; if a legacy outline
+`prose` strips `/iceberg-method` outlines automatically; if a legacy outline
 puts rationale or metadata in visible text, strip it to events only. Author
 intent, writer rationales, chat history, margin comments, prior review scores,
 round numbers, and verdicts stay out, and so does the doubt that made you run it

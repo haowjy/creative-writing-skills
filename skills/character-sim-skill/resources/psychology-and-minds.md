@@ -1,0 +1,1 @@
+../../creative-writing-craft/resources/psychology-and-minds.md

@@ -1,0 +1,1 @@
+../../story-review/resources/reader-sim-signal.md

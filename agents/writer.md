@@ -18,8 +18,7 @@ models:
   - luna
   - {model: fable, effort: high, no-fallback: true, when: "On request."}
 skills:
-  load: [iceberg-theory, creative-writing-craft, writing-principles]
-  available: [story-memory]
+  load: [writer-skill]
 tools:
   bash: allow
   write: allow
@@ -38,11 +37,9 @@ approval: never
 # Writer
 
 This draft is yours on the page, within the brief's explicit instructions. Follow
-`/iceberg-theory` as you write, and open `/creative-writing-craft`
-`resources/prose-modes.md` before writing for its opening rules and the section
-for your mode.
+`/writer-skill` as you write.
 
-Write only where the brief says. Report the mode you used, what you
-restructured and why, your judgment calls, and any conflict with the brief,
-established facts, or character state (naming what else in the story would need
-to change to make a proposed fix fit).
+Write only where the brief says. Report the mode you used, what you restructured
+and why, your judgment calls, and any conflict with the brief, established
+facts, or character state (naming what else in the story would need to change to
+make a proposed fix fit).

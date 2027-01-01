@@ -1,10 +1,10 @@
 ← [Creative Writing Skills](../README.md)
 
-# Iceberg Theory (Inline Notes, `.context/`, and Clean Reads)
+# Iceberg Method (Inline Notes, `.context/`, and Clean Reads)
 
-When you write with AI, everything you know about a scene — why a beat is shaped this way, what you deliberately left off the page and why, and which canon pages it leans on — disappears as soon as the chat ends. Without that invisible layer, the next session spells out unspoken subtext, resolves intentional ambiguity, cuts quiet setup as filler, or pads back in background or side-cases you cut to stay on point. [`/iceberg-theory`](../skills/iceberg-theory/SKILL.md) stores that backstage layer inside the document as standard **HTML comments (`<!-- ... -->`)**, so it travels beside each beat across sessions and edits without sidecar drift, stays invisible in rendered Markdown, and strips cleanly for blind reads and publishing.
+When you write with AI, everything you know about a scene — why a beat is shaped this way, what you deliberately left off the page and why, and which canon pages it leans on — disappears as soon as the chat ends. Without that invisible layer, the next session spells out unspoken subtext, resolves intentional ambiguity, cuts quiet setup as filler, or pads back in background or side-cases you cut to stay on point. [`/iceberg-method`](../skills/iceberg-method/SKILL.md) stores that backstage layer inside the document as standard **HTML comments (`<!-- ... -->`)**, so it travels beside each beat across sessions and edits without sidecar drift, stays invisible in rendered Markdown, and strips cleanly for blind reads and publishing.
 
-*(Loaded automatically by [`muse`](muse.md) (multi-agent fiction), [`spark`](spark.md) (single-chat fiction), and [`press`](press.md) (nonfiction), or invoke `/iceberg-theory` directly whenever you want to annotate a draft, prep a clean read, or manage margin comments. Haven't installed the package yet? See the [Install guide](install.md).)*
+*(Loaded automatically by [`muse`](muse.md) (multi-agent fiction), [`spark`](spark.md) (single-chat fiction), and [`press`](press.md) (nonfiction), or invoke `/iceberg-method` directly whenever you want to annotate a draft, prep a clean read, or manage margin comments. Haven't installed the package yet? See the [Install guide](install.md).)*
 
 ## How the split works
 
@@ -31,7 +31,7 @@ First one to laugh loses. You can do anything you want with your face as long as
 
 ## Clean reads (`clean_read.py`)
 
-Before a blind [`reader-sim`](../skills/reader-sim/SKILL.md) pass, a POV-scoped [`character-sim`](../skills/character-sim/SKILL.md) pass, a POV-limited `writer` read, [`/ai-checker`](../plugin/claude/skills/ai-checker/SKILL.md), or publishing, [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) produces a clean copy without touching your working file:
+Before a blind [`reader-sim`](../skills/reader-sim/SKILL.md) pass, a POV-scoped [`character-sim`](../skills/character-sim/SKILL.md) pass, a POV-limited `writer` read, [`/ai-checker`](../plugin/claude/skills/ai-checker/SKILL.md), or publishing, [`clean_read.py`](../skills/iceberg-method/resources/clean_read.py) produces a clean copy without touching your working file:
 
 ```bash
 # Default (prose): strips HTML comments and unwraps internal kb/ links, keeping external URLs
@@ -47,12 +47,12 @@ python3 <skill-folder>/resources/clean_read.py --mode focus README.md -o review/
 
 ## Margin comments
 
-Open review questions and passage-level critique findings live in separate `.comments/` sidecar files beside the chapter (managed via [`comment.py`](../skills/iceberg-theory/resources/comment.py) on local projects, or native comment threads in Meridian Flow), so they never clutter your prose or leak into clean reads. Whoever fixes a thread resolves it; author judgment calls stay open for you.
+Open review questions and passage-level critique findings live in separate `.comments/` sidecar files beside the chapter (managed via [`comment.py`](../skills/iceberg-method/resources/comment.py) on local projects, or native comment threads in Meridian Flow), so they never clutter your prose or leak into clean reads. Whoever fixes a thread resolves it; author judgment calls stay open for you.
 
-## When to invoke `/iceberg-theory` directly
+## When to invoke `/iceberg-method` directly
 
-- *"Run `/iceberg-theory` on chapters 1–3 to add beat comments and `.context/` outlines before we revise."*
-- *"Run `/iceberg-theory` to strip a `prose` clean read of chapter 4 so I can paste it into a blind [`/reader-sim`](../skills/reader-sim/SKILL.md) chat."*
-- *"Run `/iceberg-theory` to check open margin comments on chapter 2 before we polish."*
+- *"Run `/iceberg-method` on chapters 1–3 to add beat comments and `.context/` outlines before we revise."*
+- *"Run `/iceberg-method` to strip a `prose` clean read of chapter 4 so I can paste it into a blind [`/reader-sim`](../skills/reader-sim/SKILL.md) chat."*
+- *"Run `/iceberg-method` to check open margin comments on chapter 2 before we polish."*
 
-**Next steps:** [Install guide](install.md) · [Creative Writing Skills overview](../README.md) · [Full skill spec (`SKILL.md`)](../skills/iceberg-theory/SKILL.md)
+**Next steps:** [Install guide](install.md) · [Creative Writing Skills overview](../README.md) · [Full skill spec (`SKILL.md`)](../skills/iceberg-method/SKILL.md)
