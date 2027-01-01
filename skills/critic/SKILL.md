@@ -7,7 +7,7 @@ description: >
   pass on skills-only hosts.
 model-invocable: false
 skills:
-  available: [story-review, writing-principles, llm-writing-habits, rethink]
+  available: [story-review]
 subagents: [critic]
 metadata:
   type: mode-shift

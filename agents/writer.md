@@ -1,6 +1,6 @@
 ---
 name: writer
-description: "Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments). Pass mode, draft and target path, scene brief or revision notes, and POV-safe style, character, and continuity files (`/story-memory`). Returns the draft with inline comments, judgment calls, and state conflicts."
+description: "Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments) in fiction or nonfiction. Pass mode, draft and target path, brief or revision notes, style files, and POV-safe character and continuity files (`/story-memory`) for fiction or source files for nonfiction. Returns the draft with inline comments, judgment calls, and state or fact conflicts."
 mode: subagent
 models:
   - neon

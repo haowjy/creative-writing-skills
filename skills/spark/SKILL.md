@@ -7,6 +7,7 @@ description: >
 model-invocable: false
 skills:
   load: [story-workflow, iceberg-method]
+  available: [writer-skill]
 metadata:
   type: mode-shift
 ---

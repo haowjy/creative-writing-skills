@@ -16,7 +16,7 @@ For how these findings shape the agent roster and information firewalls, see
 | [4. Fiction AI Tells & Editing](#4-fiction-ai-tells--editing) | `llm-writing-habits/resources/ai-tells.md` (keeping measured defaults, dropping folklore) | [citations.md](research/citations.md) |
 | [5. Fiction Craft, Pacing & Spatial Staging](#5-fiction-craft-pacing--spatial-staging) | `creative-writing-craft` (POV, exposition, dialogue/volume, openings, comedy, 11 pacing styles, blocking) | [craft-how-to-write-structure.md](research/craft-how-to-write-structure.md) |
 | [6. Worldbuilding, Priors & Knowledge Boundaries](#6-worldbuilding-priors--knowledge-boundaries) | `/worldbuilding` contracts, concrete cultural/socioeconomic priors, `common-knowledge.md` | — |
-| [7. Nonfiction AI Tells & Craft Levers](#7-nonfiction-ai-tells--craft-levers) | `/press`, `press` | — |
+| [7. Nonfiction AI Tells & Craft Levers](#7-nonfiction-ai-tells--craft-levers) | `/nonfiction-craft`, `llm-writing-habits/resources/nonfiction-ai-tells.md`, `/press` | — |
 | [8. Visual/Motion Storytelling, Sound, Music & 2026 Media Pipelines](#8-visualmotion-storytelling-sound-music--2026-media-pipelines) | Prose-craft spacing/stillness/mundane/motif upgrades; experimental `/screen-and-sound-craft` and `/media-production` | — |
 
 ---

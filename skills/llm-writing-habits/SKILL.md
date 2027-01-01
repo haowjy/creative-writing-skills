@@ -31,7 +31,8 @@ Once something is on the page, models tend to protect it. Watch for yourself:
 
 Ask: knowing what I know now, would I put this in today? If not, cut it or
 rebuild from what the scene or section is for. When the trouble goes deeper than
-one passage, load `/rethink`.
+one passage, flag it for `/rethink` (or load `/rethink` when leading the
+session).
 
 ## Structure and Prose Habits
 
@@ -57,5 +58,7 @@ one passage, load `/rethink`.
 ## Resources
 
 - [`resources/ai-tells.md`](resources/ai-tells.md): consolidated story-level
-  and prose-level AI tells, when a pattern is deliberate, and how planners,
-  writers, and critics use the list (nonfiction tells live in `/press`).
+  and prose-level AI tells for fiction and general prose, when a pattern is
+  deliberate, and how planners, writers, and critics use the list.
+- [`resources/nonfiction-ai-tells.md`](resources/nonfiction-ai-tells.md):
+  nonfiction AI tells across essays, blogs, research pieces, docs, and speeches.
