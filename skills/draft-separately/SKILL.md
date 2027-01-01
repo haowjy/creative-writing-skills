@@ -9,7 +9,7 @@ description: >
 model-invocable: false
 user-invocable: false
 metadata:
-  type: reference
+  type: method
 ---
 
 # Draft Separately

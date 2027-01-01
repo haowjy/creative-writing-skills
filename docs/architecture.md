@@ -224,21 +224,22 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
 
 | Skill | Responsibility |
 |---|---|
-| `muse` | Full multi-agent fiction studio method (delegates drafting to `writer`, proactive checks, parallel fiction `/swarm` patterns in `resources/swarm-strategies.md`, cascades `story-workflow`, `iceberg-theory`, and specialist subagents) |
+| `muse` | Full multi-agent fiction studio method (delegates drafting to `writer`, proactive checks, parallel fiction `/swarm` patterns in `resources/swarm-strategies.md`, cascades `story-workflow`, `iceberg-method`, and specialist subagents) |
 | `spark` | Lightweight single-chat fiction method: plans, drafts, revises, and checks inline in one session without spawning subagents |
 | `story-workflow` | *(Internal)* Shared fiction lifecycle and stuck-loop moves (`resources/review-and-stuck.md`) |
 | `writing-loop` | Human-invoked autonomous produce-review-revise loop on any writing artifact (chapter, outline, beat sheet, premise, world/character doc, nonfiction): states its plan and runs immediately, stopping at taste or round cap |
 | `arc-loop` | *(Experimental)* Human-invoked multi-chapter zero-draft sprint: pre-production `/swarm` + `/grill`, Chapter 1 voice pilot gate, fast 1-pass-per-chapter forward drafting with forward-logged retcons, checkpoints, and whole-arc audit |
-| `writing-principles` | Universal reader trust, economy, ranked precedence, and consolidated fiction/general AI tells (`resources/ai-tells.md`; nonfiction tells live in `/press`) |
-| `creative-writing-craft` | Single fiction craft reference shared by `writer`, `critic`, and `character-sim` (reward channels, dominant/foregrounding, POV/prose with `skaz`, `ostranenie`, and unreliable framing, dialogue with `double-voiced` speech, behavioral psychology and non-human minds, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, genre addenda) |
-| `writer-skill` | *(Internal)* Prose-drafting worker method loaded by `writer` and available for inline drafting via `/story-workflow` (live inline-comment and scratch-note drafting loop, POV/canon boundaries, and production modes) |
+| `writing-principles` | *(Principle)* First-principles of reader trust, economy, ranked precedence, and fitting the style to the page |
+| `llm-writing-habits` | *(Method)* Current-LLM writing habits to counter (defending what's already there, neat endings, stock phrasing, em dashes) and consolidated AI tells (`resources/ai-tells.md`; nonfiction tells live in `/press`) |
+| `creative-writing-craft` | Single fiction craft reference shared by `writer`, `critic`, and `character-sim` (dominant/foregrounding, POV/prose with `skaz`, `ostranenie`, and unreliable framing, dialogue with `double-voiced` speech, behavioral psychology and non-human minds, openings, 11 pacing styles, comedy/tone, linked spatial action blocking, genre addenda) |
+| `writer-skill` | *(Method)* Prose-drafting worker method loaded by `writer` and available for inline drafting via `/story-workflow` (passage ownership, POV/canon boundaries, and production modes) |
 | `style-creator` | Build, calibrate, and maintain narrator voice guides, per-character voice sheets, and the book's editorial style sheet (`kb/styles/`) from author-approved samples, with a local diagnostic script (`scripts/style_stats.py`) |
 | `story-planning` | Pre-page direction, brainstorming capture, first-principles structural levers (`resources/story-architecture.md`), and outlining (`resources/outlining.md`) |
 | `worldbuilding` | Three world-fact states (established, withheld, open), explication & values contracts, concrete cultural/socioeconomic beliefs over bare labels, `common-knowledge.md` boundaries, consequence tests, offstage faction moves, ways to choose names and titles (`names-and-titles.md`), and linked working placeholder names |
 | `story-review` | Review method only: edit-level rubrics, focused critique mapping to `/creative-writing-craft`, continuity, baselines, and `reader-sim` signal synthesis |
 | `rethink` | Ultra-lean, domain-agnostic premise-attacking mode-shift: write down the underlying premise every failed fix assumed, test what the failures share with fresh eyes (`critic` / `reviewer` + blind reader), and replace the premise instead of patching |
 | `draft-separately` | On-demand skill (`available` on `muse`, `spark`, `press`, `writing-loop`, `arc-loop`) loaded for risky, uncertain, or competing changes to keep them apart from settled pages across Meridian Flow, local files, and chat |
-| `iceberg-theory` | Inline comments recording what sits beneath each outline beat, draft beat, and load-bearing/fragile paragraph, progressive-disclosure links across text and notes (stripped on clean reads for blind `reader-sim` and publishing; read `full` by `critic`), [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
+| `iceberg-method` | *(Method)* Comment-first recursive writing loop, inline comments recording what sits beneath each outline beat, draft beat, and load-bearing/fragile paragraph, progressive-disclosure links across text and notes (stripped on clean reads for blind `reader-sim` and publishing; read `full` by `critic`), [three-primitive document notes](#durable-memory--chapter-note-flow), `clean_read.py`, and `comment.py`; loaded by `writer`, `spark`, `muse`, and `press` (available on `critic`) |
 | `story-memory` | Durable KB layout, fact extraction, and POV/narrator & anti-anchoring brief rules (`resources/story-context.md`) |
 | `press` | Nonfiction partner method and craft across forms: reader jobs, five craft levers, vetted sources, nonfiction AI tells, mode failure checks, structure-first revision, and fresh-eyes checks |
 | `reader-sim` | Blind first-read method with `resources/fiction.md` and `resources/nonfiction.md` lenses |
@@ -265,7 +266,7 @@ removed in favor of `critic`, `web-researcher`, and `subagent` (with
   live in `.context/` beside their chapters (or the project's outline folder);
   `kb/` holds only accepted canon, character state, style files, vocab, durable
   non-canon `research/`, and logged craft issues.
-- **Three note primitives (`/iceberg-theory`):** Inline comments (`<!-- ... -->`
+- **Three note primitives (`/iceberg-method`):** Inline comments (`<!-- ... -->`
   / `%% ... %%`) hold outline/pitch rationale above each act, chapter, or beat
   (keeping visible outline text to terse events in order), plus in drafts a
   top-of-chapter header comment under `# Title` (outline, chapter notes,

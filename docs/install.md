@@ -18,13 +18,13 @@ Creative Writing Skills ships writing skills and specialist agents for long-form
 | Specialist agents | Yes | Yes | Yes | Yes | No *(use Mars CLI or Meridian CLI)* | Unified Desktop only *(ignored in web chat)* |
 | Replaces coding system prompt for the session | Yes | Yes | No | No | No | N/A |
 | Mix agentic coding tools & models across passes | Yes | Yes | No | No | No | No |
-| Strip inline notes on blind reads | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Built-in | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Automatic via [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) | Manual | Manual |
+| Strip inline notes on blind reads | Automatic via [`clean_read.py`](../skills/iceberg-method/resources/clean_read.py) | Built-in | Automatic via [`clean_read.py`](../skills/iceberg-method/resources/clean_read.py) | Automatic via [`clean_read.py`](../skills/iceberg-method/resources/clean_read.py) | Manual | Manual |
 
 *Pi isn't in the table: through Mars CLI it gets the skills but runs no specialist agents, and through Meridian CLI it gets everything in the Meridian CLI column. See [Pi](#pi).*
 
 After installing in any non-Meridian app, **run `/project-setup` once before writing** (see each app below). On Claude.ai web chat it returns `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project; on apps that write files in your project folder (including unified Claude Desktop with a granted folder) it creates those files directly. On Claude Code, Codex, and Grok Build, agents never start `/project-setup` on their own.
 
-On apps that write files in your project folder and support agents, `muse` runs the bundled [`clean_read.py`](../skills/iceberg-theory/resources/clean_read.py) script automatically to produce a clean copy before a blind `reader-sim` or `character-sim` pass. On Claude.ai web chat and Codex's native plugin, delete inline comments and internal links from a copy before a blind read.
+On apps that write files in your project folder and support agents, `muse` runs the bundled [`clean_read.py`](../skills/iceberg-method/resources/clean_read.py) script automatically to produce a clean copy before a blind `reader-sim` or `character-sim` pass. On Claude.ai web chat and Codex's native plugin, delete inline comments and internal links from a copy before a blind read.
 
 **Shared limitation on native plugins (Claude Code, Grok Build, OpenCode, Antigravity):** agents can bypass your app's blocks on risky shell commands such as `git reset --hard`.
 
@@ -137,7 +137,7 @@ Add the skills to Claude.ai using one of these methods:
 
 **First run:** enable **`project-setup`** in **Customize** → **Skills**, type `/project-setup`, and describe your project. In web chat it gives you `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project (in unified Claude Desktop with a granted local folder, it can write files directly).
 
-**Start writing:** enable **`spark`** (lightweight single-chat fiction — best fit on web chat), **`muse`** (runs without isolated subagents on web chat), or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `project-setup`, `spark` (or `muse`), and `story-workflow`, then add `writing-principles`, `draft-separately`, `iceberg-theory`, `creative-writing-craft`, `writer-skill`, `story-planning`, `worldbuilding`, `story-review`, `style-creator`, and `story-memory`; for blind or POV-isolated passes, also upload `reader-sim` with `reader-sim-skill`, and `character-sim` with `character-sim-skill`.
+**Start writing:** enable **`spark`** (lightweight single-chat fiction — best fit on web chat), **`muse`** (runs without isolated subagents on web chat), or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `project-setup`, `spark` (or `muse`), and `story-workflow`, then add `writing-principles`, `llm-writing-habits`, `draft-separately`, `iceberg-method`, `creative-writing-craft`, `writer-skill`, `story-planning`, `worldbuilding`, `story-review`, `style-creator`, and `story-memory`; for blind or POV-isolated passes, also upload `reader-sim` with `reader-sim-skill`, and `character-sim` with `character-sim-skill`.
 
 **Note:** In standard Claude.ai web chat (or on the separate Chat tab), plugin agents are ignored and chat runs skills only — open a fresh chat with `/reader-sim` or `/character-sim` and paste only the clean chapter or POV notes for isolated passes. In the unified Claude Desktop experience, plugin agents and granted local folders are supported.
 

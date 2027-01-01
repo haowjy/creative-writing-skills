@@ -17,7 +17,7 @@ Prompting a model to "sound human" or "stay consistent" breaks down across a lon
 |---|---|---|
 | **Structural AI tells survive surface editing** | Narrative-structure features alone separate AI from human stories at **93.2% F1**; after automated style rewrites modeled on professional edits, detection dropped only from **95.5% to 93.9%** ([StoryScope](https://arxiv.org/abs/2604.03136); [LAMP](https://arxiv.org/html/2409.14509)). | Separates planning, drafting, and structure-first review (`critic`, `creative-writing-craft`, `writing-principles`) and stores narrator rules in `kb/styles/`. |
 | **Models miss their own errors and drift over long chats** | **94%** of failed self-refinements come from bad feedback ([Self-Refine](https://arxiv.org/abs/2303.17651)); showing the same text as external input raises error catching **+23 to +93 percentage points** ([Chen et al.](https://arxiv.org/abs/2606.05976)); multi-turn chats drop accuracy **−39%** on analytical tasks ([Laban et al.](https://arxiv.org/abs/2505.06120)). | Splits drafting (`writer`), editorial review (`critic`), and blind reading (`reader-sim`, `cold-reader`) into fresh sessions, holding revisions in a separate draft until you accept them. |
-| **Models leak secrets characters shouldn't know** | A guesser matched withheld secret words to the right story up to **79%** of the time vs. 50% chance ([Holtzman & West](https://arxiv.org/pdf/2605.10794)); open models used hidden speech **67–72 points above baseline** until hidden events were replaced with what the character observed ([Curse of Knowledge](https://arxiv.org/abs/2610.17327)). | Strips inline notes and internal links with [`clean_read.py`](skills/iceberg-theory/resources/clean_read.py) before blind reads and scopes POV briefs to what that character knows (`character-sim`, `who-knows-what.md`). |
+| **Models leak secrets characters shouldn't know** | A guesser matched withheld secret words to the right story up to **79%** of the time vs. 50% chance ([Holtzman & West](https://arxiv.org/pdf/2605.10794)); open models used hidden speech **67–72 points above baseline** until hidden events were replaced with what the character observed ([Curse of Knowledge](https://arxiv.org/abs/2610.17327)). | Strips inline notes and internal links with [`clean_read.py`](skills/iceberg-method/resources/clean_read.py) before blind reads and scopes POV briefs to what that character knows (`character-sim`, `who-knows-what.md`). |
 | **LLM editing flattens nonfiction voice and stance** | LLM edits cut pronouns **40–60%** (**31–56%** even under minimal-edit prompts), and heavy LLM essay use raised neutral stances **+68.9%** ([Abdulhai et al.](https://arxiv.org/abs/2603.18161)); post-training packs participial clauses **up to 5.3×** and nominalizations **up to 2.1×** across model sizes ([Reinhart et al., *PNAS* 2025](https://arxiv.org/abs/2410.16107)). | `press` sets the reader job and five craft levers before drafting, vets claims against primary sources, checks voice and claims after edits, and runs `cold-reader`, `reader-sim`, and `/ai-checker`. |
 
 ---
@@ -43,7 +43,7 @@ Two signature skills sit at the heart of the workflow — both work across ficti
 | Workflow | What it does | Try saying | Guide |
 |---|---|---|---|
 | [**`/writing-loop`**](skills/writing-loop/SKILL.md) | Runs autonomous draft → blind read → critique → repair cycles in a separate draft, stopping when only taste, voice, or direction calls remain | *"Run `/writing-loop` on chapter 5"* | [Writing loop guide](docs/writing-loop.md) |
-| [**`/iceberg-theory`**](skills/iceberg-theory/SKILL.md) | Stores beat intent, deliberate omissions, and canon links in inline HTML comments and `.context/` notes, strips clean reads (`clean_read.py`), and manages margin comments | *"Run `/iceberg-theory` to add beat notes and prep a clean read of chapter 3"* | [Iceberg theory guide](docs/iceberg-theory.md) |
+| [**`/iceberg-method`**](skills/iceberg-method/SKILL.md) | Stores beat intent, deliberate omissions, and canon links in inline HTML comments and `.context/` notes, strips clean reads (`clean_read.py`), and manages margin comments | *"Run `/iceberg-method` to add beat notes and prep a clean read of chapter 3"* | [Iceberg theory guide](docs/iceberg-method.md) |
 
 ---
 
@@ -185,7 +185,7 @@ See **[docs/install.md](docs/install.md)** for the full compatibility matrix, to
 
 Excerpts from [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/), a fantasy serial written with these skills.
 
-### 1. Working notes and links inside the chapter ([`iceberg-theory`](docs/iceberg-theory.md))
+### 1. Working notes and links inside the chapter ([`iceberg-method`](docs/iceberg-method.md))
 
 From [`examples/we-killed-the-dragon/chapters/01-the-crown.md`](examples/we-killed-the-dragon/chapters/01-the-crown.md):
 
@@ -201,7 +201,7 @@ He told one of the riders to go with me. I started to squeeze onto the bench nex
 First one to laugh loses. You can do anything you want with your face as long as you don't use your hands. My father could get to two if he bit the inside of his cheek. That's when I'd suck my top lip up against my nose. He never made it to three.
 ```
 
-Inline HTML comments keep beat intent, deliberate omissions (what stays off the page and why), and canon links right beside the prose — invisible in rendered Markdown, and stripped cleanly into a copy by [`clean_read.py`](skills/iceberg-theory/resources/clean_read.py) before a blind `reader-sim` or `character-sim` pass or publication.
+Inline HTML comments keep beat intent, deliberate omissions (what stays off the page and why), and canon links right beside the prose — invisible in rendered Markdown, and stripped cleanly into a copy by [`clean_read.py`](skills/iceberg-method/resources/clean_read.py) before a blind `reader-sim` or `character-sim` pass or publication.
 
 ### 2. Tracking who knows what (preventing secret leaks)
 
@@ -235,6 +235,6 @@ Browse [`examples/we-killed-the-dragon/`](examples/we-killed-the-dragon/) (open 
 ## Documentation
 
 - **Agent guides:** [Using `muse` (multi-agent fiction)](docs/muse.md) · [Using `spark` (single-chat fiction)](docs/spark.md) · [Using `press` (nonfiction)](docs/press.md)
-- **Workflow guides:** [Iceberg theory (inline notes & clean reads)](docs/iceberg-theory.md) · [Writing loop (autonomous review & repair)](docs/writing-loop.md) · [What happens under the hood](docs/how-it-works.md)
+- **Workflow guides:** [Iceberg theory (inline notes & clean reads)](docs/iceberg-method.md) · [Writing loop (autonomous review & repair)](docs/writing-loop.md) · [What happens under the hood](docs/how-it-works.md)
 - **Setup & reference:** [Per-host install & compatibility](docs/install.md) · [All agents & skills](docs/skills.md)
 - **Research & development:** [Research & craft sources](docs/research.md) · [Architecture](docs/architecture.md) · [Migration](docs/migration.md) · [Changelog](CHANGELOG.md) · [Development (AGENTS.md)](AGENTS.md) · [License (Apache 2.0)](LICENSE)

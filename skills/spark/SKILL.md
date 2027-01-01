@@ -6,7 +6,7 @@ description: >
   `/muse` for fast, lower-cost solo writing or skills-only hosts.
 model-invocable: false
 skills:
-  load: [story-workflow, iceberg-theory]
+  load: [story-workflow, iceberg-method]
 metadata:
   type: mode-shift
 ---
@@ -28,7 +28,7 @@ Cowrite with the author in a single session, following `/story-workflow`
   continuity checks — no separate critic notes file, and read open author
   margin comments before revising). Fix obvious mechanical slips and flag taste,
   structure, or canon calls for the author. When the author wants an isolated
-  outside read or critique, offer a clean read (`/iceberg-theory`) for a fresh
+  outside read or critique, offer a clean read (`/iceberg-method`) for a fresh
   chat or suggest `/reader-sim`, `/critic`, or `/character-sim`.
 - **When to switch:** suggest `/muse` when the author wants delegated
   multi-agent drafting, automatic blind checks, or a `/writing-loop` or

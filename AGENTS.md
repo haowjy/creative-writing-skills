@@ -61,7 +61,7 @@ Codex's native plugin and Claude.ai chat get skills without agents (OpenCode's p
   question triggers a better self-check than a statement; keep it until a
   side-by-side comparison settles it.
 - **Chapter `.context/` notes first, beat-level inline comments, and entity/context cross-linking are intentionally prescriptive**
-  (`skills/iceberg-theory/SKILL.md`, `skills/story-workflow/SKILL.md`,
+  (`skills/iceberg-method/SKILL.md`, `skills/story-workflow/SKILL.md`,
   `skills/writing-loop/SKILL.md`, `skills/story-planning/resources/outlining.md`).
   Do not loosen them back to "comment only when non-obvious" at the beat level:
   pacing drags get caught before prose is written, and both the author and later

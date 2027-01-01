@@ -1,5 +1,5 @@
 ---
-name: iceberg-theory
+name: iceberg-method
 description: >
   Load before outlining, drafting, revising, or preparing clean reads for blind
   reviewers (fiction, essays, docs, or READMEs): inline HTML comments on beats
@@ -7,10 +7,10 @@ description: >
   `.context/` notes, `clean_read.py`, and margin comments.
 model-invocable: false
 metadata:
-  type: reference
+  type: method
 ---
 
-# Iceberg Theory
+# Iceberg Method
 
 What the writer deliberately leaves off the page gives it weight, and vanishes
 when the chat ends: the next session spells out subtext, resolves intentional
@@ -25,6 +25,12 @@ and omniscient pages keep their density, and nonfiction keeps reader-needed
 claims, citations, and caveats on the page.
 
 ## Inline Comments
+
+Before writing a section or beat, write its short inline comment (`<!-- ... -->`)
+first so intent steers what follows. When the text pulls toward a sharper turn,
+snag, or conflict, pause to work it out in an inline comment or a `.context/`
+note, update what it changes earlier in the piece you're writing, and continue.
+Use the same loop on outlines and prose.
 
 Apply the split to **outlines, pitches, and drafts** (fiction or nonfiction)
 from the first draft on: visible text holds what the reader sees; inline HTML

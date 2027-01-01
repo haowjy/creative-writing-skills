@@ -6,11 +6,11 @@ description: >
   nonfiction). A draft or feedback ask is not that ask; states plan and runs.
 model-invocable: false
 skills:
-  load: [iceberg-theory]
+  load: [iceberg-method]
   available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, writer-skill, worldbuilding]
 subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, sweeper]
 metadata:
-  type: mode-shift
+  type: method
 ---
 
 # Writing Loop
@@ -75,7 +75,7 @@ reviewer in a round the same version, and don't edit the artifact while reviews
 are out:
 
 - **Chapter or scene prose:** a `prose` clean read for blind `reader-sim`, and
-  the full chapter with inline comments for `critic` (`/iceberg-theory`). When a review calls a reaction stiff or
+  the full chapter with inline comments for `critic` (`/iceberg-method`). When a review calls a reaction stiff or
   plot-forced, run `character-sim` before repairing it.
 - **Outline or beat sheet:** a `prose` clean read for blind `reader-sim`, the
   full outline with inline comments for `critic` (`/story-memory`

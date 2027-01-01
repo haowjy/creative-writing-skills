@@ -6,7 +6,7 @@ description: >
   spawns `reader-sim`, or runs/prepares a blind pass on skills-only hosts.
 model-invocable: false
 skills:
-  available: [reader-sim-skill, story-memory, iceberg-theory, story-review]
+  available: [reader-sim-skill, story-memory, iceberg-method, story-review]
 subagents: [reader-sim]
 metadata:
   type: mode-shift
@@ -24,7 +24,7 @@ reach the reader.
 2. **Keep the brief blind (`/story-memory` `resources/story-context.md`):**
    - Pass only the persona, the artifact under test (in Meridian Flow, its own
      path in its draft — default `read` strips inline comments and internal links;
-     elsewhere, a neutral `prose` clean read via `/iceberg-theory`), prior
+     elsewhere, a neutral `prose` clean read via `/iceberg-method`), prior
      `*-memory.md` entries if continuing a series, and the memory write path
      once drafted.
    - Strip author intent, your doubts, chat history, prior verdicts,

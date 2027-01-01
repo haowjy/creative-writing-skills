@@ -1,13 +1,13 @@
 ---
 name: creative-writing-craft
 description: >
-  Load when writing or judging fiction: reader rewards, POV and prose, dialogue,
-  character psychology and non-human minds, openings and scenes, pacing, comedy
-  and tone, action blocking, and genre addenda.
+  Load when writing or judging fiction: POV and prose, dialogue, character
+  psychology and non-human minds, openings and scenes, pacing, comedy and tone,
+  action blocking, and genre addenda.
 model-invocable: false
 user-invocable: false
 skills:
-  available: [writing-principles, ai-checker]
+  available: [writing-principles, llm-writing-habits, ai-checker]
 metadata:
   type: reference
 ---
@@ -19,23 +19,6 @@ contract (POV, exposition, emotional volume, description, comedy, pacing) from
 the author, the project's style files, and the story's own accepted pages
 first. Where they don't specify a mode, these resources default to restrained,
 close third person without treating other traditions as errors.
-
-## Fiction Reader-Reward Channels
-
-Readers enjoy fiction through overlapping channels; optimizing one at the
-expense of the others breaks the page:
-
-- **Transportation:** entering the story world, protected by coherent
-  progression, a consistent POV contract, and concrete sensory grounding.
-- **Aesthetic:** sentence-level pleasure, protected by rhythm, word choice,
-  sentence shape, and voice.
-- **Social simulation:** modeling characters as minds, protected by behavior,
-  interiority, distinct voices, and legible stakes.
-- **Flow:** smooth comprehension matched to pacing, with sentences and
-  structure that carry the reader without turning trivial or opaque.
-- **Curiosity and prediction:** wanting to know what happens, what a clue
-  means, or how a rule plays out, protected by information gaps, setup/payoff,
-  **and** rules the reader knows well enough to reason with.
 
 **Dominant and foregrounding:** pick the one layer leading a stretch (voice,
 plot turn, image, tension, company) and leave the others plain background;

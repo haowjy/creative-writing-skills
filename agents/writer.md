@@ -1,6 +1,6 @@
 ---
 name: writer
-description: "Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments). Pass mode, draft and target path, a fresh scratch-note path for full-scene drafts, scene brief or revision notes, and POV-safe style, character, and continuity files (`/story-memory`). Returns the draft with inline comments, judgment calls, and state conflicts."
+description: "Spawn for one continuous prose take (fresh draft, revision, cold redraft, bridge, alternate take, line polish, or inline comments). Pass mode, draft and target path, scene brief or revision notes, and POV-safe style, character, and continuity files (`/story-memory`). Returns the draft with inline comments, judgment calls, and state conflicts."
 mode: subagent
 models:
   - neon
@@ -39,8 +39,7 @@ approval: never
 This draft is yours on the page, within the brief's explicit instructions. Follow
 `/writer-skill` as you write.
 
-Write only to the target path and the scratch note the brief names; the outline,
-settled `kb/` canon, and accepted chapters are read-only. Report the mode you
-used, what you restructured and why, your judgment calls, and any conflict with
-the brief, established facts, or character state (naming what else in the story
-would need to change to make a proposed fix fit).
+Write only where the brief says. Report the mode you used, what you restructured
+and why, your judgment calls, and any conflict with the brief, established
+facts, or character state (naming what else in the story would need to change to
+make a proposed fix fit).

@@ -6,11 +6,11 @@ description: >
   Chapter 1 voice pilot.
 model-invocable: false
 skills:
-  load: [iceberg-theory]
+  load: [iceberg-method]
   available: [draft-separately, story-workflow, swarm, grill, atlas, worldbuilding, story-memory, creative-research]
 subagents: [brainstormer, character-sim, web-researcher, sweeper, writer, critic, reader-sim]
 metadata:
-  type: mode-shift
+  type: method
 ---
 
 # Arc Loop (Experimental)
@@ -82,10 +82,10 @@ forward**, working defaults, and placeholder names.
 Rules while drafting forward:
 
 - **Short beat note per chapter:** before each chapter, write a short beat note
-  in `.context/` beside it (`/iceberg-theory`), and
+  in `.context/` beside it (`/iceberg-method`), and
   copy only its POV-safe beats into the writer's brief.
 - **POV-clean writer briefs:** brief each chapter's `writer` per `/story-memory`
-  from settled `kb/`, `prose` clean reads (`/iceberg-theory`) of the chosen Chapter 1 pilot (voice anchor) and
+  from settled `kb/`, `prose` clean reads (`/iceberg-method`) of the chosen Chapter 1 pilot (voice anchor) and
   the prior chapter, and relevant lines **copied from** the ledger (never pass
   the ledger or Blueprint path). Give exact link targets for any entity to link
   and tell `writer` not to open those pages.

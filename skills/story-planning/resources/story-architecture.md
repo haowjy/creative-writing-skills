@@ -59,7 +59,7 @@ that serve that job.
   (`/worldbuilding`). Unless the story is openly a retelling, parody, or homage,
   keep echoes of other works to subtle nods; if a reader could name the scene it
   came from, change it.
-- **Countering LLM structural defaults (`/writing-principles` AI tells):** where
+- **Countering LLM structural defaults (`/llm-writing-habits` AI tells):** where
   the story runs on clash or long arcs, set real opposition, hard choices
   between competing values or two kinds of loss (not good vs. bad), what an
   ending costs, what stays unjudged, and competing threads across arcs.

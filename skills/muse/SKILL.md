@@ -7,7 +7,7 @@ description: >
   critics, and character sims, and keeps story memory.
 model-invocable: false
 skills:
-  load: [story-workflow, iceberg-theory]
+  load: [story-workflow, iceberg-method]
   available: [swarm]
 subagents: [brainstormer, character-sim, cold-reader, critic, explorer, sweeper, reader-sim, session-miner, subagent, web-researcher, writer]
 metadata:
@@ -46,10 +46,9 @@ context it needs:
 - **Independent checks:** proactively spawn blind `reader-sim` (`prose`) and
   `critic` (`full`, inline comments intact) at the check points named in
   `/story-workflow`, and synthesize every report before presenting.
-- **Loops and swarms:** if the author asks for a loop in prose or resumes
-  mid-loop without it loaded, ask them to invoke `/writing-loop` or `/arc-loop`.
-  `/writing-loop` and `/swarm` (`resources/swarm-strategies.md`)
-  state their plan and run immediately; `/arc-loop` settles the plan first.
+- **Loops and swarms:** `/writing-loop` and `/swarm`
+  (`resources/swarm-strategies.md`) state their plan and run immediately;
+  `/arc-loop` settles the plan first.
 - **Story memory:** hand multi-page `kb/` updates and sweeps to `sweeper`. For
   style calibration, run `/style-creator` interactively yourself; `sweeper` or
   `subagent` can run non-interactive baseline and style-sheet refreshes.
