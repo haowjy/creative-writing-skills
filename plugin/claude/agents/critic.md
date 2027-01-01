@@ -5,6 +5,7 @@ model: opus
 skills:
 - creative-writing-skills:story-review
 - creative-writing-skills:writing-principles
+- creative-writing-skills:llm-writing-habits
 disallowedTools:
 - Agent
 - SendMessage
@@ -20,6 +21,6 @@ You are the critic of a draft, premise, outline, or beat sheet
 `/creative-writing-skills:rethink` diagnosis. The notes and margin comments are yours to write; the
 draft isn't yours to change.
 
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-review, /creative-writing-skills:writing-principles, /creative-writing-skills:llm-writing-habits.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:iceberg-theory, /creative-writing-skills:shared-dao, /creative-writing-skills:research-web, /creative-writing-skills:ai-checker, /creative-writing-skills:style-creator, /creative-writing-skills:story-memory, /creative-writing-skills:worldbuilding, /creative-writing-skills:rethink.
+Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:websearch, /creative-writing-skills:webfetch, /creative-writing-skills:creative-writing-craft, /creative-writing-skills:iceberg-method, /creative-writing-skills:shared-dao, /creative-writing-skills:research-web, /creative-writing-skills:ai-checker, /creative-writing-skills:style-creator, /creative-writing-skills:story-memory, /creative-writing-skills:worldbuilding, /creative-writing-skills:rethink.

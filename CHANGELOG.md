@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.21.7] - 2027-01-01
+
 ### Added
 
 - `writer-skill` (`type: method`) worker skill loaded by `writer` (and available via `story-workflow` and `writing-loop`), replacing `creative-writing-craft/resources/prose-modes.md` with concise passage ownership, POV/canon boundaries, and 6 production modes. ([#47](https://github.com/haowjy/creative-writing-skills/pull/47))

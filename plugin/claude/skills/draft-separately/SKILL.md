@@ -3,7 +3,7 @@ name: draft-separately
 description: |
   Load when making risky, uncertain, or competing changes — such as unapproved rewrites of settled prose, competing takes, speculative bulk plans or lore, or autonomous loops — to keep them in a separate draft apart from settled pages. Skip for research, notes, decided canon, and specific changes the author asked for directly.
 metadata:
-  type: reference
+  type: method
 user-invocable: false
 ---
 

@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /story-workflow, /iceberg-theory.
+Load these skills before starting, unless they are already in your context: /story-workflow, /iceberg-method.
 
 # Spark
 
@@ -18,15 +18,13 @@ Cowrite with the author in a single session, following `/story-workflow`
   to spawn an agent, do that step yourself here; for a cold redraft or truly
   blind read, give the author a brief for a fresh chat instead of faking one
   with failed takes or spoilers in context.
-- **Drafting:** before drafting or revising prose, load `/creative-writing-craft`
-  (opening `resources/prose-modes.md`) and `/writing-principles`.
 - **Checks:** after substantial drafts or story-turning outlines, run a short
   inline reread pass yourself for literal and physical sense, POV knowledge
   leaks, voice drift, and continuity (`/story-review` for causality and
   continuity checks — no separate critic notes file, and read open author
   margin comments before revising). Fix obvious mechanical slips and flag taste,
   structure, or canon calls for the author. When the author wants an isolated
-  outside read or critique, offer a clean read (`/iceberg-theory`) for a fresh
+  outside read or critique, offer a clean read (`/iceberg-method`) for a fresh
   chat or suggest `/reader-sim`, `/critic`, or `/character-sim`.
 - **When to switch:** suggest `/muse` when the author wants delegated
   multi-agent drafting, automatic blind checks, or a `/writing-loop` or

@@ -52,15 +52,15 @@ Keep planning depth bounded to at most **two levels above prose**:
    never recurse into sub-beats or paragraph-by-paragraph plans, which turn the
    draft into a mechanical checklist and crowd out live discovery.
 
-Follow `/iceberg-theory` § Inline Comments on outlines (events on the surface;
+Follow `/iceberg-method` § Inline Comments on outlines (events on the surface;
 intent, omissions, and metadata in inline comments).
 
 **Make beats linkable.** Give each beat its own short heading, named for what
 happens (not what it sets up), and keep the wording stable: inline comments in
 the chapter link to the heading's slug (`#the-locked-door`). If you rename a
-heading, update the links (`/iceberg-theory`).
+heading, update the links (`/iceberg-method`).
 Default to Markdown outlines (`.context/<ch>-outline.md` or the project's
-outline folder), formatted to attach per `/iceberg-theory`; where `/atlas` is installed and the chapter is
+outline folder), formatted to attach per `/iceberg-method`; where `/atlas` is installed and the chapter is
 structurally dense or the author asks for a browsable visual map, build a
 `.context/<ch>-outline.html` atlas with `{#id}` cards for beats and
 setup/payoff threads (pass `reader-sim` the Markdown outline, not the atlas).
@@ -68,7 +68,7 @@ setup/payoff threads (pass `reader-sim` the Markdown outline, not the atlas).
 **Premise and practicality check:** before handing beats to a writer, test that
 off-POV actors, obstacles, and logistics hold up under skeptical scrutiny
 rather than cooperating with the protagonist's beat. Where the story runs on
-clash or long arcs, counter model defaults in the plan (`/writing-principles`
+clash or long arcs, counter model defaults in the plan (`/llm-writing-habits`
 AI tells): real opposition, what the ending costs, what stays unjudged, and
 competing threads.
 
@@ -80,7 +80,7 @@ it, and if they can't, tell the author and offer to cut, merge, or split them.
 
 Outlines are hypotheses, not contracts. If drafting reveals that a beat fights
 the characters or the story, change a trial beat—or propose the change when the
-author confirmed it—instead of forcing dead prose to hit the plan. For discovery
-writers, knowing what the current stretch is for (its central question, or the
-mood, relationship, or progress it carries) helps catch dead ends without
-pre-plotting every turn.
+author confirmed it—instead of forcing dead prose to hit the plan. For
+discovery writers, knowing what the current stretch is for
+(its central question, or the mood, relationship, or progress it carries) helps
+catch dead ends without pre-plotting every turn.

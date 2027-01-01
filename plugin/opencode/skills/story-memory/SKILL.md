@@ -3,7 +3,7 @@ name: story-memory
 description: |
   Load before recording story choices or accepted prose into story notes/KB, retrieving story state across chapters, or briefing a writer, reviewer, or sim: fact extraction, context scoping, reference writing, KB layout, and issue tracking.
 metadata:
-  type: reference
+  type: method
 ---
 
 # Story Memory
@@ -74,7 +74,7 @@ in `/creative-writing-skills:knowledge-layers` and `/creative-writing-skills:kb-
 ## Chapter Notes, Links, and Clean Reads
 
 Inline comments, cross-linking, `.context/` working notes, clean reads, and
-margin comments live in `/creative-writing-skills:iceberg-theory`. Follow `/creative-writing-skills:worldbuilding` § Names and
+margin comments live in `/creative-writing-skills:iceberg-method`. Follow `/creative-writing-skills:worldbuilding` § Names and
 Working Placeholders for unchosen names.
 
 ## Keep It Linked and Findable

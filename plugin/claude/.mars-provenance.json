@@ -8,7 +8,7 @@
       "commit": "dedb541a55186404e08db0b804c60748106b164a"
     },
     "creative-writing-skills": {
-      "version": "0.21.6",
+      "version": "0.21.7",
       "repository": "https://github.com/haowjy/creative-writing-skills"
     },
     "meridian-base": {
@@ -50,11 +50,12 @@
     "skills/first-principles": "meridian-base",
     "skills/grill": "meridian-base",
     "skills/handoff": "meridian-base",
-    "skills/iceberg-theory": "creative-writing-skills",
+    "skills/iceberg-method": "creative-writing-skills",
     "skills/intent-modeling": "meridian-base",
     "skills/kb-capture": "meridian-base",
     "skills/knowledge-layers": "meridian-base",
     "skills/llm-writing": "meridian-base",
+    "skills/llm-writing-habits": "creative-writing-skills",
     "skills/md-validation": "meridian-base",
     "skills/media-production": "creative-writing-skills",
     "skills/muse": "creative-writing-skills",
@@ -86,6 +87,7 @@
     "skills/websearch": "meridian-base",
     "skills/work-artifacts": "meridian-base",
     "skills/worldbuilding": "creative-writing-skills",
+    "skills/writer-skill": "creative-writing-skills",
     "skills/writing-loop": "creative-writing-skills",
     "skills/writing-principles": "creative-writing-skills"
   }

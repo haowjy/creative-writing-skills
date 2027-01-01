@@ -12,7 +12,7 @@ Diagnose a draft, premise, outline, or beat sheet across structure, character,
 voice, prose, continuity, and facts (or narrow to one topic, edit level, or
 `/creative-writing-skills:rethink` diagnosis).
 
-1. **Pass the full context (`/creative-writing-skills:story-memory` `resources/story-context.md`):**
+1. **Pass the full context (`resources/story-context.md`):**
    the full artifact with inline comments intact, notes output path, author
    intent, relevant story notes, and the research folder.
 2. **Spawn `critic`:** on a host with subagents, spawn `critic` with that brief

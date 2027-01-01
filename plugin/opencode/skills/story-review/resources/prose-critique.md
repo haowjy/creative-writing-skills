@@ -42,7 +42,7 @@ resources writers use:
   accidental drift, voice drift between opening and ending, or dialogue failing the four dialogue tests. Don't flag deliberate omniscience,
   retrospective hindsight, or earned direct confessions as drift.
 - **Prose:** load `/creative-writing-skills:creative-writing-craft` (for POV, prose, comedy/tone, or
-  action blocking when relevant) and `/creative-writing-skills:writing-principles` (for AI tells,
+  action blocking when relevant) and `/creative-writing-skills:llm-writing-habits` (for AI tells,
   flagging a tell only when it costs *this* story something, never as proof of
   AI authorship).
 - **Continuity:** open `resources/continuity.md` (and `/creative-writing-skills:shared-dao` for

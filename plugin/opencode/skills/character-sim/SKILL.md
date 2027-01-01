@@ -15,7 +15,7 @@ at this moment.
 1. **Name the character, moment, and task:** in-character conversation (voice
    discovery, relationship testing) or a post-draft voice/agency check on a
    drafted scene or chapter.
-2. **Assemble POV-safe context (`/creative-writing-skills:story-memory` `resources/story-context.md`):**
+2. **Assemble POV-safe context (`resources/story-context.md`):**
    - Pass the character's sheet (with their own secrets), voice sheet, prior
      `*-memory.md`, scenario or drafted scene (in Meridian Flow, its own path;
      elsewhere, a `prose` clean read), other POV-safe story-note files, and the

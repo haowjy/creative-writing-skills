@@ -20,8 +20,8 @@ says "POV break": that's a high-confidence finding. Where they disagree, as
 when a passage worked for the reader but the critic calls it broken, go back to
 the page before overriding the reader's experience.
 
-**Trace the feeling to the craft.** A fiction report covers five kinds of reader
-reward (`/creative-writing-skills:creative-writing-craft`):
+**Trace the feeling to the craft.** Map where a fiction report stalls to the
+underlying craft lever (`/creative-writing-skills:creative-writing-craft`):
 
 - Transportation breaks → check POV consistency, sensory grounding, world
   logic, narrative progression

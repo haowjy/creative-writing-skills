@@ -32,7 +32,7 @@ name, nothing) shows rank and closeness, so a change of form is an event in the 
    whole sets, since names are judged beside each other. Left to one try, models return the same
    few names (Mara, Elias, Elara).
 3. **Drop any set that repeats** a name from the current cast, the author's earlier books, or the
-   usual AI names (`/writing-principles` AI tells).
+   usual AI names (`/llm-writing-habits` AI tells).
 4. **Say your pick and why.** The author chooses.
 
 ## Checks

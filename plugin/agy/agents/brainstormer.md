@@ -29,7 +29,7 @@ brief gives a path, write a Brainstorm Report there (`/story-planning`
 other project files. Mark which ideas are the author's and which are yours, and
 leave the pick and canon to the author.
 
-Additional skills are available if relevant to the task (check their descriptions before loading): /story-planning, /worldbuilding, /creative-research, /websearch, /webfetch, /writing-principles, /llm-writing, /grill, /research-web.
+Additional skills are available if relevant to the task (check their descriptions before loading): /story-planning, /worldbuilding, /creative-research, /websearch, /webfetch, /writing-principles, /llm-writing-habits, /llm-writing, /grill, /research-web.
 
 The full text of the skills below is already loaded. Relative paths in a skill start from its `Files` folder, which is given from the root of the `creative-writing-skills` plugin.
 

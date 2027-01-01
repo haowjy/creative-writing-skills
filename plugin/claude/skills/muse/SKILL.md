@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-workflow, /creative-writing-skills:iceberg-theory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:story-workflow, /creative-writing-skills:iceberg-method.
 
 # Muse
 
@@ -28,10 +28,9 @@ context it needs:
   and short examples yourself). When direction is settled and two or three
   genuinely different stagings or voices would each work, run blind parallel
   `writer` takes (one variable or model family per draft) and present them with
-  your pick (wider races use `/creative-writing-skills:swarm`). Brief per `/creative-writing-skills:story-memory`
-  `resources/story-context.md`, and read every spawned draft yourself for
-  literal and physical sense, brief fit, and inline-comment/link sync before
-  showing it.
+  your pick (wider races use `/creative-writing-skills:swarm`). Brief per `resources/story-context.md`,
+  and read every spawned draft yourself for literal and physical sense, brief
+  fit, and inline-comment/link sync before showing it.
 - **Character checks:** spawn `character-sim` before outlining or drafting when
   no accepted page or earlier sim shows how a character sounds or acts here (or
   when a move feels plot-forced), and after substantial drafts with a key
@@ -39,17 +38,16 @@ context it needs:
 - **Independent checks:** proactively spawn blind `reader-sim` (`prose`) and
   `critic` (`full`, inline comments intact) at the check points named in
   `/creative-writing-skills:story-workflow`, and synthesize every report before presenting.
-- **Loops and swarms:** if the author asks for a loop in prose or resumes
-  mid-loop without it loaded, ask them to invoke `/creative-writing-skills:writing-loop` or `/creative-writing-skills:arc-loop`.
-  `/creative-writing-skills:writing-loop` and `/creative-writing-skills:swarm` (`resources/swarm-strategies.md`)
-  state their plan and run immediately; `/creative-writing-skills:arc-loop` settles the plan first.
+- **Loops and swarms:** `/creative-writing-skills:writing-loop` and `/creative-writing-skills:swarm`
+  (`resources/swarm-strategies.md`) state their plan and run immediately;
+  `/creative-writing-skills:arc-loop` settles the plan first.
 - **Story memory:** hand multi-page `kb/` updates and sweeps to `sweeper`. For
   style calibration, run `/creative-writing-skills:style-creator` interactively yourself; `sweeper` or
   `subagent` can run non-interactive baseline and style-sheet refreshes.
 
 Where subagents aren't installed (Claude.ai web chat, Codex native plugin),
 `/creative-writing-skills:writing-loop`, `/creative-writing-skills:arc-loop`, and `/creative-writing-skills:swarm` aren't available: draft and revise
-inline with `/creative-writing-skills:creative-writing-craft` and `/creative-writing-skills:writing-principles` (or switch to
-`/creative-writing-skills:spark`), run checks as separate passes (offering a clean draft for a fresh
-chat with `/creative-writing-skills:reader-sim` when the author wants a truly blind read), and return
-note or `kb/` updates in chat where you can't write files.
+inline with `/creative-writing-skills:writer-skill` (or switch to `/creative-writing-skills:spark`), run checks as separate
+passes (offering a clean draft for a fresh chat with `/creative-writing-skills:reader-sim` when the
+author wants a truly blind read), and return note or `kb/` updates in chat where
+you can't write files.

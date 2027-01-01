@@ -12,7 +12,7 @@ user-invocable: false
 Settling direction before drafting keeps structural mistakes from compounding
 across chapters, while keeping plans loose enough leaves room for discovery on
 the page. Use this for pre-page decisions: what the story wants, what options
-exist, and how chosen direction becomes outline structure (`/creative-writing-skills:iceberg-theory`
+exist, and how chosen direction becomes outline structure (`/creative-writing-skills:iceberg-method`
 governs outlines and pitches). Do not use this skill for production prose or
 critique.
 
@@ -24,7 +24,7 @@ critique.
 ## Delegating Planning Work
 
 - **Parallel brainstorming angles (`brainstormer`):** specialists pre-loaded with `/creative-writing-skills:brainstorm` (with `/creative-writing-skills:story-planning`, `/creative-writing-skills:worldbuilding`, and web search available). Give parallel `brainstormer`s distinct angles, on different model families where available; copies of one angle return the same ideas. Brief per `/creative-writing-skills:story-memory` (author's sparks, constraints, rejected options, and vocab — not full project history). Pair with `character-sim` for character arcs and `/creative-writing-skills:creative-research` (directly or via parallel `web-researcher`s) for real-world events, primary sources, legends, and comparable works.
-- **Standalone outlining (`subagent`):** tell it to load `/creative-writing-skills:story-planning` (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-skills:iceberg-theory`, `/creative-writing-skills:creative-writing-craft` (for pacing styles), `/creative-writing-skills:writing-principles` (for structural AI tells), `/creative-writing-skills:story-memory`, and `/creative-writing-skills:md-validation` for Mermaid diagrams (and pick a strong planning model over `subagent`'s cheap default). An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
+- **Standalone outlining (`subagent`):** tell it to load `/creative-writing-skills:story-planning` (`resources/outlining.md` and `resources/story-architecture.md`), `/creative-writing-skills:iceberg-method`, `/creative-writing-skills:creative-writing-craft` (for pacing styles), `/creative-writing-skills:llm-writing-habits` (for structural AI tells), `/creative-writing-skills:story-memory`, and `/creative-writing-skills:md-validation` for Mermaid diagrams (and pick a strong planning model over `subagent`'s cheap default). An outline builds on a confirmed direction, so pass that with the existing outlines, character state, timeline, and prior chapters.
 
 ## Resources
 

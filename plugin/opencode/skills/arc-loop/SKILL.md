@@ -3,9 +3,9 @@ name: arc-loop
 description: |
   Experimental. Invoke only when the author wants to plan and zero-draft an entire multi-chapter arc or book autonomously after upfront grilling and a Chapter 1 voice pilot.
 metadata:
-  type: mode-shift
+  type: method
 ---
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:iceberg-theory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:iceberg-method.
 
 # Arc Loop (Experimental)
 
@@ -24,7 +24,8 @@ First ask the author, in one message, for what is already fixed, the two
 `/creative-writing-skills:worldbuilding` contracts if unrecorded, and a yes to the pre-production lanes
 you propose (including background `sweeper` passes at natural breaks).
 
-Once confirmed, **load `/creative-writing-skills:swarm`** (following `/creative-writing-skills:muse` `resources/swarm-strategies.md`, except that the `/creative-writing-skills:grill` below is its final check) and fan out
+Once confirmed, **load `/creative-writing-skills:swarm`** (following `resources/swarm-strategies.md`,
+except that the `/creative-writing-skills:grill` below is its final check) and fan out
 parallel workers on distinct open angles:
 
 - Contrasting arc shapes and endings (`brainstormer`, explicitly banning the
@@ -76,10 +77,10 @@ forward**, working defaults, and placeholder names.
 Rules while drafting forward:
 
 - **Short beat note per chapter:** before each chapter, write a short beat note
-  in `.context/` beside it (`/creative-writing-skills:iceberg-theory`), and
+  in `.context/` beside it (`/creative-writing-skills:iceberg-method`), and
   copy only its POV-safe beats into the writer's brief.
 - **POV-clean writer briefs:** brief each chapter's `writer` per `/creative-writing-skills:story-memory`
-  from settled `kb/`, `prose` clean reads (`/creative-writing-skills:iceberg-theory`) of the chosen Chapter 1 pilot (voice anchor) and
+  from settled `kb/`, `prose` clean reads (`/creative-writing-skills:iceberg-method`) of the chosen Chapter 1 pilot (voice anchor) and
   the prior chapter, and relevant lines **copied from** the ledger (never pass
   the ledger or Blueprint path). Give exact link targets for any entity to link
   and tell `writer` not to open those pages.
@@ -110,8 +111,8 @@ Once the final chapter is drafted, run:
   (payoff debts, emotional trajectory, character consistency, pacing variation),
   passing the retcon list as known and pending.
 - One blind `reader-sim` pass across the arc, passing a memory path inside the
-  arc draft for each chapter and one for the arc rollup (`/creative-writing-skills:story-memory`
-  `resources/story-context.md`). If the arc doesn't fit one context, split into
+  arc draft for each chapter and one for the arc rollup (`resources/story-context.md`).
+  If the arc doesn't fit one context, split into
   consecutive stretches where each stretch reads explicit paths to the prior
   stretch's reader-memory entries and note that no single reader read the whole
   arc. Keep the retcon list out so the read stays blind, and set aside snags a

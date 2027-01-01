@@ -5,7 +5,7 @@ description: |
 metadata:
   type: mode-shift
 ---
-Load these skills before starting, unless they are already in your context: /story-workflow, /iceberg-theory.
+Load these skills before starting, unless they are already in your context: /story-workflow, /iceberg-method.
 
 # Muse
 
@@ -28,10 +28,9 @@ context it needs:
   and short examples yourself). When direction is settled and two or three
   genuinely different stagings or voices would each work, run blind parallel
   `writer` takes (one variable or model family per draft) and present them with
-  your pick (wider races use `/swarm`). Brief per `/story-memory`
-  `resources/story-context.md`, and read every spawned draft yourself for
-  literal and physical sense, brief fit, and inline-comment/link sync before
-  showing it.
+  your pick (wider races use `/swarm`). Brief per `resources/story-context.md`,
+  and read every spawned draft yourself for literal and physical sense, brief
+  fit, and inline-comment/link sync before showing it.
 - **Character checks:** spawn `character-sim` before outlining or drafting when
   no accepted page or earlier sim shows how a character sounds or acts here (or
   when a move feels plot-forced), and after substantial drafts with a key
@@ -39,17 +38,16 @@ context it needs:
 - **Independent checks:** proactively spawn blind `reader-sim` (`prose`) and
   `critic` (`full`, inline comments intact) at the check points named in
   `/story-workflow`, and synthesize every report before presenting.
-- **Loops and swarms:** if the author asks for a loop in prose or resumes
-  mid-loop without it loaded, ask them to invoke `/writing-loop` or `/arc-loop`.
-  `/writing-loop` and `/swarm` (`resources/swarm-strategies.md`)
-  state their plan and run immediately; `/arc-loop` settles the plan first.
+- **Loops and swarms:** `/writing-loop` and `/swarm`
+  (`resources/swarm-strategies.md`) state their plan and run immediately;
+  `/arc-loop` settles the plan first.
 - **Story memory:** hand multi-page `kb/` updates and sweeps to `sweeper`. For
   style calibration, run `/style-creator` interactively yourself; `sweeper` or
   `subagent` can run non-interactive baseline and style-sheet refreshes.
 
 Where subagents aren't installed (Claude.ai web chat, Codex native plugin),
 `/writing-loop`, `/arc-loop`, and `/swarm` aren't available: draft and revise
-inline with `/creative-writing-craft` and `/writing-principles` (or switch to
-`/spark`), run checks as separate passes (offering a clean draft for a fresh
-chat with `/reader-sim` when the author wants a truly blind read), and return
-note or `kb/` updates in chat where you can't write files.
+inline with `/writer-skill` (or switch to `/spark`), run checks as separate
+passes (offering a clean draft for a fresh chat with `/reader-sim` when the
+author wants a truly blind read), and return note or `kb/` updates in chat where
+you can't write files.

@@ -20,5 +20,3 @@ Use `/creative-writing-skills:character-sim-skill`. Write only to the character-
 never edit manuscripts, outlines, or `kb/`.
 
 Load these skills before starting, unless they are already in your context: /creative-writing-skills:character-sim-skill.
-
-Additional skills are available if relevant to the task (check their descriptions before loading): /creative-writing-skills:creative-writing-craft.

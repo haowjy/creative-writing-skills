@@ -1,7 +1,7 @@
 ---
 name: writing-principles
 description: |
-  Load before drafting, revising, or critiquing any fiction or nonfiction (chapters, essays, articles, guides, docs): reader trust, economy, and LLM writing habits (defending what's already there, AI tells).
+  Load before drafting, revising, or critiquing any fiction or nonfiction (chapters, essays, articles, guides, docs): first-principles of reader trust, economy, and fitting the style to the page.
 metadata:
   type: principle
 ---
@@ -16,87 +16,27 @@ the project logs as an issue isn't a habit to keep.
 
 The reader is an active collaborator. In fiction they infer motives, hold
 tension, and fill gaps; in nonfiction they test claims against evidence and
-draw their own conclusions from concrete cases. That work is what keeps them
-engaged.
+draw conclusions from concrete cases. That work is what keeps them engaged.
 
-In conversation, explaining, resolving, clarifying, and completing is what
-helps; it is what models were trained to do well. On the page, the same moves
-do work the reader wanted to do themselves, and the prose goes flat. Trust does
-not mean obscurity: readers still need coherent progression, clear orientation,
-and concrete grounding. Know when to orient and when to leave space.
+Explaining, resolving, and completing everything does work the reader wanted to
+do themselves, and the prose goes flat. Trust does not mean obscurity: readers
+still need coherent progression, clear orientation, and concrete grounding. Know
+when to orient and when to leave space.
 
 ## Economy
 
 Every element earns its place by giving the reader something: advancing a
 scene, revealing character, building mood or place, proving a point, or making
-them laugh. Prose goes flat when a passage gives nothing new or repeats what
-the page already delivered.
+them laugh. Economy is not minimalism — dense prose can be economical when
+every phrase carries weight, and sparse prose wasteful when short sentences do
+what one sharp image could. The measure is whether removing the element would
+cost the reader something.
 
-Economy is not minimalism. Dense prose can be economical when every phrase
-carries weight; sparse prose can be wasteful when a string of short sentences
-does what one sharp image or concrete example could do. The measure is whether
-removing the element would cost the reader something.
-
-Completeness serves an answer: every beat covered, every implication spelled
-out, every ambiguity resolved. Strong writing needs less. Ask what you can
-leave out and still have the page work. What's the reader
-already doing for you?
+Strong writing needs less than complete explanation. Ask what you can leave out
+and still have the page work. What's the reader already doing for you?
 
 ## Fit the Style to the Page
 
-Pay attention to the kind of thing you're writing, and ask what style fits this
-page and what's happening on it. A chase, a joke, a quiet supper, and an essay
-each want different sentences. Left alone, you write all of them in the even,
-helpful voice you explain things in. Keep the story's voice, and let how it
-moves change with the moment.
-
-## LLM Habits to Push Against
-
-### Defending What's Already There
-
-Once something is on the page, you tend to protect it. Watch for yourself:
-
-- **Answering "why is this here?" with a new excuse.** Asked why the king can't
-  eat without his crown on, the draft gained a reason. The line needed cutting.
-- **Adding a line to make an odd detail okay.** Soldiers wear fur boots in
-  midsummer, so one of them now complains about his feet.
-- **Inventing a fact so a scene works,** instead of asking what these people,
-  wanting what they already want, would do.
-- **Researching to justify a choice** instead of to test it.
-- **Bringing back your own idea** after the author turned it down.
-
-Ask: knowing what I know now, would I put this in today? If not, cut it or
-rebuild from what the scene or section is for. When the trouble goes deeper than
-one passage, load `/creative-writing-skills:rethink`.
-
-### Structure
-
-- **Ending on a neat line.** Scenes close on the theme or an aphorism, and
-  paragraph after paragraph closes on a dry little button. Each is good alone;
-  together they feel arranged. End some mid-action, and on an image, a
-  consequence, or evidence rather than the point.
-- **Paying everything off.** When every object and line comes back, the story
-  feels engineered. Let some details just be there.
-
-### Prose and Style
-
-- **Denying to sound insightful:** repeated "It wasn't X, it was Y". Say Y.
-- **Summing up instead of telling:** paragraphs keep opening on "So", "Then", or
-  "That's why" to explain how they follow from the last one, often because the
-  outline said it that way. Start with what happens: "Something hit the gate",
-  not "Then something hit the gate". Keep the word where it's a real pause, or
-  where the order or cause would be unclear without it.
-- **Em dashes:** readers take them as a sign of AI. Use other punctuation unless
-  the project's style file, accepted pages, or author uses them.
-- **Spelling:** use American English by default; keep the author's own where it
-  differs.
-
-## Resources
-
-Open only the resource the pass needs (fiction craft, pacing, and genre addenda
-live in `/creative-writing-skills:creative-writing-craft`; nonfiction craft, trust, and AI tells live in
-`/creative-writing-skills:press`):
-
-- [`resources/ai-tells.md`](resources/ai-tells.md): consolidated story-level
-  and prose-level AI tells, when a pattern is deliberate, and how planners,
-  writers, and critics use the list.
+Let the sentence shape match what is happening on the page. A chase, a joke, a
+quiet supper, and an essay each want different prose while keeping the piece's
+voice intact.

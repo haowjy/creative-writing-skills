@@ -2,7 +2,8 @@
 
 How perspective, exposition, description, emotional volume, and sentence craft
 work across fiction styles. Follow the project's style files and accepted pages
-first; where they don't specify, default to restrained close third person.
+first; where they don't specify a mode, choose the perspective and register the
+premise and audience call for and hold it consistently.
 
 ## Point of View
 
@@ -10,7 +11,7 @@ Keep the story's POV contract as its pages establish it: who tells, whose minds
 are open, and what the teller knows. Before calling anything a POV error, name
 the contract from the opening, nearby chapters, and style files.
 
-- **Close third and live first person (default when unspecified):** one mind
+- **Close third and live first person:** one mind
   per scene; render other characters through observable behavior and inference,
   never private thoughts reported as fact. You have the whole story in context;
   the character has only what they've lived through. Write from what they know
@@ -46,6 +47,12 @@ distance; move deliberately to match the story's voice.
 - In **omniscient, comic, mythic, or neutral-narrator** styles, the narrator
   has its own diction and chosen distance. Check whether the narration sounds
   like *this story's narrator* consistently across opening and ending.
+- **Skaz:** in loud storyteller or first-person voices, let the teller's spoken
+  rhythm, digressions, evasions, and blind spots organize what gets lingered on
+  or skipped — not just season standard prose with slang.
+- **Unreliable framing (implied judgment):** separate what a narrator *knows*
+  from what they nudge the reader to *judge*; let the visible facts quietly
+  contradict their spin without winking.
 
 ## Exposition and Withholding
 
@@ -83,6 +90,10 @@ the last did not.
   literary) is not a fault. Flag **uncontrolled ornament**: inexact images, a
   register spike the rest of the work doesn't share, generic intensifiers, or
   wording that hides what the reader needs to picture.
+- **Ostranenie (making strange):** when a familiar act or object has gone
+  automatic, drop its stock label and render it from an odd angle, part, or
+  sensor so the reader *sees* it instead of recognizing it. Use selectively:
+  making every line strange turns into a habit too.
 - **Delayed naming:** follow the project style file. Where the style withholds
   names until spoken in dialogue, anchor newcomers by one concrete trait or
   role first so the spoken name lands as a beat.
@@ -101,7 +112,7 @@ the body, or the gap left unsaid. Follow the story's style:
   than repeating what the action just showed.
 - **Never fix a named feeling by swapping in a generic body part or matching
   weather** (*clenched jaw, tightening chest, failing light*; see
-  `/writing-principles` AI tells).
+  `/llm-writing-habits` AI tells).
 
 ## Sentence Rhythm, Clarity, and Audits
 

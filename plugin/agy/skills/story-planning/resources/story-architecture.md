@@ -19,10 +19,17 @@ that serve that job.
   - *Setup and payoff:* every significant payoff needs groundwork, and every
     significant setup needs payoff (or an intentional red herring). Track open
     setups across arcs.
-  - *Suspense vs. surprise:* hide setup until it pays when you want surprise;
-    show the danger, secret, or promised payoff early (the bomb under the
-    table) when you want dread, anticipation, or dramatic irony while the
-    characters don't know.
+  - *Suspense, curiosity, and surprise:* choose the gap's shape — show danger,
+    a secret, or a promised payoff early for **suspense** (open future
+    outcome); show an effect or aftermath while visibly withholding its earlier
+    cause for **curiosity** (visible past gap); hide the setup until it pays
+    for **surprise** (hidden past gap sprung late).
+  - *Event as boundary-crossing:* distinguish busy motion from an actual event
+    where someone crosses a social, moral, or physical line the world normally
+    treats as uncrossable.
+  - *Motivation vs. laying bare:* either earn a structural move inside the
+    story's own logic, or—in comic or self-aware contracts—*lay the device
+    bare* openly instead of patching a flimsy excuse.
   - *Coincidence:* coincidence getting characters *into* trouble feels natural;
     coincidence getting them *out* of trouble breaks trust unless the story's
     contract is farce or divine intervention.
@@ -31,10 +38,13 @@ that serve that job.
   story promises a climb, later stretches risk more emotionally, morally, or
   materially; where it promises comfort, keep stakes small and particular to
   someone.
-- **Variation and proportion:** sustained intensity numbs, and sustained quiet
-  of one kind dulls. Vary intensity, mood, company, and scale across scenes,
-  chapters, and arcs. Compression belongs to crises and transitions; aftermath
-  needs enough room to land.
+- **Variation, duration, and proportion:** sustained intensity numbs, and
+  sustained quiet of one kind dulls. Vary intensity, mood, company, and scale
+  across scenes, chapters, and arcs. Choose duration by effect: *retardation*
+  stalls before a turn so the wait registers; *ellipsis* skips the expected
+  scene and shows its aftermath; *iterative* summary (*"every Sunday..."*) sets
+  up the one time it breaks. Compression belongs to crises and transitions;
+  aftermath needs enough room to land.
 - **Motif:** introduce a recurring image, phrase, or sensory thread in small
   fragments when dialogue and plot aren't competing for attention, then
   transform its context across the arc so the reader feels the distance
@@ -49,7 +59,7 @@ that serve that job.
   (`/worldbuilding`). Unless the story is openly a retelling, parody, or homage,
   keep echoes of other works to subtle nods; if a reader could name the scene it
   came from, change it.
-- **Countering LLM structural defaults (`/writing-principles` AI tells):** where
+- **Countering LLM structural defaults (`/llm-writing-habits` AI tells):** where
   the story runs on clash or long arcs, set real opposition, hard choices
   between competing values or two kinds of loss (not good vs. bad), what an
   ending costs, what stays unjudged, and competing threads across arcs.

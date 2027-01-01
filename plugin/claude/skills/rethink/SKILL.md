@@ -3,7 +3,7 @@ name: rethink
 description: |
   Use when two or more fixes fail the same way, explanations or workarounds keep piling up, or the author wants to rethink a choice or the whole premise.
 metadata:
-  type: mode-shift
+  type: method
 ---
 
 # Rethink

@@ -3,7 +3,7 @@ name: story-workflow
 description: |
   Shared fiction lifecycle loaded by `/muse` and `/spark`: direction, grounding research, outlining, drafting, independent checks, stuck-loop moves, and keeping story memory in step.
 metadata:
-  type: reference
+  type: method
 disable-slash-command: true
 ---
 
@@ -37,12 +37,11 @@ not the record: decisions live on their character, place, or arc pages.
 
 ## Read the Intent and Set Direction
 
-Before writing, read what the author wants: reader effect, intended audience(s)
-for blind-reader personas, shared author background for lived texture,
-constraints, taste signals, what stays unsaid, and what counts as the wrong kind
-of success. Check project files before asking so you ask only what the author
-can answer; state your read in a line when a different reading would change the
-work, bundle blocking choices, and leave undecided "maybes" alone.
+Before writing, read what the author wants (reader effect, audience, constraints,
+taste signals, and what stays unsaid). Check project files before asking so you
+ask only what the author can answer; state your read in a line when a different
+reading would change the work, bundle blocking choices, and leave undecided
+"maybes" alone.
 
 When the space or premise is open, load `/brainstorm` to pull raw sparks first
 and diverge past defaults. Show the whole idea list with your pick, including
@@ -74,13 +73,12 @@ line edit, extra catches fit in a line.
 
 ## Produce
 
-Follow `/iceberg-theory` on outlines and drafts; before drafting or revising
-prose inline, load `/creative-writing-craft` and `/writing-principles`. Before
-drafting a planned chapter or major scene, ensure it has a beat outline in its
-`.context/` note (`/story-planning` `resources/outlining.md`). Go straight to
-draft unless a beat needs an author call, marking your own picks as trials.
-After a new or restructured draft, fold what the chapter discovered and any
-retro-plants back into the outline.
+Follow `/iceberg-method` on outlines and drafts; before drafting or revising
+prose inline, load `/writer-skill`. Before drafting a planned chapter or major
+scene, ensure it has a beat outline in its `.context/` note (`/story-planning`
+`resources/outlining.md`). Go straight to draft unless a beat needs an author
+call, marking your own picks as trials. After a new or restructured draft, fold
+what the chapter discovered and any retro-plants back into the outline.
 
 ## Independent Checks and Stuck Loops
 
@@ -95,7 +93,7 @@ in a line; leave taste, voice, structure, and canon calls to the author.
 ## Record and Present
 
 Update settled story pages (`kb/`) and arc catch-up summaries once the author
-accepts a chapter or decides a fact — not from unaccepted drafts.
+accepts a chapter or decides a fact (`/draft-separately`).
 
 Refresh `kb/styles/` with `/style-creator` when first chapters are accepted on a
 fresh project, author edits repeatedly shift phrasing/rhythm, a new POV or major
@@ -103,5 +101,5 @@ speaker emerges, or the writing model changes, keeping unapproved AI drafts out
 of `kb/samples/`.
 
 When showing a draft, say where it is, what changed and what to look at, then
-open calls (anchored as margin comments where supported, `/iceberg-theory`). Say
+open calls (anchored as margin comments where supported, `/iceberg-method`). Say
 so if the draft changes recorded character state.

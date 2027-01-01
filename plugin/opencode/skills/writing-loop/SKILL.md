@@ -3,9 +3,9 @@ name: writing-loop
 description: |
   Invoke only when the author asks for an autonomous produce-review-revise loop on any writing artifact (chapter, outline, premise, world/character doc, or nonfiction). A draft or feedback ask is not that ask; states plan and runs.
 metadata:
-  type: mode-shift
+  type: method
 ---
-Load these skills before starting, unless they are already in your context: /creative-writing-skills:iceberg-theory.
+Load these skills before starting, unless they are already in your context: /creative-writing-skills:iceberg-method.
 
 # Writing Loop
 
@@ -69,12 +69,11 @@ reviewer in a round the same version, and don't edit the artifact while reviews
 are out:
 
 - **Chapter or scene prose:** a `prose` clean read for blind `reader-sim`, and
-  the full chapter with inline comments for `critic` (`/creative-writing-skills:iceberg-theory`). When a review calls a reaction stiff or
+  the full chapter with inline comments for `critic` (`/creative-writing-skills:iceberg-method`). When a review calls a reaction stiff or
   plot-forced, run `character-sim` before repairing it.
 - **Outline or beat sheet:** a `prose` clean read for blind `reader-sim`, the
-  full outline with inline comments for `critic` (`/creative-writing-skills:story-memory`
-  `resources/story-context.md`), and `character-sim` on the same test as
-  pre-flight.
+  full outline with inline comments for `critic` (`resources/story-context.md`),
+  and `character-sim` on the same test as pre-flight.
 - **Premise or pitch:** a `prose` clean read for blind `reader-sim`, the full
   version with inline comments for `critic`.
 - **World or character doc:** `critic` with `/creative-writing-skills:worldbuilding` and the canon it
@@ -82,9 +81,8 @@ are out:
 - **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
   `reader-sim` for the target reader, per `/creative-writing-skills:press` § Fresh Eyes.
 
-For story work, brief every fresh reviewer per `/creative-writing-skills:story-memory`
-`resources/story-context.md`. Label a `reader-sim` report non-blind when its
-context held spoilers or the plan.
+For story work, brief every fresh reviewer per `resources/story-context.md`.
+Label a `reader-sim` report non-blind when its context held spoilers or the plan.
 
 A complaint that also came up in an earlier round or loop is the one to fix at
 its cause.
@@ -94,7 +92,7 @@ misread you already revised to fix, or revisions oscillate between surface swaps
 and bolted-on excuses (or bloat), stop patching lines. If a round remains,
 repair the underlying beat, structure, or premise—or run a fresh-context cold
 redraft (for prose, briefed per `/creative-writing-skills:story-memory`, drafted with
-`/creative-writing-skills:creative-writing-craft`). If the round cap is spent, hand the artifact back
+`/creative-writing-skills:writer-skill`). If the round cap is spent, hand the artifact back
 with the defect named. Changes to confirmed story direction, emphasis, or canon
 go to the author.
 
