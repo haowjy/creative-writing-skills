@@ -7,7 +7,7 @@ description: >
 model-invocable: false
 skills:
   load: [iceberg-theory]
-  available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, worldbuilding]
+  available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, writer-skill, worldbuilding]
 subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, sweeper]
 metadata:
   type: mode-shift
@@ -100,7 +100,7 @@ misread you already revised to fix, or revisions oscillate between surface swaps
 and bolted-on excuses (or bloat), stop patching lines. If a round remains,
 repair the underlying beat, structure, or premise—or run a fresh-context cold
 redraft (for prose, briefed per `/story-memory`, drafted with
-`/creative-writing-craft`). If the round cap is spent, hand the artifact back
+`/writer-skill`). If the round cap is spent, hand the artifact back
 with the defect named. Changes to confirmed story direction, emphasis, or canon
 go to the author.
 

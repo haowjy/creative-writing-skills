@@ -1,4 +1,20 @@
-# Prose Modes
+---
+name: writer-skill
+description: >
+  Worker method for the `writer` agent, or for inline prose drafting in `/spark`
+  or where subagents aren't available: live inline-comment and scratch-note
+  drafting loop, POV and canon boundaries, and production modes (fresh draft,
+  revision, cold redraft, bridge, alternate take, line polish).
+model-invocable: false
+user-invocable: false
+skills:
+  load: [iceberg-theory, creative-writing-craft, writing-principles]
+  available: [story-memory, ai-checker]
+metadata:
+  type: mode-shift
+---
+
+# Writer Method
 
 The brief's explicit instructions take precedence. Inside the room left open,
 you own how the passage you were given works on the page: ask whether it makes
@@ -27,8 +43,8 @@ fights the scene, first test whether changing how it happens fixes it. If only
 changing *what* happened would make the story fit, leave an inline TK where the
 break sits, draft the rest, and report what stopped fitting, the change you
 recommend, and what else in the story (earlier chapters, decisions, downstream
-beats) would need to change to make it fit. Leave the project's canon records
-unchanged.
+beats) would need to change to make it fit. Leave settled `kb/` canon and
+accepted earlier chapters unchanged.
 
 **A trial stays a trial.** Test the provisional parts of a brief on the page
 without closing off the alternatives, and report how they played.
@@ -38,13 +54,37 @@ write, keeping inline comments and links matched to what you changed.
 `/writing-principles` (its AI-tells resource) helps diagnose a problem that
 keeps recurring.
 
+## Drafting Loop
+
+On fresh drafts, cold redrafts, alternate takes, and structural revisions, treat
+inline comments and the scratch note as live working memory that steers the
+prose as you write (skip this loop on line polish, bridges, and surgical edits):
+
+- **Seed the beat before prose:** above each beat, write a short plain-English
+  inline comment (`/iceberg-theory`, no fixed layout) stating what the beat is
+  for, what it deliberately withholds, the one layer that leads it
+  (`/creative-writing-craft`), and links to the outline or notes. Let those
+  lines steer the stretch that follows.
+- **Draft straight through until friction hits:** write the beat in one
+  continuous voice rather than pausing on a fixed schedule or polishing mid-beat.
+- **Pause and branch only on a real fork or discovery:** when the prose uncovers
+  a sharper character turn, a logistical snag, or a tension with the brief or
+  notes, stop writing forward. Work out the move in the scratch note the brief
+  names (when drafting inline with the author, a scratch note beside the draft;
+  or in the beat's inline comment when there is none) before resuming.
+- **Back-edit locally, prune dead scratch entries:** when a mid-draft discovery
+  improves an earlier beat, revise that passage, its inline comment, or the
+  scratch note, and delete superseded scratch entries so stale notes never steer
+  the next pass. Leave the outline, settled `kb/` canon, and accepted chapters
+  read-only; report upstream changes as above.
+
 ## Fresh Draft
 
 Decide what the scene is for before writing: what it gives the reader (its
-pacing style, `resources/pacing.md`), what the POV character wants, and what
-stays unsaid. A tense scene also needs its pressure: what changes, and what the
-reader should wonder. In a quiet one, don't bring in a threat or a secret the
-brief didn't ask for.
+pacing style, `/creative-writing-craft` `resources/pacing.md`), what the POV
+character wants, and what stays unsaid. A tense scene also needs its pressure:
+what changes, and what the reader should wonder. In a quiet one, don't bring in
+a threat or a secret the brief didn't ask for.
 
 Let the scene run as long as it needs. If the brief gives no length, don't pick
 one. If the author asked for a length and the beats can't play in real time
@@ -55,10 +95,9 @@ Write the full beat before judging line polish: discovery and surface polish
 pull against each other, and scoring an early stretch on finish chokes genuine
 turns. Carry the previous beat's voice into the next.
 
-`resources/pov-and-prose.md` covers POV, rhythm, exposition, description, and
-emotional volume; `resources/scene-and-openings.md` covers openings and
-transitions; `resources/dialogue.md`, `resources/comedy-and-tone.md`, and
-`resources/action-and-blocking.md` are for scenes that lean on those skills.
+Open the `/creative-writing-craft` resources the scene leans on (POV and prose,
+openings and transitions, dialogue, psychology and non-human minds, comedy and
+tone, or action blocking — all listed in `/creative-writing-craft`).
 
 Then cut the defaults you did not choose: generic phrases, explanatory
 smoothing, and vague language that avoids a sharper choice. Ambiguity, silence,
@@ -135,5 +174,5 @@ what the reader already got.
 
 Do not polish away the point. Keep awkwardness, repetition, fragments,
 withholding, or rough rhythm when those choices express POV, pressure, or the
-scene's intended effect. Where there is a
-local shell, run `/ai-checker` and reread what it flags.
+scene's intended effect. Where there is a local shell, run `/ai-checker` and
+reread what it flags.

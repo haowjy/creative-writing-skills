@@ -1,9 +1,9 @@
 ---
 name: creative-writing-craft
 description: >
-  Load when writing or judging fiction: reader rewards, production modes, POV
-  and prose, dialogue, character psychology and non-human minds, openings and
-  scenes, pacing, comedy and tone, action blocking, and genre addenda.
+  Load when writing or judging fiction: reader rewards, POV and prose, dialogue,
+  character psychology and non-human minds, openings and scenes, pacing, comedy
+  and tone, action blocking, and genre addenda.
 model-invocable: false
 user-invocable: false
 skills:
@@ -37,19 +37,22 @@ expense of the others breaks the page:
   means, or how a rule plays out, protected by information gaps, setup/payoff,
   **and** rules the reader knows well enough to reason with.
 
+**Dominant and foregrounding:** pick the one layer leading a stretch (voice,
+plot turn, image, tension, company) and leave the others plain background;
+foregrounding every layer at once puts them on the same plane and flattens the
+page into a new habit.
+
 ## Resources
 
 Load only the resource the pass needs:
 
-- `resources/prose-modes.md`: production modes (fresh draft, revision, cold
-  redraft, bridge, alternate take, line polish).
-  Read its opening rules and the section for your mode before writing.
 - `resources/pov-and-prose.md`: POV contracts (limited, multi-focal,
-  omniscient, retrospective), psychic distance, exposition and withholding,
-  description and reader promises, emotional volume, rhythm, literal-sense
-  audits, and paragraph focus.
+  omniscient, retrospective), psychic distance, `skaz`, unreliable framing,
+  exposition and withholding, description and `ostranenie`, emotional volume,
+  rhythm, literal-sense audits, and paragraph focus.
 - `resources/dialogue.md`: priority-driven speech, subtext vs. direct
-  declaration, rhythm, status and forms of address, tags and action beats.
+  declaration, double-voiced speech, rhythm, status and forms of address, tags
+  and action beats.
 - `resources/psychology-and-minds.md`: behavioral grounding for human scenes
   (on-the-record cost, wrong-object fights, justification search, spoken reason
   vs. mechanism, cutting therapy-speak and pop-psych labels) and non-human,

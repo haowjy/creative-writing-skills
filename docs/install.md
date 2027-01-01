@@ -2,7 +2,7 @@
 
 # Installing Creative Writing Skills
 
-Creative Writing Skills is a set of 56 writing skills and 14 specialist agents for long-form fiction and nonfiction, led by three primary agents: [**`muse`**](muse.md) (multi-agent fiction studio), [**`spark`**](spark.md) (single-chat fiction), and [**`press`**](press.md) (nonfiction).
+Creative Writing Skills is a set of 57 writing skills and 14 specialist agents for long-form fiction and nonfiction, led by three primary agents: [**`muse`**](muse.md) (multi-agent fiction studio), [**`spark`**](spark.md) (single-chat fiction), and [**`press`**](press.md) (nonfiction).
 
 - **Pick Mars CLI (zero-install)** if you want skills and native agents straight inside your existing coding tools (Claude Code, Codex, Grok Build, OpenCode, Antigravity, Pi) with no global install.
 - **Pick a native plugin** if you only use one app (e.g., Claude Code or Claude.ai).
@@ -34,7 +34,7 @@ On apps that write files in your project folder and support agents, `muse` runs 
 
 ## Mars CLI (zero-install)
 
-[Mars](https://github.com/haowjy/mars-agents) installs all 56 skills and 14 native agents into your project's harness directories (`.claude`, `.codex`, `.grok`, `.opencode`, `.agy`, `.pi`) without requiring Meridian CLI or a global install. Plain Pi runs the skills only (see [Pi](#pi)). This is also the fastest way to get native `.codex/agents/` in Codex.
+[Mars](https://github.com/haowjy/mars-agents) installs all 57 skills and 14 native agents into your project's harness directories (`.claude`, `.codex`, `.grok`, `.opencode`, `.agy`, `.pi`) without requiring Meridian CLI or a global install. Plain Pi runs the skills only (see [Pi](#pi)). This is also the fastest way to get native `.codex/agents/` in Codex.
 
 Run from your project folder (replace `claude` with `claude,codex`, `grok`, `opencode`, `agy`, or `pi`):
 
@@ -48,7 +48,7 @@ uvx --from mars-agents@latest mars add haowjy/creative-writing-skills --link cla
 
 To use another tool in the same project later, run the command again with its name, such as `--link codex`. The tools you already linked stay, and the package updates to its newest version.
 
-**Other Agent Skills-compatible tools (skills only):** if your tool isn't listed above, install all 56 compiled skills (no specialist agents; best paired with `/spark` or `/press`) via the [Skills CLI](https://skills.sh):
+**Other Agent Skills-compatible tools (skills only):** if your tool isn't listed above, install all 57 compiled skills (no specialist agents; best paired with `/spark` or `/press`) via the [Skills CLI](https://skills.sh):
 
 ```bash
 npx skills add https://github.com/haowjy/creative-writing-skills/tree/main/plugin/claude
@@ -137,7 +137,7 @@ Add the skills to Claude.ai using one of these methods:
 
 **First run:** enable **`project-setup`** in **Customize** → **Skills**, type `/project-setup`, and describe your project. In web chat it gives you `AGENTS.md`, a `kb/` layout, and style guidance as text to save in your Claude Project (in unified Claude Desktop with a granted local folder, it can write files directly).
 
-**Start writing:** enable **`spark`** (lightweight single-chat fiction — best fit on web chat), **`muse`** (runs without isolated subagents on web chat), or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `project-setup`, `spark` (or `muse`), and `story-workflow`, then add `writing-principles`, `draft-separately`, `iceberg-theory`, `creative-writing-craft`, `story-planning`, `worldbuilding`, `story-review`, `style-creator`, and `story-memory`; for blind or POV-isolated passes, also upload `reader-sim` with `reader-sim-skill`, and `character-sim` with `character-sim-skill`.
+**Start writing:** enable **`spark`** (lightweight single-chat fiction — best fit on web chat), **`muse`** (runs without isolated subagents on web chat), or **`press`** (nonfiction) and describe what you want to write. If you're uploading skills one at a time, start with `project-setup`, `spark` (or `muse`), and `story-workflow`, then add `writing-principles`, `draft-separately`, `iceberg-theory`, `creative-writing-craft`, `writer-skill`, `story-planning`, `worldbuilding`, `story-review`, `style-creator`, and `story-memory`; for blind or POV-isolated passes, also upload `reader-sim` with `reader-sim-skill`, and `character-sim` with `character-sim-skill`.
 
 **Note:** In standard Claude.ai web chat (or on the separate Chat tab), plugin agents are ignored and chat runs skills only — open a fresh chat with `/reader-sim` or `/character-sim` and paste only the clean chapter or POV notes for isolated passes. In the unified Claude Desktop experience, plugin agents and granted local folders are supported.
 
@@ -227,7 +227,7 @@ npx -y @meridian-flow/mars-agents@latest add haowjy/creative-writing-skills --li
 meridian init --add haowjy/creative-writing-skills --link pi
 ```
 
-Don't install this repository with Pi's own `pi install git:...`: Pi would load the 26 source skills instead of the 56 built ones.
+Don't install this repository with Pi's own `pi install git:...`: Pi would load the 27 source skills instead of the 57 built ones.
 
 **Plain Pi runs the skills only.** Pi has no specialist agents of its own, so `muse` runs without isolated subagents there: `/skill:spark` (single-chat fiction) or `/skill:press` fits best. Use Meridian CLI to run `muse` with its specialist agents on Pi.
 

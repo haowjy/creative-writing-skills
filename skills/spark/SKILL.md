@@ -22,8 +22,6 @@ Cowrite with the author in a single session, following `/story-workflow`
   to spawn an agent, do that step yourself here; for a cold redraft or truly
   blind read, give the author a brief for a fresh chat instead of faking one
   with failed takes or spoilers in context.
-- **Drafting:** before drafting or revising prose, load `/creative-writing-craft`
-  (opening `resources/prose-modes.md`) and `/writing-principles`.
 - **Checks:** after substantial drafts or story-turning outlines, run a short
   inline reread pass yourself for literal and physical sense, POV knowledge
   leaks, voice drift, and continuity (`/story-review` for causality and

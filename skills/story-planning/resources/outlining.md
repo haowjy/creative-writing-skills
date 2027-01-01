@@ -78,9 +78,11 @@ it, and if they can't, tell the author and offer to cut, merge, or split them.
 
 ## Outline vs. Discovery
 
-Outlines are hypotheses, not contracts. If drafting reveals that a beat fights
-the characters or the story, change a trial beat—or propose the change when the
-author confirmed it—instead of forcing dead prose to hit the plan. For discovery
-writers, knowing what the current stretch is for (its central question, or the
-mood, relationship, or progress it carries) helps catch dead ends without
-pre-plotting every turn.
+Outlines are hypotheses, not contracts. While building an outline (within the
+two-level cap), when a beat hits structural friction, pause to work out the snag
+in a scratch note and back-edit earlier beats before continuing. If drafting
+reveals that a beat fights the characters or the story, change a trial beat—or
+propose the change when the author confirmed it—instead of forcing dead prose to
+hit the plan. For discovery writers, knowing what the current stretch is for
+(its central question, or the mood, relationship, or progress it carries) helps
+catch dead ends without pre-plotting every turn.

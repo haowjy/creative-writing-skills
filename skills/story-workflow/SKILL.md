@@ -7,7 +7,7 @@ description: >
 model-invocable: false
 user-invocable: false
 skills:
-  available: [draft-separately, story-memory, story-planning, worldbuilding, style-creator, creative-research, creative-writing-craft, writing-principles, story-review, rethink, brainstorm, grill, atlas, correct]
+  available: [draft-separately, story-memory, story-planning, worldbuilding, style-creator, creative-research, creative-writing-craft, writing-principles, writer-skill, story-review, rethink, brainstorm, grill, atlas, correct]
 metadata:
   type: reference
 ---
@@ -80,12 +80,11 @@ line edit, extra catches fit in a line.
 ## Produce
 
 Follow `/iceberg-theory` on outlines and drafts; before drafting or revising
-prose inline, load `/creative-writing-craft` and `/writing-principles`. Before
-drafting a planned chapter or major scene, ensure it has a beat outline in its
-`.context/` note (`/story-planning` `resources/outlining.md`). Go straight to
-draft unless a beat needs an author call, marking your own picks as trials.
-After a new or restructured draft, fold what the chapter discovered and any
-retro-plants back into the outline.
+prose inline, load `/writer-skill`. Before drafting a planned chapter or major
+scene, ensure it has a beat outline in its `.context/` note (`/story-planning`
+`resources/outlining.md`). Go straight to draft unless a beat needs an author
+call, marking your own picks as trials. After a new or restructured draft, fold
+what the chapter discovered and any retro-plants back into the outline.
 
 ## Independent Checks and Stuck Loops
 

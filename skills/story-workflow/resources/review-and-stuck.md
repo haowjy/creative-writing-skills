@@ -55,7 +55,7 @@ Tell the author what you think is actually wrong and propose one of these:
 - **Step up one level:** revisit the scene's premise, whose POV it's in, where
   it starts or ends, or whether to cut or merge it before editing another line.
 - **Cold redraft from a fresh context:** write a cold-redraft brief without the
-  failed prose (`/story-memory` for what to leave out; `/creative-writing-craft`
+  failed prose (`/story-memory` for what to leave out; `/writer-skill`
   for cold-redraft mode) for a fresh `writer` (or a fresh chat when running
   without subagents).
 - **Break same-axis brainstorming:** load `/brainstorm` to ban the shared

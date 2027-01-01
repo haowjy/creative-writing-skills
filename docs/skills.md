@@ -2,7 +2,7 @@
 
 # Agents, Skills, and Project Layout
 
-Creative Writing Skills ships 14 specialist agents and 56 writing and workflow skills for long-form fiction and nonfiction. **Haven't installed yet? See the [Install guide](install.md)** (native plugins, zero-install [Mars CLI](https://github.com/haowjy/mars-agents), Claude.ai, or [Meridian CLI](https://github.com/haowjy/meridian-cli)).
+Creative Writing Skills ships 14 specialist agents and 57 writing and workflow skills for long-form fiction and nonfiction. **Haven't installed yet? See the [Install guide](install.md)** (native plugins, zero-install [Mars CLI](https://github.com/haowjy/mars-agents), Claude.ai, or [Meridian CLI](https://github.com/haowjy/meridian-cli)).
 
 *(**Agents vs. skills:** an **agent** sets the session's persona, tool permissions, and subagents when you launch it directly; a **skill** is a `/command` you invoke inside any chat. Apps that can't load agents — Claude.ai web chat, Codex's native plugin, or `npx skills` installs — run skills only.)*
 
@@ -67,7 +67,8 @@ These skills set `user-invocable: false` (hidden from the `/` menu on Claude Cod
 | [**draft-separately**](../skills/draft-separately/SKILL.md) | Loaded on demand for risky, uncertain, or competing changes to keep them in a separate draft apart from settled pages |
 | [**story-memory**](../skills/story-memory/SKILL.md) | Context scoping, fact extraction, reference writing, `kb/` layout, and persistent issue tracking |
 | [**writing-principles**](../skills/writing-principles/SKILL.md) | Universal reader-trust, economy, and AI-tells principles across fiction and nonfiction |
-| [**creative-writing-craft**](../skills/creative-writing-craft/SKILL.md) | Fiction craft shared by writers and critics: reader reward channels, drafting modes, POV and prose, dialogue, scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
+| [**creative-writing-craft**](../skills/creative-writing-craft/SKILL.md) | Fiction craft shared by writers and critics: reader reward channels, dominant and foregrounding, POV and prose (`skaz`, `ostranenie`, unreliable framing), dialogue (`double-voiced`), scenes and openings, pacing styles, comedy and tonal shifts, action blocking, and genre addenda |
+| [**writer-skill**](../skills/writer-skill/SKILL.md) | Prose-drafting worker method (loaded by `writer` and available to inline drafting via `/story-workflow`): live inline-comment and scratch-note drafting loop, POV and canon boundaries, and production modes |
 | [**story-planning**](../skills/story-planning/SKILL.md) | Direction, brainstorming, outlining, and story architecture before drafting |
 | [**worldbuilding**](../skills/worldbuilding/SKILL.md) | World design, cultural/socioeconomic defaults, how much lore to explain on the page, who-knows-what boundaries, consequence tests, and offstage faction moves |
 | [**story-review**](../skills/story-review/SKILL.md) | Review method: editorial review, developmental/line/copy/proof edit levels, focused craft critique, continuity, baseline metrics, and reader-signal synthesis |

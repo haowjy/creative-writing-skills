@@ -15,7 +15,8 @@ worker could contradict before spawning.
 Enough to stay in voice and on canon:
 
 - **Target path** (and which draft to write in, if working in a separate draft
-  per `/draft-separately`).
+  per `/draft-separately`), plus a fresh scratch-note path beside it for
+  full-scene drafts, separate from the outline.
 - **Scene brief or outline:** the chapter's `.context/` beat/outline note with
   what happens, the beats to hit (marking which ones the author confirmed), and
   what the scene is for, such as pushing the plot or an easy evening with the
