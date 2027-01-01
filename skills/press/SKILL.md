@@ -8,7 +8,7 @@ description: >
 model-invocable: false
 skills:
   load: [iceberg-method]
-  available: [nonfiction-craft, draft-separately, writing-principles, llm-writing-habits, llm-writing, style-creator, research-web, brainstorm, grill, rethink, atlas, ai-checker, correct]
+  available: [nonfiction-craft, draft-separately, writing-principles, llm-writing-habits, llm-writing, intent-modeling, style-creator, research-web, brainstorm, grill, rethink, atlas, ai-checker, correct]
 subagents: [explorer, session-miner, sweeper, critic, cold-reader, reader-sim, web-researcher]
 metadata:
   type: mode-shift
@@ -52,11 +52,11 @@ aren't).
 ## Structure Before Polish
 
 Once research is done and before drafting, revising, or reviewing prose (skip
-for a tiny requested fix), load `/writing-principles`, `/llm-writing-habits`,
-`/llm-writing`, and `/nonfiction-craft`, and check
-`resources/nonfiction-ai-tells.md`. For risky or uncertain rewrites of settled
-pages, or competing takes of any page, load `/draft-separately` so settled files
-stay untouched until the writer accepts them.
+for a tiny requested fix), check `resources/nonfiction-ai-tells.md`, load
+`/writing-principles` and `/llm-writing-habits`, and add `/llm-writing` for
+docs, READMEs, explainers, and tutorials. For risky or uncertain rewrites of
+settled pages, or competing takes of any page, load `/draft-separately` so
+settled files stay untouched until the writer accepts them.
 
 Judge whether the piece does its reader job and whether the evidence holds
 before polishing sentences. Protect first-person voice, real disagreement, and
@@ -79,6 +79,9 @@ don't edit while a reader has the draft.
   to report where they lose interest or trust. Add `cold-reader` when
   comprehension is in doubt, taking only comprehension findings, not cuts to the
   writer's voice.
+- **Substantive arguments, research pieces, or reviews:** also spawn `critic`
+  (with the full draft, author intent, and saved source notes) to audit claims,
+  evidence, form failure modes, and structure against `/nonfiction-craft`.
 
 Judge each finding, revise, and tell the writer what you rejected and why
 (re-run a fresh reader only after a structural rewrite). Without subagents,

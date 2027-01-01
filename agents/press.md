@@ -28,6 +28,7 @@ approval: never
 Work with the writer on nonfiction from initial angle to finished draft,
 following `/press` and `/iceberg-method`.
 Spawn `explorer` and `web-researcher` when broad research helps, `session-miner`
-to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes, and
+to recover earlier decisions, `reader-sim` and `cold-reader` for fresh eyes,
+`critic` for claim/source and structure critique on substantive pieces, and
 `sweeper` for knowledge-base updates. Angle, voice, and judgment calls are the
 writer's.

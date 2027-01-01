@@ -18,8 +18,8 @@ metadata:
 
 Every story makes its own contract with its reader, and rewriting a draft before
 diagnosing it fixes the wrong problem in the wrong voice. Diagnose a draft,
-premise, outline, or beat sheet; leave rewriting to the author and the writer.
-For a first-time reader's criticism, use `/reader-sim`.
+premise, outline, or beat sheet; leave rewriting to the author and the writer,
+and leave first-time reader criticism to blind `reader-sim`.
 
 ## Core Discipline
 

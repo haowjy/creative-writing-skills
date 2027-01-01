@@ -9,7 +9,7 @@ model-invocable: false
 user-invocable: false
 skills:
   load: [writing-principles, llm-writing-habits, iceberg-method]
-  available: [creative-writing-craft, nonfiction-craft, story-memory, ai-checker]
+  available: [creative-writing-craft, nonfiction-craft, ai-checker]
 metadata:
   type: method
 ---
@@ -19,7 +19,9 @@ metadata:
 The brief's explicit instructions win. Within that scope, own how the passage
 works on the page — restructure or rewrite when local edits won't fix it.
 Before drafting or revising, load the craft reference for the piece
-(`/creative-writing-craft` for fiction, `/nonfiction-craft` for nonfiction).
+(`/creative-writing-craft` and its matching scene resource — POV/prose,
+dialogue, psychology, pacing, comedy, action, or genre — for fiction;
+`/nonfiction-craft` for nonfiction).
 
 - **POV- or scope-limited briefs:** work strictly from passed files so
   unrevealed secrets or unvetted claims don't leak; flag missing facts instead

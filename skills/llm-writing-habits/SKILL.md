@@ -31,7 +31,8 @@ Once something is on the page, models tend to protect it. Watch for yourself:
 
 Ask: knowing what I know now, would I put this in today? If not, cut it or
 rebuild from what the scene or section is for. When the trouble goes deeper than
-one passage, load `/rethink`.
+one passage, flag it for `/rethink` (or load `/rethink` when leading the
+session).
 
 ## Structure and Prose Habits
 
