@@ -77,11 +77,14 @@ below).
 
 ## Link Everything
 
-Link across notes, outlines, KB pages, and primary sources so inline comments
-stay short. Links inside inline comments resolve for both the author (in
-supporting editors like Meridian Flow, where they also track renames) and future
-agents reading the file, while staying out of clean reads and word counts
-(`prose` clean reads strip internal links and keep external URLs):
+**Cite what each passage stands on:** in nonfiction, back statements with
+primary sources and real-world evidence; in fiction, back canon, character
+state, customs, and allusions with the story's truth (KB pages, outlines, and
+saved research). Link those sources directly inside inline comments so comments
+stay short and every claim stays checkable — links inside inline comments
+resolve for both the author (in supporting editors like Meridian Flow, where
+they also track renames) and future agents, while staying out of clean reads and
+word counts (`prose` clean reads strip internal links and keep external URLs):
 
 - **In prose:** link each entity or topic with a project page on first mention
   via relative Markdown links. Never put `.context/` links in visible prose.
