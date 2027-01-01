@@ -29,7 +29,7 @@ Run [`/project-setup`](../skills/project-setup/SKILL.md) once before your first 
 ## How a session works
 
 1. **Plan and ground inline.** `spark` settles direction with you, reads existing `kb/` notes, and checks unfamiliar details with your session's own web tools before outlining.
-2. **Draft.** Before writing or revising prose, `spark` loads `/writer-skill` (which brings fiction craft, writing principles, and LLM writing habits), writing risky rewrites or competing takes into a separate draft (`work/drafts/` on local projects, or a Flow draft) while keeping notes, research, and direct edits straight in.
+2. **Draft.** Before writing or revising prose, `spark` loads `/writer-skill` and `/creative-writing-craft` (with writing principles and LLM writing habits), writing risky rewrites or competing takes into a separate draft (`work/drafts/` on local projects, or a Flow draft) while keeping notes, research, and direct edits straight in.
 3. **Inline reread.** After a substantial draft or story-turning outline, `spark` rereads for physical sense, POV knowledge leaks, voice drift, and continuity, fixing mechanical slips and flagging taste or canon calls for you.
 4. **Accept and update `kb/`.** When you're happy with the chapter (and move it in if it's in a separate draft), `spark` updates `kb/` directly — or prints the Markdown updates in chat on Claude.ai web so you can paste them into your Project.
 

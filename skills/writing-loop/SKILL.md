@@ -7,7 +7,7 @@ description: >
 model-invocable: false
 skills:
   load: [iceberg-method]
-  available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, writer-skill, worldbuilding]
+  available: [draft-separately, story-workflow, press, story-memory, creative-writing-craft, nonfiction-craft, writer-skill, worldbuilding]
 subagents: [writer, critic, reader-sim, character-sim, cold-reader, web-researcher, sweeper]
 metadata:
   type: method

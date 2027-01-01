@@ -57,5 +57,7 @@ one passage, load `/rethink`.
 ## Resources
 
 - [`resources/ai-tells.md`](resources/ai-tells.md): consolidated story-level
-  and prose-level AI tells, when a pattern is deliberate, and how planners,
-  writers, and critics use the list (nonfiction tells live in `/press`).
+  and prose-level AI tells for fiction and general prose, when a pattern is
+  deliberate, and how planners, writers, and critics use the list.
+- [`resources/nonfiction-ai-tells.md`](resources/nonfiction-ai-tells.md):
+  nonfiction AI tells across essays, blogs, research pieces, docs, and speeches.

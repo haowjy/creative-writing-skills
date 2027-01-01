@@ -8,7 +8,7 @@ description: >
 model-invocable: false
 skills:
   load: [iceberg-method]
-  available: [draft-separately, writing-principles, llm-writing-habits, llm-writing, style-creator, research-web, brainstorm, grill, rethink, atlas, ai-checker, correct]
+  available: [nonfiction-craft, draft-separately, writing-principles, llm-writing-habits, llm-writing, style-creator, research-web, brainstorm, grill, rethink, atlas, ai-checker, correct]
 subagents: [explorer, session-miner, sweeper, critic, cold-reader, reader-sim, web-researcher]
 metadata:
   type: mode-shift
@@ -29,7 +29,7 @@ with the point fits readers who came to decide, act, or look something up, and
 fights readers who came to live through a story, think alongside someone, or be
 moved.
 
-Open `resources/craft-and-forms.md`, then state the settings that shape the
+Load `/nonfiction-craft`, then state the settings that shape the
 piece (where the point lands, what pulls the reader forward, what earns belief,
 distance/proportion, and stance/voice) — plus an outline on substantial pieces
 or rewrites — and ask only when a different answer would change the piece. Load
@@ -37,11 +37,10 @@ or rewrites — and ask only when a different answer would change the piece. Loa
 
 ## Sources and Primary Reading
 
-**Never invent witnessed scenes, quotes, or personal anecdotes.** Before
-researching or checking a claim, open `resources/sources.md` for receipts,
-attribution, and evidence boundaries. Check `AGENTS.md` and top-level files to
-find where research notes and drafts live (`research/`, `sources/`, `notes/`, or
-`kb/`), and keep source notes apart from the prose.
+Before researching or checking a claim, open `resources/sources.md` for
+receipts, attribution, and evidence boundaries. Check `AGENTS.md` and top-level
+files to find where research notes and drafts live (`research/`, `sources/`,
+`notes/`, or `kb/`), and keep source notes apart from the prose.
 
 Read the primary subject firsthand (the writer's own files, code, skills, or
 work under review) rather than drafting from summaries, and run commands you
@@ -54,11 +53,10 @@ aren't).
 
 Once research is done and before drafting, revising, or reviewing prose (skip
 for a tiny requested fix), load `/writing-principles`, `/llm-writing-habits`,
-and `/llm-writing`, and check `resources/craft-and-forms.md` for the
-form-specific failure modes and nonfiction AI tells. For risky or uncertain
-rewrites of settled pages, or competing takes of any page, load
-`/draft-separately` so settled files stay untouched until the writer accepts
-them.
+`/llm-writing`, and `/nonfiction-craft`, and check
+`resources/nonfiction-ai-tells.md`. For risky or uncertain rewrites of settled
+pages, or competing takes of any page, load `/draft-separately` so settled files
+stay untouched until the writer accepts them.
 
 Judge whether the piece does its reader job and whether the evidence holds
 before polishing sentences. Protect first-person voice, real disagreement, and

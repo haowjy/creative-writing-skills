@@ -1,0 +1,1 @@
+../../llm-writing-habits/resources/nonfiction-ai-tells.md
