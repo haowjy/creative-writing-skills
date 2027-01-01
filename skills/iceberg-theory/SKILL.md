@@ -62,8 +62,9 @@ comments** (`<!-- ... -->`) and **margin comments** explicitly to the author —
 never bare *"comments"*. Draft under beat comments linked to `#beat` headings;
 on revisions, read existing inline comments first, update only what changed,
 delete comments for cut prose, and keep inline comments on accepted manuscripts
-and internal files — never ship them in public repo docs, READMEs, or wikis
-(move lasting rationale to `.context/`).
+and internal files. Keep them while drafting public repo docs, READMEs, or
+wikis too, then strip them before shipping the final file (see Publishing
+below).
 
 ## Link Everything
 
@@ -99,9 +100,12 @@ clean reads strip internal links and keep external URLs):
   - **Everywhere else:** write a throwaway clean copy (keep edits in the
     original annotated file):
     `python3 <skill-folder>/resources/clean_read.py [--mode focus] ch01.md -o <review-dir>/ch01.md`.
-- **Publishing:** publish manuscripts from a `prose` clean read and public docs,
-  READMEs, or wikis from `focus` (no `.context/` links); strip author comments
-  by hand if a file has tool-managed HTML markers such as a generated TOC.
+- **Publishing:** before shipping a final file, strip inline comments with
+  `clean_read.py` (`prose` for manuscripts; `--mode focus` with no `.context/`
+  links for public docs, READMEs, or wikis, moving lasting rationale to
+  `.context/`). Run `clean_read.py --check <file>` to confirm none remain, or
+  strip author comments by hand if a file has tool-managed HTML markers such as
+  a generated TOC.
 
 ## Margin Comments
 
