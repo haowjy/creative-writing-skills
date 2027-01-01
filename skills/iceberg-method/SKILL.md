@@ -16,9 +16,9 @@ What the writer deliberately leaves off the page gives it weight, and vanishes
 when the chat ends: the next session spells out subtext, resolves intentional
 ambiguity, or cuts quiet setup as filler. Keep that underwater layer in the
 document as **HTML comments (`<!-- ... -->`)** (`%% ... %%` in vaults that use
-it), backed by relative links and `.context/` notes. It stays beside its beat
-through edits, stays hidden in rendered Markdown, and strips cleanly for blind
-reads and publishing.
+it), backed by links to notes and primary sources across the project and nearby
+in `.context/`. It stays beside its beat through edits, stays hidden in rendered
+Markdown, and strips cleanly for blind reads and publishing.
 
 Recording what sits beneath never implies minimalism: lush, comic, system-heavy,
 and omniscient pages keep their density, and nonfiction keeps reader-needed
@@ -43,13 +43,16 @@ comments (`<!-- ... -->`) hold what sits underneath:
   or pitch section, put purpose, pacing style where it differs, character state
   in/out, reader questions, setup/payoff links, deliberate omissions/ambiguity
   and why, and confirmed vs. trial status.
-- **Drafts — chapter/piece header (below `#`):** what the piece is for and what
-  holds across it (including chapter-wide omissions), linked to its `.context/`
-  outline, style file, and notes or sources.
+- **Drafts — chapter/piece header (below `#`):** what the piece is for, what
+  holds across it (including chapter-wide omissions), any specific allusions,
+  cultural/period influences, or reference works it pulls with or pushes against
+  (and what it changes), and links to its `.context/` outline, style file, and
+  notes or primary sources.
 - **Drafts — above every beat or section:** what job it does (plot, voice, rest,
   tempo, company, texture, or planting — never *"this shows his grief"*), what
-  it deliberately leaves out or keeps ambiguous and why, and links to the
-  outline beat, KB pages, sources, or working notes. A dialogue or action run is
+  it deliberately leaves out or keeps ambiguous and why, any specific allusion
+  or cultural/literary influence the beat leans on, and links to the outline
+  beat, KB pages, primary sources, or working notes. A dialogue or action run is
   one beat. If a beat has no job, cut or merge it (or report it if outside your
   brief).
 - **Drafts — above individual paragraphs only when load-bearing:** non-obvious
@@ -74,14 +77,18 @@ below).
 
 ## Link Everything
 
-Link across notes, outlines, and KB pages so inline comments stay short (`prose`
-clean reads strip internal links and keep external URLs):
+Link across notes, outlines, KB pages, and primary sources so inline comments
+stay short. Links inside inline comments resolve for both the author (in
+supporting editors like Meridian Flow, where they also track renames) and future
+agents reading the file, while staying out of clean reads and word counts
+(`prose` clean reads strip internal links and keep external URLs):
 
 - **In prose:** link each entity or topic with a project page on first mention
   via relative Markdown links. Never put `.context/` links in visible prose.
 - **In inline comments, outlines, and notes:** link relied-on beats, entities,
-  setups/payoffs, sources, rules, style notes, and plans using relative paths
-  from the file's real path (in drafts too, per `/draft-separately`).
+  setups/payoffs, primary sources, rules, style notes, and plans using relative
+  paths (from the file's real path, in drafts too per `/draft-separately`),
+  project-root paths, or external URLs — never OS-absolute paths.
 - **Under a POV-limited brief:** link only targets the brief lists or project
   files it passes (never throwaway excerpts), name anything else in plain text,
   and never open unpassed links.

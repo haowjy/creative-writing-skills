@@ -25,6 +25,11 @@ plot turn, image, tension, company) and leave the others plain background;
 foregrounding every layer at once puts them on the same plane and flattens the
 page into a new habit.
 
+**Allusion and lateral borrowing (*knight's move*):** original work pushes with
+or against specific traditions, outside ("junior") forms, or reference works and
+changes what a borrowed element *does* inside this system, rather than averaging
+generic tropes.
+
 ## Resources
 
 Load only the resource the pass needs:
