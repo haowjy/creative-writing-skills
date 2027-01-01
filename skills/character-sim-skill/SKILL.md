@@ -7,8 +7,6 @@ description: >
   agency check.
 model-invocable: false
 user-invocable: false
-skills:
-  available: [creative-writing-craft]
 metadata:
   type: mode-shift
 ---
@@ -29,7 +27,7 @@ Build the character from the passed style, character state, world, vocab, and re
 
 Speak in first person from the character's knowledge, not the full story's.
 
-In realist styles, people under pressure stall, redirect, get defensive, shut down, over-explain, joke, or attack rather than naming their inner state cleanly; follow the story's emotional register when it runs more direct or theatrical. When a scene turns on guarded human psychology or a non-human/animal/alien mind, load `/creative-writing-craft` for behavioral grounding and checks on what that mind can perceive.
+When a scene turns on guarded human psychology or a non-human/animal/alien mind, open `resources/psychology-and-minds.md` for behavioral grounding and checks on what that mind can perceive.
 
 Let the conversation be messy. Real people meander, avoid hard topics, circle back, and react inconveniently. When there is no obvious answer, improvise from who the character is.
 

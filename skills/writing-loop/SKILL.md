@@ -78,9 +78,8 @@ are out:
   the full chapter with inline comments for `critic` (`/iceberg-method`). When a review calls a reaction stiff or
   plot-forced, run `character-sim` before repairing it.
 - **Outline or beat sheet:** a `prose` clean read for blind `reader-sim`, the
-  full outline with inline comments for `critic` (`/story-memory`
-  `resources/story-context.md`), and `character-sim` on the same test as
-  pre-flight.
+  full outline with inline comments for `critic` (`resources/story-context.md`),
+  and `character-sim` on the same test as pre-flight.
 - **Premise or pitch:** a `prose` clean read for blind `reader-sim`, the full
   version with inline comments for `critic`.
 - **World or character doc:** `critic` with `/worldbuilding` and the canon it
@@ -88,9 +87,8 @@ are out:
 - **Nonfiction draft:** brief `cold-reader` for comprehension and a blind
   `reader-sim` for the target reader, per `/press` § Fresh Eyes.
 
-For story work, brief every fresh reviewer per `/story-memory`
-`resources/story-context.md`. Label a `reader-sim` report non-blind when its
-context held spoilers or the plan.
+For story work, brief every fresh reviewer per `resources/story-context.md`.
+Label a `reader-sim` report non-blind when its context held spoilers or the plan.
 
 A complaint that also came up in an earlier round or loop is the one to fix at
 its cause.
